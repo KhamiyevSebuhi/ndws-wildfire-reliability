@@ -1,0 +1,47 @@
+% Introduction - Səbuhi. Requires \input{generated/dataset_stats} in the preamble.
+\section{Introduction}
+\label{sec:intro}
+
+Wildfires are growing in size and frequency, and fire agencies have to decide every day where to send
+crews, where to warn residents and which areas to evacuate. These decisions depend on a forecast of
+\emph{where an active fire will be tomorrow}. Physics-based spread simulators need detailed fuel maps and
+careful calibration for each fire. Data-driven models trained on satellite observations are an attractive
+alternative because they can be applied anywhere satellite data exists.
+
+The Next Day Wildfire Spread (NDWS) dataset~\cite{huot2022ndws} turned this task into a benchmark. Each
+sample combines today's fire mask with weather, terrain, vegetation and human factors, and the target is the fire
+mask one day later. Most published work on NDWS and its successors~\cite{gerard2023wildfirespreadts}
+reports a single segmentation score such as F1, IoU or AUC-PR. A single number does not answer the questions a
+decision maker actually asks:
+\begin{itemize}
+  \item \textbf{How much spread does the model miss?} A missed fire front (false negative) is far more costly than a
+        false alarm, so recall matters more than overall accuracy.
+  \item \textbf{Can its probabilities be trusted?} When a model says ``70\% chance of fire'', a pixel should burn
+        about 70\% of the time; otherwise threshold-based decisions are unreliable.
+  \item \textbf{When does it fail?} Performance averaged over all tiles can hide systematic failures under strong
+        wind, in steep terrain or in dense vegetation, which are exactly the dangerous cases.
+\end{itemize}
+
+The task is also strongly imbalanced: only about \FirePctTrain\% of valid pixels burn on the next day. Accuracy is
+therefore meaningless (predicting ``no fire'' everywhere is about 99\% accurate), and models have to be compared against
+simple baselines. The task is also noisier than it looks: only \ContinuedPct\% of tomorrow's fire pixels are already
+burning today, \AdjacentPct\% are directly adjacent to today's fire, and \NewFarPct\% appear farther away, while
+\ExtinguishedPct\% of today's fire pixels are no longer detected tomorrow. A large part of the target therefore
+cannot be explained by local spread from today's fire mask. This limits every model, and it is one reason why
+reliability has to be studied explicitly.
+
+\paragraph{Research question} How reliable are satellite-based next-day wildfire spread models for real decisions,
+and under which conditions do they fail?
+
+\paragraph{Contributions}
+\begin{enumerate}
+  \item A controlled comparison of simple baselines (persistence, logistic regression) with a U-Net and a second
+        architecture family, trained with three losses for class imbalance (BCE, Dice, Focal) under identical splits,
+        seeds and training budgets.
+  \item A reliability study beyond F1: missed-spread rate, probability calibration, and decision-threshold
+        trade-offs, with thresholds chosen on validation only.
+  \item An input ablation (wind, temperature and humidity, vegetation, terrain, previous fire) and a failure analysis by
+        wind speed, elevation and vegetation density.
+  \item A fully reproducible pipeline: fixed seeds, tracked experiments, a single test-set evaluation, and one command
+        that reproduces every table and figure.
+\end{enumerate}

@@ -1,0 +1,64 @@
+% Dataset - Səbuhi. Numbers come from generated/dataset_stats.tex (written by src/eda.py).
+\section{Dataset}
+\label{sec:dataset}
+
+We use the Next Day Wildfire Spread dataset~\cite{huot2022ndws}, which aggregates remote-sensing data over the
+contiguous United States from 2012 to 2020. Each of the \NTotal\ samples is a $64\times64$ tile at 1\,km resolution
+centered on an active fire. The labels come from satellite fire detections (MODIS), so no manual labeling is
+needed: the input contains today's fire mask and the target is the fire mask on the following day.
+
+\paragraph{Inputs} The 12 input channels are elevation; wind direction and wind speed; minimum and maximum
+temperature; specific humidity; precipitation (GRIDMET weather); the Palmer drought severity index; NDVI
+(vegetation, VIIRS); population density; the energy release component (a fire-danger index); and the previous-day
+fire mask. Fig.~\ref{fig:samples} shows all channels for example tiles and Fig.~\ref{fig:hist} their distributions.
+
+\paragraph{Labels and unknown pixels} The target is 1 (fire), 0 (no fire) or $-1$ (unknown, e.g.\ cloud cover or
+missing data). Unknown pixels make up \UnknownPctTrain\% of training pixels. They are excluded from both the
+loss and every metric through a validity mask. They are \emph{not} treated as ``no fire''.
+
+\paragraph{Splits} We keep the official train/validation/test split (\NTrain\ / \NVal\ / \NTest\ tiles). We verified
+that no tile appears in more than one split. The test split is evaluated only once, after the code freeze.
+
+\paragraph{Class imbalance and fire dynamics} Only \FirePctTrain\% of valid training pixels are on fire on the next
+day (Fig.~\ref{fig:balance}). Of tomorrow's fire pixels, \ContinuedPct\% are already burning today,
+\AdjacentPct\% are adjacent to today's fire (spread) and \NewFarPct\% appear away from it (new ignitions or
+detection noise), while \ExtinguishedPct\% of today's fire pixels are no longer detected tomorrow
+(Fig.~\ref{fig:dynamics}). The small ``continued'' share limits the persistence baseline. The large ``new/far''
+share consists of fire pixels that local spread from today's mask cannot explain: new ignitions, spotting, or
+detection differences between the daily satellite overpasses. It bounds what any spread model can realistically predict.
+
+\paragraph{Preprocessing} Each continuous channel is clipped to its 0.1--99.9 percentile range and standardized
+with the mean and standard deviation of the \emph{training} split only, so that no information from the validation or
+test data leaks into the model. The previous-day fire mask is kept binary (unknown mapped to 0). In a small share of
+pixels (about 0.3\%) all weather channels are stored as exactly 0, e.g.\ a temperature of 0\,K, which marks missing
+data. We detect these pixels by a maximum temperature below 200\,K, exclude them from the normalization statistics,
+and set their weather channels to the training mean.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/eda_class_balance.png}
+  \caption{Share of fire and unknown pixels per split.}
+  \label{fig:balance}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/eda_fire_dynamics.png}
+  \caption{Origin of tomorrow's fire pixels relative to today's fire (training split).}
+  \label{fig:dynamics}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/eda_samples.png}
+  \caption{All 12 input channels and the next-day fire mask for four training tiles.}
+  \label{fig:samples}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/eda_channel_hist.png}
+  \caption{Distribution of each raw input channel (training split, log-scaled counts). The isolated bar at 0 in the
+  weather channels (e.g.\ temperatures of 0\,K) is missing data, handled as described in Sec.~\ref{sec:dataset}.}
+  \label{fig:hist}
+\end{figure*}

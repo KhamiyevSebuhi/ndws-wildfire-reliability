@@ -1,0 +1,54 @@
+% Experimental setup - Səbuhi. Baseline rows come from generated/baselines_val_rows.tex (src/baselines.py).
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Metrics} All metrics are computed over valid pixels only and pooled over the whole split (micro
+average). With true positives $TP$, false positives $FP$ and false negatives $FN$ at a decision threshold $t$:
+\begin{align*}
+  \text{Precision} &= \tfrac{TP}{TP+FP}, &
+  \text{Recall} &= \tfrac{TP}{TP+FN}, \\
+  F_1 &= \tfrac{2\,TP}{2\,TP+FP+FN}, &
+  \text{IoU} &= \tfrac{TP}{TP+FP+FN}.
+\end{align*}
+Recall is the complement of the \emph{missed-spread rate} ($1-\text{Recall}$), our main reliability quantity.
+AUC-PR (average precision) summarizes the precision--recall curve over all thresholds and, unlike accuracy or ROC-AUC,
+is informative under strong class imbalance. Its implementation matches \texttt{scikit-learn}'s
+\texttt{average\_precision\_score}, which our unit tests check, and every metric is also tested against hand-computed
+examples. Test-set uncertainty is reported as 95\% bootstrap confidence intervals obtained by resampling tiles
+(1000 resamples).
+
+\paragraph{Threshold selection} Models output probabilities. Unless stated otherwise, the decision threshold is the
+one that maximizes $F_1$ on the \emph{validation} split, and it is applied unchanged to the test split. Selecting it on
+test would leak test information.
+
+\paragraph{Baselines}
+\emph{Persistence} predicts that exactly the pixels burning today burn tomorrow. Its output is binary, so it has a
+single operating point. Its AUC-PR is therefore low by construction and not comparable with probabilistic models, and
+we compare it on precision, recall, $F_1$ and IoU.
+\emph{Logistic regression} is a linear model with a sigmoid output applied to each pixel's 12 normalized channels,
+trained with binary cross-entropy and an L2 penalty ($10^{-4}$) by full-batch L-BFGS on a uniform random sample of
+2M valid training pixels (the sample preserves the true class ratio). A second variant (\emph{logreg\_nbr}) adds the
+$3\times3$ neighborhood mean of every channel (24 features), giving the linear model minimal spatial context. Neither
+baseline can model how the fire front moves across the tile, which is what the convolutional models are designed
+to learn.
+
+\paragraph{Protocol} All models share the same splits, normalization statistics, metrics code and seeds. Model
+selection (architecture, loss, early stopping) uses the validation split only; the test split is evaluated once,
+after the code freeze. Every run stores its configuration, checkpoint, predictions and metrics, and
+\texttt{python -m src.reproduce} regenerates all tables and figures from the raw data.
+
+\paragraph{Hardware and software} Training uses a 20\,GB GPU slice with mixed precision (bf16) and per-epoch
+checkpointing. The code uses PyTorch; exact package versions are pinned in \texttt{requirements.txt}.
+
+\begin{table}[t]
+  \centering
+  \caption{Baselines on the validation split (threshold chosen on validation).}
+  \label{tab:baselines}
+  \begin{tabular}{lccccc}
+    \toprule
+    Model & Prec. & Recall & $F_1$ & IoU & AUC-PR \\
+    \midrule
+    \IfFileExists{generated/baselines_val_rows.tex}{\input{generated/baselines_val_rows.tex}}{\multicolumn{6}{c}{run \texttt{python -m src.baselines}} \\}
+    \bottomrule
+  \end{tabular}
+\end{table}
