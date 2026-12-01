@@ -1,0 +1,11 @@
+# Baselines (Səbuhi). Run: python -m src.baselines --config configs/baselines.yaml
+seed: 42
+data_dir: data/processed
+runs_dir: runs
+results_dir: results
+
+logreg:
+  max_pixels: 2000000   # uniform random sample of valid TRAIN pixels (keeps the real class ratio)
+  max_iter: 200         # L-BFGS iterations (full batch)
+  weight_decay: 1.0e-4  # L2 penalty on the weights
+  neighborhood: 3       # logreg_nbr adds the 3x3 mean of every channel (12 -> 24 features)

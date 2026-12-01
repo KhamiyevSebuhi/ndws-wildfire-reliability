@@ -1,0 +1,191 @@
+"""Baselines: persistence and logistic regression (per pixel, with/without 3x3 context).
+
+    python -m src.baselines                       # fit on train, evaluate on validation
+    python -m src.baselines --final-test          # day 7 only: evaluate the saved models on test, once
+
+* persistence:  P(fire tomorrow) = 1 if the pixel burns today, else 0.
+* logreg:       one linear layer + sigmoid on the 12 normalized channels of a pixel.
+* logreg_nbr:   same, plus the 3x3 neighborhood mean of each channel (24 features),
+                so the model sees whether fire/wind/fuel is next to the pixel.
+Logistic regression is trained with BCE + L2 by full-batch L-BFGS (PyTorch, GPU if available).
+The decision threshold is chosen on VALIDATION (max F1) and reused unchanged on test.
+
+Outputs follow the team interface: runs/<name>/{config.yaml, best.pt, val_pred.npy, test_pred.npy, metrics.json}
+and a summary table in results/baselines_<split>.{md,csv}.
+"""
+
+import argparse
+import json
+import time
+from datetime import datetime
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+import yaml
+
+from .constants import PREV_FIRE_IDX
+from .data import load_split, load_stats, normalize, targets
+from .metrics import best_f1_threshold, bootstrap_ci, compute_metrics
+
+CHUNK = 500  # tiles per chunk (keeps memory small)
+
+
+def set_seed(seed):
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+
+
+def features(xn, nbr):
+    """xn: torch (B, 12, H, W) normalized -> (B, F, H, W)."""
+    if not nbr:
+        return xn
+    pooled = F.avg_pool2d(xn, nbr, stride=1, padding=nbr // 2, count_include_pad=False)
+    return torch.cat([xn, pooled], dim=1)
+
+
+def persistence_prob(x_raw):
+    return (np.asarray(x_raw[:, PREV_FIRE_IDX]) == 1).astype(np.float32)
+
+
+def collect_train_pixels(x, y, stats, nbr, max_pixels, rng, device):
+    n_valid = sum(int((np.asarray(y[s:s + CHUNK]) != -1).sum()) for s in range(0, len(y), CHUNK))
+    keep_p = min(1.0, max_pixels / max(n_valid, 1))
+    feats, labels = [], []
+    for s in range(0, len(x), CHUNK):
+        xn = torch.from_numpy(normalize(x[s:s + CHUNK], stats)).to(device)
+        f = features(xn, nbr).permute(0, 2, 3, 1).reshape(-1, xn.shape[1] * (2 if nbr else 1)).cpu().numpy()
+        t, v = targets(y[s:s + CHUNK])
+        sel = v.reshape(-1) & (rng.random(v.size) < keep_p)
+        feats.append(f[sel]); labels.append(t.reshape(-1)[sel])
+    return np.concatenate(feats), np.concatenate(labels)
+
+
+def fit_logreg(X, Y, cfg, device):
+    X = torch.from_numpy(X).to(device); Y = torch.from_numpy(Y).to(device)
+    model = torch.nn.Linear(X.shape[1], 1).to(device)
+    pos = Y.mean().clamp(1e-6, 1 - 1e-6)
+    with torch.no_grad():
+        model.weight.zero_(); model.bias.fill_(torch.log(pos / (1 - pos)).item())  # start at the base rate
+    opt = torch.optim.LBFGS(model.parameters(), lr=1.0, max_iter=cfg["max_iter"], line_search_fn="strong_wolfe")
+
+    def closure():
+        opt.zero_grad()
+        loss = F.binary_cross_entropy_with_logits(model(X).squeeze(1), Y) + cfg["weight_decay"] * model.weight.pow(2).sum()
+        loss.backward()
+        return loss
+
+    loss = opt.step(closure)
+    return model.cpu(), float(loss.detach())
+
+
+@torch.no_grad()
+def logreg_prob(model, x, stats, nbr, device):
+    model = model.to(device).eval()
+    out = np.empty((len(x),) + x.shape[2:], dtype=np.float32)
+    for s in range(0, len(x), CHUNK):
+        xn = torch.from_numpy(normalize(x[s:s + CHUNK], stats)).to(device)
+        logits = torch.einsum("bfhw,f->bhw", features(xn, nbr), model.weight[0]) + model.bias[0]
+        out[s:s + CHUNK] = torch.sigmoid(logits).cpu().numpy()
+    return out
+
+
+def save_run(run_dir, cfg, metrics, preds_name, prob, model=None):
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False))
+    (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))
+    np.save(run_dir / preds_name, prob.astype(np.float16))
+    if model is not None:
+        torch.save(model.state_dict(), run_dir / "best.pt")
+
+
+def write_table(rows, split, results_dir):
+    results_dir = Path(results_dir); results_dir.mkdir(parents=True, exist_ok=True)
+    cols = ["model", "threshold", "precision", "recall", "f1", "iou", "auc_pr"]
+    md = [f"| {' | '.join(cols)} |", "|" + "---|" * len(cols)]
+    csv = [",".join(cols)]
+    for r in rows:
+        vals = [r["model"]] + [f"{r[c]:.4f}" for c in cols[1:]]
+        md.append(f"| {' | '.join(vals)} |"); csv.append(",".join(vals))
+    (results_dir / f"baselines_{split}.md").write_text("\n".join(md) + "\n")
+    (results_dir / f"baselines_{split}.csv").write_text("\n".join(csv) + "\n")
+    # LaTeX rows for the report (report/generated/ is next to the results dir by default)
+    gen = results_dir.parent / "report" / "generated"
+    if gen.is_dir():
+        tex = ["% Auto-generated by src/baselines.py - do not edit by hand."]
+        tex += [f"{r['model'].replace('_', chr(92) + '_')} & {r['precision']:.3f} & {r['recall']:.3f} & {r['f1']:.3f} & "
+                f"{r['iou']:.3f} & {r['auc_pr']:.3f} \\\\" for r in rows]
+        (gen / f"baselines_{split}_rows.tex").write_text("\n".join(tex) + "\n")
+    print("\n".join(md))
+
+
+def run_val(cfg, device):
+    stats = load_stats(cfg["data_dir"])
+    xtr, ytr = load_split("train", cfg["data_dir"])
+    xva, yva = load_split("val", cfg["data_dir"])
+    runs = Path(cfg["runs_dir"]); rows = []
+
+    # persistence: binary prediction, threshold 0.5
+    prob = persistence_prob(xva)
+    m = compute_metrics(prob, yva, threshold=0.5)
+    save_run(runs / "persistence", {"model": "persistence", **cfg},
+             {"selected_threshold": 0.5, "val": m}, "val_pred.npy", prob)
+    rows.append({"model": "persistence", **m})
+
+    lr_cfg = cfg["logreg"]
+    for name, nbr in [("logreg", 0), ("logreg_nbr", lr_cfg["neighborhood"])]:
+        set_seed(cfg["seed"])
+        t0 = time.time()
+        X, Y = collect_train_pixels(xtr, ytr, stats, nbr, lr_cfg["max_pixels"], np.random.default_rng(cfg["seed"]), device)
+        model, loss = fit_logreg(X, Y, lr_cfg, device)
+        prob = logreg_prob(model, xva, stats, nbr, device)
+        thr, _ = best_f1_threshold(prob, yva)
+        m = compute_metrics(prob, yva, threshold=thr)
+        m05 = compute_metrics(prob, yva, threshold=0.5)
+        info = {"selected_threshold": thr, "val": m, "val_at_0.5": m05, "train_pixels": int(len(Y)),
+                "train_pos_rate": float(Y.mean()), "final_loss": loss, "fit_seconds": round(time.time() - t0, 1)}
+        save_run(runs / name, {"model": name, "neighborhood": nbr, **cfg}, info, "val_pred.npy", prob, model)
+        rows.append({"model": name, **m})
+        print(f"[baselines] {name}: {len(Y)} train pixels, threshold {thr:.3f}, {info['fit_seconds']}s")
+    write_table(rows, "val", cfg["results_dir"])
+
+
+def run_test(cfg, device):
+    print("[baselines] FINAL TEST EVALUATION - this should happen once, after the code freeze.")
+    stats = load_stats(cfg["data_dir"])
+    xte, yte = load_split("test", cfg["data_dir"])
+    runs = Path(cfg["runs_dir"]); rows = []
+    for name in ["persistence", "logreg", "logreg_nbr"]:
+        run_dir = runs / name
+        metrics = json.loads((run_dir / "metrics.json").read_text())
+        thr = metrics["selected_threshold"]  # chosen on validation, never on test
+        if name == "persistence":
+            prob = persistence_prob(xte)
+        else:
+            run_cfg = yaml.safe_load((run_dir / "config.yaml").read_text())
+            model = torch.nn.Linear(12 * (2 if run_cfg["neighborhood"] else 1), 1)
+            model.load_state_dict(torch.load(run_dir / "best.pt", map_location="cpu"))
+            prob = logreg_prob(model, xte, stats, run_cfg["neighborhood"], device)
+        m = compute_metrics(prob, yte, threshold=thr)
+        m["ci95"] = bootstrap_ci(prob, np.asarray(yte), threshold=thr, n_boot=1000, seed=cfg["seed"])
+        metrics["test"] = m
+        metrics["test_evaluated_at"] = datetime.now().isoformat(timespec="seconds")
+        (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))
+        np.save(run_dir / "test_pred.npy", prob.astype(np.float16))
+        rows.append({"model": name, **m})
+    write_table(rows, "test", cfg["results_dir"])
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--config", default="configs/baselines.yaml")
+    p.add_argument("--final-test", action="store_true", help="evaluate saved baselines on the TEST split (once!)")
+    a = p.parse_args(argv)
+    cfg = yaml.safe_load(Path(a.config).read_text())
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    (run_test if a.final_test else run_val)(cfg, device)
+
+
+if __name__ == "__main__":
+    main()

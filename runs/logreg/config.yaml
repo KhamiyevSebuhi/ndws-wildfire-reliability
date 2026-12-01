@@ -1,0 +1,11 @@
+model: logreg
+neighborhood: 0
+seed: 42
+data_dir: data/processed
+runs_dir: runs
+results_dir: results
+logreg:
+  max_pixels: 2000000
+  max_iter: 200
+  weight_decay: 0.0001
+  neighborhood: 3
