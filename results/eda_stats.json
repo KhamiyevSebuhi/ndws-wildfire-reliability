@@ -1,0 +1,41 @@
+{
+  "splits": {
+    "train": {
+      "tiles": 14979,
+      "fire": 658270,
+      "nofire": 59254803,
+      "unknown": 1440911,
+      "pixels": 61353984,
+      "tiles_with_fire": 13273,
+      "fire_pct_valid": 1.0987084571676036,
+      "unknown_pct": 2.348520676342713
+    },
+    "val": {
+      "tiles": 1877,
+      "fire": 102594,
+      "nofire": 7397791,
+      "unknown": 187807,
+      "pixels": 7688192,
+      "tiles_with_fire": 1673,
+      "fire_pct_valid": 1.3678497837111028,
+      "unknown_pct": 2.4427979946390517
+    },
+    "test": {
+      "tiles": 1689,
+      "fire": 84331,
+      "nofire": 6643368,
+      "unknown": 190445,
+      "pixels": 6918144,
+      "tiles_with_fire": 1487,
+      "fire_pct_valid": 1.2534894917266661,
+      "unknown_pct": 2.752833708000296
+    }
+  },
+  "fire_dynamics_train": {
+    "tomorrow_fire_px": 658270,
+    "continued_pct": 26.2577665699485,
+    "adjacent_pct": 21.773892171905146,
+    "new_far_pct": 51.96834125814635,
+    "today_fire_extinguished_pct": 65.38414552329226
+  }
+}
