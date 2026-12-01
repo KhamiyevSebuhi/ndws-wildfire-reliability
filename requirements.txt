@@ -1,0 +1,10 @@
+# Pinned versions (tested on 2026-11-30).
+# PyTorch: on the GPU server install the CUDA build that matches the driver, e.g.
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cu128
+numpy==2.5.5
+torch==2.15.0
+matplotlib==3.11.2
+PyYAML==6.0.4
+scikit-learn==1.9.1
+scipy==1.18.1
+pytest==9.2.0

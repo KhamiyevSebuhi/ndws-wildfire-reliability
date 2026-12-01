@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Data (too large for git; download with scripts/download_data.*)
+data/raw/
+data/processed/
+
+# Run outputs: keep config + metrics, drop big arrays and checkpoints
+runs/**/*.pt
+runs/**/*.npy
+wandb/
+mlruns/
+
+# Local run logs
+results/*log*.txt
+
+# Kaggle credentials
+kaggle.json
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.synctex.gz
