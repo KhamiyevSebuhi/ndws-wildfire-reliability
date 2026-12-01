@@ -8,7 +8,7 @@ Output (data/processed/):
     {split}_y.npy   int8    (N, 64, 64)      1 fire, 0 no fire, -1 unknown
     stats.json      per-channel clip range, mean, std (computed on TRAIN ONLY)
     meta.json       sample counts, source files, sanity-check results
-and docs/data_notes.md, a human-readable confirmation of the data for the team.
+and docs/data_notes.md (local, not in git), a human-readable confirmation of the data.
 """
 
 import argparse
@@ -36,7 +36,7 @@ def find_files(raw_dir):
     if not any(files.values()):
         raise FileNotFoundError(
             f"No *.tfrecord files under {raw_dir}. Download the data first: "
-            "see README.md (scripts/download_data.ps1 or scripts/download_data.sh).")
+            "run `python -m src.download_data` (see README.md).")
     for split, fs in files.items():
         if not fs:
             raise FileNotFoundError(f"No TFRecord files for split '{split}' (expected '_{SPLIT_FILE_KEYS[split]}_' in name).")

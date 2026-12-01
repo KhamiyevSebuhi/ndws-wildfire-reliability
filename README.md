@@ -21,7 +21,13 @@ python -m src.reproduce --final-test   # + the one-time test-set evaluation (aft
 (Huot et al., 2022, Google Research). 64×64 km tiles at 1 km resolution, 12 input channels, target = fire mask on the next day.
 No labeling needed. The Kaggle archive holds 19 TFRecord files (train 15, eval 2, test 2); together with the
 converted arrays, budget about 8 GB of disk. `python -m src.prepare_data` converts the TFRecords to `.npy` (no TensorFlow needed) and writes
-[`docs/data_notes.md`](docs/data_notes.md), which records the confirmed channel names, split sizes, the share of unknown (-1) pixels and the split-overlap check.
+`docs/data_notes.md` locally (not in git), which records the confirmed channel names, split sizes, the share of
+unknown (-1) pixels, missing weather pixels and the split-overlap check.
+
+Confirmed on the real data (2026-12-02): 18,545 tiles (train 14,979 / val 1,877 / test 1,689), no overlap between
+splits, no NaNs, 1.10% fire among valid train pixels, 2.35% unknown labels. In ~0.3% of pixels all weather channels
+are stored as 0 (e.g. 0 K temperature). These pixels are treated as missing: they are excluded from the statistics and
+set to the train mean (0 after normalization).
 
 | idx | channel | meaning | idx | channel | meaning |
 |---|---|---|---|---|---|
@@ -70,8 +76,6 @@ tests/          pytest: metrics checked by hand, full pipeline on fake TFRecords
 runs/           one folder per run (big .npy/.pt files are git-ignored)
 results/        tables (markdown + csv)
 report/         IEEE report: sections/, figures/, generated/ (numbers written by code)
-presentation/   slides
-docs/           data notes, member guides
 ```
 
 ## Baselines
@@ -80,7 +84,13 @@ docs/           data notes, member guides
 * **Logistic regression:** a linear model per pixel on the 12 normalized channels (`logreg`), and the same model
   with the 3×3 neighborhood mean of every channel added (`logreg_nbr`).
 
-The decision threshold is picked on validation (max F1) and reused on test. Results go to `results/baselines_val.md`.
+The decision threshold is picked on validation (max F1) and reused on test. Results go to `results/baselines_val.csv`.
+
+| Model (validation) | Precision | Recall | F1 | IoU | AUC-PR |
+|---|---|---|---|---|---|
+| persistence | 0.261 | 0.187 | 0.218 | 0.122 | (binary, not comparable) |
+| logreg | 0.292 | 0.179 | 0.222 | 0.125 | 0.091 |
+| logreg_nbr | 0.251 | 0.248 | 0.250 | 0.143 | 0.103 |
 
 ## Rules
 

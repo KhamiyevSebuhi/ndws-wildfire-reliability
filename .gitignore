@@ -17,6 +17,11 @@ mlruns/
 # Local run logs
 results/*log*.txt
 
+# Local-only notes and editor / AI-assistant settings (only README.md is published)
+*.md
+!README.md
+.vscode/
+
 # Kaggle credentials
 kaggle.json
 
