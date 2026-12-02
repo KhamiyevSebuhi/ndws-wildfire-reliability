@@ -1,0 +1,200 @@
+"""Train the NDWS U-Net with masked, class-weighted BCE on train and validation.
+
+Run with python -m src.train --config configs/unet_bce.yaml.
+Use --resume to continue the same run from its last completed epoch.
+"""
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+import yaml
+
+from .constants import INPUT_CHANNELS
+from .data import get_dataloaders, load_split
+from .metrics import compute_metrics
+from .models.unet import UNET
+
+
+def train_class_weight(labels):
+    """Count valid pixels from full training tiles only."""
+    positive = negative = 0
+    for start in range(0, len(labels), 256):
+        chunk = labels[start:start + 256]
+        positive += int(np.count_nonzero(chunk == 1))
+        negative += int(np.count_nonzero(chunk == 0))
+    if not positive or not negative:
+        raise ValueError("Weighted BCE needs both fire and no-fire pixels in the training split.")
+    return negative / positive
+
+
+def masked_bce(logits, target, valid, pos_weight):
+    loss = F.binary_cross_entropy_with_logits(
+        logits.float(), target, pos_weight=pos_weight, reduction="none",
+    )
+    return loss.masked_fill(~valid, 0).sum()
+
+
+def train_epoch(model, batches, optimizer, device, amp, pos_weight):
+    model.train()
+    loss_sum = torch.zeros((), device=device)
+    pixel_count = 0
+    for x, target, valid in batches:
+        valid_count = int(valid.sum())
+        if valid_count == 0:
+            continue
+        optimizer.zero_grad(set_to_none=True)
+        with torch.autocast(device.type, dtype=torch.bfloat16, enabled=amp):
+            logits = model(x.to(device, non_blocking=True))
+        batch_loss = masked_bce(
+            logits, target.to(device, non_blocking=True), valid.to(device, non_blocking=True), pos_weight,
+        )
+        (batch_loss / valid_count).backward()
+        optimizer.step()
+        loss_sum += batch_loss.detach()
+        pixel_count += valid_count
+    if not pixel_count:
+        raise ValueError("No valid training pixels were seen. Check the labels and batch_size.")
+    return loss_sum.item() / pixel_count
+
+
+@torch.inference_mode()
+def validate(model, batches, labels, device, amp, pos_weight):
+    model.eval()
+    probabilities = np.empty(labels.shape, dtype=np.float32)
+    loss_sum = torch.zeros((), device=device)
+    offset = 0
+    for x, target, valid in batches:
+        with torch.autocast(device.type, dtype=torch.bfloat16, enabled=amp):
+            logits = model(x.to(device, non_blocking=True))
+        loss_sum += masked_bce(
+            logits, target.to(device, non_blocking=True), valid.to(device, non_blocking=True), pos_weight,
+        )
+        end = offset + len(x)
+        probabilities[offset:end] = logits.float().sigmoid().squeeze(1).cpu().numpy()
+        offset = end
+    metrics = compute_metrics(probabilities, labels, threshold=0.5)
+    if not math.isfinite(metrics["auc_pr"]):
+        raise ValueError("Validation needs at least one positive pixel for AUC-PR.")
+    metrics["loss"] = loss_sum.item() / metrics["n_valid"]
+    return probabilities, metrics
+
+
+def save_checkpoint(state, path):
+    temporary = path.with_suffix(".tmp")
+    torch.save(state, temporary)
+    temporary.replace(path)
+
+
+def make_loaders(cfg, channels, device, epoch):
+    # Epoch-specific seeds also recover the same shuffle and train crops on resume.
+    return get_dataloaders(
+        data_dir=cfg["data_dir"], batch_size=cfg["batch_size"],
+        num_workers=cfg["num_workers"], crop_size=cfg["crop_size"],
+        seed=cfg["seed"] + epoch - 1, channels=channels,
+        pin_memory=device.type == "cuda",
+    )
+
+
+def train(cfg, resume=False):
+    if cfg["epochs"] < 1 or cfg["patience"] < 1 or cfg["batch_size"] < 1:
+        raise ValueError("epochs, patience and batch_size must be positive.")
+    device_name = cfg["device"]
+    if device_name == "auto":
+        device_name = "cuda" if torch.cuda.is_available() else "cpu"
+    device = torch.device(device_name)
+    if device.type == "cuda" and not torch.cuda.is_available():
+        raise ValueError("CUDA is unavailable. Submit GPU training through Slurm or choose CPU.")
+    if device.type == "cuda" and device.index is not None:
+        torch.cuda.set_device(device)
+    amp = cfg["amp"] and device.type == "cuda" and torch.cuda.is_bf16_supported()
+    channels = cfg["channels"] if cfg["channels"] is not None else INPUT_CHANNELS
+    if not channels or len(channels) != len(set(channels)):
+        raise ValueError("channels must contain at least one channel and no duplicates.")
+    channel_indices = [INPUT_CHANNELS.index(name) for name in channels]
+    np.random.seed(cfg["seed"])
+    torch.manual_seed(cfg["seed"])
+
+    run_dir = Path(cfg["run_dir"])
+    last_path, best_path = run_dir / "last.pt", run_dir / "best.pt"
+    if not resume and run_dir.exists() and any(run_dir.iterdir()):
+        raise FileExistsError(f"{run_dir} already contains a run. Use --resume or choose another run_dir.")
+    if resume and not last_path.is_file():
+        raise FileNotFoundError(f"No checkpoint to resume from at {last_path}")
+
+    _, train_labels = load_split("train", cfg["data_dir"])
+    _, val_labels = load_split("val", cfg["data_dir"])
+    weight = train_class_weight(train_labels)
+    pos_weight = torch.tensor(weight, device=device, dtype=torch.float32)
+    model = UNET(in_channels=len(channels), features=cfg["features"]).to(device)
+    optimizer = torch.optim.AdamW(
+        model.parameters(), lr=cfg["learning_rate"], weight_decay=cfg["weight_decay"],
+    )
+    history = []
+    best_epoch = 0
+    if resume:
+        checkpoint = torch.load(last_path, map_location="cpu", weights_only=True)
+        settings = {key: value for key, value in cfg.items() if key != "epochs"}
+        old_settings = {key: value for key, value in checkpoint["config"].items() if key != "epochs"}
+        if settings != old_settings or checkpoint["pos_weight"] != weight:
+            raise ValueError("Resume requires the same training configuration and class weight.")
+        model.load_state_dict(checkpoint["model"])
+        optimizer.load_state_dict(checkpoint["optimizer"])
+        history = checkpoint["history"]
+        best_epoch = checkpoint["best_epoch"]
+        if cfg["epochs"] < len(history):
+            raise ValueError("epochs cannot be lower than the number of completed epochs.")
+
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
+    print(f"Device: {device}, precision: {'bf16 autocast' if amp else 'fp32'}, pos_weight: {weight:.3f}",
+          flush=True)
+
+    for epoch in range(len(history) + 1, cfg["epochs"] + 1):
+        if best_epoch and epoch - best_epoch > cfg["patience"]:
+            print(f"Early stopping after epoch {epoch - 1}. Best epoch: {best_epoch}", flush=True)
+            break
+        loaders = make_loaders(cfg, channel_indices, device, epoch)
+        train_loss = train_epoch(model, loaders["train"], optimizer, device, amp, pos_weight)
+        _, val = validate(model, loaders["val"], val_labels, device, amp, pos_weight)
+        if not math.isfinite(train_loss) or not math.isfinite(val["loss"]):
+            raise ValueError(f"Non-finite loss at epoch {epoch}.")
+        improved = not best_epoch or val["auc_pr"] > history[best_epoch - 1]["val"]["auc_pr"]
+        if improved:
+            best_epoch = epoch
+            save_checkpoint(model.state_dict(), best_path)
+        history.append({"epoch": epoch, "train_loss": train_loss, "val": val})
+        save_checkpoint({
+            "config": cfg, "pos_weight": weight, "model": model.state_dict(),
+            "optimizer": optimizer.state_dict(), "history": history, "best_epoch": best_epoch,
+        }, last_path)
+        print(f"Epoch {epoch}/{cfg['epochs']} | train loss {train_loss:.4f} | "
+              f"val loss {val['loss']:.4f} | AUC-PR {val['auc_pr']:.4f} | F1 {val['f1']:.4f}", flush=True)
+
+    model.load_state_dict(torch.load(best_path, map_location="cpu", weights_only=True))
+    val_loader = make_loaders(cfg, channel_indices, device, best_epoch)["val"]
+    probabilities, metrics = validate(model, val_loader, val_labels, device, amp, pos_weight)
+    np.save(run_dir / "val_pred.npy", probabilities)
+    (run_dir / "metrics.json").write_text(json.dumps({
+        "best_epoch": best_epoch, "selected_threshold": 0.5, "pos_weight": weight,
+        "device": str(device), "amp_bf16": amp, "torch_version": str(torch.__version__),
+        "val": metrics, "history": history,
+    }, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print(f"Saved best epoch {best_epoch} and validation results to {run_dir}", flush=True)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", default="configs/unet_bce.yaml")
+    parser.add_argument("--resume", action="store_true")
+    args = parser.parse_args(argv)
+    config = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
+    train(config, resume=args.resume)
+
+
+if __name__ == "__main__":
+    main()
