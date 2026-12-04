@@ -1,10 +1,11 @@
-"""Train the NDWS U-Net with masked, class-weighted BCE on train and validation.
+"""Train the NDWS U-Net with a masked segmentation loss on train and validation.
 
 Run with python -m src.train --config configs/unet_bce.yaml.
 Use --resume to continue the same run from its last completed epoch.
 """
 
 import argparse
+from functools import partial
 import json
 import math
 from pathlib import Path
@@ -39,7 +40,24 @@ def masked_bce(logits, target, valid, pos_weight):
     return loss.masked_fill(~valid, 0).sum()
 
 
-def train_epoch(model, batches, optimizer, device, amp, pos_weight):
+def masked_dice(logits, target, valid):
+    """Batch soft Dice, scaled so the epoch logger can weight by valid pixels."""
+    probabilities = logits.float().sigmoid().masked_fill(~valid, 0)
+    target = target.masked_fill(~valid, 0)
+    overlap = (probabilities * target).sum()
+    combined = probabilities.sum() + target.sum()
+    dice_loss = 1 - (2 * overlap + 1) / (combined + 1)
+    return dice_loss * valid.sum()
+
+
+def masked_focal(logits, target, valid):
+    """Binary focal loss with gamma=2 and no additional class weighting."""
+    bce = F.binary_cross_entropy_with_logits(logits.float(), target, reduction="none")
+    modulating_factor = (-torch.expm1(-bce)).square()
+    return (modulating_factor * bce).masked_fill(~valid, 0).sum()
+
+
+def train_epoch(model, batches, optimizer, device, amp, loss_fn):
     model.train()
     loss_sum = torch.zeros((), device=device)
     pixel_count = 0
@@ -50,8 +68,8 @@ def train_epoch(model, batches, optimizer, device, amp, pos_weight):
         optimizer.zero_grad(set_to_none=True)
         with torch.autocast(device.type, dtype=torch.bfloat16, enabled=amp):
             logits = model(x.to(device, non_blocking=True))
-        batch_loss = masked_bce(
-            logits, target.to(device, non_blocking=True), valid.to(device, non_blocking=True), pos_weight,
+        batch_loss = loss_fn(
+            logits, target.to(device, non_blocking=True), valid.to(device, non_blocking=True),
         )
         (batch_loss / valid_count).backward()
         optimizer.step()
@@ -63,7 +81,7 @@ def train_epoch(model, batches, optimizer, device, amp, pos_weight):
 
 
 @torch.inference_mode()
-def validate(model, batches, labels, device, amp, pos_weight):
+def validate(model, batches, labels, device, amp, loss_fn):
     model.eval()
     probabilities = np.empty(labels.shape, dtype=np.float32)
     loss_sum = torch.zeros((), device=device)
@@ -71,8 +89,8 @@ def validate(model, batches, labels, device, amp, pos_weight):
     for x, target, valid in batches:
         with torch.autocast(device.type, dtype=torch.bfloat16, enabled=amp):
             logits = model(x.to(device, non_blocking=True))
-        loss_sum += masked_bce(
-            logits, target.to(device, non_blocking=True), valid.to(device, non_blocking=True), pos_weight,
+        loss_sum += loss_fn(
+            logits, target.to(device, non_blocking=True), valid.to(device, non_blocking=True),
         )
         end = offset + len(x)
         probabilities[offset:end] = logits.float().sigmoid().squeeze(1).cpu().numpy()
@@ -126,10 +144,21 @@ def train(cfg, resume=False):
     if resume and not last_path.is_file():
         raise FileNotFoundError(f"No checkpoint to resume from at {last_path}")
 
-    _, train_labels = load_split("train", cfg["data_dir"])
+    loss_name = cfg.get("loss", "bce")
+    weight = None
+    if loss_name == "bce":
+        _, train_labels = load_split("train", cfg["data_dir"])
+        weight = train_class_weight(train_labels)
+        pos_weight = torch.tensor(weight, device=device, dtype=torch.float32)
+        loss_fn = partial(masked_bce, pos_weight=pos_weight)
+    elif loss_name == "dice":
+        loss_fn = masked_dice
+    elif loss_name == "focal":
+        loss_fn = masked_focal
+    else:
+        raise ValueError("loss must be bce, dice or focal.")
+
     _, val_labels = load_split("val", cfg["data_dir"])
-    weight = train_class_weight(train_labels)
-    pos_weight = torch.tensor(weight, device=device, dtype=torch.float32)
     model = UNET(in_channels=len(channels), features=cfg["features"]).to(device)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=cfg["learning_rate"], weight_decay=cfg["weight_decay"],
@@ -151,16 +180,17 @@ def train(cfg, resume=False):
 
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
-    print(f"Device: {device}, precision: {'bf16 autocast' if amp else 'fp32'}, pos_weight: {weight:.3f}",
-          flush=True)
+    weight_info = f", pos_weight: {weight:.3f}" if weight is not None else ""
+    print(f"Device: {device}, precision: {'bf16 autocast' if amp else 'fp32'}, "
+          f"loss: {loss_name}{weight_info}", flush=True)
 
     for epoch in range(len(history) + 1, cfg["epochs"] + 1):
         if best_epoch and epoch - best_epoch > cfg["patience"]:
             print(f"Early stopping after epoch {epoch - 1}. Best epoch: {best_epoch}", flush=True)
             break
         loaders = make_loaders(cfg, channel_indices, device, epoch)
-        train_loss = train_epoch(model, loaders["train"], optimizer, device, amp, pos_weight)
-        _, val = validate(model, loaders["val"], val_labels, device, amp, pos_weight)
+        train_loss = train_epoch(model, loaders["train"], optimizer, device, amp, loss_fn)
+        _, val = validate(model, loaders["val"], val_labels, device, amp, loss_fn)
         if not math.isfinite(train_loss) or not math.isfinite(val["loss"]):
             raise ValueError(f"Non-finite loss at epoch {epoch}.")
         improved = not best_epoch or val["auc_pr"] > history[best_epoch - 1]["val"]["auc_pr"]
@@ -177,10 +207,10 @@ def train(cfg, resume=False):
 
     model.load_state_dict(torch.load(best_path, map_location="cpu", weights_only=True))
     val_loader = make_loaders(cfg, channel_indices, device, best_epoch)["val"]
-    probabilities, metrics = validate(model, val_loader, val_labels, device, amp, pos_weight)
+    probabilities, metrics = validate(model, val_loader, val_labels, device, amp, loss_fn)
     np.save(run_dir / "val_pred.npy", probabilities)
     (run_dir / "metrics.json").write_text(json.dumps({
-        "best_epoch": best_epoch, "selected_threshold": 0.5, "pos_weight": weight,
+        "best_epoch": best_epoch, "selected_threshold": 0.5, "loss": loss_name, "pos_weight": weight,
         "device": str(device), "amp_bf16": amp, "torch_version": str(torch.__version__),
         "val": metrics, "history": history,
     }, indent=2, allow_nan=False) + "\n", encoding="utf-8")
