@@ -19,10 +19,34 @@ class DoubleConv(nn.Module):
         return self.conv(x)
 
 
+class BottleneckAttention(nn.Module):
+    """Mix spatial context across the bottleneck grid with residual self-attention."""
+
+    def __init__(self, channels, attention_channels=128, num_heads=4):
+        super().__init__()
+        self.project_in = nn.Conv2d(channels, attention_channels, kernel_size=1)
+        self.spatial_context = nn.Conv2d(
+            attention_channels, attention_channels, kernel_size=3,
+            padding=1, groups=attention_channels,
+        )
+        self.norm = nn.LayerNorm(attention_channels)
+        self.attention = nn.MultiheadAttention(attention_channels, num_heads, batch_first=True)
+        self.project_out = nn.Conv2d(attention_channels, channels, kernel_size=1)
+
+    def forward(self, x):
+        features = self.project_in(x)
+        features = features + self.spatial_context(features)
+        tokens = self.norm(features.flatten(2).transpose(1, 2))
+        attended, _ = self.attention(tokens, tokens, tokens, need_weights=False)
+        attended = attended.transpose(1, 2).reshape_as(features)
+        return x + self.project_out(attended)
+
+
 class UNET(nn.Module):
     """U-Net for NDWS that returns one raw logit per pixel by default."""
 
-    def __init__(self, in_channels=12, out_channels=1, features=(32, 64, 128, 256)):
+    def __init__(self, in_channels=12, out_channels=1, features=(32, 64, 128, 256),
+                 *, bottleneck_attention=False):
         super(UNET, self).__init__()
         self.ups = nn.ModuleList()
         self.downs = nn.ModuleList()
@@ -48,7 +72,10 @@ class UNET(nn.Module):
 
         # Final output layer
         self.final_conv = nn.Conv2d(features[0], out_channels, kernel_size=1)
-
+        # Initialize the optional block last so shared layers keep the baseline seed.
+        self.bottleneck_attention = (
+            BottleneckAttention(bottleneck_channels) if bottleneck_attention else nn.Identity()
+        )
 
     def forward(self, x):
         skip_connections = []
@@ -58,7 +85,7 @@ class UNET(nn.Module):
             skip_connections.append(x)
             x = self.pool(x)
 
-        x = self.bottleneck(x)
+        x = self.bottleneck_attention(self.bottleneck(x))
         skip_connections = skip_connections[::-1]
 
         for idx in range(0, len(self.ups), 2):

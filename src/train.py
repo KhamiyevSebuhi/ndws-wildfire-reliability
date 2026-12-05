@@ -159,7 +159,10 @@ def train(cfg, resume=False):
         raise ValueError("loss must be bce, dice or focal.")
 
     _, val_labels = load_split("val", cfg["data_dir"])
-    model = UNET(in_channels=len(channels), features=cfg["features"]).to(device)
+    model = UNET(
+        in_channels=len(channels), features=cfg["features"],
+        bottleneck_attention=cfg.get("bottleneck_attention", False),
+    ).to(device)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=cfg["learning_rate"], weight_decay=cfg["weight_decay"],
     )
