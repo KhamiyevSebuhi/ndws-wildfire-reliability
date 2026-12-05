@@ -140,3 +140,29 @@ def test_baselines_and_eda(prepared, tmp_path):
               "--results-dir", str(tmp_path / "res"), "--gen-dir", str(tmp_path / "gen")])
     assert len(list((tmp_path / "fig").glob("eda_*.png"))) == 5
     assert "\\newcommand{\\NTrain}" in (tmp_path / "gen" / "dataset_stats.tex").read_text()
+
+def test_reflection_preserves_wind_and_labels():
+    from src.data import reflect_east_west
+
+    x = np.full((12, 1, 4), 300, dtype=np.float32)
+    x[INPUT_CHANNELS.index("th")] = [90, 0, 270, 17]
+    x[TMMX_IDX, 0, 3] = 0
+    x[PREV_FIRE_IDX] = [0, 1, -1, 0]
+    y = np.array([[1, 0, -1, 0]])
+    flipped, label = reflect_east_west(x, y)
+    np.testing.assert_array_equal(flipped[INPUT_CHANNELS.index("th")], [[17, 90, 0, 270]])
+    np.testing.assert_array_equal(flipped[PREV_FIRE_IDX], x[PREV_FIRE_IDX, :, ::-1])
+    np.testing.assert_array_equal(label, y[:, ::-1])
+
+
+def test_spread_audit(prepared, monkeypatch, tmp_path, capsys):
+    from src import evaluate_spread
+
+    root, _ = prepared
+    _, y = load_split("val", root / "proc")
+    np.save(tmp_path / "val_pred.npy", (y == 1).astype(np.float32))
+    monkeypatch.setattr("sys.argv", ["audit", "--data-dir", str(root / "proc"), str(tmp_path)])
+    evaluate_spread.main()
+    output = capsys.readouterr().out
+    assert "AP-new=1.0000 F1-new=1.0000" in output
+    assert "distance:" in output and "outside_center" in output

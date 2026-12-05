@@ -50,18 +50,34 @@ def masked_dice(logits, target, valid):
     return dice_loss * valid.sum()
 
 
-def masked_focal(logits, target, valid):
+def focal_per_pixel(logits, target):
     """Binary focal loss with gamma=2 and no additional class weighting."""
     bce = F.binary_cross_entropy_with_logits(logits.float(), target, reduction="none")
     modulating_factor = (-torch.expm1(-bce)).square()
-    return (modulating_factor * bce).masked_fill(~valid, 0).sum()
+    return modulating_factor * bce
+
+
+def masked_focal(logits, target, valid):
+    return focal_per_pixel(logits, target).masked_fill(~valid, 0).sum()
+
+
+def masked_spread_focal(logits, target, valid, spread_area, spread_weight):
+    """Blend global and spread-area focal means, returning a valid-pixel sum."""
+    spread_valid = valid & spread_area
+    focal = focal_per_pixel(logits, target).masked_fill(~valid, 0)
+    global_sum = focal.sum()
+    spread_count = spread_valid.sum()
+    spread_sum = focal.masked_fill(~spread_valid, 0).sum()
+    scaled_spread_sum = spread_sum * (valid.sum() / spread_count.clamp_min(1))
+    weight = spread_weight * (spread_count > 0)
+    return (global_sum + weight * scaled_spread_sum) / (1 + weight)
 
 
 def train_epoch(model, batches, optimizer, device, amp, loss_fn):
     model.train()
     loss_sum = torch.zeros((), device=device)
     pixel_count = 0
-    for x, target, valid in batches:
+    for x, target, valid, *extra_masks in batches:
         valid_count = int(valid.sum())
         if valid_count == 0:
             continue
@@ -70,6 +86,7 @@ def train_epoch(model, batches, optimizer, device, amp, loss_fn):
             logits = model(x.to(device, non_blocking=True))
         batch_loss = loss_fn(
             logits, target.to(device, non_blocking=True), valid.to(device, non_blocking=True),
+            *(mask.to(device, non_blocking=True) for mask in extra_masks),
         )
         (batch_loss / valid_count).backward()
         optimizer.step()
@@ -86,11 +103,12 @@ def validate(model, batches, labels, device, amp, loss_fn):
     probabilities = np.empty(labels.shape, dtype=np.float32)
     loss_sum = torch.zeros((), device=device)
     offset = 0
-    for x, target, valid in batches:
+    for x, target, valid, *extra_masks in batches:
         with torch.autocast(device.type, dtype=torch.bfloat16, enabled=amp):
             logits = model(x.to(device, non_blocking=True))
         loss_sum += loss_fn(
             logits, target.to(device, non_blocking=True), valid.to(device, non_blocking=True),
+            *(mask.to(device, non_blocking=True) for mask in extra_masks),
         )
         end = offset + len(x)
         probabilities[offset:end] = logits.float().sigmoid().squeeze(1).cpu().numpy()
@@ -115,6 +133,8 @@ def make_loaders(cfg, channels, device, epoch):
         num_workers=cfg["num_workers"], crop_size=cfg["crop_size"],
         seed=cfg["seed"] + epoch - 1, channels=channels,
         pin_memory=device.type == "cuda",
+        east_west_flip=cfg.get("east_west_flip", False),
+        include_spread_area=cfg.get("spread_loss_weight", 0) > 0,
     )
 
 
@@ -145,6 +165,11 @@ def train(cfg, resume=False):
         raise FileNotFoundError(f"No checkpoint to resume from at {last_path}")
 
     loss_name = cfg.get("loss", "bce")
+    spread_weight = cfg.get("spread_loss_weight", 0.0)
+    if not math.isfinite(spread_weight) or spread_weight < 0:
+        raise ValueError("spread_loss_weight must be finite and non-negative.")
+    if spread_weight and loss_name != "focal":
+        raise ValueError("spread_loss_weight requires focal loss.")
     weight = None
     if loss_name == "bce":
         _, train_labels = load_split("train", cfg["data_dir"])
@@ -154,7 +179,9 @@ def train(cfg, resume=False):
     elif loss_name == "dice":
         loss_fn = masked_dice
     elif loss_name == "focal":
-        loss_fn = masked_focal
+        loss_fn = (
+            partial(masked_spread_focal, spread_weight=spread_weight) if spread_weight else masked_focal
+        )
     else:
         raise ValueError("loss must be bce, dice or focal.")
 
@@ -185,6 +212,8 @@ def train(cfg, resume=False):
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
     weight_info = f", pos_weight: {weight:.3f}" if weight is not None else ""
+    if spread_weight:
+        weight_info += f", spread_loss_weight: {spread_weight:g}"
     print(f"Device: {device}, precision: {'bf16 autocast' if amp else 'fp32'}, "
           f"loss: {loss_name}{weight_info}", flush=True)
 
@@ -215,6 +244,7 @@ def train(cfg, resume=False):
     np.save(run_dir / "val_pred.npy", probabilities)
     (run_dir / "metrics.json").write_text(json.dumps({
         "best_epoch": best_epoch, "selected_threshold": 0.5, "loss": loss_name, "pos_weight": weight,
+        "spread_loss_weight": spread_weight,
         "device": str(device), "amp_bf16": amp, "torch_version": str(torch.__version__),
         "val": metrics, "history": history,
     }, indent=2, allow_nan=False) + "\n", encoding="utf-8")
