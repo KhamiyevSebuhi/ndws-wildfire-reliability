@@ -3,7 +3,6 @@ import argparse
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import distance_transform_edt
 
 from .constants import PREV_FIRE_IDX
 from .data import load_split
@@ -12,10 +11,19 @@ from .metrics import best_f1_threshold, compute_metrics
 
 def fire_distances(previous):
     distance = np.full(previous.shape, np.inf, dtype=np.float32)
+    height, width = previous.shape[-2:]
+    rows = np.arange(height, dtype=np.float32)
+    cols = np.arange(width, dtype=np.float32)
+    row_offsets = (rows[:, None] - rows[None, :]) ** 2
+    col_offsets = (cols[:, None] - cols[None, :]) ** 2
     for index, tile in enumerate(previous):
         fire = tile == 1
         if fire.any():
-            distance[index] = distance_transform_edt(~fire)
+            # Minimize squared horizontal distance within each source row,
+            # then add squared vertical distance and minimize over source rows.
+            horizontal = np.where(fire[:, None, :], col_offsets, np.inf).min(axis=-1)
+            squared = (row_offsets[:, :, None] + horizontal[None, :, :]).min(axis=1)
+            distance[index] = np.sqrt(squared)
     return distance
 
 
