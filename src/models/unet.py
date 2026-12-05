@@ -42,11 +42,34 @@ class BottleneckAttention(nn.Module):
         return x + self.project_out(attended)
 
 
+class MultiscaleContext(nn.Module):
+    """Mix local and wider context without reducing the encoder resolution."""
+
+    def __init__(self, channels):
+        super().__init__()
+        self.branches = nn.ModuleList(
+            nn.Conv2d(
+                channels, channels, kernel_size=3, padding=dilation,
+                dilation=dilation, groups=channels, bias=False,
+            )
+            for dilation in (1, 2, 3)
+        )
+        self.fuse = nn.Sequential(
+            nn.GELU(),
+            nn.Conv2d(channels * len(self.branches), channels, kernel_size=1, bias=False),
+            nn.BatchNorm2d(channels),
+        )
+
+    def forward(self, x):
+        context = torch.cat([branch(x) for branch in self.branches], dim=1)
+        return x + self.fuse(context)
+
+
 class UNET(nn.Module):
     """U-Net for NDWS that returns one raw logit per pixel by default."""
 
     def __init__(self, in_channels=12, out_channels=1, features=(32, 64, 128, 256),
-                 *, bottleneck_attention=False):
+                 *, bottleneck_attention=False, multiscale_context=False):
         super(UNET, self).__init__()
         self.ups = nn.ModuleList()
         self.downs = nn.ModuleList()
@@ -72,16 +95,22 @@ class UNET(nn.Module):
 
         # Final output layer
         self.final_conv = nn.Conv2d(features[0], out_channels, kernel_size=1)
-        # Initialize the optional block last so shared layers keep the baseline seed.
+        # Initialize optional blocks last so shared layers keep the baseline seed.
         self.bottleneck_attention = (
             BottleneckAttention(bottleneck_channels) if bottleneck_attention else nn.Identity()
+        )
+        self.context_level = max(len(features) - 2, 0) if multiscale_context else None
+        self.encoder_context = (
+            MultiscaleContext(features[self.context_level]) if multiscale_context else nn.Identity()
         )
 
     def forward(self, x):
         skip_connections = []
 
-        for down in self.downs:
+        for level, down in enumerate(self.downs):
             x = down(x)
+            if level == self.context_level:
+                x = self.encoder_context(x)
             skip_connections.append(x)
             x = self.pool(x)
 

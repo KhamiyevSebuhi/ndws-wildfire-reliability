@@ -162,6 +162,7 @@ def train(cfg, resume=False):
     model = UNET(
         in_channels=len(channels), features=cfg["features"],
         bottleneck_attention=cfg.get("bottleneck_attention", False),
+        multiscale_context=cfg.get("multiscale_context", False),
     ).to(device)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=cfg["learning_rate"], weight_decay=cfg["weight_decay"],
