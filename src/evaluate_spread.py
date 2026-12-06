@@ -63,11 +63,20 @@ def main():
     parser.add_argument("--data-dir", default="data/processed")
     parser.add_argument("--mean-ensemble", action="store_true",
                         help="Also evaluate the equal-weight mean of the listed runs.")
+    parser.add_argument("--ensemble-weights", action="append", type=float, nargs="+", default=[],
+                        metavar="WEIGHT", help="Evaluate one weighted mean in run order. Repeat to compare.")
     args = parser.parse_args()
-    if args.mean_ensemble and len(set(map(Path, args.runs))) < 2:
-        parser.error("--mean-ensemble needs at least two distinct runs.")
-    if args.mean_ensemble and len(set(map(Path, args.runs))) != len(args.runs):
-        parser.error("--mean-ensemble accepts each run only once.")
+    weighting = {f"weighted_ensemble ({', '.join(map(str, weights))})": weights
+                 for weights in args.ensemble_weights}
+    if args.mean_ensemble:
+        weighting = {"mean_ensemble": [1.0] * len(args.runs), **weighting}
+    if weighting and (len(args.runs) < 2 or len(set(map(Path, args.runs))) != len(args.runs)):
+        parser.error("Ensembles need at least two runs with no repeated entries.")
+    for weights in weighting.values():
+        if len(weights) != len(args.runs):
+            parser.error("Supply one ensemble weight per run.")
+        if not np.isfinite(sum(weights)) or min(weights) < 0 or sum(weights) <= 0:
+            parser.error("Ensemble weights must be finite and nonnegative with a positive total.")
     x, y = load_split("val", args.data_dir)
     previous = x[:, PREV_FIRE_IDX]
     eligible = (previous == 0) & (y != -1)
@@ -89,18 +98,18 @@ def main():
     }
     tie_order = np.random.default_rng(42).permutation(len(labels))
     compare("distance", 1 / (1 + distance), labels, groups, tie_order)
-    ensemble = np.zeros(labels.shape, dtype=np.float64) if args.mean_ensemble else None
-    for run in args.runs:
+    ensembles = {name: np.zeros(labels.shape, dtype=np.float64) for name in weighting}
+    for index, run in enumerate(args.runs):
         scores = np.load(Path(run) / "val_pred.npy", mmap_mode="r")
         if scores.shape != y.shape:
             raise ValueError(f"{run}: expected scores shaped {y.shape}, got {scores.shape}")
         eligible_scores = scores[eligible]
         compare(Path(run).name, eligible_scores, labels, groups, tie_order)
-        if ensemble is not None:
-            ensemble += eligible_scores
-    if ensemble is not None:
-        ensemble /= len(args.runs)
-        compare("mean_ensemble", ensemble, labels, groups, tie_order)
+        for name, weights in weighting.items():
+            ensembles[name] += np.multiply(eligible_scores, weights[index], dtype=np.float64)
+    for name, scores in ensembles.items():
+        scores /= sum(weighting[name])
+        compare(name, scores, labels, groups, tie_order)
 
 
 if __name__ == "__main__":

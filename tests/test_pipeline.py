@@ -171,6 +171,9 @@ def test_spread_audit(prepared, monkeypatch, tmp_path, capsys):
     second_run.mkdir()
     np.save(second_run / "val_pred.npy", np.zeros(y.shape, dtype=np.float32))
     monkeypatch.setattr("sys.argv", ["audit", "--data-dir", str(root / "proc"),
-                                     "--mean-ensemble", str(tmp_path), str(second_run)])
+                                     "--mean-ensemble", str(tmp_path), str(second_run),
+                                     "--ensemble-weights", "1", "3"])
     evaluate_spread.main()
-    assert "mean_ensemble: AP-new=1.0000 F1-new=1.0000 threshold=0.500000" in capsys.readouterr().out
+    output = capsys.readouterr().out
+    assert "mean_ensemble: AP-new=1.0000 F1-new=1.0000 threshold=0.500000" in output
+    assert "weighted_ensemble (1.0, 3.0): AP-new=1.0000 F1-new=1.0000 threshold=0.250000" in output
