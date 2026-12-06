@@ -140,3 +140,102 @@ def test_baselines_and_eda(prepared, tmp_path):
               "--results-dir", str(tmp_path / "res"), "--gen-dir", str(tmp_path / "gen")])
     assert len(list((tmp_path / "fig").glob("eda_*.png"))) == 5
     assert "\\newcommand{\\NTrain}" in (tmp_path / "gen" / "dataset_stats.tex").read_text()
+
+def test_reflection_preserves_wind_and_labels():
+    from src.data import reflect_east_west
+
+    x = np.full((12, 1, 4), 300, dtype=np.float32)
+    x[INPUT_CHANNELS.index("th")] = [90, 0, 270, 17]
+    x[TMMX_IDX, 0, 3] = 0
+    x[PREV_FIRE_IDX] = [0, 1, -1, 0]
+    y = np.array([[1, 0, -1, 0]])
+    flipped, label = reflect_east_west(x, y)
+    np.testing.assert_array_equal(flipped[INPUT_CHANNELS.index("th")], [[17, 90, 0, 270]])
+    np.testing.assert_array_equal(flipped[PREV_FIRE_IDX], x[PREV_FIRE_IDX, :, ::-1])
+    np.testing.assert_array_equal(label, y[:, ::-1])
+
+
+def test_spread_audit(prepared, monkeypatch, tmp_path, capsys):
+    from src import evaluate_spread
+
+    root, _ = prepared
+    _, y = load_split("val", root / "proc")
+    np.save(tmp_path / "val_pred.npy", (y == 1).astype(np.float32))
+    monkeypatch.setattr("sys.argv", ["audit", "--data-dir", str(root / "proc"), str(tmp_path)])
+    evaluate_spread.main()
+    output = capsys.readouterr().out
+    assert "AP-new=1.0000 F1-new=1.0000" in output
+    assert "distance:" in output and "outside_center" in output
+
+    second_run = tmp_path / "second"
+    second_run.mkdir()
+    np.save(second_run / "val_pred.npy", np.zeros(y.shape, dtype=np.float32))
+    report = evaluate_spread.compare
+
+    def check_far_scores(name, scores, labels, groups, tie_order):
+        if name.startswith("far_ensemble"):
+            assert np.any(labels & groups["over_5px"])
+            np.testing.assert_array_equal(
+                scores, labels * np.where(groups["over_5px"], 0.25, 0.5),
+            )
+        report(name, scores, labels, groups, tie_order)
+
+    monkeypatch.setattr(evaluate_spread, "compare", check_far_scores)
+    monkeypatch.setattr("sys.argv", ["audit", "--data-dir", str(root / "proc"),
+                                     "--mean-ensemble", str(tmp_path), str(second_run),
+                                     "--ensemble-weights", "1", "3",
+                                     "--far-ensemble-weights", "1", "3"])
+    evaluate_spread.main()
+    output = capsys.readouterr().out
+    assert "mean_ensemble: AP-new=1.0000 F1-new=1.0000 threshold=0.500000" in output
+    assert "weighted_ensemble (1.0, 3.0): AP-new=1.0000 F1-new=1.0000 threshold=0.250000" in output
+
+def test_far_spread_focal_only_upweights_eligible_positives():
+    torch = pytest.importorskip("torch")
+    from src.data import fire_distances
+    from src.train import focal_per_pixel, masked_spread_focal
+
+    today = np.zeros((2, 8, 8), dtype=np.float32)
+    today[0, 0, 0] = 1
+    distance = fire_distances(today)
+    assert distance[0, 3, 4] == 5
+    assert distance[0, 4, 4] > 5
+    assert np.isinf(distance[1]).all()
+
+    target = torch.tensor([1.0, 1.0, 0.0, 1.0, 1.0])
+    valid = torch.tensor([True, True, True, False, True])
+    spread = torch.tensor([True, True, True, True, False])
+    far = torch.tensor([True, False, True, True, True])
+    logits = torch.zeros_like(target)
+    base = masked_spread_focal(logits, target, valid, spread, spread_weight=1)
+    weighted = masked_spread_focal(logits, target, valid, spread, far, spread_weight=1,
+                                   far_positive_multiplier=2)
+    added = focal_per_pixel(logits, target)[0] * (1 + 4 / 3) / 2
+    torch.testing.assert_close(weighted, base + added)
+
+def test_fire_features_distance_and_downwind_alignment():
+    from src.data import fire_features
+
+    raw = np.zeros((len(INPUT_CHANNELS), 3, 5), dtype=np.float32)
+    raw[TMMX_IDX] = 300
+    raw[INPUT_CHANNELS.index("th")] = 270
+    raw[INPUT_CHANNELS.index("vs")] = 5
+    assert not fire_features(raw, "distance_wind").any()
+    raw[PREV_FIRE_IDX, 1, 2] = 1
+    proximity, alignment = fire_features(raw, "distance_wind")
+    np.testing.assert_array_equal(proximity, fire_features(raw, "distance")[0])
+    np.testing.assert_allclose(proximity[1], [1/3, 0.5, 1, 0.5, 1/3])
+    np.testing.assert_allclose(alignment[1], [-1, -1, 0, 1, 1])
+    raw[TMMX_IDX, 1, 4] = 0
+    assert fire_features(raw, "distance_wind")[1, 1, 4] == 0
+
+def test_distance_heads_route_prediction_and_gradient():
+    torch = pytest.importorskip("torch")
+    from src.train import routed_fire_logits
+
+    logits = torch.tensor([[[[1.0, 2.0]], [[3.0, 4.0]]]], requires_grad=True)
+    far = torch.tensor([[[[False, True]]]])
+    prediction = routed_fire_logits(logits, far)
+    torch.testing.assert_close(prediction, torch.tensor([[[[1.0, 4.0]]]]))
+    prediction.sum().backward()
+    torch.testing.assert_close(logits.grad, torch.tensor([[[[1.0, 0.0]], [[0.0, 1.0]]]]))
