@@ -166,3 +166,11 @@ def test_spread_audit(prepared, monkeypatch, tmp_path, capsys):
     output = capsys.readouterr().out
     assert "AP-new=1.0000 F1-new=1.0000" in output
     assert "distance:" in output and "outside_center" in output
+
+    second_run = tmp_path / "second"
+    second_run.mkdir()
+    np.save(second_run / "val_pred.npy", np.zeros(y.shape, dtype=np.float32))
+    monkeypatch.setattr("sys.argv", ["audit", "--data-dir", str(root / "proc"),
+                                     "--mean-ensemble", str(tmp_path), str(second_run)])
+    evaluate_spread.main()
+    assert "mean_ensemble: AP-new=1.0000 F1-new=1.0000 threshold=0.500000" in capsys.readouterr().out
