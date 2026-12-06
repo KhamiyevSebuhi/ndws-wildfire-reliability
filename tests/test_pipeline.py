@@ -170,9 +170,21 @@ def test_spread_audit(prepared, monkeypatch, tmp_path, capsys):
     second_run = tmp_path / "second"
     second_run.mkdir()
     np.save(second_run / "val_pred.npy", np.zeros(y.shape, dtype=np.float32))
+    report = evaluate_spread.compare
+
+    def check_far_scores(name, scores, labels, groups, tie_order):
+        if name.startswith("far_ensemble"):
+            assert np.any(labels & groups["over_5px"])
+            np.testing.assert_array_equal(
+                scores, labels * np.where(groups["over_5px"], 0.25, 0.5),
+            )
+        report(name, scores, labels, groups, tie_order)
+
+    monkeypatch.setattr(evaluate_spread, "compare", check_far_scores)
     monkeypatch.setattr("sys.argv", ["audit", "--data-dir", str(root / "proc"),
                                      "--mean-ensemble", str(tmp_path), str(second_run),
-                                     "--ensemble-weights", "1", "3"])
+                                     "--ensemble-weights", "1", "3",
+                                     "--far-ensemble-weights", "1", "3"])
     evaluate_spread.main()
     output = capsys.readouterr().out
     assert "mean_ensemble: AP-new=1.0000 F1-new=1.0000 threshold=0.500000" in output

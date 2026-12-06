@@ -47,11 +47,17 @@ def main():
                         help="Also evaluate the equal-weight mean of the listed runs.")
     parser.add_argument("--ensemble-weights", action="append", type=float, nargs="+", default=[],
                         metavar="WEIGHT", help="Evaluate one weighted mean in run order. Repeat to compare.")
+    parser.add_argument("--far-ensemble-weights", action="append", type=float, nargs="+", default=[],
+                        metavar="WEIGHT",
+                        help="Use these weights over 5px from observed fire, and equal weights elsewhere.")
     args = parser.parse_args()
     weighting = {f"weighted_ensemble ({', '.join(map(str, weights))})": weights
                  for weights in args.ensemble_weights}
-    if args.mean_ensemble:
+    far_weighting = {f"far_ensemble ({', '.join(map(str, weights))})": weights
+                     for weights in args.far_ensemble_weights}
+    if args.mean_ensemble or far_weighting:
         weighting = {"mean_ensemble": [1.0] * len(args.runs), **weighting}
+    weighting.update(far_weighting)
     if weighting and (len(args.runs) < 2 or len(set(map(Path, args.runs))) != len(args.runs)):
         parser.error("Ensembles need at least two runs with no repeated entries.")
     for weights in weighting.values():
@@ -91,6 +97,9 @@ def main():
             ensembles[name] += np.multiply(eligible_scores, weights[index], dtype=np.float64)
     for name, scores in ensembles.items():
         scores /= sum(weighting[name])
+    for name, scores in ensembles.items():
+        if name in far_weighting:
+            np.copyto(scores, ensembles["mean_ensemble"], where=~groups["over_5px"])
         compare(name, scores, labels, groups, tie_order)
 
 
