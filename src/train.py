@@ -77,7 +77,12 @@ def masked_spread_focal(logits, target, valid, spread_area, far_spread=None, *,
     return (global_sum + weight * scaled_spread_sum) / (1 + weight)
 
 
-def train_epoch(model, batches, optimizer, device, amp, loss_fn):
+def routed_fire_logits(logits, far_spread):
+    """Use the second head beyond five pixels from observed fire."""
+    return torch.where(far_spread, logits[:, 1:2], logits[:, :1])
+
+
+def train_epoch(model, batches, optimizer, device, amp, loss_fn, distance_heads=False):
     model.train()
     loss_sum = torch.zeros((), device=device)
     pixel_count = 0
@@ -86,11 +91,14 @@ def train_epoch(model, batches, optimizer, device, amp, loss_fn):
         if valid_count == 0:
             continue
         optimizer.zero_grad(set_to_none=True)
+        extra_masks = [mask.to(device, non_blocking=True) for mask in extra_masks]
         with torch.autocast(device.type, dtype=torch.bfloat16, enabled=amp):
             logits = model(x.to(device, non_blocking=True))
+        if distance_heads:
+            logits = routed_fire_logits(logits, extra_masks[-1])
         batch_loss = loss_fn(
             logits, target.to(device, non_blocking=True), valid.to(device, non_blocking=True),
-            *(mask.to(device, non_blocking=True) for mask in extra_masks),
+            *extra_masks,
         )
         (batch_loss / valid_count).backward()
         optimizer.step()
@@ -102,17 +110,20 @@ def train_epoch(model, batches, optimizer, device, amp, loss_fn):
 
 
 @torch.inference_mode()
-def validate(model, batches, labels, device, amp, loss_fn):
+def validate(model, batches, labels, device, amp, loss_fn, distance_heads=False):
     model.eval()
     probabilities = np.empty(labels.shape, dtype=np.float32)
     loss_sum = torch.zeros((), device=device)
     offset = 0
     for x, target, valid, *extra_masks in batches:
+        extra_masks = [mask.to(device, non_blocking=True) for mask in extra_masks]
         with torch.autocast(device.type, dtype=torch.bfloat16, enabled=amp):
             logits = model(x.to(device, non_blocking=True))
+        if distance_heads:
+            logits = routed_fire_logits(logits, extra_masks[-1])
         loss_sum += loss_fn(
             logits, target.to(device, non_blocking=True), valid.to(device, non_blocking=True),
-            *(mask.to(device, non_blocking=True) for mask in extra_masks),
+            *extra_masks,
         )
         end = offset + len(x)
         probabilities[offset:end] = logits.float().sigmoid().squeeze(1).cpu().numpy()
@@ -139,7 +150,7 @@ def make_loaders(cfg, channels, device, epoch):
         pin_memory=device.type == "cuda",
         east_west_flip=cfg.get("east_west_flip", False),
         include_spread_area=cfg.get("spread_loss_weight", 0) > 0,
-        include_far_spread=cfg.get("far_positive_multiplier", 1.0) > 1,
+        include_far_spread=cfg.get("far_positive_multiplier", 1.0) > 1 or cfg.get("distance_heads", False),
         fire_feature_mode=cfg.get("fire_feature_mode"),
     )
 
@@ -177,10 +188,13 @@ def train(cfg, resume=False):
     if spread_weight and loss_name != "focal":
         raise ValueError("spread_loss_weight requires focal loss.")
     far_multiplier = cfg.get("far_positive_multiplier", 1.0)
+    distance_heads = cfg.get("distance_heads", False)
     if not math.isfinite(far_multiplier) or far_multiplier < 1:
         raise ValueError("far_positive_multiplier must be finite and at least 1.")
     if far_multiplier > 1 and not spread_weight:
         raise ValueError("far_positive_multiplier requires a positive spread_loss_weight.")
+    if distance_heads and not spread_weight:
+        raise ValueError("distance_heads requires a positive spread_loss_weight.")
     weight = None
     if loss_name == "bce":
         _, train_labels = load_split("train", cfg["data_dir"])
@@ -213,6 +227,7 @@ def train(cfg, resume=False):
     )
     model = UNET(
         in_channels=len(channels) + FIRE_FEATURE_MODES.get(fire_feature_mode, 0), features=cfg["features"],
+        out_channels=2 if distance_heads else 1,
         bottleneck_attention=cfg.get("bottleneck_attention", False),
         multiscale_context=cfg.get("multiscale_context", False),
         weather_indices=weather_indices, fusion_attention=fusion == "attention",
@@ -242,6 +257,8 @@ def train(cfg, resume=False):
         weight_info += f", spread_loss_weight: {spread_weight:g}"
     if far_multiplier > 1:
         weight_info += f", far_positive_multiplier: {far_multiplier:g}"
+    if distance_heads:
+        weight_info += ", distance_heads: near and far"
     print(f"Device: {device}, precision: {'bf16 autocast' if amp else 'fp32'}, "
           f"loss: {loss_name}{weight_info}", flush=True)
 
@@ -250,8 +267,8 @@ def train(cfg, resume=False):
             print(f"Early stopping after epoch {epoch - 1}. Best epoch: {best_epoch}", flush=True)
             break
         loaders = make_loaders(cfg, channel_indices, device, epoch)
-        train_loss = train_epoch(model, loaders["train"], optimizer, device, amp, loss_fn)
-        _, val = validate(model, loaders["val"], val_labels, device, amp, loss_fn)
+        train_loss = train_epoch(model, loaders["train"], optimizer, device, amp, loss_fn, distance_heads)
+        _, val = validate(model, loaders["val"], val_labels, device, amp, loss_fn, distance_heads)
         if not math.isfinite(train_loss) or not math.isfinite(val["loss"]):
             raise ValueError(f"Non-finite loss at epoch {epoch}.")
         improved = not best_epoch or val["auc_pr"] > history[best_epoch - 1]["val"]["auc_pr"]
@@ -268,7 +285,7 @@ def train(cfg, resume=False):
 
     model.load_state_dict(torch.load(best_path, map_location="cpu", weights_only=True))
     val_loader = make_loaders(cfg, channel_indices, device, best_epoch)["val"]
-    probabilities, metrics = validate(model, val_loader, val_labels, device, amp, loss_fn)
+    probabilities, metrics = validate(model, val_loader, val_labels, device, amp, loss_fn, distance_heads)
     np.save(run_dir / "val_pred.npy", probabilities)
     (run_dir / "metrics.json").write_text(json.dumps({
         "best_epoch": best_epoch, "selected_threshold": 0.5, "loss": loss_name, "pos_weight": weight,

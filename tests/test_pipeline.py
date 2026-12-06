@@ -228,3 +228,14 @@ def test_fire_features_distance_and_downwind_alignment():
     np.testing.assert_allclose(alignment[1], [-1, -1, 0, 1, 1])
     raw[TMMX_IDX, 1, 4] = 0
     assert fire_features(raw, "distance_wind")[1, 1, 4] == 0
+
+def test_distance_heads_route_prediction_and_gradient():
+    torch = pytest.importorskip("torch")
+    from src.train import routed_fire_logits
+
+    logits = torch.tensor([[[[1.0, 2.0]], [[3.0, 4.0]]]], requires_grad=True)
+    far = torch.tensor([[[[False, True]]]])
+    prediction = routed_fire_logits(logits, far)
+    torch.testing.assert_close(prediction, torch.tensor([[[[1.0, 4.0]]]]))
+    prediction.sum().backward()
+    torch.testing.assert_close(logits.grad, torch.tensor([[[[1.0, 0.0]], [[0.0, 1.0]]]]))
