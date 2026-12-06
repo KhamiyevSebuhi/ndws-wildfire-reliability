@@ -62,6 +62,25 @@ def targets(y):
     return (y == 1).astype(np.float32), y != -1
 
 
+def fire_distances(previous):
+    """Exact Euclidean distance to observed fire within each tile."""
+    distance = np.full(previous.shape, np.inf, dtype=np.float32)
+    height, width = previous.shape[-2:]
+    rows = np.arange(height, dtype=np.float32)
+    cols = np.arange(width, dtype=np.float32)
+    row_offsets = (rows[:, None] - rows[None, :]) ** 2
+    col_offsets = (cols[:, None] - cols[None, :]) ** 2
+    for index, tile in enumerate(previous):
+        fire = tile == 1
+        if fire.any():
+            # Minimize squared horizontal distance within each source row,
+            # then add squared vertical distance and minimize over source rows.
+            horizontal = np.where(fire[:, None, :], col_offsets, np.inf).min(axis=-1)
+            squared = (row_offsets[:, :, None] + horizontal[None, :, :]).min(axis=1)
+            distance[index] = np.sqrt(squared)
+    return distance
+
+
 def reflect_east_west(raw, label):
     """Mirror a tile and reflect its clockwise-from-north wind bearing."""
     raw = raw[:, :, ::-1].copy()
@@ -83,12 +102,13 @@ class NDWSDataset(Dataset):
     """Returns (x, y, valid) tensors for one tile. Optional random crop (train only)."""
 
     def __init__(self, split, data_dir=DEFAULT_DIR, crop_size=None, channels=None, seed=0,
-                 *, include_spread_area=False, east_west_flip=False):
+                 *, include_spread_area=False, east_west_flip=False, include_far_spread=False):
         self.split, self.data_dir, self.crop = split, data_dir, crop_size
         self.seed, self._rng, self._flip_rng = seed, None, None
         self.stats = load_stats(data_dir)
         self.channels = list(range(N_CHANNELS)) if channels is None else list(channels)
-        self.include_spread_area = include_spread_area
+        self.include_spread_area = include_spread_area or include_far_spread
+        self.include_far_spread = include_far_spread
         self.east_west_flip = east_west_flip and split == "train"
         self._x = self._y = None  # opened lazily so DataLoader workers do not copy the memmap
         self._len = len(np.load(Path(data_dir) / f"{split}_y.npy", mmap_mode="r"))
@@ -104,6 +124,9 @@ class NDWSDataset(Dataset):
         self._open()
         raw = self._x[i]
         label = self._y[i]
+        if self.include_far_spread:
+            distance = fire_distances(raw[None, PREV_FIRE_IDX])[0]
+            far_spread = np.isfinite(distance) & (distance > 5)
         crop = self.crop and self.crop < SIZE
         if (crop or self.east_west_flip) and self._rng is None:
             info = torch.utils.data.get_worker_info()
@@ -114,26 +137,33 @@ class NDWSDataset(Dataset):
             r, c = self._rng.integers(0, SIZE - self.crop + 1, 2).tolist()
             raw = raw[:, r:r + self.crop, c:c + self.crop]
             label = label[r:r + self.crop, c:c + self.crop]
+            if self.include_far_spread:
+                far_spread = far_spread[r:r + self.crop, c:c + self.crop]
         if self.east_west_flip and self._flip_rng.random() < 0.5:
             raw, label = reflect_east_west(raw, label)
+            if self.include_far_spread:
+                far_spread = far_spread[:, ::-1]
         x = normalize(raw, self.stats)[self.channels]
         t, v = targets(label)
         batch_item = (torch.from_numpy(np.ascontiguousarray(x)),
                       torch.from_numpy(t)[None], torch.from_numpy(v)[None])
         if self.include_spread_area:
-            return (*batch_item, torch.from_numpy(raw[PREV_FIRE_IDX] == 0)[None])
+            batch_item = (*batch_item, torch.from_numpy(raw[PREV_FIRE_IDX] == 0)[None])
+        if self.include_far_spread:
+            batch_item = (*batch_item, torch.from_numpy(np.ascontiguousarray(far_spread))[None])
         return batch_item
 
 
 def get_dataloaders(data_dir=DEFAULT_DIR, batch_size=64, num_workers=2, crop_size=None,
                     seed=42, include_test=False, channels=None, pin_memory=None,
-                    *, include_spread_area=False, east_west_flip=False):
+                    *, include_spread_area=False, east_west_flip=False, include_far_spread=False):
     """Build {'train', 'val'[, 'test']} DataLoaders.
 
     crop_size: random crop size for TRAIN only (e.g. 32); val/test always use full 64x64.
     channels:  list of channel indices to keep (input ablation), default all 12.
     seed:      makes shuffling and crops reproducible.
     include_spread_area: append a mask of pixels known to be unburned today.
+    include_far_spread: append the spread-area mask and a distance-above-5 mask.
     """
     if torch is None:
         raise ImportError("PyTorch is required for get_dataloaders()")
@@ -143,7 +173,8 @@ def get_dataloaders(data_dir=DEFAULT_DIR, batch_size=64, num_workers=2, crop_siz
     # passed to workers must be picklable (Windows "spawn", Linux Python 3.14+ "forkserver").
     common = dict(batch_size=batch_size, num_workers=num_workers, pin_memory=pin,
                   persistent_workers=num_workers > 0)
-    dataset_options = dict(data_dir=data_dir, channels=channels, include_spread_area=include_spread_area)
+    dataset_options = dict(data_dir=data_dir, channels=channels, include_spread_area=include_spread_area,
+                           include_far_spread=include_far_spread)
     loaders = {
         "train": DataLoader(NDWSDataset("train", crop_size=crop_size, seed=seed, east_west_flip=east_west_flip,
                                         **dataset_options), shuffle=True,

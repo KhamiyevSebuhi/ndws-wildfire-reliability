@@ -177,3 +177,26 @@ def test_spread_audit(prepared, monkeypatch, tmp_path, capsys):
     output = capsys.readouterr().out
     assert "mean_ensemble: AP-new=1.0000 F1-new=1.0000 threshold=0.500000" in output
     assert "weighted_ensemble (1.0, 3.0): AP-new=1.0000 F1-new=1.0000 threshold=0.250000" in output
+
+def test_far_spread_focal_only_upweights_eligible_positives():
+    torch = pytest.importorskip("torch")
+    from src.data import fire_distances
+    from src.train import focal_per_pixel, masked_spread_focal
+
+    today = np.zeros((2, 8, 8), dtype=np.float32)
+    today[0, 0, 0] = 1
+    distance = fire_distances(today)
+    assert distance[0, 3, 4] == 5
+    assert distance[0, 4, 4] > 5
+    assert np.isinf(distance[1]).all()
+
+    target = torch.tensor([1.0, 1.0, 0.0, 1.0, 1.0])
+    valid = torch.tensor([True, True, True, False, True])
+    spread = torch.tensor([True, True, True, True, False])
+    far = torch.tensor([True, False, True, True, True])
+    logits = torch.zeros_like(target)
+    base = masked_spread_focal(logits, target, valid, spread, spread_weight=1)
+    weighted = masked_spread_focal(logits, target, valid, spread, far, spread_weight=1,
+                                   far_positive_multiplier=2)
+    added = focal_per_pixel(logits, target)[0] * (1 + 4 / 3) / 2
+    torch.testing.assert_close(weighted, base + added)

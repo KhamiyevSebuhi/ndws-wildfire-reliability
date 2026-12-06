@@ -61,10 +61,14 @@ def masked_focal(logits, target, valid):
     return focal_per_pixel(logits, target).masked_fill(~valid, 0).sum()
 
 
-def masked_spread_focal(logits, target, valid, spread_area, spread_weight):
+def masked_spread_focal(logits, target, valid, spread_area, far_spread=None, *,
+                        spread_weight, far_positive_multiplier=1.0):
     """Blend global and spread-area focal means, returning a valid-pixel sum."""
     spread_valid = valid & spread_area
     focal = focal_per_pixel(logits, target).masked_fill(~valid, 0)
+    if far_spread is not None:
+        far_positive = spread_valid & far_spread & (target == 1)
+        focal = focal * (1 + (far_positive_multiplier - 1) * far_positive)
     global_sum = focal.sum()
     spread_count = spread_valid.sum()
     spread_sum = focal.masked_fill(~spread_valid, 0).sum()
@@ -135,6 +139,7 @@ def make_loaders(cfg, channels, device, epoch):
         pin_memory=device.type == "cuda",
         east_west_flip=cfg.get("east_west_flip", False),
         include_spread_area=cfg.get("spread_loss_weight", 0) > 0,
+        include_far_spread=cfg.get("far_positive_multiplier", 1.0) > 1,
     )
 
 
@@ -170,6 +175,11 @@ def train(cfg, resume=False):
         raise ValueError("spread_loss_weight must be finite and non-negative.")
     if spread_weight and loss_name != "focal":
         raise ValueError("spread_loss_weight requires focal loss.")
+    far_multiplier = cfg.get("far_positive_multiplier", 1.0)
+    if not math.isfinite(far_multiplier) or far_multiplier < 1:
+        raise ValueError("far_positive_multiplier must be finite and at least 1.")
+    if far_multiplier > 1 and not spread_weight:
+        raise ValueError("far_positive_multiplier requires a positive spread_loss_weight.")
     weight = None
     if loss_name == "bce":
         _, train_labels = load_split("train", cfg["data_dir"])
@@ -180,7 +190,8 @@ def train(cfg, resume=False):
         loss_fn = masked_dice
     elif loss_name == "focal":
         loss_fn = (
-            partial(masked_spread_focal, spread_weight=spread_weight) if spread_weight else masked_focal
+            partial(masked_spread_focal, spread_weight=spread_weight,
+                    far_positive_multiplier=far_multiplier) if spread_weight else masked_focal
         )
     else:
         raise ValueError("loss must be bce, dice or focal.")
@@ -225,6 +236,8 @@ def train(cfg, resume=False):
     weight_info = f", pos_weight: {weight:.3f}" if weight is not None else ""
     if spread_weight:
         weight_info += f", spread_loss_weight: {spread_weight:g}"
+    if far_multiplier > 1:
+        weight_info += f", far_positive_multiplier: {far_multiplier:g}"
     print(f"Device: {device}, precision: {'bf16 autocast' if amp else 'fp32'}, "
           f"loss: {loss_name}{weight_info}", flush=True)
 
