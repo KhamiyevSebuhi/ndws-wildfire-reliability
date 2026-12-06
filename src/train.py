@@ -16,7 +16,7 @@ import torch.nn.functional as F
 import yaml
 
 from .constants import INPUT_CHANNELS
-from .data import get_dataloaders, load_split
+from .data import FIRE_FEATURE_MODES, get_dataloaders, load_split
 from .metrics import compute_metrics
 from .models.unet import UNET
 
@@ -140,6 +140,7 @@ def make_loaders(cfg, channels, device, epoch):
         east_west_flip=cfg.get("east_west_flip", False),
         include_spread_area=cfg.get("spread_loss_weight", 0) > 0,
         include_far_spread=cfg.get("far_positive_multiplier", 1.0) > 1,
+        fire_feature_mode=cfg.get("fire_feature_mode"),
     )
 
 
@@ -197,6 +198,9 @@ def train(cfg, resume=False):
         raise ValueError("loss must be bce, dice or focal.")
 
     _, val_labels = load_split("val", cfg["data_dir"])
+    fire_feature_mode = cfg.get("fire_feature_mode")
+    if fire_feature_mode is not None and fire_feature_mode not in FIRE_FEATURE_MODES:
+        raise ValueError("fire_feature_mode must be distance or distance_wind.")
     fusion = cfg.get("encoder_fusion")
     if fusion not in (None, "concat", "attention"):
         raise ValueError("encoder_fusion must be concat or attention.")
@@ -208,7 +212,7 @@ def train(cfg, resume=False):
         if fusion else None
     )
     model = UNET(
-        in_channels=len(channels), features=cfg["features"],
+        in_channels=len(channels) + FIRE_FEATURE_MODES.get(fire_feature_mode, 0), features=cfg["features"],
         bottleneck_attention=cfg.get("bottleneck_attention", False),
         multiscale_context=cfg.get("multiscale_context", False),
         weather_indices=weather_indices, fusion_attention=fusion == "attention",

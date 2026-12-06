@@ -212,3 +212,19 @@ def test_far_spread_focal_only_upweights_eligible_positives():
                                    far_positive_multiplier=2)
     added = focal_per_pixel(logits, target)[0] * (1 + 4 / 3) / 2
     torch.testing.assert_close(weighted, base + added)
+
+def test_fire_features_distance_and_downwind_alignment():
+    from src.data import fire_features
+
+    raw = np.zeros((len(INPUT_CHANNELS), 3, 5), dtype=np.float32)
+    raw[TMMX_IDX] = 300
+    raw[INPUT_CHANNELS.index("th")] = 270
+    raw[INPUT_CHANNELS.index("vs")] = 5
+    assert not fire_features(raw, "distance_wind").any()
+    raw[PREV_FIRE_IDX, 1, 2] = 1
+    proximity, alignment = fire_features(raw, "distance_wind")
+    np.testing.assert_array_equal(proximity, fire_features(raw, "distance")[0])
+    np.testing.assert_allclose(proximity[1], [1/3, 0.5, 1, 0.5, 1/3])
+    np.testing.assert_allclose(alignment[1], [-1, -1, 0, 1, 1])
+    raw[TMMX_IDX, 1, 4] = 0
+    assert fire_features(raw, "distance_wind")[1, 1, 4] == 0
