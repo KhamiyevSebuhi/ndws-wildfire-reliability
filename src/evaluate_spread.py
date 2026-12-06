@@ -36,9 +36,12 @@ def compare(name, scores, labels, groups, tie_order):
     cutoff = np.partition(shuffled, len(scores) - count)[-count]
     above = shuffled > cutoff
     tied = np.flatnonzero(shuffled == cutoff)[:count - int(above.sum())]
-    hits = int(labels[tie_order[above]].sum() + labels[tie_order[tied]].sum())
+    selected = np.concatenate((tie_order[above], tie_order[tied]))
+    hits = int(labels[selected].sum())
+    far_hits = int(np.count_nonzero(labels[selected] & groups["over_5px"][selected]))
     print(f"\n{name}: AP-new={metrics['auc_pr']:.4f} F1-new={metrics['f1']:.4f} "
-          f"threshold={threshold:.6f} | top 1%: {hits}/{count} alerts correct")
+          f"threshold={threshold:.6f} | top 1%: {hits}/{count} alerts correct "
+          f"({far_hits} over 5px)")
     predicted = scores >= threshold
     print("region           pixels     fire       TP       FP       FN  precision   recall")
     for region, mask in groups.items():

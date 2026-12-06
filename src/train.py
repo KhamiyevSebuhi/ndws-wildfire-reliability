@@ -186,10 +186,21 @@ def train(cfg, resume=False):
         raise ValueError("loss must be bce, dice or focal.")
 
     _, val_labels = load_split("val", cfg["data_dir"])
+    fusion = cfg.get("encoder_fusion")
+    if fusion not in (None, "concat", "attention"):
+        raise ValueError("encoder_fusion must be concat or attention.")
+    if fusion and cfg.get("multiscale_context", False):
+        raise ValueError("multiscale_context requires the single-stream encoder.")
+    weather_channels = {"th", "vs", "tmmn", "tmmx", "sph", "pr"}
+    weather_indices = (
+        tuple(index for index, name in enumerate(channels) if name in weather_channels)
+        if fusion else None
+    )
     model = UNET(
         in_channels=len(channels), features=cfg["features"],
         bottleneck_attention=cfg.get("bottleneck_attention", False),
         multiscale_context=cfg.get("multiscale_context", False),
+        weather_indices=weather_indices, fusion_attention=fusion == "attention",
     ).to(device)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=cfg["learning_rate"], weight_decay=cfg["weight_decay"],

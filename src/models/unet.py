@@ -65,20 +65,53 @@ class MultiscaleContext(nn.Module):
         return x + self.fuse(context)
 
 
+class FusionAttention(nn.Module):
+    """Learn complementary spatial weights for the two encoder streams."""
+
+    def __init__(self, channels):
+        super().__init__()
+        self.gate = nn.Sequential(
+            nn.Conv2d(channels, channels // 2, kernel_size=3, padding=1),
+            nn.ReLU(inplace=True),
+            nn.Conv2d(channels // 2, 1, kernel_size=1),
+        )
+        nn.init.zeros_(self.gate[-1].weight)
+        nn.init.zeros_(self.gate[-1].bias)
+
+    def forward(self, fire, weather):
+        weight = self.gate(torch.cat((fire, weather), dim=1)).sigmoid()
+        # At initialization both stream weights equal one, matching plain concatenation.
+        return torch.cat((2 * weight * fire, 2 * (1 - weight) * weather), dim=1)
+
+
 class UNET(nn.Module):
     """U-Net for NDWS that returns one raw logit per pixel by default."""
 
     def __init__(self, in_channels=12, out_channels=1, features=(32, 64, 128, 256),
-                 *, bottleneck_attention=False, multiscale_context=False):
+                 *, bottleneck_attention=False, multiscale_context=False,
+                 weather_indices=None, fusion_attention=False):
         super(UNET, self).__init__()
         self.ups = nn.ModuleList()
         self.downs = nn.ModuleList()
         self.pool = nn.MaxPool2d(kernel_size=2, stride=2)
 
-        # Down part of UNET
-        for feature in features:
-            self.downs.append(DoubleConv(in_channels, feature))
-            in_channels = feature
+        self.weather_indices = weather_indices
+        if weather_indices is None:
+            for feature in features:
+                self.downs.append(DoubleConv(in_channels, feature))
+                in_channels = feature
+        else:
+            self.fire_indices = tuple(i for i in range(in_channels) if i not in weather_indices)
+            if not self.fire_indices or not weather_indices:
+                raise ValueError("Both encoder streams must have at least one channel.")
+            if any(width < 2 or width % 2 for width in features):
+                raise ValueError("Dual-stream features must be positive even widths.")
+            self.weather_downs = nn.ModuleList()
+            fire_channels, weather_channels = len(self.fire_indices), len(weather_indices)
+            for width in features:
+                self.downs.append(DoubleConv(fire_channels, width // 2))
+                self.weather_downs.append(DoubleConv(weather_channels, width // 2))
+                fire_channels = weather_channels = width // 2
 
         # Bottleneck
         bottleneck_channels = features[-1] * 2
@@ -103,16 +136,31 @@ class UNET(nn.Module):
         self.encoder_context = (
             MultiscaleContext(features[self.context_level]) if multiscale_context else nn.Identity()
         )
+        self.fusion_gates = (
+            nn.ModuleList(FusionAttention(width) for width in features) if fusion_attention else None
+        )
 
     def forward(self, x):
         skip_connections = []
 
-        for level, down in enumerate(self.downs):
-            x = down(x)
-            if level == self.context_level:
-                x = self.encoder_context(x)
-            skip_connections.append(x)
-            x = self.pool(x)
+        if self.weather_indices is None:
+            for level, down in enumerate(self.downs):
+                x = down(x)
+                if level == self.context_level:
+                    x = self.encoder_context(x)
+                skip_connections.append(x)
+                x = self.pool(x)
+        else:
+            fire, weather = x[:, self.fire_indices], x[:, self.weather_indices]
+            for level, (fire_down, weather_down) in enumerate(zip(self.downs, self.weather_downs)):
+                fire, weather = fire_down(fire), weather_down(weather)
+                if self.fusion_gates is None:
+                    fused = torch.cat((fire, weather), dim=1)
+                else:
+                    fused = self.fusion_gates[level](fire, weather)
+                skip_connections.append(fused)
+                fire, weather = self.pool(fire), self.pool(weather)
+            x = self.pool(skip_connections[-1])
 
         x = self.bottleneck_attention(self.bottleneck(x))
         skip_connections = skip_connections[::-1]
