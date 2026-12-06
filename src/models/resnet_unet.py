@@ -43,9 +43,9 @@ class ResNetUNet(nn.Module):
         self.encoder = resnet18(weights=weights)
         original = self.encoder.conv1
         self.encoder.conv1 = nn.Conv2d(N_CHANNELS, 64, 7, stride=2, padding=3, bias=False)
-        if weights is None:
-            nn.init.kaiming_normal_(self.encoder.conv1.weight, mode="fan_out", nonlinearity="relu")
-        else:
+        # Consume the same random draws in all variants before initializing the decoder.
+        nn.init.kaiming_normal_(self.encoder.conv1.weight, mode="fan_out", nonlinearity="relu")
+        if weights is not None:
             with torch.no_grad():
                 self.encoder.conv1.weight.copy_(adapt_input_weight(original.weight))
         self.encoder.fc = nn.Identity()

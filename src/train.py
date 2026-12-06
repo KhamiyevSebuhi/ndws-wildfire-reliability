@@ -21,6 +21,11 @@ from .metrics import compute_metrics
 from .models.unet import UNET
 
 
+RESNET_MODELS = {
+    "resnet18_unet_scratch", "resnet18_unet_pretrained", "resnet18_unet_frozen",
+}
+
+
 def train_class_weight(labels):
     """Count valid pixels from full training tiles only."""
     positive = negative = 0
@@ -35,7 +40,7 @@ def train_class_weight(labels):
 
 def masked_bce(logits, target, valid, pos_weight):
     loss = F.binary_cross_entropy_with_logits(
-        logits.float(), target, pos_weight=pos_weight, reduction="none",
+        logits.float(), target.masked_fill(~valid, 0), pos_weight=pos_weight, reduction="none",
     )
     return loss.masked_fill(~valid, 0).sum()
 
@@ -58,14 +63,14 @@ def focal_per_pixel(logits, target):
 
 
 def masked_focal(logits, target, valid):
-    return focal_per_pixel(logits, target).masked_fill(~valid, 0).sum()
+    return focal_per_pixel(logits, target.masked_fill(~valid, 0)).masked_fill(~valid, 0).sum()
 
 
 def masked_spread_focal(logits, target, valid, spread_area, far_spread=None, *,
                         spread_weight, far_positive_multiplier=1.0):
     """Blend global and spread-area focal means, returning a valid-pixel sum."""
     spread_valid = valid & spread_area
-    focal = focal_per_pixel(logits, target).masked_fill(~valid, 0)
+    focal = focal_per_pixel(logits, target.masked_fill(~valid, 0)).masked_fill(~valid, 0)
     if far_spread is not None:
         far_positive = spread_valid & far_spread & (target == 1)
         focal = focal * (1 + (far_positive_multiplier - 1) * far_positive)
@@ -128,6 +133,8 @@ def validate(model, batches, labels, device, amp, loss_fn, distance_heads=False)
         end = offset + len(x)
         probabilities[offset:end] = logits.float().sigmoid().squeeze(1).cpu().numpy()
         offset = end
+    if offset != len(labels) or not np.isfinite(probabilities).all():
+        raise ValueError("Validation predictions are incomplete or non-finite.")
     metrics = compute_metrics(probabilities, labels, threshold=0.5)
     if not math.isfinite(metrics["auc_pr"]):
         raise ValueError("Validation needs at least one positive pixel for AUC-PR.")
@@ -152,6 +159,55 @@ def make_loaders(cfg, channels, device, epoch):
         include_spread_area=cfg.get("spread_loss_weight", 0) > 0,
         include_far_spread=cfg.get("far_positive_multiplier", 1.0) > 1 or cfg.get("distance_heads", False),
         fire_feature_mode=cfg.get("fire_feature_mode"),
+    )
+
+
+def build_model(cfg, *, restore=False):
+    """Construct the configured model. Checkpoint restores need no source weights."""
+    name = cfg.get("model", "unet")
+    channels = INPUT_CHANNELS if cfg.get("channels") is None else cfg["channels"]
+    if name != "unet":
+        if name != "segformer_b0_scratch" and name not in RESNET_MODELS:
+            raise ValueError(f"Unknown model: {name}")
+        enhancements = ("fire_feature_mode", "distance_heads", "encoder_fusion",
+                        "multiscale_context", "bottleneck_attention", "east_west_flip",
+                        "spread_loss_weight", "features")
+        if (channels != INPUT_CHANNELS or any(cfg.get(key) for key in enhancements)
+                or cfg.get("far_positive_multiplier", 1.0) != 1.0):
+            raise ValueError(f"{name} requires the original channels in order and no U-Net enhancements.")
+        crop = cfg.get("crop_size")
+        if crop and crop < (29 if name == "segformer_b0_scratch" else 32):
+            raise ValueError(f"crop_size is too small for {name}.")
+        if name in RESNET_MODELS and crop == 32 and cfg.get("batch_size") == 1:
+            raise ValueError("32-pixel ResNet training requires batch_size >= 2.")
+        if name == "segformer_b0_scratch":
+            from .models.segformer import SegFormerB0
+            return SegFormerB0()
+        from .models.resnet_unet import ResNet18_Weights, ResNetUNet
+        weights = None
+        if not restore and name != "resnet18_unet_scratch":
+            weights = ResNet18_Weights.IMAGENET1K_V1
+        return ResNetUNet(weights=weights, freeze_early=name == "resnet18_unet_frozen")
+
+    fire_feature_mode = cfg.get("fire_feature_mode")
+    if fire_feature_mode is not None and fire_feature_mode not in FIRE_FEATURE_MODES:
+        raise ValueError("fire_feature_mode must be distance or distance_wind.")
+    fusion = cfg.get("encoder_fusion")
+    if fusion not in (None, "concat", "attention"):
+        raise ValueError("encoder_fusion must be concat or attention.")
+    if fusion and cfg.get("multiscale_context", False):
+        raise ValueError("multiscale_context requires the single-stream encoder.")
+    weather_channels = {"th", "vs", "tmmn", "tmmx", "sph", "pr"}
+    weather_indices = (
+        tuple(index for index, name in enumerate(channels) if name in weather_channels)
+        if fusion else None
+    )
+    return UNET(
+        in_channels=len(channels) + FIRE_FEATURE_MODES.get(fire_feature_mode, 0), features=cfg["features"],
+        out_channels=2 if cfg.get("distance_heads", False) else 1,
+        bottleneck_attention=cfg.get("bottleneck_attention", False),
+        multiscale_context=cfg.get("multiscale_context", False),
+        weather_indices=weather_indices, fusion_attention=fusion == "attention",
     )
 
 
@@ -212,28 +268,10 @@ def train(cfg, resume=False):
         raise ValueError("loss must be bce, dice or focal.")
 
     _, val_labels = load_split("val", cfg["data_dir"])
-    fire_feature_mode = cfg.get("fire_feature_mode")
-    if fire_feature_mode is not None and fire_feature_mode not in FIRE_FEATURE_MODES:
-        raise ValueError("fire_feature_mode must be distance or distance_wind.")
-    fusion = cfg.get("encoder_fusion")
-    if fusion not in (None, "concat", "attention"):
-        raise ValueError("encoder_fusion must be concat or attention.")
-    if fusion and cfg.get("multiscale_context", False):
-        raise ValueError("multiscale_context requires the single-stream encoder.")
-    weather_channels = {"th", "vs", "tmmn", "tmmx", "sph", "pr"}
-    weather_indices = (
-        tuple(index for index, name in enumerate(channels) if name in weather_channels)
-        if fusion else None
-    )
-    model = UNET(
-        in_channels=len(channels) + FIRE_FEATURE_MODES.get(fire_feature_mode, 0), features=cfg["features"],
-        out_channels=2 if distance_heads else 1,
-        bottleneck_attention=cfg.get("bottleneck_attention", False),
-        multiscale_context=cfg.get("multiscale_context", False),
-        weather_indices=weather_indices, fusion_attention=fusion == "attention",
-    ).to(device)
+    model = build_model(cfg, restore=resume).to(device)
     optimizer = torch.optim.AdamW(
-        model.parameters(), lr=cfg["learning_rate"], weight_decay=cfg["weight_decay"],
+        (p for p in model.parameters() if p.requires_grad),
+        lr=cfg["learning_rate"], weight_decay=cfg["weight_decay"],
     )
     history = []
     best_epoch = 0
@@ -249,6 +287,10 @@ def train(cfg, resume=False):
         best_epoch = checkpoint["best_epoch"]
         if cfg["epochs"] < len(history):
             raise ValueError("epochs cannot be lower than the number of completed epochs.")
+        if "torch_rng" in checkpoint:
+            torch.set_rng_state(checkpoint["torch_rng"])
+            if device.type == "cuda" and checkpoint.get("cuda_rng") is not None:
+                torch.cuda.set_rng_state(checkpoint["cuda_rng"], device)
 
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
@@ -267,8 +309,11 @@ def train(cfg, resume=False):
             print(f"Early stopping after epoch {epoch - 1}. Best epoch: {best_epoch}", flush=True)
             break
         loaders = make_loaders(cfg, channel_indices, device, epoch)
-        train_loss = train_epoch(model, loaders["train"], optimizer, device, amp, loss_fn, distance_heads)
+        # Drop the training loader after the call so its persistent Windows
+        # workers exit before the validation iterator starts its workers.
+        train_loss = train_epoch(model, loaders.pop("train"), optimizer, device, amp, loss_fn, distance_heads)
         _, val = validate(model, loaders["val"], val_labels, device, amp, loss_fn, distance_heads)
+        del loaders  # Release persistent workers before the next epoch or final validation.
         if not math.isfinite(train_loss) or not math.isfinite(val["loss"]):
             raise ValueError(f"Non-finite loss at epoch {epoch}.")
         improved = not best_epoch or val["auc_pr"] > history[best_epoch - 1]["val"]["auc_pr"]
@@ -279,6 +324,8 @@ def train(cfg, resume=False):
         save_checkpoint({
             "config": cfg, "pos_weight": weight, "model": model.state_dict(),
             "optimizer": optimizer.state_dict(), "history": history, "best_epoch": best_epoch,
+            "torch_rng": torch.get_rng_state(),
+            "cuda_rng": torch.cuda.get_rng_state(device) if device.type == "cuda" else None,
         }, last_path)
         print(f"Epoch {epoch}/{cfg['epochs']} | train loss {train_loss:.4f} | "
               f"val loss {val['loss']:.4f} | AUC-PR {val['auc_pr']:.4f} | F1 {val['f1']:.4f}", flush=True)
@@ -286,7 +333,7 @@ def train(cfg, resume=False):
     model.load_state_dict(torch.load(best_path, map_location="cpu", weights_only=True))
     val_loader = make_loaders(cfg, channel_indices, device, best_epoch)["val"]
     probabilities, metrics = validate(model, val_loader, val_labels, device, amp, loss_fn, distance_heads)
-    np.save(run_dir / "val_pred.npy", probabilities)
+    np.save(run_dir / "val_pred.npy", probabilities.astype(np.float16))
     (run_dir / "metrics.json").write_text(json.dumps({
         "best_epoch": best_epoch, "selected_threshold": 0.5, "loss": loss_name, "pos_weight": weight,
         "spread_loss_weight": spread_weight,

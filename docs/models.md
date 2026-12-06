@@ -1,4 +1,90 @@
-## SegFormer-B0 (Ferid, phase 0–1)
+## Shared trainer integration (Phase 3)
+
+The local integration branch includes Senan's trainer at
+`4b0147f70c1c166264891edd1809686340a82762`. The standard controls are
+`unet_bce.yaml` (train-frequency weighted BCE) and `unet_focal.yaml` (Focal,
+gamma 2). Both use widths 32/64/128/256 and one output. The tracked branch
+contains no neural validation metrics establishing a final choice. The four
+Ferid configurations provisionally match the plain Focal control.
+
+Train with seed 42, 30 epochs maximum, patience 6, batch 32, two workers,
+full 64×64 tiles, and AdamW (LR 0.001, weight decay 0.0001). There is no
+scheduler. CUDA uses BF16 autocast when supported. Best checkpoints use
+validation average precision and F1 uses threshold 0.5. U-Net configuration
+options remain available. Ferid comparisons require the canonical 12 channels
+and one logit, with augmentation, engineered channels and specialized heads disabled.
+
+The trainer skips all-invalid training batches and averages its loss by valid
+pixel count. Validation is sequential and includes the final partial batch.
+Metrics use float32 sigmoid scores. Export uses float16 per the team artifact
+contract and existing baseline format. Quantization can change AP ties and
+round scores across the decision threshold. Use the JSON metrics for the
+original checkpoint evaluation.
+
+In the five synthetic smoke runs, float16 re-evaluation changed AP by at most
+about 0.00040 in absolute terms and F1 by at most about 0.00025. These bounds
+describe only the fixture. No real validation scores were used.
+
+ResNet decoder and head initialization are identical across C/D/E for the same
+seed. D and E also have identical initial encoder tensors. Checkpoints reconstruct
+the model without fetching ImageNet weights. New epoch checkpoints store PyTorch
+CPU and active CUDA RNG state. Old checkpoints remain readable but cannot recover
+that RNG state. Loader order and augmentation use epoch-derived seeds.
+Exact continuation across hardware and library versions is unverified. Individual
+checkpoint files are replaced atomically. Best and last checkpoints can still
+disagree if a process stops between the two writes.
+
+### Prepare and run after protocol approval
+
+Obtain the team's original training and validation TFRecords under `data/raw`.
+The converter preserves file and record ordering within each split and computes
+normalization from training only. Use the following commands in PowerShell from
+the repository root. Use empty run directories for new experiments.
+
+```powershell
+$env:TORCH_HOME = Join-Path (Get-Location) '.torch-cache'
+.\.venv-gpu\Scripts\python.exe -m src.prepare_data --raw-dir data/raw --out-dir data/processed --train-val-only
+.\.venv-gpu\Scripts\python.exe -m src.train --config configs/unet_focal.yaml
+.\.venv-gpu\Scripts\python.exe -m src.train --config configs/segformer_b0_scratch.yaml
+.\.venv-gpu\Scripts\python.exe -m src.train --config configs/resnet18_unet_scratch.yaml
+.\.venv-gpu\Scripts\python.exe -m src.train --config configs/resnet18_unet_pretrained.yaml
+.\.venv-gpu\Scripts\python.exe -m src.train --config configs/resnet18_unet_frozen.yaml
+```
+
+To repeat the matched synthetic GPU measurement, run
+`python -m src.benchmark_shared_training` in the CUDA environment. The benchmark
+measures the existing Focal training step with pinned synthetic host tensors,
+five warmups and ten measurements. It includes host-to-device copies and excludes
+dataset reading, validation, checkpointing and the separate finite-gradient check.
+Pretrained-full uses the same computation as scratch. Frozen timing preserves the
+freezing policy and optimizer parameter filter.
+
+RTX 5060 Laptop GPU, batch 32, 64×64. Memory is peak allocated/reserved MiB
+after optimizer warmup.
+
+| Model | Precision | Median ms (min–max) | Samples/s | MiB |
+|---|---|---:|---:|---:|
+| U-Net | FP32 | 28.06 (27.17–28.49) | 1140 | 465/630 |
+| U-Net | BF16 | 22.97 (22.15–23.64) | 1393 | 303/356 |
+| SegFormer | FP32 | 59.01 (50.30–67.97) | 542 | 238/288 |
+| SegFormer | BF16 | 73.59 (69.96–82.57) | 435 | 212/238 |
+| ResNet full | FP32 | 29.28 (28.44–29.62) | 1093 | 301/340 |
+| ResNet full | BF16 | 34.14 (30.97–37.75) | 937 | 267/314 |
+| ResNet frozen | FP32 | 26.94 (25.63–27.92) | 1188 | 296/334 |
+| ResNet frozen | BF16 | 29.28 (28.74–34.08) | 1093 | 261/308 |
+
+The workspace lacked raw and processed NDWS train/validation data. The GPU
+results are synthetic measurements and real-data throughput is unmeasured.
+
+On a three-sample synthetic batch, Windows first-batch time was 0.005 s with
+zero workers and 2.86 s with two spawned workers. Each worker showed about
+476–478 MiB working set and 885–918 MiB private committed memory. Working
+sets can include shared pages. Arrays open lazily via memory maps. The trainer
+releases training workers before starting validation workers to avoid retaining
+both pools. Start with `num_workers: 0` across all controls if host RAM is tight,
+then measure with the real training and validation arrays.
+
+## Earlier phase notes
 
 ## ResNet18 U-Net (phase 2)
 
@@ -107,8 +193,8 @@ was created because author name/email remain unset; no identity was invented.
 No remote changes, real test arrays, test aggregate artifacts, real-data training,
 dataset download, or pretrained SegFormer downloads were used in phase 2.
 
-Shared trainer, loss, factory and schema remain absent. No speculative YAML was
-created. Agree on matched cropping, loss, optimizer, scheduler, AMP, early stopping,
+At the end of Phase 2 the shared trainer, loss, factory and schema were absent.
+Agree on matched cropping, loss, optimizer, scheduler, AMP, early stopping,
 budget and validation artifact saving before real training. Compare C/D to isolate
 initialization and D/E to isolate freezing; use controlled seeds and identical decoder
 initialization. All architectures must share splits, normalization, metrics and
