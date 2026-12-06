@@ -107,6 +107,127 @@ python -m src.prepare_data --raw-dir data/raw_fake --out-dir data/processed_fake
 ```
 Then pass `data_dir="data/processed_fake"`. The fake values are random, so **never report them**.
 
+## SegFormer-B0 (Ferid, phase 0–1)
+
+`src.models.segformer.SegFormerB0` wraps the official Hugging Face
+`SegformerForSemanticSegmentation`, initialized directly from `SegformerConfig`.
+It does not download weights or use image processors. Install the pinned requirements
+in a virtual environment; Transformers 4.57.3 is the only new direct dependency.
+
+```python
+import torch
+from src.data import get_dataloaders
+from src.models.segformer import SegFormerB0
+
+torch.manual_seed(42)  # set before constructing the model
+model = SegFormerB0()
+loaders = get_dataloaders(crop_size=None, seed=42, include_test=False)
+# logits = model(x)  # normalized (B,12,64,64) -> raw (B,1,64,64)
+```
+
+The architecture is canonical MiT-B0: four stages, widths `[32,64,160,256]`,
+depths `[2,2,2,2]`, heads `[1,2,5,8]`, reduction ratios `[8,4,2,1]`, patch sizes
+`[7,3,3,3]`, strides `[4,2,2,2]`, MLP ratios `[4,4,4,4]`, and decoder width 256.
+The only architecture adaptations are 12 input channels (from `src/constants.py`)
+and one output channel. Other Hugging Face B0 defaults remain unchanged, including
+drop path 0.1, classifier dropout 0.1, GELU, and LayerNorm epsilon 1e-6.
+The wrapper restores input resolution with bilinear interpolation and
+`align_corners=False`, preserving gradients. Apply sigmoid externally.
+See the [official configuration](https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512/blob/main/config.json)
+and [versioned implementation](https://github.com/huggingface/transformers/tree/v4.57.3/src/transformers/models/segformer).
+
+Full 64×64 tiles are the primary experiment: use **`crop_size=None`** (YAML `null`
+when a trainer schema exists). The canonical implementation also supports 32×32:
+its first feature map is 8×8, sufficient for reduction ratio 8. Each input axis
+must be at least 29; smaller inputs receive an actionable error. Tests cover the
+29-pixel boundary, 32×32, and a non-square 65×61 input without architecture changes.
+Recommend a matched full-resolution U-Net control even though 32×32 is supported.
+
+### Shared training integration still required
+
+At the audited commit `00ad41b`, there is no `src/train.py`, `src/losses.py`, model
+factory, or neural training configuration schema. The documented training CLI is
+not implemented. No replacement framework or speculative runnable YAML is added:
+`src.reproduce` automatically dispatches every non-baseline YAML to the future trainer.
+The baseline L-BFGS settings are not a neural-model training protocol.
+
+When Senan supplies the framework:
+
+1. Map architecture name `segformer_b0` to `SegFormerB0()` in the shared factory.
+   Record random initialization, seed 42, full input resolution, and `crop_size: null`.
+2. Pass the existing normalized `x` directly, with all channels in constants order.
+   Compute shared loss externally from `(logits, y, valid)`; never pass labels to HF.
+   Sanitize invalid targets before elementwise BCE and agree on an all-invalid
+   batch policy. The README's earlier division by `valid.sum()` is undefined when
+   that sum is zero. Tests use a local helper returning differentiable zero for this
+   case; it is **not** the missing shared loss or a confirmed training policy.
+3. Use the validation loader unchanged (`shuffle=False`, no cropping, no dropped
+   samples). Concatenate sigmoid probabilities in iteration order, remove only the
+   singleton channel axis, and save float16 `(N,64,64)` to `val_pred.npy`. Compute
+   metrics in float32 before storage quantization, pooling the entire split rather
+   than averaging batch F1/AP. AP is NaN if there are no valid positive labels.
+4. Save `runs/<experiment>/config.yaml`, `best.pt`, `metrics.json`, and `val_pred.npy`.
+   The wrapper supports ordinary `state_dict` serialization. Save the resolved
+   model config, package versions, seeds, and agreed optimizer/schedule/budget too.
+5. Agree on loss, optimizer, learning rate, batch size, epoch/compute budget, early
+   stopping, and checkpoint selection before training. None is established here.
+
+Existing normalization is train-only clipping/standardization, with previous fire
+kept binary and missing weather mapped to normalized zero. No ImageNet normalization
+is appropriate. Metrics are pooled valid-pixel precision, recall, F1, IoU and
+average precision. New-fire-spread metrics and calibration need the shared team
+evaluation pipeline; they are not implemented by this wrapper.
+
+### Correctness and local timing
+
+```bash
+python -m pytest -q tests/test_segformer.py
+python -m pytest -q tests
+python -m src.benchmark_segformer --device cpu
+# Only on a verified CUDA environment:
+python -m src.benchmark_segformer --device cuda
+```
+
+All model tests use synthetic inputs; construction tests forbid network connections
+and pretrained loading. The DataLoader integration uses temporary fake TFRecords
+and converts train/validation only. Existing pipeline tests also exercise a temporary
+synthetic test split; they do not access real test data. Checkpoints are temporary.
+Seed equality is checked within one CPU runtime, not across devices or platforms.
+The timing utility uses batch 2, FP32, two warmups and five measured iterations,
+two CPU threads, eval/no-grad forward and train-mode forward+BCE+backward with gradient
+clearing. CUDA timing synchronizes and reports peak allocated memory. It performs no
+optimizer steps, includes no data-loading costs, and cannot estimate training duration.
+
+Local verification on 2026-12-06: Windows 11 Pro, Ryzen 9 8940HX, Python 3.13.14,
+PyTorch 2.15.0+cpu and Transformers 4.57.3 in ignored `.venv/`; `pip check` passed.
+The pre-change suite passed 19 tests; the focused model suite passed 16 tests;
+the final combined suite passed all 35 tests (no failures or skips).
+CPU benchmark: 3,728,513 total/trainable parameters; median forward 13.153 ms
+(range 13.083–13.629), forward+BCE+backward 51.098 ms (50.900–53.308).
+These are five local samples under the configuration above, not research results.
+The machine reports an RTX 5060 Laptop GPU (8151 MiB, driver 596.13), but this
+PyTorch build has no CUDA: GPU timings, GPU peak memory and CUDA BF16 were not verified.
+No real dataset arrays were opened. During the audit, the existing aggregate
+`results/eda_stats.json` was read, including its test-summary entries; no test
+predictions, visualization, or model selection were performed.
+
+### Controlled comparisons for later phases
+
+The planned matrix is A: standard U-Net/random, B: B0/random, C: ResNet18 U-Net/random,
+D: identical ResNet18 U-Net/ImageNet/full fine-tuning, E: identical pretrained model
+with partially frozen encoder. Attention U-Net remains a fallback. C versus D most
+directly tests initialization; A versus B tests architecture under a matched protocol.
+Use identical official splits, normalization, resolution, losses and metric definitions;
+fix seeds, validation-only selection and early-stopping rules; record optimizer,
+learning-rate policy, parameter counts, elapsed time and memory. Equal epochs do not
+establish equal compute budgets. No later-phase model or experiment is implemented here.
+
+Do not run `src.reproduce`, `src.prepare_data`, or `src.eda` on real data for this phase:
+the first can download/train and the latter two inspect every split, even without
+`--final-test`. The existing report's 20 GB GPU/BF16 claim is not a verified description
+of the local machine. Existing dataset counts and validation baseline scores are
+reported artifacts, not independently reproduced by these synthetic checks.
+
 ## License / citation
 
 Check the dataset license on the Kaggle page and cite: F. Huot et al., "Next Day Wildfire Spread: A Machine Learning
