@@ -2,6 +2,8 @@
 __pycache__/
 *.pyc
 .venv/
+.venv-gpu/
+.torch-cache/
 .pytest_cache/
 
 # Data (too large for git; download with scripts/download_data.*)
@@ -20,6 +22,7 @@ results/*log*.txt
 # Local-only notes and editor / AI-assistant settings (only README.md is published)
 *.md
 !README.md
+!docs/models.md
 .vscode/
 
 # Kaggle credentials
