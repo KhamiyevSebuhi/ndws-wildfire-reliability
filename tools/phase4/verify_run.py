@@ -22,6 +22,7 @@ from src.train import build_model, make_loaders, masked_focal, validate
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("run", type=Path)
 parser.add_argument("config", type=Path)
+parser.add_argument("--check-existing", action="store_true")
 args = parser.parse_args()
 run = args.run
 paths = ("config.yaml", "best.pt", "last.pt", "metrics.json", "val_pred.npy",
@@ -136,5 +137,11 @@ receipt = {
     "timing": timing,
     "sha256": hashes,
 }
-(run / "verification.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+receipt_path = run / "verification.json"
+if args.check_existing:
+    prior = json.loads(receipt_path.read_text())
+    assert all(receipt[key] == value for key, value in prior.items()), receipt_path
+else:
+    with receipt_path.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(receipt, indent=2) + "\n")
 print(json.dumps(receipt, indent=2))

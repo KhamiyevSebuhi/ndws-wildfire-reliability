@@ -1,8 +1,10 @@
 """Optional read-only timing observer for this one official CLI invocation."""
 import functools
+import hashlib
 import json
 import os
 import statistics
+import struct
 import sys
 import time
 from pathlib import Path
@@ -52,8 +54,28 @@ def install(namespace):
     def timed_train(model, batches, *args, **kwargs):
         pending["loader_fetch_seconds"] = 0.0
         start = time.perf_counter()
-        result = train_epoch(model, TimedBatches(batches), *args, **kwargs)
+        sampler_type = type(batches.sampler)
+        iterate = sampler_type.__iter__
+        digest = hashlib.sha256()
+        seen = 0
+        sample_limit = len(batches) * batches.batch_size
+
+        def observed(sampler):
+            nonlocal seen
+            for index in iterate(sampler):
+                if sampler is batches.sampler and seen < sample_limit:
+                    digest.update(struct.pack("<q", index))
+                    seen += 1
+                yield index
+
+        sampler_type.__iter__ = observed
+        try:
+            result = train_epoch(model, TimedBatches(batches), *args, **kwargs)
+        finally:
+            sampler_type.__iter__ = iterate
         pending["train_seconds"] = time.perf_counter() - start
+        pending["train_order_sha256"] = digest.hexdigest()
+        pending["train_order_samples"] = seen
         return result
 
     @functools.wraps(validate)
