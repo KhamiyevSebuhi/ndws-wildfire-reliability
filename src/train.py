@@ -8,6 +8,7 @@ import argparse
 from functools import partial
 import json
 import math
+import time
 from pathlib import Path
 
 import numpy as np
@@ -87,7 +88,8 @@ def routed_fire_logits(logits, far_spread):
     return torch.where(far_spread, logits[:, 1:2], logits[:, :1])
 
 
-def train_epoch(model, batches, optimizer, device, amp, loss_fn, distance_heads=False):
+def train_epoch(model, batches, optimizer, device, amp, loss_fn, distance_heads=False, *,
+                counts=None, check_step=None):
     model.train()
     loss_sum = torch.zeros((), device=device)
     pixel_count = 0
@@ -106,7 +108,12 @@ def train_epoch(model, batches, optimizer, device, amp, loss_fn, distance_heads=
             *extra_masks,
         )
         (batch_loss / valid_count).backward()
+        if check_step is not None:
+            check_step(logits, batch_loss, model)
         optimizer.step()
+        if counts is not None:
+            counts["optimizer_steps"] += 1
+            counts["samples_seen"] += len(x)
         loss_sum += batch_loss.detach()
         pixel_count += valid_count
     if not pixel_count:
@@ -115,7 +122,8 @@ def train_epoch(model, batches, optimizer, device, amp, loss_fn, distance_heads=
 
 
 @torch.inference_mode()
-def validate(model, batches, labels, device, amp, loss_fn, distance_heads=False):
+def validate(model, batches, labels, device, amp, loss_fn, distance_heads=False, *,
+             check_logits=False):
     model.eval()
     probabilities = np.empty(labels.shape, dtype=np.float32)
     loss_sum = torch.zeros((), device=device)
@@ -126,6 +134,8 @@ def validate(model, batches, labels, device, amp, loss_fn, distance_heads=False)
             logits = model(x.to(device, non_blocking=True))
         if distance_heads:
             logits = routed_fire_logits(logits, extra_masks[-1])
+        if check_logits and not torch.isfinite(logits).all():
+            raise ValueError("Non-finite validation logits.")
         loss_sum += loss_fn(
             logits, target.to(device, non_blocking=True), valid.to(device, non_blocking=True),
             *extra_masks,
@@ -211,7 +221,7 @@ def build_model(cfg, *, restore=False):
     )
 
 
-def train(cfg, resume=False):
+def train(cfg, resume=False, *, register=False):
     if cfg["epochs"] < 1 or cfg["patience"] < 1 or cfg["batch_size"] < 1:
         raise ValueError("epochs, patience and batch_size must be positive.")
     device_name = cfg["device"]
@@ -222,6 +232,16 @@ def train(cfg, resume=False):
         raise ValueError("CUDA is unavailable. Submit GPU training through Slurm or choose CPU.")
     if device.type == "cuda" and device.index is not None:
         torch.cuda.set_device(device)
+    if register:
+        meta = json.loads((Path(cfg["data_dir"]) / "meta.json").read_text(encoding="utf-8"))
+        expected = {"train": 14979, "val": 1877}
+        if (meta.get("subset") is not None or not meta.get("dataset_fingerprint_sha256")
+                or {split: value["n"] for split, value in meta["splits"].items()} != expected
+                or any(meta["overlap"].values())):
+            raise ValueError("Official registration requires fingerprinted, disjoint train/validation-only data.")
+        if device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(device)
+    start = time.perf_counter()
     amp = cfg["amp"] and device.type == "cuda" and torch.cuda.is_bf16_supported()
     channels = cfg["channels"] if cfg["channels"] is not None else INPUT_CHANNELS
     if not channels or len(channels) != len(set(channels)):
@@ -311,7 +331,13 @@ def train(cfg, resume=False):
         loaders = make_loaders(cfg, channel_indices, device, epoch)
         # Drop the training loader after the call so its persistent Windows
         # workers exit before the validation iterator starts its workers.
-        train_loss = train_epoch(model, loaders.pop("train"), optimizer, device, amp, loss_fn, distance_heads)
+        train_loader = loaders.pop("train")
+        counts = {"optimizer_steps": 0, "samples_seen": 0,
+                  "samples_available": len(train_loader.dataset),
+                  "samples_dropped": len(train_loader.dataset) % cfg["batch_size"]}
+        train_loss = train_epoch(model, train_loader, optimizer, device, amp, loss_fn,
+                                 distance_heads, counts=counts)
+        del train_loader
         _, val = validate(model, loaders["val"], val_labels, device, amp, loss_fn, distance_heads)
         del loaders  # Release persistent workers before the next epoch or final validation.
         if not math.isfinite(train_loss) or not math.isfinite(val["loss"]):
@@ -320,7 +346,7 @@ def train(cfg, resume=False):
         if improved:
             best_epoch = epoch
             save_checkpoint(model.state_dict(), best_path)
-        history.append({"epoch": epoch, "train_loss": train_loss, "val": val})
+        history.append({"epoch": epoch, "train_loss": train_loss, "val": val, **counts})
         save_checkpoint({
             "config": cfg, "pos_weight": weight, "model": model.state_dict(),
             "optimizer": optimizer.state_dict(), "history": history, "best_epoch": best_epoch,
@@ -332,7 +358,8 @@ def train(cfg, resume=False):
 
     model.load_state_dict(torch.load(best_path, map_location="cpu", weights_only=True))
     val_loader = make_loaders(cfg, channel_indices, device, best_epoch)["val"]
-    probabilities, metrics = validate(model, val_loader, val_labels, device, amp, loss_fn, distance_heads)
+    probabilities, metrics = validate(model, val_loader, val_labels, device, amp, loss_fn,
+                                      distance_heads, check_logits=register)
     np.save(run_dir / "val_pred.npy", probabilities.astype(np.float16))
     (run_dir / "metrics.json").write_text(json.dumps({
         "best_epoch": best_epoch, "selected_threshold": 0.5, "loss": loss_name, "pos_weight": weight,
@@ -341,15 +368,41 @@ def train(cfg, resume=False):
         "val": metrics, "history": history,
     }, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(f"Saved best epoch {best_epoch} and validation results to {run_dir}", flush=True)
+    if register:
+        from .experiment import record_run
+
+        steps = (sum(epoch["optimizer_steps"] for epoch in history)
+                 if all("optimizer_steps" in epoch for epoch in history) else None)
+        record_run(cfg, kind="official", device=device, amp=amp, history=history,
+                   best_epoch=best_epoch, metrics=metrics, runtime=time.perf_counter() - start,
+                   steps=steps, artifacts=("config.yaml", "best.pt", "last.pt",
+                                           "metrics.json", "val_pred.npy", "provenance.json"),
+                   validation_scope="full", resumed=resume)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default="configs/unet_bce.yaml")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--record-experiment", action="store_true",
+                        help="Register a completed official train/validation run.")
+    parser.add_argument("--smoke", action="store_true",
+                        help="Run the isolated real SegFormer readiness check using config data_dir.")
+    parser.add_argument("--smoke-workers", type=int, choices=(0, 2), default=0)
+    parser.add_argument("--probe-workers", action="store_true",
+                        help="In smoke mode, compare bounded zero/two-worker data loading.")
     args = parser.parse_args(argv)
     config = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
-    train(config, resume=args.resume)
+    if args.smoke:
+        if args.resume or args.record_experiment:
+            parser.error("--smoke uses a fresh isolated directory and its own registry entry")
+        from .smoke_training import run_smoke
+
+        run_smoke(config["data_dir"], args.smoke_workers, probe=args.probe_workers)
+    else:
+        if args.probe_workers or args.smoke_workers:
+            parser.error("worker diagnostic options require --smoke")
+        train(config, resume=args.resume, register=args.record_experiment)
 
 
 if __name__ == "__main__":

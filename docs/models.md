@@ -1,3 +1,75 @@
+## Phase 4 readiness and protocol
+
+Use the authors' Kaggle release `fantineh/next-day-wildfire-spread`, version 2
+(2021-11-17). The full archive contains held-out shards. The train/validation
+extraction allowlist opens only the 15 original training shards and two original
+`eval` shards. The converter preserves their order, checks train/validation
+overlap, derives statistics from training, and fingerprints the ordered record
+hashes and normalization statistics. Keep the archive and arrays under ignored
+`data/` paths.
+
+The downloaded archive was 2,235,125,032 bytes and matched the Kaggle storage
+CRC32C `kaKRtw==`. Its SHA-256 is
+`917b2839f3f7dab67cc0492d21ae43c1b78aa4f994aba694dc7993897332fb6a`.
+The prepared splits contain 14,979 train and 1,877 validation tiles. Their
+combined record and normalization fingerprint is
+`22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d`.
+
+```powershell
+$py = '.\.venv-gpu\Scripts\python.exe'
+& $py -m src.download_data --train-val-only --keep-zip
+& $py -m src.prepare_data --raw-dir data/raw --out-dir data/processed --train-val-only
+& $py -m src.train --config configs/phase4/segformer_focal_fp32.yaml --smoke --probe-workers
+```
+
+The smoke command uses fresh scratch weights, FP32, Focal gamma 2, batch 32,
+and a maximum of 20 optimizer updates and five validation batches. Optional
+worker probes fetch a few training batches without optimizer updates. Metrics
+are labeled as partial. The isolated directory under `runs/smoke/` contains
+the smoke checkpoint, prefix predictions and diagnostics. The local registry
+`runs/experiment_registry.jsonl` distinguishes these runs from official runs.
+
+For A–E, match the plain U-Net, scratch SegFormer, scratch ResNet, fully
+fine-tuned ImageNet ResNet, and partially frozen ImageNet ResNet. Use scratch
+initialization for A–C and the existing controlled encoder initialization and
+freezing policies for D/E. Start each official run in an empty directory.
+Match seed 42, resolution 64×64, canonical 12 channels, batch 32, AdamW with
+LR 0.001 and weight decay 0.0001, no scheduler, epoch cap 30, patience 6,
+validation AP selection and threshold 0.5. Use plain inputs and heads.
+
+The proposed common precision is FP32 (BF16 autocast disabled). Zero workers
+is the starting proposal for Windows; apply the same worker count across
+models. Focal gamma 2 and training-frequency weighted BCE are candidate
+common losses. No tracked validation selection establishes an approved
+choice. Match the selected loss and precision for the plain U-Net comparison.
+The older controls enable BF16 when supported and their YAML alone cannot
+establish what precision any completed run used.
+
+At 14,979 training tiles, each epoch exposes 14,976 tiles across 468
+full batches and drops three. At most 14,040 optimizer updates are possible
+over 30 epochs. All-invalid batches can reduce the actual update count.
+The trainer records update counts per epoch. The budget controls data
+exposure rather than compute. Patience counts consecutive epochs without a
+strict improvement in validation AP.
+
+After confirming a common loss and precision, select the corresponding
+SegFormer candidate and run exactly one experiment:
+
+```powershell
+# Choose focal or bce only after the common protocol is approved.
+$loss = 'focal'
+& $py -m src.train --config "configs/phase4/segformer_${loss}_fp32.yaml" --record-experiment
+```
+
+The matched control uses `configs/phase4/unet_${loss}_fp32.yaml`. The other
+three variants can use the existing model YAMLs with the same approved loss,
+precision and worker settings and distinct run directories in a later phase.
+The official registry entry records the dataset and config fingerprints,
+code commit, training time, resource peaks, steps, best epoch and full
+validation metrics. Historical baseline F1 values may use a different threshold
+policy. Compare AP directly on matching validation data and report the threshold
+policy whenever comparing F1.
+
 ## Shared trainer integration (Phase 3)
 
 The local integration branch includes Senan's trainer at

@@ -13,6 +13,8 @@ data/processed/
 # Run outputs: keep config + metrics, drop big arrays and checkpoints
 runs/**/*.pt
 runs/**/*.npy
+runs/smoke/
+runs/experiment_registry.jsonl
 wandb/
 mlruns/
 

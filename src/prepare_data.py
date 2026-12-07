@@ -180,6 +180,14 @@ def main(argv=None):
         print(f"[prepare] WARNING: identical samples across splits: {overlap}")
 
     stats = train_stats(out, a.seed)
+    fingerprint = hashlib.sha256()
+    for split in splits:
+        fingerprint.update(split.encode())
+        for record_hash in all_hashes[split]:
+            fingerprint.update(bytes.fromhex(record_hash))
+    fingerprint.update(json.dumps({"channels": INPUT_CHANNELS, "stats": stats},
+                                  sort_keys=True).encode())
+    meta["dataset_fingerprint_sha256"] = fingerprint.hexdigest()
     meta["labels"] = {s: label_summary(out, s) for s in splits}
     (out / "stats.json").write_text(json.dumps({"channels": INPUT_CHANNELS, "stats": stats}, indent=2))
     (out / "meta.json").write_text(json.dumps(meta, indent=2))
