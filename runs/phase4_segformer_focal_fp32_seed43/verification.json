@@ -1,0 +1,69 @@
+{
+  "run_id": "phase4_segformer_focal_fp32_seed43",
+  "verified": true,
+  "parameters": 3728513,
+  "trainable_parameters": 3728513,
+  "optimizer_parameter_count_verified": 205,
+  "frozen_parameters_and_buffers_verified": null,
+  "best_epoch": 26,
+  "sampler": "sequential",
+  "prediction_shape": [
+    1877,
+    64,
+    64
+  ],
+  "prediction_dtype": "float16",
+  "prediction_min": 0.00347137451171875,
+  "prediction_max": 0.595703125,
+  "exact_match_to_reexported_best_checkpoint": true,
+  "float32_evaluation": {
+    "precision": 0.47366790582403967,
+    "recall": 0.029806811314501823,
+    "f1": 0.056084364970197156,
+    "iou": 0.028851234055400406,
+    "auc_pr": 0.25217403229643254,
+    "tp": 3058,
+    "fp": 3398,
+    "fn": 99536,
+    "tn": 7394393,
+    "n_valid": 7500385,
+    "pos_rate": 0.013678497837111028,
+    "threshold": 0.5,
+    "loss": 0.0142032084019687
+  },
+  "float16_export_evaluation": {
+    "precision": 0.47370044732376987,
+    "recall": 0.029933524377643916,
+    "f1": 0.05630884604453734,
+    "iou": 0.028970058298586874,
+    "auc_pr": 0.2520785025371963,
+    "tp": 3071,
+    "fp": 3412,
+    "fn": 99523,
+    "tn": 7394379,
+    "n_valid": 7500385,
+    "pos_rate": 0.013678497837111028,
+    "threshold": 0.5
+  },
+  "timing": {
+    "mean_epoch_seconds": 38.071078196695694,
+    "min_epoch_seconds": 33.12000760016963,
+    "max_epoch_seconds": 48.346119300229475,
+    "mean_loader_setup_and_train_fetch_seconds": 6.088768879844186,
+    "mean_train_compute_transfer_and_sync_seconds": 27.21433694682394,
+    "mean_validation_seconds": 3.935399286666264,
+    "mean_checkpoint_seconds": 0.2163726633414626,
+    "training_loop_tiles_s": 449.73482424844934,
+    "end_to_end_tiles_s": 389.4950075847324,
+    "training_tiles_processed": 449280
+  },
+  "sha256": {
+    "config.yaml": "0a9c2124f8649e512cc19a16566c967fe52bb98fee9d73e2fa973dd996c669e3",
+    "best.pt": "7b3c80fb2f35c7cb3404cdd13a1939afcd5d0c6daf727d7c456b2e5843cbdae4",
+    "last.pt": "5b30a7fce1bde6d785d1de0a62d840a76ed55f802cfe69db2c6750d00d08da6e",
+    "metrics.json": "aad30e9a6eb0a89b79fac80f3489b8dcd2836a48290f2a6121e0d231b8d19e28",
+    "val_pred.npy": "c8ae8380a75a90e70d9f98913e56c8dcb180e4d0b09b6dbc99b0ecfc8646e6ee",
+    "provenance.json": "74661389d9feb49308b3b03622649be7054ce3da0f47f0f68c0db35f9b38e9d6",
+    "epoch_telemetry.jsonl": "012b7144c9dc06f8b8507226c68157ff35d94ac0e5dedd8685cbd26f70804051"
+  }
+}
