@@ -1,0 +1,56 @@
+{
+  "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+  "pretrained_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "cudnn_allow_tf32": true,
+  "matmul_precision": "highest",
+  "disk_free_gib": 164.69090270996094,
+  "initialization": {
+    "unet": {
+      "run": "phase4_unet_focal_fp32_seed42",
+      "state_sha256": "b1c552767c8c1e081c3053845ef191cf8f637a4e70d77c6a181decbe83f03688",
+      "parameters": 7765633,
+      "trainable": 7765633
+    },
+    "segformer": {
+      "run": "phase4_segformer_focal_fp32_seed42",
+      "state_sha256": "e1a46933910668ff8645727d3996d9000b856ac1f8676ab3482c736ab169b5c5",
+      "parameters": 3728513,
+      "trainable": 3728513
+    },
+    "resnet18_unet_scratch": {
+      "run": "phase4_resnet18_unet_scratch_focal_fp32_seed42",
+      "state_sha256": "2c39cb71d13211fcfa95d29edc51c37bac0f55064a98a3a863830f2108f400cb",
+      "parameters": 12505249,
+      "trainable": 12505249,
+      "shapes_sha256": "48d91b75ca052262b0e2867ac0e3a2b0f711ce98436ae7ad8abf94c891675d7d",
+      "decoder_sha256": "c6b440beb65670795824475cd46574ae4f34678bedd49c0f93567cb86be0f57c",
+      "encoder_sha256": "3a46785883015f2398b1e196ee43b6c7ebd7a2d0fbfde785be4289ec81d062c0"
+    },
+    "resnet18_unet_pretrained": {
+      "run": "phase4_resnet18_unet_pretrained_focal_fp32_seed42",
+      "state_sha256": "2e6c618bf24d9fa57b9c16251beef1ed3efc3e128e5da5e9d5a83ffccacf0a3e",
+      "parameters": 12505249,
+      "trainable": 12505249,
+      "shapes_sha256": "48d91b75ca052262b0e2867ac0e3a2b0f711ce98436ae7ad8abf94c891675d7d",
+      "decoder_sha256": "c6b440beb65670795824475cd46574ae4f34678bedd49c0f93567cb86be0f57c",
+      "encoder_sha256": "2b5c6b7205f6c3a7e048312c0628058735f1a789198eb5298fde7cb968f31e76"
+    },
+    "resnet18_unet_frozen": {
+      "run": "phase4_resnet18_unet_frozen_focal_fp32_seed42",
+      "state_sha256": "2e6c618bf24d9fa57b9c16251beef1ed3efc3e128e5da5e9d5a83ffccacf0a3e",
+      "parameters": 12505249,
+      "trainable": 11831713,
+      "shapes_sha256": "48d91b75ca052262b0e2867ac0e3a2b0f711ce98436ae7ad8abf94c891675d7d",
+      "decoder_sha256": "c6b440beb65670795824475cd46574ae4f34678bedd49c0f93567cb86be0f57c",
+      "encoder_sha256": "2b5c6b7205f6c3a7e048312c0628058735f1a789198eb5298fde7cb968f31e76",
+      "frozen_state_sha256": "7b3dcdd9421cde2c89d793f7f1e56b180315e35962767820a4a6c06a9b49599e"
+    }
+  },
+  "available_ram_gib": 5.196311950683594,
+  "total_ram_gib": 15.212665557861328
+}
