@@ -1,0 +1,4 @@
+run,paper_model,split,our_auc_pr,paper_auc_pr,our_precision,paper_precision,our_recall,paper_recall
+persistence,persistence,val,0.05974415355046459,0.115,0.2605216965342695,0.357,0.18661910053219485,0.273
+logreg,logistic_regression,val,0.0908475301119949,0.198,0.29229371253666625,0.325,0.17871415482386885,0.353
+logreg_nbr,logistic_regression,val,0.10332572172044782,0.198,0.2511476834072129,0.325,0.24795797025167163,0.353

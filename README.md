@@ -92,6 +92,28 @@ The decision threshold is picked on validation (max F1) and reused on test. Resu
 | logreg | 0.292 | 0.179 | 0.222 | 0.125 | 0.091 |
 | logreg_nbr | 0.251 | 0.248 | 0.250 | 0.143 | 0.103 |
 
+### Optional paper benchmark
+
+[Huot et al., Table II (PDF page 10)](https://arxiv.org/pdf/2112.02447#page=10) reports
+AUC-PR, precision and recall for a neural network (0.284, 0.336, 0.431), random forest
+(0.225, 0.263, 0.469), logistic regression (0.198, 0.325, 0.353) and persistence
+(0.115, 0.357, 0.273). To put these beside the metrics already saved for our runs:
+
+```bash
+python -m src.paper_benchmark                 # exploratory validation comparison
+python -m src.paper_benchmark --split test    # only after the normal one-time final-test evaluation
+```
+
+The command writes `results/huot2022_benchmark_<split>.csv` without running inference or
+changing model selection. By default it maps our persistence to paper persistence and both
+logistic variants to paper logistic regression. A future run can be mapped with
+`--map run_name=neural_network` or `--map run_name=random_forest`.
+These are **contextual reference values**, not a controlled reproduction: validation results
+must not be compared as if they were paper test results, our logistic variants use different
+features, and the paper does not specify enough about PR-AUC interpolation or the precision/
+recall decision threshold to claim exact metric equivalence. Our primary metric and
+validation-selected threshold remain as described above.
+
 ## Rules
 
 * The test set is evaluated **once**, after the code freeze (`--final-test`).
