@@ -15,6 +15,7 @@ runs/**/*.pt
 runs/**/*.npy
 runs/smoke/
 runs/experiment_registry.jsonl
+/runs/phase5d_*
 /handoff/
 wandb/
 mlruns/

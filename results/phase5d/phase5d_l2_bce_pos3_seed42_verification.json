@@ -1,0 +1,54 @@
+{
+  "run_id": "phase5d_l2_bce_pos3_seed42",
+  "verified": true,
+  "best_epoch": 10,
+  "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+  "code_commit": "d82e0caf2d156c3c3d5fed0ca31edaabcd579d85",
+  "sha256": {
+    "config.yaml": "79e8cd10996a19930a424e4ec009bda6caed52d43c678498413e1775decf1281",
+    "metrics.json": "9e4ce0a41ec12b4e8110def6d293325b9e2505d1377e5623f1f57ebb89ddedc4",
+    "provenance.json": "190246ab96a3805c62e2b3a4dec07c33ac08c9bf98c3dd2e0c32699c8bb1cf7d",
+    "best.pt": "5d925c4e21cbb8e4e8a6b67931edf9ce2fe710b218fd5f3406404105d0172bda",
+    "last.pt": "11b9a5bd4215a967c83e8519354ca976af2845366267b5b3dec2286c092fc879",
+    "epoch_telemetry.jsonl": "36590531d7bd4299e2a094f26bb60d5fccf14f0c30cf470d77fcc6af080d7f33",
+    "val_pred.npy": "d8b8ec58dadc84acbc287e6ed9e018e792bd1f5c1350814360a4defb564db608"
+  },
+  "validation_order": "original sequential validation order",
+  "checkpoint_float16_export_exact": true,
+  "prediction_shape": [
+    1877,
+    64,
+    64
+  ],
+  "prediction_dtype": "float16",
+  "float32_evaluation": {
+    "precision": 0.39730434229766676,
+    "recall": 0.3045597208413747,
+    "f1": 0.3448043743344424,
+    "iou": 0.20831638809811123,
+    "auc_pr": 0.31674170367799864,
+    "tp": 31246,
+    "fp": 47399,
+    "fn": 71348,
+    "tn": 7350392,
+    "n_valid": 7500385,
+    "pos_rate": 0.013678497837111028,
+    "threshold": 0.5,
+    "loss": 0.0985365584566659
+  },
+  "float16_export_evaluation": {
+    "precision": 0.3972345076508566,
+    "recall": 0.3046571924284071,
+    "f1": 0.3448405211884509,
+    "iou": 0.20834277639279572,
+    "auc_pr": 0.3166345065895813,
+    "tp": 31256,
+    "fp": 47428,
+    "fn": 71338,
+    "tn": 7350363,
+    "n_valid": 7500385,
+    "pos_rate": 0.013678497837111028,
+    "threshold": 0.5
+  },
+  "train_order": "15 observed hashes match preflight"
+}
