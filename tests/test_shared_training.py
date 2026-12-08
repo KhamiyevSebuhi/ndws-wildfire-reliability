@@ -112,3 +112,26 @@ def test_resnet_matched_initialization(monkeypatch):
 def test_reject_incompatible_options(options):
     with pytest.raises(ValueError):
         train.build_model({"model": "segformer_b0_scratch", **options})
+
+@pytest.mark.parametrize("loss_name, terms, weight", [
+    ("bce_unweighted", (1, 1), 1),
+    ("bce_pos3", (1, 3), 3),
+    ("focal_pos3", (0.25, 0.75), 3),
+    ("focal", (0.25, 0.25), None),
+])
+def test_screen_loss(loss_name, terms, weight):
+    loss, resolved = train.resolve_loss({"loss": loss_name}, torch.device("cpu"))
+    assert resolved == weight
+    logits = torch.zeros(3, requires_grad=True)
+    target = torch.tensor([0., 1., float("nan")])
+    valid = torch.tensor([True, True, False])
+    value = loss(logits, target, valid)
+    assert value.item() == pytest.approx(np.log(2) * sum(terms))
+    value.backward()
+    assert logits.grad[0] > 0 and logits.grad[1] < 0 and logits.grad[2] == 0
+    assert abs(logits.grad[1] / logits.grad[0]).item() == pytest.approx(terms[1] / terms[0])
+    assert loss(logits, target, torch.zeros_like(valid)).item() == 0
+    extremes = torch.tensor([1000., -1000., 0.], requires_grad=True)
+    extreme_loss = loss(extremes, target, valid)
+    extreme_loss.backward()
+    assert torch.isfinite(extreme_loss) and torch.isfinite(extremes.grad).all()

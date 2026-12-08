@@ -67,6 +67,13 @@ def masked_focal(logits, target, valid):
     return focal_per_pixel(logits, target.masked_fill(~valid, 0)).masked_fill(~valid, 0).sum()
 
 
+def masked_weighted_focal(logits, target, valid, *, pos_weight):
+    """Use a unit negative weight and an explicit positive multiplier."""
+    target = target.masked_fill(~valid, 0)
+    loss = focal_per_pixel(logits, target) * (1 + (pos_weight - 1) * target)
+    return loss.masked_fill(~valid, 0).sum()
+
+
 def masked_spread_focal(logits, target, valid, spread_area, far_spread=None, *,
                         spread_weight, far_positive_multiplier=1.0):
     """Blend global and spread-area focal means, returning a valid-pixel sum."""
@@ -221,9 +228,52 @@ def build_model(cfg, *, restore=False):
     )
 
 
+def resolve_loss(cfg, device):
+    loss_name = cfg.get("loss", "bce")
+    spread_weight = cfg.get("spread_loss_weight", 0.0)
+    if not math.isfinite(spread_weight) or spread_weight < 0:
+        raise ValueError("spread_loss_weight must be finite and non-negative.")
+    if spread_weight and loss_name != "focal":
+        raise ValueError("spread_loss_weight requires focal loss.")
+    far_multiplier = cfg.get("far_positive_multiplier", 1.0)
+    distance_heads = cfg.get("distance_heads", False)
+    if not math.isfinite(far_multiplier) or far_multiplier < 1:
+        raise ValueError("far_positive_multiplier must be finite and at least 1.")
+    if far_multiplier > 1 and not spread_weight:
+        raise ValueError("far_positive_multiplier requires a positive spread_loss_weight.")
+    if distance_heads and not spread_weight:
+        raise ValueError("distance_heads requires a positive spread_loss_weight.")
+    weight = None
+    if loss_name == "bce":
+        _, train_labels = load_split("train", cfg["data_dir"])
+        weight = train_class_weight(train_labels)
+        pos_weight = torch.tensor(weight, device=device, dtype=torch.float32)
+        loss_fn = partial(masked_bce, pos_weight=pos_weight)
+    elif loss_name in ("bce_unweighted", "bce_pos3"):
+        weight = 3.0 if loss_name == "bce_pos3" else 1.0
+        pos_weight = torch.tensor(weight, device=device, dtype=torch.float32)
+        loss_fn = partial(masked_bce, pos_weight=pos_weight)
+    elif loss_name == "focal_pos3":
+        weight = 3.0
+        loss_fn = partial(masked_weighted_focal, pos_weight=weight)
+    elif loss_name == "dice":
+        loss_fn = masked_dice
+    elif loss_name == "focal":
+        loss_fn = (
+            partial(masked_spread_focal, spread_weight=spread_weight,
+                    far_positive_multiplier=far_multiplier) if spread_weight else masked_focal
+        )
+    else:
+        raise ValueError("loss must be bce, bce_unweighted, bce_pos3, dice, focal or focal_pos3.")
+    return loss_fn, weight
+
+
 def train(cfg, resume=False, *, register=False):
     if cfg["epochs"] < 1 or cfg["patience"] < 1 or cfg["batch_size"] < 1:
         raise ValueError("epochs, patience and batch_size must be positive.")
+    early_stopping = cfg.get("early_stopping", True)
+    if not isinstance(early_stopping, bool):
+        raise ValueError("early_stopping must be a boolean.")
     device_name = cfg["device"]
     if device_name == "auto":
         device_name = "cuda" if torch.cuda.is_available() else "cpu"
@@ -258,34 +308,10 @@ def train(cfg, resume=False, *, register=False):
         raise FileNotFoundError(f"No checkpoint to resume from at {last_path}")
 
     loss_name = cfg.get("loss", "bce")
+    loss_fn, weight = resolve_loss(cfg, device)
     spread_weight = cfg.get("spread_loss_weight", 0.0)
-    if not math.isfinite(spread_weight) or spread_weight < 0:
-        raise ValueError("spread_loss_weight must be finite and non-negative.")
-    if spread_weight and loss_name != "focal":
-        raise ValueError("spread_loss_weight requires focal loss.")
     far_multiplier = cfg.get("far_positive_multiplier", 1.0)
     distance_heads = cfg.get("distance_heads", False)
-    if not math.isfinite(far_multiplier) or far_multiplier < 1:
-        raise ValueError("far_positive_multiplier must be finite and at least 1.")
-    if far_multiplier > 1 and not spread_weight:
-        raise ValueError("far_positive_multiplier requires a positive spread_loss_weight.")
-    if distance_heads and not spread_weight:
-        raise ValueError("distance_heads requires a positive spread_loss_weight.")
-    weight = None
-    if loss_name == "bce":
-        _, train_labels = load_split("train", cfg["data_dir"])
-        weight = train_class_weight(train_labels)
-        pos_weight = torch.tensor(weight, device=device, dtype=torch.float32)
-        loss_fn = partial(masked_bce, pos_weight=pos_weight)
-    elif loss_name == "dice":
-        loss_fn = masked_dice
-    elif loss_name == "focal":
-        loss_fn = (
-            partial(masked_spread_focal, spread_weight=spread_weight,
-                    far_positive_multiplier=far_multiplier) if spread_weight else masked_focal
-        )
-    else:
-        raise ValueError("loss must be bce, dice or focal.")
 
     _, val_labels = load_split("val", cfg["data_dir"])
     model = build_model(cfg, restore=resume).to(device)
@@ -325,7 +351,7 @@ def train(cfg, resume=False, *, register=False):
           f"loss: {loss_name}{weight_info}", flush=True)
 
     for epoch in range(len(history) + 1, cfg["epochs"] + 1):
-        if best_epoch and epoch - best_epoch > cfg["patience"]:
+        if early_stopping and best_epoch and epoch - best_epoch > cfg["patience"]:
             print(f"Early stopping after epoch {epoch - 1}. Best epoch: {best_epoch}", flush=True)
             break
         loaders = make_loaders(cfg, channel_indices, device, epoch)
@@ -373,11 +399,14 @@ def train(cfg, resume=False, *, register=False):
 
         steps = (sum(epoch["optimizer_steps"] for epoch in history)
                  if all("optimizer_steps" in epoch for epoch in history) else None)
-        record_run(cfg, kind="official", device=device, amp=amp, history=history,
+        study = cfg.get("improvement_study")
+        study_metadata = {"study": study} if study else {}
+        record_run(cfg, kind="improvement_study" if study else "official",
+                   device=device, amp=amp, history=history,
                    best_epoch=best_epoch, metrics=metrics, runtime=time.perf_counter() - start,
                    steps=steps, artifacts=("config.yaml", "best.pt", "last.pt",
                                            "metrics.json", "val_pred.npy", "provenance.json"),
-                   validation_scope="full", resumed=resume)
+                   validation_scope="full", resumed=resume, **study_metadata)
 
 
 def main(argv=None):
