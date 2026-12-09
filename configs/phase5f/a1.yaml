@@ -1,0 +1,17 @@
+model: segformer_b0_pretrained
+seed: 42
+data_dir: data/processed
+run_dir: runs/phase5f/phase5f_a1_shared_lr_seed42
+device: cuda
+amp: false
+epochs: 30
+patience: 6
+batch_size: 32
+num_workers: 0
+learning_rate: 0.001
+weight_decay: 0.0001
+crop_size: null
+channels: null
+loss: focal
+early_stopping: false
+improvement_study: phase5f_pretrained_segformer

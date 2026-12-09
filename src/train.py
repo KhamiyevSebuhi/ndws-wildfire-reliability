@@ -183,8 +183,9 @@ def build_model(cfg, *, restore=False):
     """Construct the configured model. Checkpoint restores need no source weights."""
     name = cfg.get("model", "unet")
     channels = INPUT_CHANNELS if cfg.get("channels") is None else cfg["channels"]
+    segformer = name in ("segformer_b0_scratch", "segformer_b0_pretrained")
     if name != "unet":
-        if name != "segformer_b0_scratch" and name not in RESNET_MODELS:
+        if not segformer and name not in RESNET_MODELS:
             raise ValueError(f"Unknown model: {name}")
         enhancements = ("fire_feature_mode", "distance_heads", "encoder_fusion",
                         "multiscale_context", "bottleneck_attention", "east_west_flip",
@@ -193,13 +194,14 @@ def build_model(cfg, *, restore=False):
                 or cfg.get("far_positive_multiplier", 1.0) != 1.0):
             raise ValueError(f"{name} requires the original channels in order and no U-Net enhancements.")
         crop = cfg.get("crop_size")
-        if crop and crop < (29 if name == "segformer_b0_scratch" else 32):
+        if crop and crop < (29 if segformer else 32):
             raise ValueError(f"crop_size is too small for {name}.")
         if name in RESNET_MODELS and crop == 32 and cfg.get("batch_size") == 1:
             raise ValueError("32-pixel ResNet training requires batch_size >= 2.")
-        if name == "segformer_b0_scratch":
-            from .models.segformer import SegFormerB0
-            return SegFormerB0()
+        if segformer:
+            from .models.segformer import MIT_B0_CACHE, SegFormerB0
+            weights = MIT_B0_CACHE if name == "segformer_b0_pretrained" and not restore else None
+            return SegFormerB0(imagenet_path=weights)
         from .models.resnet_unet import ResNet18_Weights, ResNetUNet
         weights = None
         if not restore and name != "resnet18_unet_scratch":
@@ -268,6 +270,28 @@ def resolve_loss(cfg, device):
     return loss_fn, weight
 
 
+def build_optimizer(model, cfg):
+    """Use the legacy single AdamW group unless explicit SegFormer rates are set."""
+    rates = {"encoder": cfg.get("encoder_learning_rate"), "decoder": cfg.get("decoder_learning_rate")}
+    trainable = [parameter for parameter in model.parameters() if parameter.requires_grad]
+    parameters = trainable
+    if any(rate is not None for rate in rates.values()):
+        if (cfg.get("model") not in ("segformer_b0_scratch", "segformer_b0_pretrained")
+                or any(rate is None or not math.isfinite(rate) or rate <= 0 for rate in rates.values())):
+            raise ValueError("Differential LR requires SegFormer and two positive finite rates.")
+        groups = {
+            "encoder": [p for p in model.model.segformer.parameters() if p.requires_grad],
+            "decoder": [p for p in model.model.decode_head.parameters() if p.requires_grad],
+        }
+        assigned = [id(p) for group in groups.values() for p in group]
+        if sorted(assigned) != sorted(map(id, trainable)) or not all(groups.values()):
+            raise ValueError("Optimizer groups must partition all trainable SegFormer parameters.")
+        parameters = [
+            {"name": name, "params": group, "lr": rates[name]} for name, group in groups.items()
+        ]
+    return torch.optim.AdamW(parameters, lr=cfg["learning_rate"], weight_decay=cfg["weight_decay"])
+
+
 def train(cfg, resume=False, *, register=False):
     if cfg["epochs"] < 1 or cfg["patience"] < 1 or cfg["batch_size"] < 1:
         raise ValueError("epochs, patience and batch_size must be positive.")
@@ -315,10 +339,7 @@ def train(cfg, resume=False, *, register=False):
 
     _, val_labels = load_split("val", cfg["data_dir"])
     model = build_model(cfg, restore=resume).to(device)
-    optimizer = torch.optim.AdamW(
-        (p for p in model.parameters() if p.requires_grad),
-        lr=cfg["learning_rate"], weight_decay=cfg["weight_decay"],
-    )
+    optimizer = build_optimizer(model, cfg)
     history = []
     best_epoch = 0
     if resume:
@@ -328,6 +349,12 @@ def train(cfg, resume=False, *, register=False):
         if settings != old_settings or checkpoint["pos_weight"] != weight:
             raise ValueError("Resume requires the same training configuration and class weight.")
         model.load_state_dict(checkpoint["model"])
+        expected_groups = [(group.get("name"), group["lr"]) for group in optimizer.param_groups]
+        if any("name" in group for group in optimizer.param_groups):
+            saved_groups = [(group.get("name"), group["lr"])
+                            for group in checkpoint["optimizer"]["param_groups"]]
+            if saved_groups != expected_groups:
+                raise ValueError("Saved differential optimizer groups disagree with the configuration.")
         optimizer.load_state_dict(checkpoint["optimizer"])
         history = checkpoint["history"]
         best_epoch = checkpoint["best_epoch"]
@@ -372,7 +399,13 @@ def train(cfg, resume=False, *, register=False):
         if improved:
             best_epoch = epoch
             save_checkpoint(model.state_dict(), best_path)
-        history.append({"epoch": epoch, "train_loss": train_loss, "val": val, **counts})
+        epoch_record = {"epoch": epoch, "train_loss": train_loss, "val": val, **counts}
+        if cfg.get("model") == "segformer_b0_pretrained":
+            rates = {group.get("name", "shared"): group["lr"] for group in optimizer.param_groups}
+            epoch_record["learning_rates"] = {
+                name: rates[name] if name in rates else rates["shared"] for name in ("encoder", "decoder")
+            }
+        history.append(epoch_record)
         save_checkpoint({
             "config": cfg, "pos_weight": weight, "model": model.state_dict(),
             "optimizer": optimizer.state_dict(), "history": history, "best_epoch": best_epoch,
@@ -401,6 +434,12 @@ def train(cfg, resume=False, *, register=False):
                  if all("optimizer_steps" in epoch for epoch in history) else None)
         study = cfg.get("improvement_study")
         study_metadata = {"study": study} if study else {}
+        if cfg.get("model") == "segformer_b0_pretrained":
+            from .models.segformer import MIT_B0_REVISION, MIT_B0_SHA256
+            study_metadata.update(source_model="nvidia/mit-b0", source_revision=MIT_B0_REVISION,
+                                  source_sha256=MIT_B0_SHA256,
+                                  learning_rates=dict(encoder=cfg.get("encoder_learning_rate", cfg["learning_rate"]),
+                                                      decoder=cfg.get("decoder_learning_rate", cfg["learning_rate"])))
         record_run(cfg, kind="improvement_study" if study else "official",
                    device=device, amp=amp, history=history,
                    best_epoch=best_epoch, metrics=metrics, runtime=time.perf_counter() - start,
