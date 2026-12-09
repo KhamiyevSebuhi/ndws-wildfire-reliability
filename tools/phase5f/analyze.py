@@ -20,7 +20,8 @@ from tools.phase5f.preflight import CONFIGS, CONTROL, ROOT, config, write_json
 OUTPUT = Path("results/phase5f")
 
 
-def verify(run, expected, label, registry, preflight):
+def verify(run, expected, label, registry, preflight, *, output=OUTPUT,
+           study="phase5f_pretrained_segformer", check_scratch_order=False):
     cfg = config(run / "config.yaml")
     provenance = read_json(run / "provenance.json")
     metrics = read_json(run / "metrics.json")
@@ -46,8 +47,11 @@ def verify(run, expected, label, registry, preflight):
     if label == "Scratch":
         assert provenance["kind"] == "official"
         assert hashes == read_json(run / "verification.json")["sha256"]
+        if check_scratch_order:
+            assert [r["train_order_sha256"] for r in trajectory] == preflight["expected_train_order"]
+            assert all(r["train_order_samples"] == 14976 for r in trajectory)
     else:
-        assert provenance["kind"] == "improvement_study" and provenance["study"] == "phase5f_pretrained_segformer"
+        assert provenance["kind"] == "improvement_study" and provenance["study"] == study
         assert provenance["source_revision"] == MIT_B0_REVISION and provenance["source_sha256"] == MIT_B0_SHA256
         assert provenance["learning_rates"] == learning_rates
         assert [r["train_order_sha256"] for r in trajectory] == preflight["expected_train_order"]
@@ -91,14 +95,15 @@ def verify(run, expected, label, registry, preflight):
     export_metrics = compute_metrics(export, labels)
     new_metrics = compute_metrics(probs, labels, valid=raw[:, PREV_FIRE_IDX] == 0)
     tiles = sum(r["samples_seen"] for r in trajectory)
-    receipt_path = OUTPUT / f"{run.name}_verification.json"
+    receipt_path = output / f"{run.name}_verification.json"
     receipt = dict(
         verified=True, run_id=run.name, data_fingerprint=DATASET, sha256=hashes,
         source_revision=provenance.get("source_revision"), source_sha256=provenance.get("source_sha256"),
         code_commit=provenance["code_commit"], prediction_shape=list(export.shape), prediction_dtype=str(export.dtype),
         exact_match_to_reexported_best_checkpoint=True, validation_order="original sequential order",
         best_epoch=best["epoch"], optimizer_slots_verified=True, learning_rates=learning_rates,
-        train_order="reconstructed for scratch" if label == "Scratch" else "30 observed hashes match preflight",
+        train_order=("reconstructed for scratch" if label == "Scratch" and not check_scratch_order
+                     else "30 observed hashes match preflight"),
         official_float32_metrics=official, serialized_float16_metrics=export_metrics,
     )
     write_json(receipt_path, receipt)

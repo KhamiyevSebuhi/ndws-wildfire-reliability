@@ -1,0 +1,61 @@
+{
+  "verified": true,
+  "run_id": "phase5g_a1_shared_lr_seed44",
+  "data_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+  "sha256": {
+    "config.yaml": "9314d8b3b87097f7e08821e141ea54473454436a63fb339f92e3cf34af5dfa02",
+    "metrics.json": "150d66ee24849988c902c012fe28c4952c6d6c24a3875ac49515129cc4852168",
+    "provenance.json": "982382cc359ca6a361fc89844230fd8e0c6b332180d4f1b7c1ee926110daf50f",
+    "best.pt": "8f9e3d76b3d5203cfd4a0988a04ac03c9247f0d07a2584e1598b18cb84e647e6",
+    "last.pt": "992c922e35ce6a1f6d731abe87c8cae69ac871b3fe702d8bea1d0034cade1daa",
+    "epoch_telemetry.jsonl": "88d375a9f0a8b9a8a7db77fc99fbd980a5a198192ae41ec45466cfa78cac88aa",
+    "val_pred.npy": "8c5b88cf2d932982bac8eeb04283329c641aaf158b616b7bd60f28186dbdb7b1"
+  },
+  "source_revision": "e60a9a037d1e59053ba06f2eff21344e9524176b",
+  "source_sha256": "4af8348c2a802bf76115d34797ff5ce1d9f110bb8593c22d9b66d8bd7fa227fc",
+  "code_commit": "6e2e52dd3a59ce40feda115e39254921d367d9d1",
+  "prediction_shape": [
+    1877,
+    64,
+    64
+  ],
+  "prediction_dtype": "float16",
+  "exact_match_to_reexported_best_checkpoint": true,
+  "validation_order": "original sequential order",
+  "best_epoch": 7,
+  "optimizer_slots_verified": true,
+  "learning_rates": {
+    "encoder": 0.001,
+    "decoder": 0.001
+  },
+  "train_order": "30 observed hashes match preflight",
+  "official_float32_metrics": {
+    "precision": 0.5388541323674679,
+    "recall": 0.031902450435698,
+    "f1": 0.060238524680678765,
+    "iou": 0.031054604108354287,
+    "auc_pr": 0.2629940033492486,
+    "tp": 3273,
+    "fp": 2801,
+    "fn": 99321,
+    "tn": 7394990,
+    "n_valid": 7500385,
+    "pos_rate": 0.013678497837111028,
+    "threshold": 0.5,
+    "loss": 0.013609727408993005
+  },
+  "serialized_float16_metrics": {
+    "precision": 0.5387139107611548,
+    "recall": 0.03200966918143361,
+    "f1": 0.06042874229459932,
+    "iou": 0.031155721685672544,
+    "auc_pr": 0.2628550482348439,
+    "tp": 3284,
+    "fp": 2812,
+    "fn": 99310,
+    "tn": 7394979,
+    "n_valid": 7500385,
+    "pos_rate": 0.013678497837111028,
+    "threshold": 0.5
+  }
+}
