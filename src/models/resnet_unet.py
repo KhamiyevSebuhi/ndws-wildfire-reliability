@@ -30,6 +30,33 @@ class DecoderBlock(nn.Module):
         return self.layers(torch.cat((x, skip), dim=1))
 
 
+class Stride16Refinement(nn.Module):
+    """Add global token mixing and local spatial features to the stride-16 skip."""
+
+    def __init__(self):
+        super().__init__()
+        self.embedding = nn.Linear(256, 64)
+        self.position = nn.Parameter(torch.empty(1, 16, 64))
+        nn.init.normal_(self.position, std=.02)
+        self.attention_norm = nn.LayerNorm(64)
+        self.attention = nn.MultiheadAttention(64, 4, batch_first=True)
+        self.ffn_norm = nn.LayerNorm(64)
+        self.ffn = nn.Sequential(nn.Linear(64, 128), nn.GELU(), nn.Linear(128, 64))
+        self.global_output = nn.Linear(64, 256)
+        self.local = nn.Sequential(nn.Conv2d(256, 256, 3, padding=1, groups=256),
+                                   nn.GELU(), nn.Conv2d(256, 256, 1))
+
+    def forward(self, feature):
+        if feature.shape[1:] != (256, 4, 4):
+            raise ValueError("Hybrid refinement requires a 256-channel 4x4 feature map.")
+        tokens = self.embedding(feature.flatten(2).transpose(1, 2))
+        query = self.attention_norm(tokens + self.position)
+        tokens = tokens + self.attention(query, query, query, need_weights=False)[0]
+        tokens = tokens + self.ffn(self.ffn_norm(tokens))
+        global_features = self.global_output(tokens).transpose(1, 2).reshape_as(feature)
+        return feature + .1 * (global_features + self.local(feature))
+
+
 class ResNetUNet(nn.Module):
     """One architecture; weights and early-stage freezing are independent policies.
 
@@ -38,7 +65,8 @@ class ResNetUNet(nn.Module):
     Reconstruct the same policy when loading state_dict checkpoints.
     """
 
-    def __init__(self, weights: ResNet18_Weights | None = None, freeze_early: bool = False):
+    def __init__(self, weights: ResNet18_Weights | None = None, freeze_early: bool = False, *,
+                 hybrid: bool = False):
         super().__init__()
         self.encoder = resnet18(weights=weights)
         original = self.encoder.conv1
@@ -55,6 +83,8 @@ class ResNetUNet(nn.Module):
         self.frozen_names = ("layer1", "layer2") if freeze_early else ()
         for name in self.frozen_names:
             getattr(self.encoder, name).requires_grad_(False)
+        # Construct the added block only after all shared parameters have been initialized.
+        self.skip_refinement = Stride16Refinement() if hybrid else nn.Identity()
         self.train()
 
     def train(self, mode: bool = True):
@@ -76,6 +106,6 @@ class ResNetUNet(nn.Module):
         b = e.layer2(a)
         c = e.layer3(b)
         z = e.layer4(c)
-        for block, skip in zip(self.decoder, (c, b, a, stem)):
+        for block, skip in zip(self.decoder, (self.skip_refinement(c), b, a, stem)):
             z = block(z, skip)
         return F.interpolate(self.head(z), size=x.shape[-2:], mode="bilinear", align_corners=False)

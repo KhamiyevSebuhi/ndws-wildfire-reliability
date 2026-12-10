@@ -21,7 +21,7 @@ OUTPUT = Path("results/phase5f")
 
 
 def verify(run, expected, label, registry, preflight, *, output=OUTPUT,
-           study="phase5f_pretrained_segformer", check_scratch_order=False):
+           study="phase5f_pretrained_segformer", check_scratch_order=False, epochs=30):
     cfg = config(run / "config.yaml")
     provenance = read_json(run / "provenance.json")
     metrics = read_json(run / "metrics.json")
@@ -31,10 +31,11 @@ def verify(run, expected, label, registry, preflight, *, output=OUTPUT,
     assert provenance["status"] == "completed" and provenance["validation_scope"] == "full"
     assert provenance["dataset_fingerprint"] == DATASET and provenance["precision"] == "fp32"
     assert not provenance["resumed"] and not provenance["tracked_code_dirty"]
-    assert len(trajectory) == len(metrics["history"]) == provenance["epochs_completed"] == 30
-    assert [r["epoch"] for r in trajectory] == list(range(1, 31))
+    assert len(trajectory) == len(metrics["history"]) == provenance["epochs_completed"] == epochs
+    assert [r["epoch"] for r in trajectory] == list(range(1, epochs + 1))
     assert all(r["optimizer_steps"] == 468 and r["samples_seen"] == 14976 for r in trajectory)
-    assert provenance["optimizer_steps"] == 14040
+    updates = epochs * 468
+    assert provenance["optimizer_steps"] == updates
     for epoch, recorded in zip(trajectory, metrics["history"]):
         assert all(epoch[key] == value for key, value in recorded.items())
     best = max(trajectory, key=lambda row: row["val"]["auc_pr"])
@@ -44,18 +45,19 @@ def verify(run, expected, label, registry, preflight, *, output=OUTPUT,
     assert hashes["config.yaml"] == provenance["config_fingerprint"]
     learning_rates = {"encoder": cfg.get("encoder_learning_rate", cfg["learning_rate"]),
                       "decoder": cfg.get("decoder_learning_rate", cfg["learning_rate"])}
-    if label == "Scratch":
+    observed_order = check_scratch_order or (label != "Scratch" and study is not None)
+    if label == "Scratch" or study is None:
         assert provenance["kind"] == "official"
         assert hashes == read_json(run / "verification.json")["sha256"]
-        if check_scratch_order:
-            assert [r["train_order_sha256"] for r in trajectory] == preflight["expected_train_order"]
-            assert all(r["train_order_samples"] == 14976 for r in trajectory)
     else:
         assert provenance["kind"] == "improvement_study" and provenance["study"] == study
+    if cfg["model"] == "segformer_b0_pretrained":
         assert provenance["source_revision"] == MIT_B0_REVISION and provenance["source_sha256"] == MIT_B0_SHA256
         assert provenance["learning_rates"] == learning_rates
+        assert all(r["learning_rates"] == learning_rates for r in trajectory)
+    if observed_order:
         assert [r["train_order_sha256"] for r in trajectory] == preflight["expected_train_order"]
-        assert all(r["train_order_samples"] == 14976 and r["learning_rates"] == learning_rates for r in trajectory)
+        assert all(r["train_order_samples"] == 14976 for r in trajectory)
 
     device = torch.device("cuda")
     model = build_model(cfg, restore=True)
@@ -70,7 +72,7 @@ def verify(run, expected, label, registry, preflight, *, output=OUTPUT,
             assert saved.get(field) == expected_group.get(field)
         for identifier, parameter in zip(saved["params"], expected_group["params"], strict=True):
             slot = last["optimizer"]["state"][identifier]
-            assert int(slot["step"].item()) == 14040 and slot["exp_avg"].shape == parameter.shape
+            assert int(slot["step"].item()) == updates and slot["exp_avg"].shape == parameter.shape
     assert len(last["optimizer"]["state"]) == sum(len(group["params"]) for group in saved_groups)
     policy.load_state_dict(last["optimizer"])
     assert [g["lr"] for g in policy.param_groups] == [g["lr"] for g in saved_groups]
@@ -102,19 +104,19 @@ def verify(run, expected, label, registry, preflight, *, output=OUTPUT,
         code_commit=provenance["code_commit"], prediction_shape=list(export.shape), prediction_dtype=str(export.dtype),
         exact_match_to_reexported_best_checkpoint=True, validation_order="original sequential order",
         best_epoch=best["epoch"], optimizer_slots_verified=True, learning_rates=learning_rates,
-        train_order=("reconstructed for scratch" if label == "Scratch" and not check_scratch_order
-                     else "30 observed hashes match preflight"),
+        train_order=(f"{epochs} observed hashes match preflight" if observed_order
+                     else "reconstructed for scratch" if label == "Scratch" else "reconstructed for comparator"),
         official_float32_metrics=official, serialized_float16_metrics=export_metrics,
     )
     write_json(receipt_path, receipt)
     return dict(
         arm=label, run_id=run.name, config_sha256=hashes["config.yaml"],
-        receipt=receipt_path.as_posix(), learning_rates=learning_rates, epochs=30, optimizer_updates=14040,
+        receipt=receipt_path.as_posix(), learning_rates=learning_rates, epochs=epochs, optimizer_updates=updates,
         best_epoch=best["epoch"], overall=official, new_fire=new_metrics,
         alert_budgets=alert_budgets(probs, labels), score_distributions=score_distribution(probs, labels),
         float16_delta_ap=export_metrics["auc_pr"] - official["auc_pr"], trajectory=trajectory,
         parameters=sum(p.numel() for p in model.parameters()), wall_seconds=provenance["runtime_seconds"],
-        mean_epoch_seconds=sum(r["epoch_seconds"] for r in trajectory) / 30,
+        mean_epoch_seconds=sum(r["epoch_seconds"] for r in trajectory) / epochs,
         training_tiles_per_second=tiles / sum(r["train_seconds"] for r in trajectory),
         end_to_end_tiles_per_second=tiles / provenance["runtime_seconds"],
         peak_gpu_allocated_mib=provenance["peak_allocated_gpu_mib"],

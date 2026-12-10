@@ -59,7 +59,8 @@ def record_run(cfg, *, kind, device, amp, history, best_epoch, metrics, runtime,
     ).strip())
     entry = dict(
         run_id=run_dir.name, kind=kind, status="completed", architecture=model,
-        initialization="imagenet1k_v1" if model.endswith(("_pretrained", "_frozen")) else "scratch",
+        initialization=("imagenet1k_v1" if model.endswith(("_pretrained", "_frozen"))
+                        or model == "resnet18_hybrid_unet" else "scratch"),
         frozen=["encoder.layer1", "encoder.layer2"] if model.endswith("_frozen") else [],
         seed=cfg["seed"], loss=cfg.get("loss", "bce"), precision="bf16" if amp else "fp32",
         dataset_fingerprint=meta["dataset_fingerprint_sha256"], code_commit=commit,

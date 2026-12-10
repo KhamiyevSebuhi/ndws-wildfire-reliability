@@ -18,6 +18,7 @@ runs/experiment_registry.jsonl
 /runs/phase5d_*
 /runs/phase5f/
 /runs/phase5g/
+/runs/phase5h/
 /handoff/
 wandb/
 mlruns/

@@ -23,7 +23,7 @@ from .models.unet import UNET
 
 
 RESNET_MODELS = {
-    "resnet18_unet_scratch", "resnet18_unet_pretrained", "resnet18_unet_frozen",
+    "resnet18_unet_scratch", "resnet18_unet_pretrained", "resnet18_unet_frozen", "resnet18_hybrid_unet",
 }
 
 
@@ -194,6 +194,8 @@ def build_model(cfg, *, restore=False):
                 or cfg.get("far_positive_multiplier", 1.0) != 1.0):
             raise ValueError(f"{name} requires the original channels in order and no U-Net enhancements.")
         crop = cfg.get("crop_size")
+        if name == "resnet18_hybrid_unet" and crop is not None:
+            raise ValueError("The hybrid expects native 64x64 tiles; set crop_size to null.")
         if crop and crop < (29 if segformer else 32):
             raise ValueError(f"crop_size is too small for {name}.")
         if name in RESNET_MODELS and crop == 32 and cfg.get("batch_size") == 1:
@@ -206,7 +208,8 @@ def build_model(cfg, *, restore=False):
         weights = None
         if not restore and name != "resnet18_unet_scratch":
             weights = ResNet18_Weights.IMAGENET1K_V1
-        return ResNetUNet(weights=weights, freeze_early=name == "resnet18_unet_frozen")
+        return ResNetUNet(weights=weights, freeze_early=name == "resnet18_unet_frozen",
+                         hybrid=name == "resnet18_hybrid_unet")
 
     fire_feature_mode = cfg.get("fire_feature_mode")
     if fire_feature_mode is not None and fire_feature_mode not in FIRE_FEATURE_MODES:
