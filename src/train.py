@@ -20,10 +20,12 @@ from .constants import INPUT_CHANNELS
 from .data import FIRE_FEATURE_MODES, get_dataloaders, load_split
 from .metrics import compute_metrics
 from .models.unet import UNET
+from .models.resnet_transfer import BODY_SOURCES
 
 
 RESNET_MODELS = {
     "resnet18_unet_scratch", "resnet18_unet_pretrained", "resnet18_unet_frozen", "resnet18_hybrid_unet",
+    *BODY_SOURCES,
 }
 
 
@@ -205,6 +207,13 @@ def build_model(cfg, *, restore=False):
             weights = MIT_B0_CACHE if name == "segformer_b0_pretrained" and not restore else None
             return SegFormerB0(imagenet_path=weights)
         from .models.resnet_unet import ResNet18_Weights, ResNetUNet
+        if name in BODY_SOURCES:
+            model = ResNetUNet()
+            if not restore:
+                from .models.resnet_transfer import checkpoint_spec, load_encoder_body, verified_weights
+                path, checksum = checkpoint_spec(name)
+                load_encoder_body(model.encoder, verified_weights(path, checksum), model_name=name)
+            return model
         weights = None
         if not restore and name != "resnet18_unet_scratch":
             weights = ResNet18_Weights.IMAGENET1K_V1

@@ -8,6 +8,8 @@ from pathlib import Path
 
 import torch
 
+from .models.resnet_transfer import BODY_SOURCES, SENTINEL_REVISION, checkpoint_spec
+
 
 def host_peak_mib(pid=None):
     """Peak resident memory of this process. Windows workers are excluded."""
@@ -53,14 +55,21 @@ def record_run(cfg, *, kind, device, amp, history, best_epoch, metrics, runtime,
     meta_path = Path(cfg["data_dir"]) / "meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     model = cfg.get("model", "unet")
+    if model in BODY_SOURCES:
+        _, checksum = checkpoint_spec(model)
+        extra.update(source_sha256=checksum)
+        if BODY_SOURCES[model] == "ssl4eo_s12_sentinel2_l1c_moco_body":
+            extra.update(source_model="torchgeo/resnet18_sentinel2_all_moco", source_revision=SENTINEL_REVISION)
+        else:
+            extra.update(source_model="torchvision/resnet18 IMAGENET1K_V1")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     git_dirty = bool(subprocess.check_output(
         ["git", "status", "--porcelain", "--untracked-files=no"], text=True,
     ).strip())
     entry = dict(
         run_id=run_dir.name, kind=kind, status="completed", architecture=model,
-        initialization=("imagenet1k_v1" if model.endswith(("_pretrained", "_frozen"))
-                        or model == "resnet18_hybrid_unet" else "scratch"),
+        initialization=BODY_SOURCES.get(model, "imagenet1k_v1" if model.endswith(("_pretrained", "_frozen"))
+                                       or model == "resnet18_hybrid_unet" else "scratch"),
         frozen=["encoder.layer1", "encoder.layer2"] if model.endswith("_frozen") else [],
         seed=cfg["seed"], loss=cfg.get("loss", "bce"), precision="bf16" if amp else "fp32",
         dataset_fingerprint=meta["dataset_fingerprint_sha256"], code_commit=commit,

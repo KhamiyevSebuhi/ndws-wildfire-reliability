@@ -1,0 +1,32 @@
+[
+  {
+    "arm": "t1",
+    "optimizer_steps": 4,
+    "samples_seen": 128,
+    "validation_order_verified_on_first_batch": true,
+    "validation_scores_computed": false,
+    "finite_logits_loss_gradients": true,
+    "stem_body_decoder_updated": true,
+    "checkpoint_restored": true,
+    "training_loop_seconds": 2.238387600009446,
+    "tiles_per_second_with_gradient_checks": 57.18401942517008,
+    "gpu_allocated_peak_mib": 400.34765625,
+    "gpu_reserved_peak_mib": 432.0,
+    "host_working_set_peak_mib": 1942.890625
+  },
+  {
+    "arm": "t2",
+    "optimizer_steps": 4,
+    "samples_seen": 128,
+    "validation_order_verified_on_first_batch": true,
+    "validation_scores_computed": false,
+    "finite_logits_loss_gradients": true,
+    "stem_body_decoder_updated": true,
+    "checkpoint_restored": true,
+    "training_loop_seconds": 0.21897139999782667,
+    "tiles_per_second_with_gradient_checks": 584.551224503613,
+    "gpu_allocated_peak_mib": 399.34765625,
+    "gpu_reserved_peak_mib": 432.0,
+    "host_working_set_peak_mib": 1946.13671875
+  }
+]
