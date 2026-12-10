@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Training efficiency across three seeds. Params are in millions (total/trainable). Time is mean $\pm$ sample SD; all other columns contain means. GPU and host peaks are in MiB.}
+\label{tab:ferid-final-efficiency}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrr}
+\hline
+Model & Params & Steps & Wall (s) & Epoch (s) & Train/total tiles/s & GPU alloc. & GPU res. & Host \\
+\hline
+U-Net & 7.77/7.77 & 7800 & $315 \pm 14$ & 18.8 & 1026/793 & 465 & 630 & 4267 \\
+ResNet scratch & 12.51/12.51 & 5772 & $277 \pm 31$ & 21.9 & 850/666 & 286 & 318 & 4422 \\
+ResNet ImageNet & 12.51/12.51 & 5928 & $290 \pm 54$ & 22.5 & 833/653 & 286 & 318 & 4460 \\
+ResNet frozen & 12.51/11.83 & 5460 & $242 \pm 30$ & 20.1 & 941/723 & 281 & 312 & 4482 \\
+SegFormer scratch & 3.73/3.73 & 14040 & $1108 \pm 69$ & 36.3 & 473/407 & 239 & 288 & 4749 \\
+SegFormer ImageNet & 3.73/3.73 & 14040 & $1085 \pm 149$ & 35.8 & 485/419 & 239 & 288 & 4756 \\
+\hline
+\end{tabular}
+\end{table*}

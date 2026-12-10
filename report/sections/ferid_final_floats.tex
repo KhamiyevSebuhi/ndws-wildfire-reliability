@@ -1,0 +1,20 @@
+% Input immediately before the Ferid results narrative. Requires graphicx.
+\input{tables/ferid_final_validation}
+\input{tables/ferid_final_efficiency}
+\input{tables/ferid_final_screens}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/phase6a/validation_ap.pdf}
+\caption{Validation AP by configuration. Open circles show the three
+training seeds; diamonds and bars show the mean and one sample standard
+deviation.}
+\label{fig:ferid-final-validation}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/phase6a/validation_segformer_convergence.pdf}
+\caption{Validation AP during the fixed 30-epoch SegFormer runs.
+Solid, dashed, and dotted curves denote seeds 42, 43, and 44, respectively.
+Dots mark the selected checkpoints.}
+\label{fig:ferid-final-convergence}
+\end{figure}

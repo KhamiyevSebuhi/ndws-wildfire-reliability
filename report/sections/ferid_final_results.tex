@@ -1,0 +1,39 @@
+\subsection{Validation Results and Training Efficiency}
+\label{sec:ferid-final-results}
+Table~\ref{tab:ferid-final-validation} summarizes the six three-seed
+configurations. Standard U-Net had the highest mean AP (0.31232) and led
+scratch SegFormer in every seed, with a mean paired AP difference of
+$+0.07153$. For ResNet18 U-Net, ImageNet initialization with the adapted
+stem reduced AP against scratch in all three pairs (mean $-0.00976$).
+Partial freezing reduced mean epoch time from 22.50 to 20.13\,s, while the
+AP differences varied in sign (mean $-0.00149$). These data give no
+equivalence margin for freezing.
+
+Shared-LR ImageNet SegFormer improved over its scratch counterpart in all
+three seeds (mean paired AP gain $+0.02205$). The associated mean new-fire
+AP improvement was $+0.02878$. Recall at the same 1\% alert budget rose
+by about 1.46 percentage points on average. Both SegFormer configurations
+reached the 30-epoch cap. Scratch peaked at epochs 26--30, whereas the
+pretrained runs peaked at epochs 7--9
+(Fig.~\ref{fig:ferid-final-convergence}). The scratch trajectories leave
+open whether a longer budget would reduce the observed transfer advantage.
+
+Table~\ref{tab:ferid-final-screens} reports exploratory seed-42 comparisons.
+Weighted BCE at 3:1 gained 0.00217 AP over the archived U-Net Focal
+control while increasing fixed-threshold F1 from 0.1972 to 0.3448.
+Differential LR reduced AP for the tested SegFormer and ResNet policies.
+The hybrid gained 0.00382 AP and lost 0.00125 new-fire AP against the
+matched ResNet; its 1\% alert-budget recall rose by about 0.70 percentage
+points. Both the loss screen and hybrid screen fell below their
+preregistered $+0.02$ overall AP target.
+
+Table~\ref{tab:ferid-final-efficiency} reports FP32 training on a Windows
+RTX 5060 Laptop GPU with PyTorch 2.11.0 and CUDA 12.8. U-Net processed
+about 1,026 tiles/s in the training loop, compared with 473--485 tiles/s
+for SegFormer. SegFormer used roughly 239\,MiB peak allocated memory
+versus 465\,MiB for U-Net, alongside a longer realized training horizon.
+Allocated and reserved peaks are PyTorch allocator statistics. The host
+working set is process resident memory. Training-loop throughput excludes
+validation and report writing; end-to-end throughput divides seen training
+tiles by the recorded full trainer wall time. These measurements characterize
+training under the observed laptop workload. Inference cost was unmeasured.
