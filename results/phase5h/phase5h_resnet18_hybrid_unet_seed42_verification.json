@@ -1,0 +1,61 @@
+{
+  "verified": true,
+  "run_id": "phase5h_resnet18_hybrid_unet_seed42",
+  "data_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+  "sha256": {
+    "config.yaml": "079114c024cdc4b7bf01a110ec945e6ca09df131c19e6af747f9c33bd2a6762c",
+    "metrics.json": "53c581a762259a8771245f9688c3ec1a21c1e4ea610e41e7538a4a69cb161c72",
+    "provenance.json": "d5b2ecb7aaaf0bb4d96879b00e0a9ee240bec4f19ed29aa1225032e9aea92e05",
+    "best.pt": "12d3ac8e818481e748e529e3c6fd219c3d886409533ead4628ba53b3ad34802e",
+    "last.pt": "6b1c6199971924309f0dcc109d3de9591bed6b55e67063f6d3d89f8d0b7e3635",
+    "epoch_telemetry.jsonl": "dede6c4b75568baf8508f4b84069de3a49024bc009fdaa234356842970ef8ad3",
+    "val_pred.npy": "5722173599a54be5db277ac7a9fdbec833791fed1ab5073afc2ccccaca08c3a2"
+  },
+  "source_revision": null,
+  "source_sha256": null,
+  "code_commit": "15d7a94e50389e1a0b4f3f2dcc6e715bb38bb788",
+  "prediction_shape": [
+    1877,
+    64,
+    64
+  ],
+  "prediction_dtype": "float16",
+  "exact_match_to_reexported_best_checkpoint": true,
+  "validation_order": "original sequential order",
+  "best_epoch": 9,
+  "optimizer_slots_verified": true,
+  "learning_rates": {
+    "encoder": 0.001,
+    "decoder": 0.001
+  },
+  "train_order": "11 observed hashes match preflight",
+  "official_float32_metrics": {
+    "precision": 0.5803393875116002,
+    "recall": 0.08533637444684875,
+    "f1": 0.1487933378653977,
+    "iou": 0.08037640578379619,
+    "auc_pr": 0.29146423779890746,
+    "tp": 8755,
+    "fp": 6331,
+    "fn": 93839,
+    "tn": 7391460,
+    "n_valid": 7500385,
+    "pos_rate": 0.013678497837111028,
+    "threshold": 0.5,
+    "loss": 0.014550777018446386
+  },
+  "serialized_float16_metrics": {
+    "precision": 0.5799524250033038,
+    "recall": 0.08555081193831998,
+    "f1": 0.1491064147866268,
+    "iou": 0.08055915044377748,
+    "auc_pr": 0.29131561339595224,
+    "tp": 8777,
+    "fp": 6357,
+    "fn": 93817,
+    "tn": 7391434,
+    "n_valid": 7500385,
+    "pos_rate": 0.013678497837111028,
+    "threshold": 0.5
+  }
+}
