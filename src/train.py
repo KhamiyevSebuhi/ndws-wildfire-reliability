@@ -283,21 +283,29 @@ def resolve_loss(cfg, device):
 
 
 def build_optimizer(model, cfg):
-    """Use the legacy single AdamW group unless explicit SegFormer rates are set."""
+    """Keep the legacy AdamW group unless encoder and decoder rates are provided."""
     rates = {"encoder": cfg.get("encoder_learning_rate"), "decoder": cfg.get("decoder_learning_rate")}
     trainable = [parameter for parameter in model.parameters() if parameter.requires_grad]
     parameters = trainable
     if any(rate is not None for rate in rates.values()):
-        if (cfg.get("model") not in ("segformer_b0_scratch", "segformer_b0_pretrained")
-                or any(rate is None or not math.isfinite(rate) or rate <= 0 for rate in rates.values())):
-            raise ValueError("Differential LR requires SegFormer and two positive finite rates.")
+        name = cfg.get("model")
+        if any(rate is None or not math.isfinite(rate) or rate <= 0 for rate in rates.values()):
+            raise ValueError("Differential LR requires two positive finite rates.")
+        if name in ("segformer_b0_scratch", "segformer_b0_pretrained"):
+            encoder = model.model.segformer
+            decoder = (model.model.decode_head,)
+        elif name == "resnet18_unet_pretrained":
+            encoder = model.encoder
+            decoder = (model.decoder, model.head)
+        else:
+            raise ValueError(f"Differential LR is unsupported for {name}.")
         groups = {
-            "encoder": [p for p in model.model.segformer.parameters() if p.requires_grad],
-            "decoder": [p for p in model.model.decode_head.parameters() if p.requires_grad],
+            "encoder": [p for p in encoder.parameters() if p.requires_grad],
+            "decoder": [p for module in decoder for p in module.parameters() if p.requires_grad],
         }
         assigned = [id(p) for group in groups.values() for p in group]
         if sorted(assigned) != sorted(map(id, trainable)) or not all(groups.values()):
-            raise ValueError("Optimizer groups must partition all trainable SegFormer parameters.")
+            raise ValueError("Optimizer groups must partition all trainable parameters.")
         parameters = [
             {"name": name, "params": group, "lr": rates[name]} for name, group in groups.items()
         ]
@@ -412,7 +420,7 @@ def train(cfg, resume=False, *, register=False):
             best_epoch = epoch
             save_checkpoint(model.state_dict(), best_path)
         epoch_record = {"epoch": epoch, "train_loss": train_loss, "val": val, **counts}
-        if cfg.get("model") == "segformer_b0_pretrained":
+        if cfg.get("model") == "segformer_b0_pretrained" or len(optimizer.param_groups) > 1:
             rates = {group.get("name", "shared"): group["lr"] for group in optimizer.param_groups}
             epoch_record["learning_rates"] = {
                 name: rates[name] if name in rates else rates["shared"] for name in ("encoder", "decoder")
@@ -452,6 +460,11 @@ def train(cfg, resume=False, *, register=False):
                                   source_sha256=MIT_B0_SHA256,
                                   learning_rates=dict(encoder=cfg.get("encoder_learning_rate", cfg["learning_rate"]),
                                                       decoder=cfg.get("decoder_learning_rate", cfg["learning_rate"])))
+        elif cfg.get("model") == "resnet18_unet_pretrained" and len(optimizer.param_groups) > 1:
+            from .models.resnet_transfer import IMAGENET_SHA256
+            study_metadata.update(source_model="torchvision/resnet18 IMAGENET1K_V1",
+                                  source_sha256=IMAGENET_SHA256,
+                                  learning_rates=history[-1]["learning_rates"])
         record_run(cfg, kind="improvement_study" if study else "official",
                    device=device, amp=amp, history=history,
                    best_epoch=best_epoch, metrics=metrics, runtime=time.perf_counter() - start,

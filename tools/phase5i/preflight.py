@@ -154,8 +154,8 @@ def preflight():
     return configs, preflight_data
 
 
-def smoke(cfg, tag):
-    run = ROOT / f"smoke_{tag}"
+def smoke(cfg, tag, *, root=ROOT):
+    run = root / f"smoke_{tag}"
     run.mkdir(parents=True)
     device = torch.device("cuda")
     torch.manual_seed(42)
@@ -196,6 +196,11 @@ def smoke(cfg, tag):
     restored_optimizer = build_optimizer(restored, cfg)
     restored_optimizer.load_state_dict(state["optimizer"])
     assert all(int(s["step"].item()) == 4 for s in restored_optimizer.state.values())
+    def optimizer_settings(instance):
+        return [{"name": group.get("name", "shared"), "lr": group["lr"],
+                 "weight_decay": group["weight_decay"]} for group in instance.param_groups]
+    groups = optimizer_settings(optimizer)
+    assert groups == optimizer_settings(restored_optimizer)
     loader = loaders["val"]
     assert isinstance(loader.sampler, SequentialSampler) and not loader.drop_last
     x, y, valid = next(iter(loader))
@@ -208,6 +213,7 @@ def smoke(cfg, tag):
         torch.testing.assert_close(prediction, model.eval()(x.to(device)), rtol=0, atol=0)
     return dict(arm=tag, **counts, validation_order_verified_on_first_batch=True, validation_scores_computed=False,
                 finite_logits_loss_gradients=True, stem_body_decoder_updated=True, checkpoint_restored=True,
+                optimizer_groups=groups, train_loss=loss,
                 training_loop_seconds=duration, tiles_per_second_with_gradient_checks=counts["samples_seen"] / duration,
                 gpu_allocated_peak_mib=torch.cuda.max_memory_allocated() / 2**20,
                 gpu_reserved_peak_mib=torch.cuda.max_memory_reserved() / 2**20,

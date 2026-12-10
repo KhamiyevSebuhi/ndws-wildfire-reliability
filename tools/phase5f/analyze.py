@@ -53,6 +53,7 @@ def verify(run, expected, label, registry, preflight, *, output=OUTPUT,
         assert provenance["kind"] == "improvement_study" and provenance["study"] == study
     if cfg["model"] == "segformer_b0_pretrained":
         assert provenance["source_revision"] == MIT_B0_REVISION and provenance["source_sha256"] == MIT_B0_SHA256
+    if cfg["model"] == "segformer_b0_pretrained" or "encoder_learning_rate" in cfg:
         assert provenance["learning_rates"] == learning_rates
         assert all(r["learning_rates"] == learning_rates for r in trajectory)
     if observed_order:
