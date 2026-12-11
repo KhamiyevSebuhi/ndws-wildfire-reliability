@@ -1,0 +1,247 @@
+{
+  "manifest": {
+    "year": 2022,
+    "sampling_seed": 2026,
+    "eligible": 103,
+    "sample": [
+      "fire_KS3727109973420220915",
+      "fire_KS3729209620020220316",
+      "fire_TX2902810054420220316",
+      "fire_FL2632608099820220328",
+      "fire_OK3699210049120220407",
+      "fire_ND4595710129320220821",
+      "fire_FL3046108678720220303",
+      "fire_TX2966909410420221109",
+      "fire_OK3480209891420220313",
+      "fire_TX3564910195420220509",
+      "fire_OK3432809515120220926",
+      "fire_OK3581609988920220329",
+      "fire_TX2962709421120220901",
+      "fire_KS3808009919320220329",
+      "fire_TX3110610141520220317",
+      "fire_TX3386209934020220517",
+      "fire_KY3727108427720221106",
+      "fire_OK3509609616020220214",
+      "fire_OK3630209625320220407",
+      "fire_NE4186910031020221002",
+      "fire_TX2870309854120220315",
+      "fire_OK3435609482720221014",
+      "fire_TX3219909910320220317",
+      "fire_MT4738011302520220825"
+    ]
+  },
+  "test": {
+    "events_used": 20,
+    "windows": 84,
+    "eligible_pixels": 1373698,
+    "new_fire_pixels": 1566
+  },
+  "reference_seed": 44,
+  "far_distance_px": 5,
+  "far_ensemble_weight": 1.0,
+  "models": {
+    "single": {
+      "ap_new": 0.045118216922577115,
+      "event_ap_new": 0.08908887136573194,
+      "top_1pct_precision": 0.04127839254513686,
+      "top_1pct_hits": 567,
+      "far_top_1pct_hits": 131
+    },
+    "ensemble": {
+      "ap_new": 0.051129433723571587,
+      "event_ap_new": 0.09569219707575033,
+      "top_1pct_precision": 0.040550378567268494,
+      "top_1pct_hits": 557,
+      "far_top_1pct_hits": 129
+    },
+    "blend": {
+      "ap_new": 0.04523493479675697,
+      "event_ap_new": 0.08962988765840699,
+      "top_1pct_precision": 0.04149679673849738,
+      "top_1pct_hits": 570,
+      "far_top_1pct_hits": 129
+    }
+  },
+  "far_top_1pct_by_event": [
+    {
+      "event": "2022_fire_FL2632608099820220328",
+      "positive_pixels": 0,
+      "reference_alerts": 66,
+      "reference_hits": 0,
+      "ensemble_alerts": 122,
+      "ensemble_hits": 0,
+      "delta_hits": 0
+    },
+    {
+      "event": "2022_fire_FL3046108678720220303",
+      "positive_pixels": 31,
+      "reference_alerts": 192,
+      "reference_hits": 0,
+      "ensemble_alerts": 187,
+      "ensemble_hits": 0,
+      "delta_hits": 0
+    },
+    {
+      "event": "2022_fire_KS3729209620020220316",
+      "positive_pixels": 157,
+      "reference_alerts": 1595,
+      "reference_hits": 7,
+      "ensemble_alerts": 1604,
+      "ensemble_hits": 10,
+      "delta_hits": 3
+    },
+    {
+      "event": "2022_fire_KS3808009919320220329",
+      "positive_pixels": 0,
+      "reference_alerts": 34,
+      "reference_hits": 0,
+      "ensemble_alerts": 65,
+      "ensemble_hits": 0,
+      "delta_hits": 0
+    },
+    {
+      "event": "2022_fire_KY3727108427720221106",
+      "positive_pixels": 0,
+      "reference_alerts": 87,
+      "reference_hits": 0,
+      "ensemble_alerts": 178,
+      "ensemble_hits": 0,
+      "delta_hits": 0
+    },
+    {
+      "event": "2022_fire_MT4738011302520220825",
+      "positive_pixels": 62,
+      "reference_alerts": 1540,
+      "reference_hits": 9,
+      "ensemble_alerts": 1221,
+      "ensemble_hits": 19,
+      "delta_hits": 10
+    },
+    {
+      "event": "2022_fire_OK3432809515120220926",
+      "positive_pixels": 0,
+      "reference_alerts": 114,
+      "reference_hits": 0,
+      "ensemble_alerts": 247,
+      "ensemble_hits": 0,
+      "delta_hits": 0
+    },
+    {
+      "event": "2022_fire_OK3435609482720221014",
+      "positive_pixels": 0,
+      "reference_alerts": 17,
+      "reference_hits": 0,
+      "ensemble_alerts": 53,
+      "ensemble_hits": 0,
+      "delta_hits": 0
+    },
+    {
+      "event": "2022_fire_OK3480209891420220313",
+      "positive_pixels": 0,
+      "reference_alerts": 28,
+      "reference_hits": 0,
+      "ensemble_alerts": 50,
+      "ensemble_hits": 0,
+      "delta_hits": 0
+    },
+    {
+      "event": "2022_fire_OK3509609616020220214",
+      "positive_pixels": 129,
+      "reference_alerts": 1310,
+      "reference_hits": 36,
+      "ensemble_alerts": 996,
+      "ensemble_hits": 36,
+      "delta_hits": 0
+    },
+    {
+      "event": "2022_fire_OK3630209625320220407",
+      "positive_pixels": 317,
+      "reference_alerts": 4983,
+      "reference_hits": 22,
+      "ensemble_alerts": 5229,
+      "ensemble_hits": 19,
+      "delta_hits": -3
+    },
+    {
+      "event": "2022_fire_OK3699210049120220407",
+      "positive_pixels": 0,
+      "reference_alerts": 550,
+      "reference_hits": 0,
+      "ensemble_alerts": 468,
+      "ensemble_hits": 0,
+      "delta_hits": 0
+    },
+    {
+      "event": "2022_fire_TX2870309854120220315",
+      "positive_pixels": 6,
+      "reference_alerts": 1318,
+      "reference_hits": 6,
+      "ensemble_alerts": 976,
+      "ensemble_hits": 6,
+      "delta_hits": 0
+    },
+    {
+      "event": "2022_fire_TX2902810054420220316",
+      "positive_pixels": 29,
+      "reference_alerts": 293,
+      "reference_hits": 4,
+      "ensemble_alerts": 480,
+      "ensemble_hits": 4,
+      "delta_hits": 0
+    },
+    {
+      "event": "2022_fire_TX2962709421120220901",
+      "positive_pixels": 117,
+      "reference_alerts": 523,
+      "reference_hits": 41,
+      "ensemble_alerts": 540,
+      "ensemble_hits": 29,
+      "delta_hits": -12
+    },
+    {
+      "event": "2022_fire_TX2966909410420221109",
+      "positive_pixels": 70,
+      "reference_alerts": 279,
+      "reference_hits": 2,
+      "ensemble_alerts": 364,
+      "ensemble_hits": 2,
+      "delta_hits": 0
+    },
+    {
+      "event": "2022_fire_TX3110610141520220317",
+      "positive_pixels": 15,
+      "reference_alerts": 223,
+      "reference_hits": 0,
+      "ensemble_alerts": 167,
+      "ensemble_hits": 0,
+      "delta_hits": 0
+    },
+    {
+      "event": "2022_fire_TX3219909910320220317",
+      "positive_pixels": 40,
+      "reference_alerts": 301,
+      "reference_hits": 4,
+      "ensemble_alerts": 485,
+      "ensemble_hits": 4,
+      "delta_hits": 0
+    },
+    {
+      "event": "2022_fire_TX3386209934020220517",
+      "positive_pixels": 0,
+      "reference_alerts": 37,
+      "reference_hits": 0,
+      "ensemble_alerts": 57,
+      "ensemble_hits": 0,
+      "delta_hits": 0
+    },
+    {
+      "event": "2022_fire_TX3564910195420220509",
+      "positive_pixels": 0,
+      "reference_alerts": 0,
+      "reference_hits": 0,
+      "ensemble_alerts": 1,
+      "ensemble_hits": 0,
+      "delta_hits": 0
+    }
+  ]
+}

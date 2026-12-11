@@ -89,11 +89,12 @@ class UNET(nn.Module):
 
     def __init__(self, in_channels=12, out_channels=1, features=(32, 64, 128, 256),
                  *, bottleneck_attention=False, multiscale_context=False,
-                 weather_indices=None, fusion_attention=False):
+                 weather_indices=None, fusion_attention=False, auxiliary_count=False):
         super(UNET, self).__init__()
         self.ups = nn.ModuleList()
         self.downs = nn.ModuleList()
         self.pool = nn.MaxPool2d(kernel_size=2, stride=2)
+        self.first_pool = None
 
         self.weather_indices = weather_indices
         if weather_indices is None:
@@ -139,8 +140,11 @@ class UNET(nn.Module):
         self.fusion_gates = (
             nn.ModuleList(FusionAttention(width) for width in features) if fusion_attention else None
         )
+        self.count_head = nn.Linear(bottleneck_channels, 1) if auxiliary_count else None
+        self.decoder_refinement = nn.Identity()
+        self.high_resolution_skip_gate = None
 
-    def forward(self, x):
+    def forward(self, x, *, return_count=False):
         skip_connections = []
 
         if self.weather_indices is None:
@@ -149,7 +153,8 @@ class UNET(nn.Module):
                 if level == self.context_level:
                     x = self.encoder_context(x)
                 skip_connections.append(x)
-                x = self.pool(x)
+                pool = self.first_pool if level == 0 and self.first_pool is not None else self.pool
+                x = pool(x)
         else:
             fire, weather = x[:, self.fire_indices], x[:, self.weather_indices]
             for level, (fire_down, weather_down) in enumerate(zip(self.downs, self.weather_downs)):
@@ -163,6 +168,10 @@ class UNET(nn.Module):
             x = self.pool(skip_connections[-1])
 
         x = self.bottleneck_attention(self.bottleneck(x))
+        if return_count:
+            if self.count_head is None:
+                raise ValueError("return_count requires an auxiliary count head.")
+            log_count = self.count_head(x.mean(dim=(-2, -1))).squeeze(-1)
         skip_connections = skip_connections[::-1]
 
         for idx in range(0, len(self.ups), 2):
@@ -180,7 +189,10 @@ class UNET(nn.Module):
                     antialias=True,
                 )
 
+            if self.high_resolution_skip_gate is not None and idx == len(self.ups) - 2:
+                skip_connection = self.high_resolution_skip_gate(skip_connection, x)
             concat_skip = torch.cat((skip_connection, x), dim=1)
             x = self.ups[idx + 1](concat_skip)
 
-        return self.final_conv(x)
+        logits = self.final_conv(self.decoder_refinement(x))
+        return (logits, log_count) if return_count else logits

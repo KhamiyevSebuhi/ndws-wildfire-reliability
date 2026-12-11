@@ -1,0 +1,385 @@
+{
+  "steps": 680,
+  "batch_size": 8,
+  "wind_vector": true,
+  "expanded": true,
+  "train": {
+    "events_used": 114,
+    "windows": 566,
+    "eligible_pixels": 9174257,
+    "new_fire_pixels": 46149
+  },
+  "far_precision_target": 0.1,
+  "data": {
+    "validation": {
+      "events_used": 12,
+      "windows": 65,
+      "eligible_pixels": 1053042,
+      "new_fire_pixels": 4188,
+      "far_positive_pixels": 925
+    },
+    "2022": {
+      "events_used": 20,
+      "windows": 84,
+      "eligible_pixels": 1373698,
+      "new_fire_pixels": 1566,
+      "far_positive_pixels": 973
+    },
+    "2023": {
+      "events_used": 23,
+      "windows": 133,
+      "eligible_pixels": 2152471,
+      "new_fire_pixels": 10111,
+      "far_positive_pixels": 1297
+    }
+  },
+  "models": {
+    "5_day": {
+      "seeds": [
+        {
+          "seed": 42,
+          "validation": {
+            "ap_new": 0.15588686977557267,
+            "event_ap_new": 0.17514854344571923,
+            "far_ap_new": 0.059123130798844487,
+            "far_top_1pct_hits": 320,
+            "far_top_1pct_precision": 0.031856645097063215,
+            "far_top_1pct_recall": 0.34594594594594597,
+            "far_precision_at_validation_threshold": 0.10049627791563276,
+            "far_recall_at_validation_threshold": 0.17513513513513512,
+            "far_curve_at_target": {
+              "threshold": 0.6039317846298218,
+              "precision": 0.10049627791563276,
+              "recall": 0.17513513513513512
+            }
+          },
+          "2022": {
+            "ap_new": 0.06603735765126108,
+            "event_ap_new": 0.10449006680173259,
+            "far_ap_new": 0.0035954206815236116,
+            "far_top_1pct_hits": 101,
+            "far_top_1pct_precision": 0.00748702742772424,
+            "far_top_1pct_recall": 0.10380267214799589,
+            "far_precision_at_validation_threshold": 0.07894736842105263,
+            "far_recall_at_validation_threshold": 0.006166495375128468,
+            "far_curve_at_target": {
+              "threshold": 1.01,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          },
+          "2023": {
+            "ap_new": 0.18295662576475297,
+            "event_ap_new": 0.16547994480471284,
+            "far_ap_new": 0.006636782323506072,
+            "far_top_1pct_hits": 235,
+            "far_top_1pct_precision": 0.011586057289355618,
+            "far_top_1pct_recall": 0.18118735543562067,
+            "far_precision_at_validation_threshold": 0.025411061285500747,
+            "far_recall_at_validation_threshold": 0.026214340786430222,
+            "far_curve_at_target": {
+              "threshold": 1.01,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "validation": {
+            "ap_new": 0.1672179332428384,
+            "event_ap_new": 0.1504002245649576,
+            "far_ap_new": 0.10576574210412314,
+            "far_top_1pct_hits": 339,
+            "far_top_1pct_precision": 0.03374813339970134,
+            "far_top_1pct_recall": 0.36648648648648646,
+            "far_precision_at_validation_threshold": 0.10810810810810811,
+            "far_recall_at_validation_threshold": 0.1945945945945946,
+            "far_curve_at_target": {
+              "threshold": 0.6062653660774231,
+              "precision": 0.10810810810810811,
+              "recall": 0.1945945945945946
+            }
+          },
+          "2022": {
+            "ap_new": 0.07392393687478298,
+            "event_ap_new": 0.09886151298653477,
+            "far_ap_new": 0.0030517150025413295,
+            "far_top_1pct_hits": 117,
+            "far_top_1pct_precision": 0.008673091178650852,
+            "far_top_1pct_recall": 0.12024665981500514,
+            "far_precision_at_validation_threshold": 0.02531645569620253,
+            "far_recall_at_validation_threshold": 0.0041109969167523125,
+            "far_curve_at_target": {
+              "threshold": 1.01,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          },
+          "2023": {
+            "ap_new": 0.17233985166808904,
+            "event_ap_new": 0.15598424431481756,
+            "far_ap_new": 0.008161110077711906,
+            "far_top_1pct_hits": 257,
+            "far_top_1pct_precision": 0.01267070946112508,
+            "far_top_1pct_recall": 0.1981495759444873,
+            "far_precision_at_validation_threshold": 0.021574973031283712,
+            "far_recall_at_validation_threshold": 0.015420200462606014,
+            "far_curve_at_target": {
+              "threshold": 1.01,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "validation": {
+            "ap_new": 0.14511689584822296,
+            "event_ap_new": 0.17862861025475535,
+            "far_ap_new": 0.06255891519169882,
+            "far_top_1pct_hits": 306,
+            "far_top_1pct_precision": 0.0304629168740667,
+            "far_top_1pct_recall": 0.3308108108108108,
+            "far_precision_at_validation_threshold": 0.10028248587570622,
+            "far_recall_at_validation_threshold": 0.1535135135135135,
+            "far_curve_at_target": {
+              "threshold": 0.6315943002700806,
+              "precision": 0.10028248587570622,
+              "recall": 0.1535135135135135
+            }
+          },
+          "2022": {
+            "ap_new": 0.06235350188241296,
+            "event_ap_new": 0.10141679298745458,
+            "far_ap_new": 0.003515098381583489,
+            "far_top_1pct_hits": 106,
+            "far_top_1pct_precision": 0.007857672349888807,
+            "far_top_1pct_recall": 0.10894141829393628,
+            "far_precision_at_validation_threshold": 0.0,
+            "far_recall_at_validation_threshold": 0.0,
+            "far_curve_at_target": {
+              "threshold": 1.01,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          },
+          "2023": {
+            "ap_new": 0.1788710167517772,
+            "event_ap_new": 0.1745753861764685,
+            "far_ap_new": 0.010499642483615554,
+            "far_top_1pct_hits": 258,
+            "far_top_1pct_precision": 0.012720011832569147,
+            "far_top_1pct_recall": 0.19892058596761758,
+            "far_precision_at_validation_threshold": 0.03643724696356275,
+            "far_recall_at_validation_threshold": 0.03469545104086353,
+            "far_curve_at_target": {
+              "threshold": 1.01,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          }
+        }
+      ],
+      "mean": {
+        "validation": {
+          "ap_new": 0.15607389962221135,
+          "event_ap_new": 0.1680591260884774,
+          "far_ap_new": 0.07581592936488882,
+          "far_top_1pct_hits": 321.6666666666667,
+          "far_top_1pct_precision": 0.032022565123610416,
+          "far_top_1pct_recall": 0.34774774774774775,
+          "far_precision_at_validation_threshold": 0.10296229063314903,
+          "far_recall_at_validation_threshold": 0.1744144144144144,
+          "far_curve_at_target": {
+            "precision": 0.10296229063314903,
+            "recall": 0.1744144144144144
+          }
+        },
+        "2022": {
+          "ap_new": 0.06743826546948567,
+          "event_ap_new": 0.10158945759190731,
+          "far_ap_new": 0.0033874113552161433,
+          "far_top_1pct_hits": 108,
+          "far_top_1pct_precision": 0.008005930318754633,
+          "far_top_1pct_recall": 0.11099691675231244,
+          "far_precision_at_validation_threshold": 0.034754608039085054,
+          "far_recall_at_validation_threshold": 0.0034258307639602604,
+          "far_curve_at_target": {
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "2023": {
+          "ap_new": 0.17805583139487308,
+          "event_ap_new": 0.1653465250986663,
+          "far_ap_new": 0.008432511628277843,
+          "far_top_1pct_hits": 250,
+          "far_top_1pct_precision": 0.012325592861016615,
+          "far_top_1pct_recall": 0.1927525057825752,
+          "far_precision_at_validation_threshold": 0.027807760426782402,
+          "far_recall_at_validation_threshold": 0.025443330763299923,
+          "far_curve_at_target": {
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        }
+      }
+    }
+  },
+  "extra_training_sample": {
+    "year": 2017,
+    "sampling_seed": 2026,
+    "eligible": 110,
+    "sample": [
+      "fire_20702062",
+      "fire_20490111",
+      "fire_20901021",
+      "fire_20901111",
+      "fire_20490333",
+      "fire_20564792",
+      "fire_20490063",
+      "fire_21158939",
+      "fire_20777516",
+      "fire_20899777",
+      "fire_20777477",
+      "fire_20778225",
+      "fire_20702028",
+      "fire_20490273",
+      "fire_20899967",
+      "fire_20777515",
+      "fire_20777452",
+      "fire_20777181",
+      "fire_20777397",
+      "fire_20899897",
+      "fire_20777174",
+      "fire_20702159",
+      "fire_20700987",
+      "fire_20777381"
+    ]
+  },
+  "replacement": {
+    "seed": 2026,
+    "removed_indices": [
+      8,
+      10,
+      11,
+      16,
+      19,
+      25,
+      28,
+      31,
+      34,
+      41,
+      44,
+      47,
+      48,
+      50,
+      51,
+      54,
+      70,
+      71,
+      75,
+      90,
+      93,
+      101,
+      102,
+      109,
+      111,
+      117,
+      119,
+      121,
+      125,
+      131,
+      139,
+      140,
+      142,
+      143,
+      144,
+      146,
+      159,
+      160,
+      162,
+      170,
+      177,
+      178,
+      191,
+      195,
+      196,
+      202,
+      204,
+      205,
+      220,
+      224,
+      228,
+      232,
+      238,
+      239,
+      240,
+      243,
+      249,
+      261,
+      269,
+      272,
+      273,
+      275,
+      279,
+      280,
+      297,
+      301,
+      302,
+      305,
+      307,
+      313,
+      317,
+      319,
+      326,
+      329,
+      330,
+      341,
+      343,
+      350,
+      355,
+      357,
+      370,
+      380,
+      384,
+      387,
+      391,
+      397,
+      408,
+      414,
+      429,
+      447,
+      448,
+      449,
+      454,
+      464,
+      467,
+      476,
+      477,
+      481,
+      488,
+      489,
+      494,
+      496,
+      509,
+      510,
+      514,
+      518,
+      523,
+      530,
+      535,
+      545,
+      553,
+      554,
+      564,
+      565
+    ],
+    "windows_added": 114,
+    "removed_by_year": {
+      "2019": 52,
+      "2021": 62
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "dataset": "NDWS validation",
+  "steps": 1020,
+  "batch_size": 16,
+  "validation_tiles": 1877,
+  "input_channels": [
+    "elevation",
+    "th",
+    "vs",
+    "tmmn",
+    "tmmx",
+    "sph",
+    "pr",
+    "pdsi",
+    "NDVI",
+    "population",
+    "erc",
+    "PrevFireMask"
+  ],
+  "models": {
+    "concat": {
+      "seeds": [
+        {
+          "seed": 42,
+          "ap_new": 0.18522628302018124,
+          "top_1pct_hits": 19546,
+          "top_1pct_precision": 0.26622173794606374,
+          "far_top_1pct_hits": 11557,
+          "far_top_1pct_precision": 0.168749817480945
+        },
+        {
+          "seed": 43,
+          "ap_new": 0.18509120236798493,
+          "top_1pct_hits": 19897,
+          "top_1pct_precision": 0.2710024516480523,
+          "far_top_1pct_hits": 12157,
+          "far_top_1pct_precision": 0.17751073212043336
+        },
+        {
+          "seed": 44,
+          "ap_new": 0.205258252934378,
+          "top_1pct_hits": 20578,
+          "top_1pct_precision": 0.28027785344592754,
+          "far_top_1pct_hits": 11813,
+          "far_top_1pct_precision": 0.1724878077271267
+        }
+      ],
+      "mean": {
+        "ap_new": 0.19185857944084805,
+        "top_1pct_hits": 20007,
+        "top_1pct_precision": 0.27250068101334785,
+        "far_top_1pct_hits": 11842.333333333334,
+        "far_top_1pct_precision": 0.1729161191095017
+      }
+    },
+    "attention": {
+      "seeds": [
+        {
+          "seed": 42,
+          "ap_new": 0.19015994015537493,
+          "top_1pct_hits": 19537,
+          "top_1pct_precision": 0.26609915554344865,
+          "far_top_1pct_hits": 12343,
+          "far_top_1pct_precision": 0.18022661565867476
+        },
+        {
+          "seed": 43,
+          "ap_new": 0.18887513842633064,
+          "top_1pct_hits": 19428,
+          "top_1pct_precision": 0.26461454644511034,
+          "far_top_1pct_hits": 12797,
+          "far_top_1pct_precision": 0.18685570773588764
+        },
+        {
+          "seed": 44,
+          "ap_new": 0.19670823212576477,
+          "top_1pct_hits": 19881,
+          "top_1pct_precision": 0.2707845273767366,
+          "far_top_1pct_hits": 12343,
+          "far_top_1pct_precision": 0.18022661565867476
+        }
+      ],
+      "mean": {
+        "ap_new": 0.1919144369024901,
+        "top_1pct_hits": 19615.333333333332,
+        "top_1pct_precision": 0.26716607645509854,
+        "far_top_1pct_hits": 12494.333333333334,
+        "far_top_1pct_precision": 0.1824363130177457
+      }
+    }
+  }
+}

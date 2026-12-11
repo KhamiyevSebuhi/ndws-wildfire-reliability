@@ -1,0 +1,25 @@
+{
+  "pairs": [
+    {
+      "seed": 42,
+      "baseline_ap_new": 0.25007101650365315,
+      "aux_count_ap_new": 0.2576688968573434,
+      "delta_ap_new": 0.007597880353690245
+    },
+    {
+      "seed": 43,
+      "baseline_ap_new": 0.2560683256468058,
+      "aux_count_ap_new": 0.2472619099103453,
+      "delta_ap_new": -0.008806415736460516
+    },
+    {
+      "seed": 44,
+      "baseline_ap_new": 0.25420135860341847,
+      "aux_count_ap_new": 0.262143050253715,
+      "delta_ap_new": 0.007941691650296512
+    }
+  ],
+  "mean_baseline_ap_new": 0.25344690025129246,
+  "mean_aux_count_ap_new": 0.2556912856738012,
+  "mean_paired_delta_ap_new": 0.002244385422508747
+}

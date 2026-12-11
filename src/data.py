@@ -85,23 +85,71 @@ def fire_distances(previous):
     return np.stack([fire_distance(tile) for tile in previous])
 
 
-FIRE_FEATURE_MODES = {"distance": 1, "distance_wind": 2}
+FIRE_FEATURE_MODES = {
+    "distance": 1, "distance_wind": 2, "distance_slope": 2,
+    "distance_density": 3, "distance_sectors": 11, "distance_wind_slope": 3,
+}
 
 
-def fire_features(raw, mode):
-    """Derive model inputs from today's fire mask and raw weather only."""
+def window_count(mask, radius, quadrants=False):
+    """Count a square or its NW, NE, SW and SE quadrants within the tile.
+
+    Quadrants share their center axes so they reflect symmetrically.
+    """
+    padded = np.pad(mask, radius)
+    integral = np.pad(padded.cumsum(axis=0, dtype=np.int32).cumsum(axis=1, dtype=np.int32),
+                      ((1, 0), (1, 0)))
+    height, width = mask.shape
+
+    def count(row, col, span):
+        return (integral[row + span:row + span + height, col + span:col + span + width]
+                - integral[row:row + height, col + span:col + span + width]
+                - integral[row + span:row + span + height, col:col + width]
+                + integral[row:row + height, col:col + width])
+
+    if quadrants:
+        return np.stack([count(row, col, radius + 1) for row in (0, radius) for col in (0, radius)])
+    return count(0, 0, 2 * radius + 1)
+
+
+def fire_features(raw, mode, distance=None):
+    """Derive model inputs from today's fire mask, weather and terrain."""
     previous = raw[PREV_FIRE_IDX]
-    if mode == "distance":
-        return (1 / (1 + fire_distance(previous)))[None]
+    if mode in ("distance", "distance_density", "distance_sectors"):
+        if distance is None:
+            distance = fire_distance(previous)
+        proximity = 1 / (1 + distance)
+        if mode == "distance":
+            return proximity[None]
+        fire = previous == 1
+        known = (previous == 0) | fire
+        densities = []
+        for quadrant in (False, True) if mode == "distance_sectors" else (False,):
+            for radius in (2, 8):
+                numerator = window_count(fire, radius, quadrants=quadrant).astype(np.float32)
+                denominator = window_count(known, radius, quadrants=quadrant).astype(np.float32)
+                density = numerator / np.maximum(denominator, 1)
+                densities.extend(density.reshape(-1, *fire.shape))
+        return np.stack((proximity, *densities))
 
     fire = previous == 1
     if not fire.any():
-        return np.zeros((2, *previous.shape), dtype=np.float32)
+        return np.zeros((FIRE_FEATURE_MODES[mode], *previous.shape), dtype=np.float32)
     horizontal, squared = _fire_distance_components(fire)
     row, col = np.indices(fire.shape)
     source_row = squared.argmin(axis=1)
     source_col = horizontal.argmin(axis=2)[source_row, col]
     distance = np.sqrt(squared[row, source_row, col])
+    proximity = 1 / (1 + distance)
+    if mode in ("distance_slope", "distance_wind_slope"):
+        elevation = raw[INPUT_CHANNELS.index("elevation")]
+        source_elevation = elevation[source_row, source_col]
+        known = np.isfinite(elevation) & np.isfinite(source_elevation) & (distance > 0)
+        rise = np.subtract(elevation, source_elevation, out=np.zeros_like(distance), where=known)
+        # Elevations are in meters and one NDWS pixel is nominally 1 km.
+        slope = np.divide(rise, 1000 * distance, out=np.zeros_like(distance), where=known)
+        if mode == "distance_slope":
+            return np.stack((proximity, slope))
     bearing = raw[INPUT_CHANNELS.index("th")]
     speed = raw[INPUT_CHANNELS.index("vs")]
     known_wind = (~weather_missing(raw) & (bearing >= 0) & (bearing <= 360)
@@ -112,7 +160,9 @@ def fire_features(raw, mode):
                 - (col - source_col) * np.sin(radians))
     alignment = np.divide(downwind, distance, out=np.zeros_like(distance),
                           where=known_wind & (distance > 0))
-    return np.stack((1 / (1 + distance), alignment))
+    if mode == "distance_wind_slope":
+        return np.stack((proximity, alignment, slope))
+    return np.stack((proximity, alignment))
 
 
 def reflect_east_west(raw, label):
@@ -122,6 +172,21 @@ def reflect_east_west(raw, label):
     known = (~weather_missing(raw)) & (bearing >= 0) & (bearing <= 360)
     bearing[known] = (360 - bearing[known]) % 360
     return raw, label[:, ::-1]
+
+
+def translate_tile(raw, label, row_shift, col_shift):
+    """Translate without wrapping. Replicate environmental edges and mask new pixels."""
+    height, width = label.shape
+    rows = np.arange(height) - row_shift
+    cols = np.arange(width) - col_shift
+    inside = ((rows >= 0) & (rows < height))[:, None] & ((cols >= 0) & (cols < width))[None, :]
+    rows = rows.clip(0, height - 1)
+    cols = cols.clip(0, width - 1)
+    shifted_raw = raw[:, rows[:, None], cols]
+    shifted_label = label[rows[:, None], cols]
+    shifted_raw[PREV_FIRE_IDX, ~inside] = -1
+    shifted_label[~inside] = -1
+    return shifted_raw, shifted_label
 
 
 try:
@@ -137,7 +202,7 @@ class NDWSDataset(Dataset):
 
     def __init__(self, split, data_dir=DEFAULT_DIR, crop_size=None, channels=None, seed=0,
                  *, include_spread_area=False, east_west_flip=False, include_far_spread=False,
-                 fire_feature_mode=None):
+                 fire_feature_mode=None, translate_pixels=0):
         self.split, self.data_dir, self.crop = split, data_dir, crop_size
         self.seed, self._rng, self._flip_rng = seed, None, None
         self.stats = load_stats(data_dir)
@@ -146,6 +211,8 @@ class NDWSDataset(Dataset):
         self.include_far_spread = include_far_spread
         self.fire_feature_mode = fire_feature_mode
         self.east_west_flip = east_west_flip and split == "train"
+        self.translate_pixels = translate_pixels if split == "train" else 0
+        self._translate_rng = None
         self._x = self._y = None  # opened lazily so DataLoader workers do not copy the memmap
         self._len = len(np.load(Path(data_dir) / f"{split}_y.npy", mmap_mode="r"))
 
@@ -160,10 +227,18 @@ class NDWSDataset(Dataset):
         self._open()
         raw = self._x[i]
         label = self._y[i]
+        if self.translate_pixels:
+            if self._translate_rng is None:
+                worker = torch.utils.data.get_worker_info()
+                self._translate_rng = np.random.default_rng([self.seed, worker.id if worker else 0, 2])
+            shift = self._translate_rng.integers(-self.translate_pixels, self.translate_pixels + 1, size=2)
+            if np.any(shift):
+                raw, label = translate_tile(raw, label, *shift)
+        distance = None
         if self.include_far_spread:
             distance = fire_distance(raw[PREV_FIRE_IDX])
             far_spread = np.isfinite(distance) & (distance > 5)
-        features = fire_features(raw, self.fire_feature_mode) if self.fire_feature_mode else None
+        features = fire_features(raw, self.fire_feature_mode, distance) if self.fire_feature_mode else None
         crop = self.crop and self.crop < SIZE
         if (crop or self.east_west_flip) and self._rng is None:
             info = torch.utils.data.get_worker_info()
@@ -182,6 +257,8 @@ class NDWSDataset(Dataset):
             raw, label = reflect_east_west(raw, label)
             if features is not None:
                 features = features[:, :, ::-1]
+                if self.fire_feature_mode == "distance_sectors":
+                    features = features[[0, 1, 2, 4, 3, 6, 5, 8, 7, 10, 9]]
             if self.include_far_spread:
                 far_spread = far_spread[:, ::-1]
         x = normalize(raw, self.stats)[self.channels]
@@ -200,7 +277,7 @@ class NDWSDataset(Dataset):
 def get_dataloaders(data_dir=DEFAULT_DIR, batch_size=64, num_workers=2, crop_size=None,
                     seed=42, include_test=False, channels=None, pin_memory=None,
                     *, include_spread_area=False, east_west_flip=False, include_far_spread=False,
-                    fire_feature_mode=None):
+                    fire_feature_mode=None, translate_pixels=0):
     """Build {'train', 'val'[, 'test']} DataLoaders.
 
     crop_size: random crop size for TRAIN only (e.g. 32); val/test always use full 64x64.
@@ -212,6 +289,10 @@ def get_dataloaders(data_dir=DEFAULT_DIR, batch_size=64, num_workers=2, crop_siz
     """
     if torch is None:
         raise ImportError("PyTorch is required for get_dataloaders()")
+    if type(translate_pixels) is not int or not 0 <= translate_pixels < SIZE:
+        raise ValueError("translate_pixels must be an integer in [0, 64).")
+    if translate_pixels and crop_size not in (None, SIZE):
+        raise ValueError("Translation requires full-size tiles.")
     pin = torch.cuda.is_available() if pin_memory is None else pin_memory
     g = torch.Generator().manual_seed(seed)  # shuffling order
     # No worker_init_fn: crops use the dataset's own seeded generator, and everything
@@ -222,7 +303,7 @@ def get_dataloaders(data_dir=DEFAULT_DIR, batch_size=64, num_workers=2, crop_siz
                            include_far_spread=include_far_spread, fire_feature_mode=fire_feature_mode)
     loaders = {
         "train": DataLoader(NDWSDataset("train", crop_size=crop_size, seed=seed, east_west_flip=east_west_flip,
-                                        **dataset_options), shuffle=True,
+                                        translate_pixels=translate_pixels, **dataset_options), shuffle=True,
                             drop_last=True, generator=g, **common),
         "val": DataLoader(NDWSDataset("val", **dataset_options), shuffle=False, **common),
     }

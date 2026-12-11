@@ -1,0 +1,96 @@
+{
+  "manifest": {
+    "year": 2016,
+    "sampling_seed": 2026,
+    "eligible": 92,
+    "sample": [
+      "fire_19792247",
+      "fire_19791825",
+      "fire_19355213",
+      "fire_19355386",
+      "fire_19408864",
+      "fire_19355410",
+      "fire_19355281",
+      "fire_19792203",
+      "fire_19791672",
+      "fire_19662168",
+      "fire_19791606",
+      "fire_19662143",
+      "fire_19355428",
+      "fire_19409245",
+      "fire_19662565",
+      "fire_19791607",
+      "fire_19662132",
+      "fire_19663026",
+      "fire_19410842",
+      "fire_19409070",
+      "fire_19791605",
+      "fire_19571350",
+      "fire_19792200",
+      "fire_19409179"
+    ]
+  },
+  "test": {
+    "events_used": 24,
+    "windows": 164,
+    "eligible_pixels": 2661358,
+    "new_fire_pixels": 16625
+  },
+  "steps": 680,
+  "device": "cuda",
+  "bf16": true,
+  "primary_metric": "AP-new on valid pixels more than 5 pixels from today's fire, with no same-pixel fire in the preceding four days",
+  "primary_pixels": 2467081,
+  "primary_positives": 10426,
+  "primary_positive_events": 20,
+  "wind_coverage": 0.99049973487854,
+  "seeds": [
+    {
+      "seed": 42,
+      "control": {
+        "primary_ap_new": 0.013359401579274097,
+        "all_far_ap_new": 0.012414292792443425
+      },
+      "past_proximity": {
+        "primary_ap_new": 0.014223314060374595,
+        "all_far_ap_new": 0.01288681807729274
+      },
+      "primary_delta": 0.0008639124811004976
+    },
+    {
+      "seed": 43,
+      "control": {
+        "primary_ap_new": 0.015087067293741038,
+        "all_far_ap_new": 0.014763463520183123
+      },
+      "past_proximity": {
+        "primary_ap_new": 0.017626585053700135,
+        "all_far_ap_new": 0.017148675304689977
+      },
+      "primary_delta": 0.002539517759959097
+    },
+    {
+      "seed": 44,
+      "control": {
+        "primary_ap_new": 0.01551879337291025,
+        "all_far_ap_new": 0.014686963863623965
+      },
+      "past_proximity": {
+        "primary_ap_new": 0.01246006458198304,
+        "all_far_ap_new": 0.011908780705136953
+      },
+      "primary_delta": -0.003058728790927211
+    }
+  ],
+  "mean": {
+    "control": {
+      "primary_ap_new": 0.014655087415308462,
+      "all_far_ap_new": 0.013954906725416837
+    },
+    "past_proximity": {
+      "primary_ap_new": 0.014769987898685923,
+      "all_far_ap_new": 0.013981424695706556
+    }
+  },
+  "mean_primary_delta": 0.00011490048337746128
+}

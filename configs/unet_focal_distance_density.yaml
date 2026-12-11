@@ -1,0 +1,19 @@
+seed: 42
+data_dir: data/processed
+run_dir: runs/unet_focal_distance_density
+device: cuda
+amp: true
+epochs: 30
+patience: 30
+batch_size: 16
+num_workers: 2
+learning_rate: 0.001
+weight_decay: 0.0001
+features: [32, 64, 128, 256]
+crop_size: null
+channels: null
+loss: focal
+spread_loss_weight: 1.0
+far_positive_multiplier: 2.0
+fire_feature_mode: distance_density
+compare_checkpoint_selection: true

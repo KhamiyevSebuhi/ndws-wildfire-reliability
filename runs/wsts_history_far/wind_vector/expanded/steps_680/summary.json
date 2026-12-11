@@ -1,0 +1,230 @@
+{
+  "steps": 680,
+  "batch_size": 8,
+  "wind_vector": true,
+  "expanded": true,
+  "train": {
+    "events_used": 95,
+    "windows": 566,
+    "eligible_pixels": 9165476,
+    "new_fire_pixels": 43173
+  },
+  "far_precision_target": 0.1,
+  "data": {
+    "validation": {
+      "events_used": 12,
+      "windows": 65,
+      "eligible_pixels": 1053042,
+      "new_fire_pixels": 4188,
+      "far_positive_pixels": 925
+    },
+    "2022": {
+      "events_used": 20,
+      "windows": 84,
+      "eligible_pixels": 1373698,
+      "new_fire_pixels": 1566,
+      "far_positive_pixels": 973
+    },
+    "2023": {
+      "events_used": 23,
+      "windows": 133,
+      "eligible_pixels": 2152471,
+      "new_fire_pixels": 10111,
+      "far_positive_pixels": 1297
+    }
+  },
+  "models": {
+    "5_day": {
+      "seeds": [
+        {
+          "seed": 42,
+          "validation": {
+            "ap_new": 0.15260699183209137,
+            "event_ap_new": 0.19158817123176583,
+            "far_ap_new": 0.06865883756717724,
+            "far_top_1pct_hits": 355,
+            "far_top_1pct_precision": 0.0353409656545545,
+            "far_top_1pct_recall": 0.3837837837837838,
+            "far_precision_at_validation_threshold": 0.10093348891481914,
+            "far_recall_at_validation_threshold": 0.18702702702702703,
+            "far_curve_at_target": {
+              "threshold": 0.4741441607475281,
+              "precision": 0.10093348891481914,
+              "recall": 0.18702702702702703
+            }
+          },
+          "2022": {
+            "ap_new": 0.05834042219822394,
+            "event_ap_new": 0.09716871603423967,
+            "far_ap_new": 0.004762267119999207,
+            "far_top_1pct_hits": 119,
+            "far_top_1pct_precision": 0.008821349147516679,
+            "far_top_1pct_recall": 0.1223021582733813,
+            "far_precision_at_validation_threshold": 0.019867549668874173,
+            "far_recall_at_validation_threshold": 0.006166495375128468,
+            "far_curve_at_target": {
+              "threshold": 0.5940803289413452,
+              "precision": 0.15384615384615385,
+              "recall": 0.0041109969167523125
+            }
+          },
+          "2023": {
+            "ap_new": 0.19458808087272386,
+            "event_ap_new": 0.16828350535218548,
+            "far_ap_new": 0.013218143418660788,
+            "far_top_1pct_hits": 353,
+            "far_top_1pct_precision": 0.01740373711975546,
+            "far_top_1pct_recall": 0.27216653816499614,
+            "far_precision_at_validation_threshold": 0.04413928396272683,
+            "far_recall_at_validation_threshold": 0.06939090208172706,
+            "far_curve_at_target": {
+              "threshold": 1.01,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "validation": {
+            "ap_new": 0.13566247758816158,
+            "event_ap_new": 0.18957406224338214,
+            "far_ap_new": 0.06286593240710386,
+            "far_top_1pct_hits": 301,
+            "far_top_1pct_precision": 0.029965156794425088,
+            "far_top_1pct_recall": 0.3254054054054054,
+            "far_precision_at_validation_threshold": 0.10071474983755685,
+            "far_recall_at_validation_threshold": 0.16756756756756758,
+            "far_curve_at_target": {
+              "threshold": 0.7772998809814453,
+              "precision": 0.10071474983755685,
+              "recall": 0.16756756756756758
+            }
+          },
+          "2022": {
+            "ap_new": 0.05929965502554484,
+            "event_ap_new": 0.11266538753731632,
+            "far_ap_new": 0.003499037037799607,
+            "far_top_1pct_hits": 153,
+            "far_top_1pct_precision": 0.01134173461823573,
+            "far_top_1pct_recall": 0.15724563206577596,
+            "far_precision_at_validation_threshold": 0.0,
+            "far_recall_at_validation_threshold": 0.0,
+            "far_curve_at_target": {
+              "threshold": 1.01,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          },
+          "2023": {
+            "ap_new": 0.15529206591910924,
+            "event_ap_new": 0.1829380529369627,
+            "far_ap_new": 0.010605495111058162,
+            "far_top_1pct_hits": 303,
+            "far_top_1pct_precision": 0.014938618547552138,
+            "far_top_1pct_recall": 0.2336160370084811,
+            "far_precision_at_validation_threshold": 0.026683608640406607,
+            "far_recall_at_validation_threshold": 0.016191210485736313,
+            "far_curve_at_target": {
+              "threshold": 1.01,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "validation": {
+            "ap_new": 0.15105474797520335,
+            "event_ap_new": 0.19253644389940766,
+            "far_ap_new": 0.0328129010633314,
+            "far_top_1pct_hits": 322,
+            "far_top_1pct_precision": 0.03205574912891986,
+            "far_top_1pct_recall": 0.3481081081081081,
+            "far_precision_at_validation_threshold": 0.1,
+            "far_recall_at_validation_threshold": 0.04108108108108108,
+            "far_curve_at_target": {
+              "threshold": 0.5281683802604675,
+              "precision": 0.1,
+              "recall": 0.04108108108108108
+            }
+          },
+          "2022": {
+            "ap_new": 0.061310401989966304,
+            "event_ap_new": 0.10005190511558049,
+            "far_ap_new": 0.004597776560315442,
+            "far_top_1pct_hits": 145,
+            "far_top_1pct_precision": 0.010748702742772424,
+            "far_top_1pct_recall": 0.14902363823227133,
+            "far_precision_at_validation_threshold": 0.044444444444444446,
+            "far_recall_at_validation_threshold": 0.0020554984583761563,
+            "far_curve_at_target": {
+              "threshold": 1.01,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          },
+          "2023": {
+            "ap_new": 0.20169349374192336,
+            "event_ap_new": 0.17592686270545624,
+            "far_ap_new": 0.011600051847170213,
+            "far_top_1pct_hits": 307,
+            "far_top_1pct_precision": 0.015135828033328403,
+            "far_top_1pct_recall": 0.23670007710100233,
+            "far_precision_at_validation_threshold": 0.05956112852664577,
+            "far_recall_at_validation_threshold": 0.014649190439475714,
+            "far_curve_at_target": {
+              "threshold": 0.5501240491867065,
+              "precision": 0.10852713178294573,
+              "recall": 0.01079414032382421
+            }
+          }
+        }
+      ],
+      "mean": {
+        "validation": {
+          "ap_new": 0.14644140579848544,
+          "event_ap_new": 0.1912328924581852,
+          "far_ap_new": 0.05477922367920417,
+          "far_top_1pct_hits": 326,
+          "far_top_1pct_precision": 0.03245395719263315,
+          "far_top_1pct_recall": 0.35243243243243244,
+          "far_precision_at_validation_threshold": 0.10054941291745867,
+          "far_recall_at_validation_threshold": 0.1318918918918919,
+          "far_curve_at_target": {
+            "precision": 0.10054941291745867,
+            "recall": 0.1318918918918919
+          }
+        },
+        "2022": {
+          "ap_new": 0.05965015973791169,
+          "event_ap_new": 0.10329533622904549,
+          "far_ap_new": 0.004286360239371419,
+          "far_top_1pct_hits": 139,
+          "far_top_1pct_precision": 0.010303928836174944,
+          "far_top_1pct_recall": 0.14285714285714285,
+          "far_precision_at_validation_threshold": 0.021437331371106205,
+          "far_recall_at_validation_threshold": 0.0027406646111682084,
+          "far_curve_at_target": {
+            "precision": 0.05128205128205129,
+            "recall": 0.0013703323055841042
+          }
+        },
+        "2023": {
+          "ap_new": 0.18385788017791882,
+          "event_ap_new": 0.1757161403315348,
+          "far_ap_new": 0.011807896792296388,
+          "far_top_1pct_hits": 321,
+          "far_top_1pct_precision": 0.015826061233545335,
+          "far_top_1pct_recall": 0.24749421742482652,
+          "far_precision_at_validation_threshold": 0.04346134037659307,
+          "far_recall_at_validation_threshold": 0.03341043433564636,
+          "far_curve_at_target": {
+            "precision": 0.03617571059431524,
+            "recall": 0.0035980467746080697
+          }
+        }
+      }
+    }
+  }
+}

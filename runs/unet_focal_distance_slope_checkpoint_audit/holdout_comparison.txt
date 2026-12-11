@@ -1,0 +1,41 @@
+Held-out validation tiles: 625
+
+distance: AP-new=0.0940 F1-new=0.1943 threshold=0.333333 | top 1%: 4508/24431 alerts correct (0 over 5px)
+Far-only top 1%: 651/22644 alerts correct
+region           pixels     fire       TP       FP       FN  precision   recall
+adjacent          37026     6189     6189    30837        0     0.1672   1.0000
+to_5px           141619     8904     1970    15490     6934     0.1128   0.2212
+over_5px        2264467    14411        0        0    14411        nan   0.0000
+no_fire_tile          0        0        0        0        0        nan      nan
+center           602935    20373     5786    26087    14587     0.1815   0.2840
+outside_center  1840177     9131     2373    20240     6758     0.1049   0.2599
+
+unet_focal_distance_checkpoint_audit: AP-new=0.2501 F1-new=0.3089 threshold=0.334589 | top 1%: 7693/24431 alerts correct (2623 over 5px)
+Far-only top 1%: 5059/22644 alerts correct
+region           pixels     fire       TP       FP       FN  precision   recall
+adjacent          37026     6189     5462    18262      727     0.2302   0.8825
+to_5px           141619     8904     3145    10694     5759     0.2273   0.3532
+over_5px        2264467    14411     3787     9381    10624     0.2876   0.2628
+no_fire_tile          0        0        0        0        0        nan      nan
+center           602935    20373    10627    30093     9746     0.2610   0.5216
+outside_center  1840177     9131     1767     8244     7364     0.1765   0.1935
+
+unet_focal_distance_wind_checkpoint_audit: AP-new=0.2486 F1-new=0.3035 threshold=0.356671 | top 1%: 7721/24431 alerts correct (2855 over 5px)
+Far-only top 1%: 4665/22644 alerts correct
+region           pixels     fire       TP       FP       FN  precision   recall
+adjacent          37026     6189     4931    14777     1258     0.2502   0.7967
+to_5px           141619     8904     2797     8921     6107     0.2387   0.3141
+over_5px        2264467    14411     3914    11880    10497     0.2478   0.2716
+no_fire_tile          0        0        0        0        0        nan      nan
+center           602935    20373    10225    28769    10148     0.2622   0.5019
+outside_center  1840177     9131     1417     6809     7714     0.1723   0.1552
+
+unet_focal_distance_slope_checkpoint_audit: AP-new=0.2281 F1-new=0.2907 threshold=0.353986 | top 1%: 7347/24431 alerts correct (2882 over 5px)
+Far-only top 1%: 4346/22644 alerts correct
+region           pixels     fire       TP       FP       FN  precision   recall
+adjacent          37026     6189     4112    11355     2077     0.2659   0.6644
+to_5px           141619     8904     2725     8318     6179     0.2468   0.3060
+over_5px        2264467    14411     3650    12485    10761     0.2262   0.2533
+no_fire_tile          0        0        0        0        0        nan      nan
+center           602935    20373     9406    24934    10967     0.2739   0.4617
+outside_center  1840177     9131     1081     7224     8050     0.1302   0.1184

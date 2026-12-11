@@ -6,6 +6,9 @@ Team: Səbuhi, Sənan, Yaqub, Fərid.
 **Research question:** how reliable are satellite-based wildfire spread models for real decisions, and under
 which conditions (wind, terrain, vegetation) do they fail?
 
+See the [experiment results](docs/experiment_results.md) for the NDWS benchmark, the WSTS+ distant-fire evaluation,
+and the status of the published U-TAE comparison.
+
 ## Quick start
 
 ```bash
@@ -14,6 +17,27 @@ python -m src.download_data            # ~2.2 GB zip from Kaggle, no login neede
 python -m src.reproduce                # (download) -> data -> tests -> EDA -> baselines -> all models
 python -m src.reproduce --final-test   # + the one-time test-set evaluation (after the code freeze)
 ```
+
+## Local prediction demo
+
+With the project dependencies installed, start the Streamlit app from this directory:
+
+```bash
+python -m pip install "streamlit>=1.57,<2"
+python -m streamlit run app.py
+```
+
+Select a validation tile or upload one raw `.npy` tile of shape `(12, 64, 64)` in the channel order below.
+The demo shows today's observed fire mask, the next-day model scores, and the prediction mask at the chosen threshold.
+You can download a sample input and the predicted score raster from the app.
+The overlay view uses the tile's elevation and vegetation index as a shaded relief background. To view the prediction over satellite imagery,
+upload a square PNG or JPG already aligned to the NDWS input tile's extent and orientation. The NDWS samples
+have no geographic coordinates or RGB imagery, so the app cannot fetch or align satellite imagery automatically.
+
+The demo runs on CPU and uses `runs/unet_focal_distance_aux_count/selected_by_ap_new/best.pt`
+and `data/processed/stats.json`. Demo samples also require `data/processed/val_x.npy`.
+These local artifacts are git-ignored. If the checkpoint is missing, prepare the dataset and run
+`python -m src.train --config configs/unet_focal_distance_aux_count.yaml` in the training environment.
 
 ## Data
 

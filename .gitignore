@@ -17,9 +17,20 @@ mlruns/
 # Local run logs
 results/*log*.txt
 
-# Local-only notes and editor / AI-assistant settings (only README.md is published)
+# Local notes and editor settings. The experiment write-ups below are public.
 *.md
 !README.md
+!docs/experiment_results.md
+!docs/ndws_experiments.md
+!docs/ndws_factor_attention.md
+!docs/ndws_deep_research.md
+!docs/wsts_learning_curve.md
+!docs/decoder_attention_experiments.md
+!docs/pooling_experiments.md
+!docs/research_architectures.md
+!docs/research_evaluation.md
+!docs/research_fire_physics.md
+!docs/spread_research.md
 .vscode/
 
 # Kaggle credentials

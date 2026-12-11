@@ -1,0 +1,256 @@
+{
+  "train": {
+    "events_used": 95,
+    "windows": 566,
+    "eligible_pixels": 9165476,
+    "new_fire_pixels": 43173
+  },
+  "steps": 680,
+  "terrain_channels": [
+    "elevation",
+    "slope",
+    "aspect_sin",
+    "aspect_cos",
+    "valid"
+  ],
+  "land_cover_classes": [],
+  "new_channel_weights": "zero_initialization",
+  "splits": {
+    "validation": {
+      "data": {
+        "events_used": 12,
+        "windows": 65,
+        "eligible_pixels": 1053042,
+        "new_fire_pixels": 4188
+      },
+      "primary_pixels": 998754,
+      "primary_positives": 833,
+      "pairs": [
+        {
+          "seed": 42,
+          "control": {
+            "primary_ap_new": 0.05114818466955531,
+            "overall_ap_new": 0.15260699183209137
+          },
+          "terrain_only": {
+            "primary_ap_new": 0.05106545518979455,
+            "overall_ap_new": 0.16387420446385406
+          },
+          "primary_delta": -8.27294797607625e-05
+        },
+        {
+          "seed": 43,
+          "control": {
+            "primary_ap_new": 0.06609871618807794,
+            "overall_ap_new": 0.13566247758816158
+          },
+          "terrain_only": {
+            "primary_ap_new": 0.06752563915991369,
+            "overall_ap_new": 0.13399061325550451
+          },
+          "primary_delta": 0.001426922971835748
+        },
+        {
+          "seed": 44,
+          "control": {
+            "primary_ap_new": 0.03080046792817263,
+            "overall_ap_new": 0.15105474797520335
+          },
+          "terrain_only": {
+            "primary_ap_new": 0.017574111854186704,
+            "overall_ap_new": 0.1590566467730209
+          },
+          "primary_delta": -0.013226356073985927
+        }
+      ],
+      "mean_delta": -0.00396072086063698,
+      "mean": {
+        "control": {
+          "primary_ap_new": 0.04934912292860196,
+          "overall_ap_new": 0.14644140579848544
+        },
+        "terrain_only": {
+          "primary_ap_new": 0.04538840206796498,
+          "overall_ap_new": 0.15230715483079316
+        }
+      }
+    },
+    "2016": {
+      "data": {
+        "events_used": 24,
+        "windows": 164,
+        "eligible_pixels": 2661358,
+        "new_fire_pixels": 16625
+      },
+      "primary_pixels": 2467081,
+      "primary_positives": 10426,
+      "pairs": [
+        {
+          "seed": 42,
+          "control": {
+            "primary_ap_new": 0.013359401579274097,
+            "overall_ap_new": 0.04995441352584666
+          },
+          "terrain_only": {
+            "primary_ap_new": 0.016261123732819033,
+            "overall_ap_new": 0.06668267432854875
+          },
+          "primary_delta": 0.002901722153544936
+        },
+        {
+          "seed": 43,
+          "control": {
+            "primary_ap_new": 0.015087067293741038,
+            "overall_ap_new": 0.05128224848440541
+          },
+          "terrain_only": {
+            "primary_ap_new": 0.016547474823332457,
+            "overall_ap_new": 0.05560102045719156
+          },
+          "primary_delta": 0.0014604075295914197
+        },
+        {
+          "seed": 44,
+          "control": {
+            "primary_ap_new": 0.01551879337291025,
+            "overall_ap_new": 0.0510783123389338
+          },
+          "terrain_only": {
+            "primary_ap_new": 0.015259017688598098,
+            "overall_ap_new": 0.05949802241155775
+          },
+          "primary_delta": -0.00025977568431215237
+        }
+      ],
+      "mean_delta": 0.0013674513329414012,
+      "mean": {
+        "control": {
+          "primary_ap_new": 0.014655087415308462,
+          "overall_ap_new": 0.05077165811639529
+        },
+        "terrain_only": {
+          "primary_ap_new": 0.016022538748249864,
+          "overall_ap_new": 0.06059390573243269
+        }
+      }
+    },
+    "2022": {
+      "data": {
+        "events_used": 20,
+        "windows": 84,
+        "eligible_pixels": 1373698,
+        "new_fire_pixels": 1566
+      },
+      "primary_pixels": 1346741,
+      "primary_positives": 919,
+      "pairs": [
+        {
+          "seed": 42,
+          "control": {
+            "primary_ap_new": 0.0031411782141064445,
+            "overall_ap_new": 0.05834042219822394
+          },
+          "terrain_only": {
+            "primary_ap_new": 0.0031985514960106262,
+            "overall_ap_new": 0.06859463479545917
+          },
+          "primary_delta": 5.737328190418174e-05
+        },
+        {
+          "seed": 43,
+          "control": {
+            "primary_ap_new": 0.0027341078092454787,
+            "overall_ap_new": 0.05929965502554484
+          },
+          "terrain_only": {
+            "primary_ap_new": 0.0026481681151589516,
+            "overall_ap_new": 0.08017306414767217
+          },
+          "primary_delta": -8.593969408652712e-05
+        },
+        {
+          "seed": 44,
+          "control": {
+            "primary_ap_new": 0.003597341433024044,
+            "overall_ap_new": 0.061310401989966304
+          },
+          "terrain_only": {
+            "primary_ap_new": 0.0032843274334638335,
+            "overall_ap_new": 0.06554235807313213
+          },
+          "primary_delta": -0.00031301399956021065
+        }
+      ],
+      "mean_delta": -0.00011386013724751867,
+      "mean": {
+        "control": {
+          "primary_ap_new": 0.0031575424854586556,
+          "overall_ap_new": 0.05965015973791169
+        },
+        "terrain_only": {
+          "primary_ap_new": 0.0030436823482111373,
+          "overall_ap_new": 0.07143668567208783
+        }
+      }
+    },
+    "2023": {
+      "data": {
+        "events_used": 23,
+        "windows": 133,
+        "eligible_pixels": 2152471,
+        "new_fire_pixels": 10111
+      },
+      "primary_pixels": 2018403,
+      "primary_positives": 1049,
+      "pairs": [
+        {
+          "seed": 42,
+          "control": {
+            "primary_ap_new": 0.011030291796171255,
+            "overall_ap_new": 0.19458808087272386
+          },
+          "terrain_only": {
+            "primary_ap_new": 0.014029633350558016,
+            "overall_ap_new": 0.21635269297573362
+          },
+          "primary_delta": 0.0029993415543867613
+        },
+        {
+          "seed": 43,
+          "control": {
+            "primary_ap_new": 0.009862719486679706,
+            "overall_ap_new": 0.15529206591910924
+          },
+          "terrain_only": {
+            "primary_ap_new": 0.009558638311850332,
+            "overall_ap_new": 0.17181569377069322
+          },
+          "primary_delta": -0.0003040811748293744
+        },
+        {
+          "seed": 44,
+          "control": {
+            "primary_ap_new": 0.01014363957236827,
+            "overall_ap_new": 0.20169349374192336
+          },
+          "terrain_only": {
+            "primary_ap_new": 0.007976150570232717,
+            "overall_ap_new": 0.21450654740175928
+          },
+          "primary_delta": -0.0021674890021355538
+        }
+      ],
+      "mean_delta": 0.00017592379247394438,
+      "mean": {
+        "control": {
+          "primary_ap_new": 0.010345550285073076,
+          "overall_ap_new": 0.18385788017791882
+        },
+        "terrain_only": {
+          "primary_ap_new": 0.010521474077547022,
+          "overall_ap_new": 0.20089164471606205
+        }
+      }
+    }
+  }
+}

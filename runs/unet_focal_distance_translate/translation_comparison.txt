@@ -1,0 +1,12 @@
+unet_focal_distance_checkpoint_audit: outside-center AP-new 0.1068
+  Common interior original AP-new 0.2719 (1,369,201 eligible pixels)
+  Shift (4, 4): AP-new 0.1254 | mean absolute score change 0.01743
+  Shift (-4, -4): AP-new 0.1216 | mean absolute score change 0.02094
+  Shift (4, -4): AP-new 0.1340 | mean absolute score change 0.01775
+  Shift (-4, 4): AP-new 0.1187 | mean absolute score change 0.01908
+unet_focal_distance_translate: outside-center AP-new 0.0911
+  Common interior original AP-new 0.2340 (1,369,201 eligible pixels)
+  Shift (4, 4): AP-new 0.1702 | mean absolute score change 0.01953
+  Shift (-4, -4): AP-new 0.1739 | mean absolute score change 0.01956
+  Shift (4, -4): AP-new 0.1794 | mean absolute score change 0.01773
+  Shift (-4, 4): AP-new 0.1815 | mean absolute score change 0.01807

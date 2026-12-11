@@ -1,0 +1,274 @@
+{
+  "train": {
+    "events_used": 95,
+    "windows": 566,
+    "eligible_pixels": 9165476,
+    "new_fire_pixels": 43173
+  },
+  "steps": 680,
+  "terrain_channels": [
+    "elevation",
+    "slope",
+    "aspect_sin",
+    "aspect_cos",
+    "valid"
+  ],
+  "land_cover_classes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "new_channel_weights": "zero_initialization",
+  "splits": {
+    "validation": {
+      "data": {
+        "events_used": 12,
+        "windows": 65,
+        "eligible_pixels": 1053042,
+        "new_fire_pixels": 4188
+      },
+      "primary_pixels": 998754,
+      "primary_positives": 833,
+      "pairs": [
+        {
+          "seed": 42,
+          "control": {
+            "primary_ap_new": 0.05114818466955531,
+            "overall_ap_new": 0.15260699183209137
+          },
+          "terrain_land_cover": {
+            "primary_ap_new": 0.04413093328738875,
+            "overall_ap_new": 0.15570664925071948
+          },
+          "primary_delta": -0.007017251382166564
+        },
+        {
+          "seed": 43,
+          "control": {
+            "primary_ap_new": 0.06609871618807794,
+            "overall_ap_new": 0.13566247758816158
+          },
+          "terrain_land_cover": {
+            "primary_ap_new": 0.11594691089708603,
+            "overall_ap_new": 0.15719360127557677
+          },
+          "primary_delta": 0.04984819470900809
+        },
+        {
+          "seed": 44,
+          "control": {
+            "primary_ap_new": 0.03080046792817263,
+            "overall_ap_new": 0.15105474797520335
+          },
+          "terrain_land_cover": {
+            "primary_ap_new": 0.011446493632414914,
+            "overall_ap_new": 0.15710692676718951
+          },
+          "primary_delta": -0.019353974295757716
+        }
+      ],
+      "mean_delta": 0.007825656343694603,
+      "mean": {
+        "control": {
+          "primary_ap_new": 0.04934912292860196,
+          "overall_ap_new": 0.14644140579848544
+        },
+        "terrain_land_cover": {
+          "primary_ap_new": 0.05717477927229656,
+          "overall_ap_new": 0.15666905909782858
+        }
+      }
+    },
+    "2016": {
+      "data": {
+        "events_used": 24,
+        "windows": 164,
+        "eligible_pixels": 2661358,
+        "new_fire_pixels": 16625
+      },
+      "primary_pixels": 2467081,
+      "primary_positives": 10426,
+      "pairs": [
+        {
+          "seed": 42,
+          "control": {
+            "primary_ap_new": 0.013359401579274097,
+            "overall_ap_new": 0.04995441352584666
+          },
+          "terrain_land_cover": {
+            "primary_ap_new": 0.01634138452820945,
+            "overall_ap_new": 0.06290467523348506
+          },
+          "primary_delta": 0.0029819829489353515
+        },
+        {
+          "seed": 43,
+          "control": {
+            "primary_ap_new": 0.015087067293741038,
+            "overall_ap_new": 0.05128224848440541
+          },
+          "terrain_land_cover": {
+            "primary_ap_new": 0.01929638567132831,
+            "overall_ap_new": 0.05796690363342868
+          },
+          "primary_delta": 0.004209318377587274
+        },
+        {
+          "seed": 44,
+          "control": {
+            "primary_ap_new": 0.01551879337291025,
+            "overall_ap_new": 0.0510783123389338
+          },
+          "terrain_land_cover": {
+            "primary_ap_new": 0.015287298466606902,
+            "overall_ap_new": 0.0551641969023616
+          },
+          "primary_delta": -0.00023149490630334883
+        }
+      ],
+      "mean_delta": 0.0023199354734064256,
+      "mean": {
+        "control": {
+          "primary_ap_new": 0.014655087415308462,
+          "overall_ap_new": 0.05077165811639529
+        },
+        "terrain_land_cover": {
+          "primary_ap_new": 0.016975022888714886,
+          "overall_ap_new": 0.05867859192309178
+        }
+      }
+    },
+    "2022": {
+      "data": {
+        "events_used": 20,
+        "windows": 84,
+        "eligible_pixels": 1373698,
+        "new_fire_pixels": 1566
+      },
+      "primary_pixels": 1346741,
+      "primary_positives": 919,
+      "pairs": [
+        {
+          "seed": 42,
+          "control": {
+            "primary_ap_new": 0.0031411782141064445,
+            "overall_ap_new": 0.05834042219822394
+          },
+          "terrain_land_cover": {
+            "primary_ap_new": 0.0027403736984405154,
+            "overall_ap_new": 0.07561813464777467
+          },
+          "primary_delta": -0.00040080451566592906
+        },
+        {
+          "seed": 43,
+          "control": {
+            "primary_ap_new": 0.0027341078092454787,
+            "overall_ap_new": 0.05929965502554484
+          },
+          "terrain_land_cover": {
+            "primary_ap_new": 0.0022843604194029907,
+            "overall_ap_new": 0.06658940547129244
+          },
+          "primary_delta": -0.00044974738984248806
+        },
+        {
+          "seed": 44,
+          "control": {
+            "primary_ap_new": 0.003597341433024044,
+            "overall_ap_new": 0.061310401989966304
+          },
+          "terrain_land_cover": {
+            "primary_ap_new": 0.002425756684317198,
+            "overall_ap_new": 0.05529595316482895
+          },
+          "primary_delta": -0.0011715847487068463
+        }
+      ],
+      "mean_delta": -0.0006740455514050878,
+      "mean": {
+        "control": {
+          "primary_ap_new": 0.0031575424854586556,
+          "overall_ap_new": 0.05965015973791169
+        },
+        "terrain_land_cover": {
+          "primary_ap_new": 0.002483496934053568,
+          "overall_ap_new": 0.06583449776129868
+        }
+      }
+    },
+    "2023": {
+      "data": {
+        "events_used": 23,
+        "windows": 133,
+        "eligible_pixels": 2152471,
+        "new_fire_pixels": 10111
+      },
+      "primary_pixels": 2018403,
+      "primary_positives": 1049,
+      "pairs": [
+        {
+          "seed": 42,
+          "control": {
+            "primary_ap_new": 0.011030291796171255,
+            "overall_ap_new": 0.19458808087272386
+          },
+          "terrain_land_cover": {
+            "primary_ap_new": 0.006415053734685461,
+            "overall_ap_new": 0.21391783233379524
+          },
+          "primary_delta": -0.004615238061485794
+        },
+        {
+          "seed": 43,
+          "control": {
+            "primary_ap_new": 0.009862719486679706,
+            "overall_ap_new": 0.15529206591910924
+          },
+          "terrain_land_cover": {
+            "primary_ap_new": 0.006908584181744798,
+            "overall_ap_new": 0.17671464293843453
+          },
+          "primary_delta": -0.002954135304934908
+        },
+        {
+          "seed": 44,
+          "control": {
+            "primary_ap_new": 0.01014363957236827,
+            "overall_ap_new": 0.20169349374192336
+          },
+          "terrain_land_cover": {
+            "primary_ap_new": 0.006685044322435827,
+            "overall_ap_new": 0.22529903017796882
+          },
+          "primary_delta": -0.003458595249932443
+        }
+      ],
+      "mean_delta": -0.0036759895387843814,
+      "mean": {
+        "control": {
+          "primary_ap_new": 0.010345550285073076,
+          "overall_ap_new": 0.18385788017791882
+        },
+        "terrain_land_cover": {
+          "primary_ap_new": 0.0066695607462886955,
+          "overall_ap_new": 0.20531050181673285
+        }
+      }
+    }
+  }
+}

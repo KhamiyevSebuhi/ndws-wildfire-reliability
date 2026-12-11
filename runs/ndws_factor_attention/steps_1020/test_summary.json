@@ -1,0 +1,80 @@
+{
+  "dataset": "NDWS test",
+  "test_tiles": 1689,
+  "steps": 1020,
+  "batch_size": 16,
+  "eligible_pixels": 6589342,
+  "far_pixels": 6124492,
+  "models": {
+    "concat": {
+      "seeds": [
+        {
+          "seed": 42,
+          "ap_new": 0.19105593115342345,
+          "top_1pct_hits": 17375,
+          "top_1pct_precision": 0.2636850651814305,
+          "far_top_1pct_hits": 7966,
+          "far_top_1pct_precision": 0.13006988439683886
+        },
+        {
+          "seed": 43,
+          "ap_new": 0.20580768229167612,
+          "top_1pct_hits": 17991,
+          "top_1pct_precision": 0.27303355439879806,
+          "far_top_1pct_hits": 8812,
+          "far_top_1pct_precision": 0.14388348246358826
+        },
+        {
+          "seed": 44,
+          "ap_new": 0.21934491814392226,
+          "top_1pct_hits": 18251,
+          "top_1pct_precision": 0.2769793453022324,
+          "far_top_1pct_hits": 8093,
+          "far_top_1pct_precision": 0.13214355691986154
+        }
+      ],
+      "mean": {
+        "ap_new": 0.20540284386300728,
+        "top_1pct_hits": 17872.333333333332,
+        "top_1pct_precision": 0.27123265496082033,
+        "far_top_1pct_hits": 8290.333333333334,
+        "far_top_1pct_precision": 0.13536564126009623
+      }
+    },
+    "attention": {
+      "seeds": [
+        {
+          "seed": 42,
+          "ap_new": 0.21505675974318803,
+          "top_1pct_hits": 18213,
+          "top_1pct_precision": 0.27640265278557663,
+          "far_top_1pct_hits": 8672,
+          "far_top_1pct_precision": 0.14159754424923257
+        },
+        {
+          "seed": 43,
+          "ap_new": 0.20991677269392,
+          "top_1pct_hits": 17764,
+          "top_1pct_precision": 0.2695885754177227,
+          "far_top_1pct_hits": 8761,
+          "far_top_1pct_precision": 0.1430507478283587
+        },
+        {
+          "seed": 44,
+          "ap_new": 0.20797857700859257,
+          "top_1pct_hits": 18061,
+          "top_1pct_precision": 0.27409588271895347,
+          "far_top_1pct_hits": 8901,
+          "far_top_1pct_precision": 0.14533668604271438
+        }
+      ],
+      "mean": {
+        "ap_new": 0.2109840364819002,
+        "top_1pct_hits": 18012.666666666668,
+        "top_1pct_precision": 0.2733623703074176,
+        "far_top_1pct_hits": 8778,
+        "far_top_1pct_precision": 0.14332832604010187
+      }
+    }
+  }
+}

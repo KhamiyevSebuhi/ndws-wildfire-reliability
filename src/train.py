@@ -15,7 +15,7 @@ import torch
 import torch.nn.functional as F
 import yaml
 
-from .constants import INPUT_CHANNELS
+from .constants import INPUT_CHANNELS, PREV_FIRE_IDX, SIZE
 from .data import FIRE_FEATURE_MODES, get_dataloaders, load_split
 from .metrics import compute_metrics
 from .models.unet import UNET
@@ -82,7 +82,15 @@ def routed_fire_logits(logits, far_spread):
     return torch.where(far_spread, logits[:, 1:2], logits[:, :1])
 
 
-def train_epoch(model, batches, optimizer, device, amp, loss_fn, distance_heads=False):
+def new_fire_count_loss(log_count, target, valid, spread_area):
+    eligible = (valid & spread_area).flatten(1)
+    count = ((target.flatten(1) == 1) & eligible).sum(dim=1)
+    observed = eligible.any(dim=1)
+    loss = F.smooth_l1_loss(log_count.float(), count.float().log1p(), reduction="none")
+    return loss.masked_fill(~observed, 0).sum() / observed.sum().clamp_min(1)
+
+
+def train_epoch(model, batches, optimizer, device, amp, loss_fn, distance_heads=False, count_weight=0.0):
     model.train()
     loss_sum = torch.zeros((), device=device)
     pixel_count = 0
@@ -91,15 +99,22 @@ def train_epoch(model, batches, optimizer, device, amp, loss_fn, distance_heads=
         if valid_count == 0:
             continue
         optimizer.zero_grad(set_to_none=True)
+        target = target.to(device, non_blocking=True)
+        valid = valid.to(device, non_blocking=True)
         extra_masks = [mask.to(device, non_blocking=True) for mask in extra_masks]
+        x = x.to(device, non_blocking=True)
         with torch.autocast(device.type, dtype=torch.bfloat16, enabled=amp):
-            logits = model(x.to(device, non_blocking=True))
+            if count_weight:
+                logits, log_count = model(x, return_count=True)
+            else:
+                logits = model(x)
         if distance_heads:
             logits = routed_fire_logits(logits, extra_masks[-1])
-        batch_loss = loss_fn(
-            logits, target.to(device, non_blocking=True), valid.to(device, non_blocking=True),
-            *extra_masks,
-        )
+        batch_loss = loss_fn(logits, target, valid, *extra_masks)
+        if count_weight:
+            batch_loss = batch_loss + valid_count * count_weight * new_fire_count_loss(
+                log_count, target, valid, extra_masks[0],
+            )
         (batch_loss / valid_count).backward()
         optimizer.step()
         loss_sum += batch_loss.detach()
@@ -152,6 +167,7 @@ def make_loaders(cfg, channels, device, epoch):
         include_spread_area=cfg.get("spread_loss_weight", 0) > 0,
         include_far_spread=cfg.get("far_positive_multiplier", 1.0) > 1 or cfg.get("distance_heads", False),
         fire_feature_mode=cfg.get("fire_feature_mode"),
+        translate_pixels=cfg.get("translate_pixels", 0),
     )
 
 
@@ -183,6 +199,11 @@ def train(cfg, resume=False):
 
     loss_name = cfg.get("loss", "bce")
     spread_weight = cfg.get("spread_loss_weight", 0.0)
+    count_weight = cfg.get("auxiliary_count_weight", 0.0)
+    if not math.isfinite(count_weight) or count_weight < 0:
+        raise ValueError("auxiliary_count_weight must be finite and non-negative.")
+    if count_weight and (not spread_weight or cfg["crop_size"] not in (None, SIZE)):
+        raise ValueError("Auxiliary count loss needs a spread mask and full-size tiles.")
     if not math.isfinite(spread_weight) or spread_weight < 0:
         raise ValueError("spread_loss_weight must be finite and non-negative.")
     if spread_weight and loss_name != "focal":
@@ -211,10 +232,23 @@ def train(cfg, resume=False):
     else:
         raise ValueError("loss must be bce, dice or focal.")
 
-    _, val_labels = load_split("val", cfg["data_dir"])
+    val_inputs, val_labels = load_split("val", cfg["data_dir"])
+    compare_selection = cfg.get("compare_checkpoint_selection", False)
+    new_run_dir = run_dir / "selected_by_ap_new"
+    if compare_selection:
+        # Select on whole tiles and reserve the remaining tiles for comparing the two rules.
+        order = np.random.default_rng(2026).permutation(len(val_labels))
+        holdout_tiles = np.sort(order[:len(order) // 3])
+        selection_tiles = np.sort(order[len(order) // 3:])
+        selection_labels = val_labels[selection_tiles]
+        holdout_labels = val_labels[holdout_tiles]
+        selection_new = val_inputs[selection_tiles, PREV_FIRE_IDX] == 0
+        holdout_new = val_inputs[holdout_tiles, PREV_FIRE_IDX] == 0
+        if not np.any(selection_new & (selection_labels == 1)) or not np.any(holdout_new & (holdout_labels == 1)):
+            raise ValueError("Both validation subsets must contain new-fire pixels.")
     fire_feature_mode = cfg.get("fire_feature_mode")
     if fire_feature_mode is not None and fire_feature_mode not in FIRE_FEATURE_MODES:
-        raise ValueError("fire_feature_mode must be distance or distance_wind.")
+        raise ValueError(f"fire_feature_mode must be one of: {', '.join(FIRE_FEATURE_MODES)}.")
     fusion = cfg.get("encoder_fusion")
     if fusion not in (None, "concat", "attention"):
         raise ValueError("encoder_fusion must be concat or attention.")
@@ -231,12 +265,14 @@ def train(cfg, resume=False):
         bottleneck_attention=cfg.get("bottleneck_attention", False),
         multiscale_context=cfg.get("multiscale_context", False),
         weather_indices=weather_indices, fusion_attention=fusion == "attention",
+        auxiliary_count=count_weight > 0,
     ).to(device)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=cfg["learning_rate"], weight_decay=cfg["weight_decay"],
     )
     history = []
     best_epoch = 0
+    best_new_epoch = 0
     if resume:
         checkpoint = torch.load(last_path, map_location="cpu", weights_only=True)
         settings = {key: value for key, value in cfg.items() if key != "epochs"}
@@ -247,10 +283,13 @@ def train(cfg, resume=False):
         optimizer.load_state_dict(checkpoint["optimizer"])
         history = checkpoint["history"]
         best_epoch = checkpoint["best_epoch"]
+        best_new_epoch = checkpoint.get("best_new_epoch", 0)
         if cfg["epochs"] < len(history):
             raise ValueError("epochs cannot be lower than the number of completed epochs.")
 
     run_dir.mkdir(parents=True, exist_ok=True)
+    if compare_selection:
+        new_run_dir.mkdir(exist_ok=True)
     (run_dir / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
     weight_info = f", pos_weight: {weight:.3f}" if weight is not None else ""
     if spread_weight:
@@ -259,6 +298,8 @@ def train(cfg, resume=False):
         weight_info += f", far_positive_multiplier: {far_multiplier:g}"
     if distance_heads:
         weight_info += ", distance_heads: near and far"
+    if count_weight:
+        weight_info += f", auxiliary_count_weight: {count_weight:g}"
     print(f"Device: {device}, precision: {'bf16 autocast' if amp else 'fp32'}, "
           f"loss: {loss_name}{weight_info}", flush=True)
 
@@ -267,31 +308,60 @@ def train(cfg, resume=False):
             print(f"Early stopping after epoch {epoch - 1}. Best epoch: {best_epoch}", flush=True)
             break
         loaders = make_loaders(cfg, channel_indices, device, epoch)
-        train_loss = train_epoch(model, loaders["train"], optimizer, device, amp, loss_fn, distance_heads)
-        _, val = validate(model, loaders["val"], val_labels, device, amp, loss_fn, distance_heads)
+        train_loss = train_epoch(model, loaders["train"], optimizer, device, amp, loss_fn,
+                                 distance_heads, count_weight)
+        probabilities, val = validate(model, loaders["val"], val_labels, device, amp, loss_fn, distance_heads)
         if not math.isfinite(train_loss) or not math.isfinite(val["loss"]):
             raise ValueError(f"Non-finite loss at epoch {epoch}.")
-        improved = not best_epoch or val["auc_pr"] > history[best_epoch - 1]["val"]["auc_pr"]
+        if compare_selection:
+            scores = probabilities[selection_tiles]
+            val["selection_ap_all"] = compute_metrics(scores, selection_labels)["auc_pr"]
+            val["selection_ap_new"] = compute_metrics(scores, selection_labels, valid=selection_new)["auc_pr"]
+        selection_key = "selection_ap_all" if compare_selection else "auc_pr"
+        improved = not best_epoch or val[selection_key] > history[best_epoch - 1]["val"][selection_key]
         if improved:
             best_epoch = epoch
             save_checkpoint(model.state_dict(), best_path)
+        new_info = ""
+        if compare_selection:
+            if not best_new_epoch or val["selection_ap_new"] > history[best_new_epoch - 1]["val"]["selection_ap_new"]:
+                best_new_epoch = epoch
+                save_checkpoint(model.state_dict(), new_run_dir / "best.pt")
+            new_info = f" | selection AP-all {val['selection_ap_all']:.4f} | AP-new {val['selection_ap_new']:.4f}"
         history.append({"epoch": epoch, "train_loss": train_loss, "val": val})
         save_checkpoint({
             "config": cfg, "pos_weight": weight, "model": model.state_dict(),
             "optimizer": optimizer.state_dict(), "history": history, "best_epoch": best_epoch,
+            "best_new_epoch": best_new_epoch,
         }, last_path)
         print(f"Epoch {epoch}/{cfg['epochs']} | train loss {train_loss:.4f} | "
-              f"val loss {val['loss']:.4f} | AUC-PR {val['auc_pr']:.4f} | F1 {val['f1']:.4f}", flush=True)
+              f"val loss {val['loss']:.4f} | AUC-PR {val['auc_pr']:.4f} | F1 {val['f1']:.4f}{new_info}", flush=True)
 
     model.load_state_dict(torch.load(best_path, map_location="cpu", weights_only=True))
     val_loader = make_loaders(cfg, channel_indices, device, best_epoch)["val"]
     probabilities, metrics = validate(model, val_loader, val_labels, device, amp, loss_fn, distance_heads)
     np.save(run_dir / "val_pred.npy", probabilities)
+    selection = {}
+    if compare_selection:
+        model.load_state_dict(torch.load(new_run_dir / "best.pt", map_location="cpu", weights_only=True))
+        new_loader = make_loaders(cfg, channel_indices, device, best_new_epoch)["val"]
+        new_probabilities, _ = validate(model, new_loader, val_labels, device, amp, loss_fn, distance_heads)
+        np.save(new_run_dir / "val_pred.npy", new_probabilities)
+        holdout_ap_all_choice = compute_metrics(probabilities[holdout_tiles], holdout_labels,
+                                                valid=holdout_new)["auc_pr"]
+        holdout_ap_new_choice = compute_metrics(new_probabilities[holdout_tiles], holdout_labels,
+                                                valid=holdout_new)["auc_pr"]
+        selection = {"best_new_epoch": best_new_epoch, "holdout_tiles": holdout_tiles.tolist(),
+                     "holdout_ap_new": {"selected_by_ap_all": holdout_ap_all_choice,
+                                        "selected_by_ap_new": holdout_ap_new_choice}}
+        print(f"AP-all selects epoch {best_epoch} (holdout AP-new {holdout_ap_all_choice:.4f}) | "
+              f"AP-new selects epoch {best_new_epoch} "
+              f"(holdout AP-new {holdout_ap_new_choice:.4f})", flush=True)
     (run_dir / "metrics.json").write_text(json.dumps({
         "best_epoch": best_epoch, "selected_threshold": 0.5, "loss": loss_name, "pos_weight": weight,
         "spread_loss_weight": spread_weight,
         "device": str(device), "amp_bf16": amp, "torch_version": str(torch.__version__),
-        "val": metrics, "history": history,
+        "val": metrics, "history": history, **selection,
     }, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(f"Saved best epoch {best_epoch} and validation results to {run_dir}", flush=True)
 
