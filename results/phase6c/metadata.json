@@ -1,0 +1,1333 @@
+{
+  "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics",
+  "logical_cpus": 32,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.14",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "gpu_vram_bytes": 8546484224,
+  "driver": "596.13",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "transformers": "4.57.3",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "intra_op": 4,
+  "inter_op": 1,
+  "cpu_parallel": "ATen/Parallel:\n\tat::get_num_threads() : 4\n\tat::get_num_interop_threads() : 1\nOpenMP 2019\n\tomp_get_max_threads() : 4\nIntel(R) oneAPI Math Kernel Library Version 2025.3-Product Build 20251007 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 4\nIntel(R) MKL-DNN v3.10.2 (Git Hash f1d471933dc852f956fd05389f9313c7148783d5)\nstd::thread::hardware_concurrency() : 32\nEnvironment variables:\n\tOMP_NUM_THREADS : 4\n\tMKL_NUM_THREADS : 4\nATen parallel backend: OpenMP\n",
+  "matmul_precision": "highest",
+  "matmul_allow_tf32": false,
+  "cudnn_allow_tf32": true,
+  "cudnn_benchmark": false,
+  "cudnn_deterministic": false,
+  "native_bf16": true,
+  "cuda_fp16_autocast_available": true,
+  "power_plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "data_scope": "validation only for numerical checks",
+  "code_base": "675c5463491b77a62121eeff53ae6d8c0e26e730",
+  "protocol_sha256": "1b1c58c581c8f5db1b6f4250d21091798cc5abebc9266a5ee414777b3d79a126",
+  "source_sha256": {
+    "tools/phase6c/benchmark.py": "87aeb29027e2596541f1ecb9349ef168fba28938afb203b3941c325691234fd2",
+    "src/train.py": "a18e78260a0088a6729a99b89a4b9de760b69bc1062a65ce8e43796a35015f2d",
+    "src/models/unet.py": "7c2b6d8810c34b819a9e1e373e8d2a0cdfdca53a11dce9d480fc0de96918140d",
+    "src/models/resnet_unet.py": "54766861e306f537b0bf6ffe69b49164675d8ecb0962e64d1955a9fd4cdfad55",
+    "src/models/segformer.py": "eb0b46f90704f8bffd73b2aa4383782cd5051cb24c072ef1ef2e3b985a4f6da7"
+  },
+  "snapshots": [
+    {
+      "label": "before validation checks",
+      "local_time": "2026-12-11T23:06:35+0400",
+      "gpu_fields": "name,C,utilization_pct,memory_used_MiB,W,pstate,SM_MHz,memory_MHz",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 40, 0, 0, 10.31, P0, 1552, 12001",
+      "host_ram": {
+        "total_bytes": 16334475264,
+        "available_bytes": 4691238912,
+        "percent_used": 71
+      }
+    },
+    {
+      "label": "cuda before round 1",
+      "local_time": "2026-12-11T23:06:56+0400",
+      "gpu_fields": "name,C,utilization_pct,memory_used_MiB,W,pstate,SM_MHz,memory_MHz",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 41, 0, 148, 10.71, P5, 345, 810",
+      "host_ram": {
+        "total_bytes": 16334475264,
+        "available_bytes": 3006582784,
+        "percent_used": 81
+      }
+    },
+    {
+      "label": "cuda after round 1",
+      "local_time": "2026-12-11T23:07:55+0400",
+      "gpu_fields": "name,C,utilization_pct,memory_used_MiB,W,pstate,SM_MHz,memory_MHz",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 53, 42, 148, 73.88, P4, 2730, 9001",
+      "host_ram": {
+        "total_bytes": 16334475264,
+        "available_bytes": 3386900480,
+        "percent_used": 79
+      }
+    },
+    {
+      "label": "cuda before round 2",
+      "local_time": "2026-12-11T23:07:56+0400",
+      "gpu_fields": "name,C,utilization_pct,memory_used_MiB,W,pstate,SM_MHz,memory_MHz",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 53, 42, 148, 73.88, P4, 2730, 9001",
+      "host_ram": {
+        "total_bytes": 16334475264,
+        "available_bytes": 3386019840,
+        "percent_used": 79
+      }
+    },
+    {
+      "label": "cuda after round 2",
+      "local_time": "2026-12-11T23:08:48+0400",
+      "gpu_fields": "name,C,utilization_pct,memory_used_MiB,W,pstate,SM_MHz,memory_MHz",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 54, 39, 148, 36.19, P4, 2752, 9001",
+      "host_ram": {
+        "total_bytes": 16334475264,
+        "available_bytes": 3162632192,
+        "percent_used": 80
+      }
+    },
+    {
+      "label": "cuda before round 3",
+      "local_time": "2026-12-11T23:08:48+0400",
+      "gpu_fields": "name,C,utilization_pct,memory_used_MiB,W,pstate,SM_MHz,memory_MHz",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 54, 39, 148, 36.19, P4, 2752, 9001",
+      "host_ram": {
+        "total_bytes": 16334475264,
+        "available_bytes": 3205103616,
+        "percent_used": 80
+      }
+    },
+    {
+      "label": "cuda after round 3",
+      "local_time": "2026-12-11T23:09:39+0400",
+      "gpu_fields": "name,C,utilization_pct,memory_used_MiB,W,pstate,SM_MHz,memory_MHz",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 54, 17, 148, 47.72, P4, 2782, 9001",
+      "host_ram": {
+        "total_bytes": 16334475264,
+        "available_bytes": 3711365120,
+        "percent_used": 77
+      }
+    },
+    {
+      "label": "cpu before round 1",
+      "local_time": "2026-12-11T23:09:40+0400",
+      "gpu_fields": "name,C,utilization_pct,memory_used_MiB,W,pstate,SM_MHz,memory_MHz",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 54, 17, 148, 47.72, P4, 2782, 9001",
+      "host_ram": {
+        "total_bytes": 16334475264,
+        "available_bytes": 3711766528,
+        "percent_used": 77
+      }
+    },
+    {
+      "label": "cpu after round 1",
+      "local_time": "2026-12-11T23:09:48+0400",
+      "gpu_fields": "name,C,utilization_pct,memory_used_MiB,W,pstate,SM_MHz,memory_MHz",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 50, 0, 148, 3.42, P8, 180, 405",
+      "host_ram": {
+        "total_bytes": 16334475264,
+        "available_bytes": 3379216384,
+        "percent_used": 79
+      }
+    },
+    {
+      "label": "cpu before round 2",
+      "local_time": "2026-12-11T23:09:48+0400",
+      "gpu_fields": "name,C,utilization_pct,memory_used_MiB,W,pstate,SM_MHz,memory_MHz",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 50, 0, 148, 3.35, P8, 180, 405",
+      "host_ram": {
+        "total_bytes": 16334475264,
+        "available_bytes": 3380731904,
+        "percent_used": 79
+      }
+    },
+    {
+      "label": "cpu after round 2",
+      "local_time": "2026-12-11T23:09:58+0400",
+      "gpu_fields": "name,C,utilization_pct,memory_used_MiB,W,pstate,SM_MHz,memory_MHz",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 49, 0, 148, 5.68, P8, 180, 405",
+      "host_ram": {
+        "total_bytes": 16334475264,
+        "available_bytes": 2635137024,
+        "percent_used": 83
+      }
+    },
+    {
+      "label": "cpu before round 3",
+      "local_time": "2026-12-11T23:09:58+0400",
+      "gpu_fields": "name,C,utilization_pct,memory_used_MiB,W,pstate,SM_MHz,memory_MHz",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 49, 0, 148, 5.68, P8, 180, 405",
+      "host_ram": {
+        "total_bytes": 16334475264,
+        "available_bytes": 2634752000,
+        "percent_used": 83
+      }
+    },
+    {
+      "label": "cpu after round 3",
+      "local_time": "2026-12-11T23:10:07+0400",
+      "gpu_fields": "name,C,utilization_pct,memory_used_MiB,W,pstate,SM_MHz,memory_MHz",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 49, 0, 148, 9.85, P0, 1552, 12001",
+      "host_ram": {
+        "total_bytes": 16334475264,
+        "available_bytes": 2625789952,
+        "percent_used": 83
+      }
+    }
+  ],
+  "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+  "validation_blocks": [
+    [
+      320,
+      352
+    ],
+    [
+      1152,
+      1184
+    ]
+  ],
+  "validation_pixels": {
+    "-1": 10596,
+    "0": 249111,
+    "1": 2437
+  },
+  "synthetic_inputs_sha256": "c9a4439a703feb3bc1c7c9e9b24918922da7ebe274dc9efce928cc1ebe3c4422",
+  "schedule": [
+    {
+      "device": "cuda",
+      "round": 1,
+      "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed42",
+      "cases": [
+        [
+          16,
+          "bf16"
+        ],
+        [
+          1,
+          "bf16"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          8,
+          "fp32"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 1,
+      "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed42",
+      "cases": [
+        [
+          1,
+          "bf16"
+        ],
+        [
+          16,
+          "bf16"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          1,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 1,
+      "run_id": "phase4_segformer_focal_fp32_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          1,
+          "bf16"
+        ],
+        [
+          1,
+          "fp32"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          16,
+          "bf16"
+        ],
+        [
+          8,
+          "bf16"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 1,
+      "run_id": "phase5f_a1_shared_lr_seed42",
+      "cases": [
+        [
+          16,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          1,
+          "bf16"
+        ],
+        [
+          1,
+          "fp32"
+        ],
+        [
+          16,
+          "bf16"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 1,
+      "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed42",
+      "cases": [
+        [
+          32,
+          "bf16"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          8,
+          "fp32"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          16,
+          "bf16"
+        ],
+        [
+          1,
+          "fp32"
+        ],
+        [
+          1,
+          "bf16"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 1,
+      "run_id": "phase5h_resnet18_hybrid_unet_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          16,
+          "bf16"
+        ],
+        [
+          1,
+          "bf16"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          1,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 1,
+      "run_id": "phase4_unet_focal_fp32_seed42",
+      "cases": [
+        [
+          1,
+          "bf16"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          16,
+          "bf16"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 2,
+      "run_id": "phase5f_a1_shared_lr_seed42",
+      "cases": [
+        [
+          1,
+          "bf16"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          8,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ],
+        [
+          16,
+          "bf16"
+        ],
+        [
+          16,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 2,
+      "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          1,
+          "fp32"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          16,
+          "bf16"
+        ],
+        [
+          1,
+          "bf16"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 2,
+      "run_id": "phase4_unet_focal_fp32_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          16,
+          "bf16"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          1,
+          "bf16"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 2,
+      "run_id": "phase5h_resnet18_hybrid_unet_seed42",
+      "cases": [
+        [
+          16,
+          "bf16"
+        ],
+        [
+          8,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ],
+        [
+          1,
+          "bf16"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          16,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 2,
+      "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed42",
+      "cases": [
+        [
+          8,
+          "bf16"
+        ],
+        [
+          1,
+          "fp32"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          1,
+          "bf16"
+        ],
+        [
+          8,
+          "fp32"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          16,
+          "bf16"
+        ],
+        [
+          32,
+          "bf16"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 2,
+      "run_id": "phase4_segformer_focal_fp32_seed42",
+      "cases": [
+        [
+          16,
+          "fp32"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          1,
+          "fp32"
+        ],
+        [
+          16,
+          "bf16"
+        ],
+        [
+          1,
+          "bf16"
+        ],
+        [
+          8,
+          "fp32"
+        ],
+        [
+          32,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 2,
+      "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed42",
+      "cases": [
+        [
+          16,
+          "bf16"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          1,
+          "bf16"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          1,
+          "fp32"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 3,
+      "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed42",
+      "cases": [
+        [
+          1,
+          "fp32"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          1,
+          "bf16"
+        ],
+        [
+          8,
+          "fp32"
+        ],
+        [
+          16,
+          "bf16"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          8,
+          "bf16"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 3,
+      "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed42",
+      "cases": [
+        [
+          32,
+          "bf16"
+        ],
+        [
+          1,
+          "fp32"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          1,
+          "bf16"
+        ],
+        [
+          16,
+          "bf16"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ],
+        [
+          32,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 3,
+      "run_id": "phase5h_resnet18_hybrid_unet_seed42",
+      "cases": [
+        [
+          1,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          16,
+          "bf16"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          1,
+          "bf16"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 3,
+      "run_id": "phase5f_a1_shared_lr_seed42",
+      "cases": [
+        [
+          16,
+          "fp32"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          1,
+          "bf16"
+        ],
+        [
+          16,
+          "bf16"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          8,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 3,
+      "run_id": "phase4_segformer_focal_fp32_seed42",
+      "cases": [
+        [
+          8,
+          "bf16"
+        ],
+        [
+          8,
+          "fp32"
+        ],
+        [
+          16,
+          "bf16"
+        ],
+        [
+          1,
+          "bf16"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ],
+        [
+          32,
+          "bf16"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 3,
+      "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed42",
+      "cases": [
+        [
+          1,
+          "fp32"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          16,
+          "bf16"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          1,
+          "bf16"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cuda",
+      "round": 3,
+      "run_id": "phase4_unet_focal_fp32_seed42",
+      "cases": [
+        [
+          16,
+          "bf16"
+        ],
+        [
+          1,
+          "fp32"
+        ],
+        [
+          32,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ],
+        [
+          8,
+          "bf16"
+        ],
+        [
+          16,
+          "fp32"
+        ],
+        [
+          32,
+          "bf16"
+        ],
+        [
+          1,
+          "bf16"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 1,
+      "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed42",
+      "cases": [
+        [
+          1,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 1,
+      "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed42",
+      "cases": [
+        [
+          1,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 1,
+      "run_id": "phase5f_a1_shared_lr_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 1,
+      "run_id": "phase5h_resnet18_hybrid_unet_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 1,
+      "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed42",
+      "cases": [
+        [
+          1,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 1,
+      "run_id": "phase4_unet_focal_fp32_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 1,
+      "run_id": "phase4_segformer_focal_fp32_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 2,
+      "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed42",
+      "cases": [
+        [
+          1,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 2,
+      "run_id": "phase4_segformer_focal_fp32_seed42",
+      "cases": [
+        [
+          1,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 2,
+      "run_id": "phase5h_resnet18_hybrid_unet_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 2,
+      "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed42",
+      "cases": [
+        [
+          1,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 2,
+      "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed42",
+      "cases": [
+        [
+          1,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 2,
+      "run_id": "phase5f_a1_shared_lr_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 2,
+      "run_id": "phase4_unet_focal_fp32_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 3,
+      "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed42",
+      "cases": [
+        [
+          1,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 3,
+      "run_id": "phase4_unet_focal_fp32_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 3,
+      "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 3,
+      "run_id": "phase5h_resnet18_hybrid_unet_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 3,
+      "run_id": "phase4_segformer_focal_fp32_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 3,
+      "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed42",
+      "cases": [
+        [
+          1,
+          "fp32"
+        ],
+        [
+          8,
+          "fp32"
+        ]
+      ]
+    },
+    {
+      "device": "cpu",
+      "round": 3,
+      "run_id": "phase5f_a1_shared_lr_seed42",
+      "cases": [
+        [
+          8,
+          "fp32"
+        ],
+        [
+          1,
+          "fp32"
+        ]
+      ]
+    }
+  ]
+}

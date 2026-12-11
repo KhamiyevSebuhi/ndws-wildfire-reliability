@@ -2,6 +2,7 @@
 \input{tables/ferid_final_validation}
 \input{tables/ferid_final_efficiency}
 \input{tables/ferid_final_screens}
+\input{tables/ferid_final_inference}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/phase6a/validation_ap.pdf}
@@ -18,3 +19,18 @@ Solid, dashed, and dotted curves denote seeds 42, 43, and 44, respectively.
 Dots mark the selected checkpoints.}
 \label{fig:ferid-final-convergence}
 \end{figure}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/phase6c/gpu_latency_throughput.pdf}
+\caption{FP32 GPU model-forward latency and throughput on native tiles.
+Each point pools three warmed timing rounds with 64 forward calls per
+round.}\label{fig:ferid-inference-scaling}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/phase6c/inference_pareto.pdf}
+\caption{Validation AP versus measured seed-42 FP32 inference cost.
+AP averages three seeds for each replicated configuration. The hybrid
+uses one seed. Outlined markers are nondominated under the plotted pair
+of objectives.}\label{fig:ferid-inference-pareto}
+\end{figure*}

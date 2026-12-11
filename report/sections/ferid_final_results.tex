@@ -36,4 +36,26 @@ Allocated and reserved peaks are PyTorch allocator statistics. The host
 working set is process resident memory. Training-loop throughput excludes
 validation and report writing; end-to-end throughput divides seen training
 tiles by the recorded full trainer wall time. These measurements characterize
-training under the observed laptop workload. Inference cost was unmeasured.
+training under the observed laptop workload.
+
+\paragraph{Inference}
+Table~\ref{tab:ferid-inference} and Fig.~\ref{fig:ferid-inference-scaling}
+report a separate benchmark of the AP-selected seed-42 checkpoints on
+deterministic synthetic $64\times64$ inputs. We used evaluation and
+inference modes, three warmed rounds per setting, CUDA events for
+resident-input GPU forward passes, and four CPU intra-op threads. FP32
+matmul used highest precision and cuDNN allowed TF32. Inference peaks
+include resident parameters, buffers, inputs and forward allocations.
+They exclude training state. The separately timed host request used
+pinned transfers and returned raw logits.
+
+Standard U-Net had the lowest GPU batch-1 median (4.11\,ms) and the
+highest batch-32 throughput (5,653 tiles/s). Its batch-32 allocated peak
+was 187.7\,MiB. ResNet18 U-Net scratch used 112.6\,MiB at 5,498 tiles/s.
+The pretrained SegFormer had the smallest parameter footprint
+(3.73 million) and shared the lowest batch-32 allocated peak
+(103.3\,MiB), but took 11.65\,ms at GPU batch 1. It also had the highest
+measured four-thread CPU batch-8 throughput, at roughly 330 tiles/s.
+The hybrid added about 17\% to GPU batch-1 median latency versus the
+matched ImageNet ResNet18 U-Net. The three ResNet18 U-Net variants
+had identical CUDA allocator peaks at each tested FP32 batch size.

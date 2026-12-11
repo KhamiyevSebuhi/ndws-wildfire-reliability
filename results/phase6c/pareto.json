@@ -1,0 +1,213 @@
+{
+  "latency": {
+    "batch": 1,
+    "metric": "median_ms",
+    "objective": "minimize",
+    "nondominated": [
+      "Standard U-Net"
+    ],
+    "points": [
+      {
+        "configuration": "Standard U-Net",
+        "value": 4.1124961376190186,
+        "validation_ap": 0.31231675358558236,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "ResNet18 U-Net scratch",
+        "value": 5.484143972396851,
+        "validation_ap": 0.2982053020312789,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "ResNet18 U-Net ImageNet full",
+        "value": 5.551247835159302,
+        "validation_ap": 0.28844054754236226,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "ResNet18 U-Net ImageNet frozen",
+        "value": 5.496272087097168,
+        "validation_ap": 0.2869537006253443,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "SegFormer-B0 scratch",
+        "value": 11.62831974029541,
+        "validation_ap": 0.24078187248332797,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "SegFormer-B0 ImageNet shared LR",
+        "value": 11.653327941894531,
+        "validation_ap": 0.26283422408198487,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "Independent hybrid",
+        "value": 6.500783920288086,
+        "validation_ap": 0.29146423779890746,
+        "ap_seeds": 1
+      }
+    ]
+  },
+  "memory": {
+    "batch": 32,
+    "metric": "peak_allocated_mib",
+    "objective": "minimize",
+    "nondominated": [
+      "Standard U-Net",
+      "ResNet18 U-Net scratch",
+      "SegFormer-B0 ImageNet shared LR"
+    ],
+    "points": [
+      {
+        "configuration": "Standard U-Net",
+        "value": 187.73681640625,
+        "validation_ap": 0.31231675358558236,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "ResNet18 U-Net scratch",
+        "value": 112.62744140625,
+        "validation_ap": 0.2982053020312789,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "ResNet18 U-Net ImageNet full",
+        "value": 112.62744140625,
+        "validation_ap": 0.28844054754236226,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "ResNet18 U-Net ImageNet frozen",
+        "value": 112.62744140625,
+        "validation_ap": 0.2869537006253443,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "SegFormer-B0 scratch",
+        "value": 103.31787109375,
+        "validation_ap": 0.24078187248332797,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "SegFormer-B0 ImageNet shared LR",
+        "value": 103.31787109375,
+        "validation_ap": 0.26283422408198487,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "Independent hybrid",
+        "value": 113.64794921875,
+        "validation_ap": 0.29146423779890746,
+        "ap_seeds": 1
+      }
+    ]
+  },
+  "parameters": {
+    "batch": 1,
+    "metric": "parameters",
+    "objective": "minimize",
+    "nondominated": [
+      "Standard U-Net",
+      "SegFormer-B0 ImageNet shared LR"
+    ],
+    "points": [
+      {
+        "configuration": "Standard U-Net",
+        "value": 7765633,
+        "validation_ap": 0.31231675358558236,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "ResNet18 U-Net scratch",
+        "value": 12505249,
+        "validation_ap": 0.2982053020312789,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "ResNet18 U-Net ImageNet full",
+        "value": 12505249,
+        "validation_ap": 0.28844054754236226,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "ResNet18 U-Net ImageNet frozen",
+        "value": 12505249,
+        "validation_ap": 0.2869537006253443,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "SegFormer-B0 scratch",
+        "value": 3728513,
+        "validation_ap": 0.24078187248332797,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "SegFormer-B0 ImageNet shared LR",
+        "value": 3728513,
+        "validation_ap": 0.26283422408198487,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "Independent hybrid",
+        "value": 12641185,
+        "validation_ap": 0.29146423779890746,
+        "ap_seeds": 1
+      }
+    ]
+  },
+  "throughput": {
+    "batch": 32,
+    "metric": "tiles_per_second",
+    "objective": "maximize",
+    "nondominated": [
+      "Standard U-Net"
+    ],
+    "points": [
+      {
+        "configuration": "Standard U-Net",
+        "value": 5653.177395181478,
+        "validation_ap": 0.31231675358558236,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "ResNet18 U-Net scratch",
+        "value": 5498.496419904281,
+        "validation_ap": 0.2982053020312789,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "ResNet18 U-Net ImageNet full",
+        "value": 5518.257345266847,
+        "validation_ap": 0.28844054754236226,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "ResNet18 U-Net ImageNet frozen",
+        "value": 5450.20029913558,
+        "validation_ap": 0.2869537006253443,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "SegFormer-B0 scratch",
+        "value": 2669.3638320318773,
+        "validation_ap": 0.24078187248332797,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "SegFormer-B0 ImageNet shared LR",
+        "value": 2689.0529607272038,
+        "validation_ap": 0.26283422408198487,
+        "ap_seeds": 3
+      },
+      {
+        "configuration": "Independent hybrid",
+        "value": 4722.964208013118,
+        "validation_ap": 0.29146423779890746,
+        "ap_seeds": 1
+      }
+    ]
+  }
+}

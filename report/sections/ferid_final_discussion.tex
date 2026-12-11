@@ -37,3 +37,17 @@ handoff. Windows file caching, background workload, and monitoring
 overhead can affect the timing estimates. The same held-out validation
 tiles informed model selection across studies. Test generalization and
 cross-region or temporal robustness remain unknown.
+
+The inference comparison in Fig.~\ref{fig:ferid-inference-pareto} pairs
+seed-42 costs with three-seed mean validation AP except for the one-seed
+hybrid. Standard U-Net led the GPU latency and throughput frontiers.
+Scratch ResNet18 U-Net and pretrained SegFormer offered lower allocated
+GPU memory at lower AP. SegFormer used the fewest parameters, yet its
+GPU median latency was higher than U-Net across the tested batches.
+Initialization and training-time freezing preserve the inference topology.
+Small timing differences among models with that topology can reflect
+round variability. CUDA BF16 autocast increased median forward latency in
+all configurations and batches in this session. It changed up to seven
+decisions at the fixed 0.5 reference threshold on the 64-tile validation
+subset. These results apply to eager execution on one laptop and exclude
+data ingestion and system-level service overhead.
