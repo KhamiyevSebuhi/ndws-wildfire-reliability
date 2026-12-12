@@ -1,0 +1,65 @@
+{
+  "run_id": "phase4_segformer_focal_fp32_seed42",
+  "verified": true,
+  "best_epoch": 29,
+  "sampler": "sequential",
+  "prediction_shape": [
+    1877,
+    64,
+    64
+  ],
+  "prediction_dtype": "float16",
+  "prediction_min": 0.002696990966796875,
+  "prediction_max": 0.50146484375,
+  "exact_match_to_reexported_best_checkpoint": true,
+  "float32_evaluation": {
+    "precision": 1.0,
+    "recall": 9.747158703238006e-06,
+    "f1": 1.949412739412252e-05,
+    "iou": 9.747158703238006e-06,
+    "auc_pr": 0.22054013684543405,
+    "tp": 1,
+    "fp": 0,
+    "fn": 102593,
+    "tn": 7397791,
+    "n_valid": 7500385,
+    "pos_rate": 0.013678497837111028,
+    "threshold": 0.5,
+    "loss": 0.014366203159904459
+  },
+  "float16_export_evaluation": {
+    "precision": 1.0,
+    "recall": 1.949431740647601e-05,
+    "f1": 3.8987874770946236e-05,
+    "iou": 1.949431740647601e-05,
+    "auc_pr": 0.22041349502797258,
+    "tp": 2,
+    "fp": 0,
+    "fn": 102592,
+    "tn": 7397791,
+    "n_valid": 7500385,
+    "pos_rate": 0.013678497837111028,
+    "threshold": 0.5
+  },
+  "timing": {
+    "mean_epoch_seconds": 33.22847599332066,
+    "min_epoch_seconds": 31.741406499873847,
+    "max_epoch_seconds": 44.26142859994434,
+    "mean_loader_setup_and_train_fetch_seconds": 5.5906985231752815,
+    "mean_train_compute_transfer_and_sync_seconds": 23.474324036816444,
+    "mean_validation_seconds": 3.4913557500345633,
+    "mean_checkpoint_seconds": 0.17008477000053973,
+    "training_loop_tiles_s": 515.3128374138097,
+    "end_to_end_tiles_s": 437.16783057783283,
+    "training_tiles_processed": 449280
+  },
+  "sha256": {
+    "config.yaml": "535bfe16fe1fd1568a7a1893d2590bce37550386ce9c38501b5068a4659d5fc9",
+    "best.pt": "98b7b2c5a97dda35051acb8ee761d0fe0d12c3f2d3313d8c4c1cc8d379d4ee2d",
+    "last.pt": "7de9536e7fa04ac101007ce9a4b4efeb47bf9eed1581ad5b21cdeb3b7be5e253",
+    "metrics.json": "2142580ad84c465d94a6a076f72554201fbee0c0daf783a6cef7051d99abb7f2",
+    "val_pred.npy": "f28bccb447212d1561e2d897ab496df1f083cc0aa8dab39f942d854ba7c14fc7",
+    "provenance.json": "5b672b7f85de251acf6a9b492e6242ba7dd35c21c32c881e97116e60e12b1cee",
+    "epoch_telemetry.jsonl": "cd5713919e3d5d595b7a1811b61019347d02dff4544896d8c08c078fdbf9aa71"
+  }
+}

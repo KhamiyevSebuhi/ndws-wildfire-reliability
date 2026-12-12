@@ -1,0 +1,630 @@
+{
+  "archive": "handoff/ndws_validation_multiseed.zip",
+  "bytes": 179587521,
+  "sha256": "3ffd1b6c8d23fa7f065680c525fe37659af18f6ad5fa5e1fc9927e1d57e1574c",
+  "verified_files": 78,
+  "archive_members": 79,
+  "official_runs": 15,
+  "manifest": {
+    "schema_version": 1,
+    "scope": "validation",
+    "dataset": "NDWS v2",
+    "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+    "shape": [
+      1877,
+      64,
+      64
+    ],
+    "dtype": "float16",
+    "sequence": "Original validation index order, sequential sampler, no drop_last.",
+    "validation_reconstruction_hashes": {
+      "data/processed/val_x.npy": {
+        "bytes": 369033344,
+        "sha256": "1974163946b7d0b43bda686623a7764ce6666e1dc6344c3dada2f228f6b58a25"
+      },
+      "data/processed/val_y.npy": {
+        "bytes": 7688320,
+        "sha256": "eae78e1ffba45f0d0d76d5267f8738777f4a22291e45b8ab20d62cc0a5d68511"
+      },
+      "data/processed/stats.json": {
+        "bytes": 2286,
+        "sha256": "db8a654e080ab6daaaeb3fd22d0cbde6cfde66f33300cc86df84c19ffd98d6d7"
+      }
+    },
+    "runs": [
+      {
+        "model": "A",
+        "architecture": "unet",
+        "seed": 42,
+        "run_id": "phase4_unet_focal_fp32_seed42",
+        "best_epoch": 13,
+        "configuration": "runs/phase4_unet_focal_fp32_seed42/config.yaml",
+        "official_float32_metrics": "runs/phase4_unet_focal_fp32_seed42/metrics.json",
+        "probabilities": "runs/phase4_unet_focal_fp32_seed42/val_pred.npy",
+        "receipt": "runs/phase4_unet_focal_fp32_seed42/verification.json",
+        "provenance": "runs/phase4_unet_focal_fp32_seed42/provenance.json",
+        "checkpoint": {
+          "path": "runs/phase4_unet_focal_fp32_seed42/best.pt",
+          "bytes": 31119455,
+          "sha256": "f63b870e413832bbd5fd44f8d4a3acc85ef185b7e4a1c6c952f2ec0153872ae2",
+          "included": false
+        }
+      },
+      {
+        "model": "A",
+        "architecture": "unet",
+        "seed": 43,
+        "run_id": "phase4_unet_focal_fp32_seed43",
+        "best_epoch": 9,
+        "configuration": "runs/phase4_unet_focal_fp32_seed43/config.yaml",
+        "official_float32_metrics": "runs/phase4_unet_focal_fp32_seed43/metrics.json",
+        "probabilities": "runs/phase4_unet_focal_fp32_seed43/val_pred.npy",
+        "receipt": "runs/phase4_unet_focal_fp32_seed43/verification.json",
+        "provenance": "runs/phase4_unet_focal_fp32_seed43/provenance.json",
+        "checkpoint": {
+          "path": "runs/phase4_unet_focal_fp32_seed43/best.pt",
+          "bytes": 31119455,
+          "sha256": "95446498cd5117277fbac82cc810170819f302d79f14e0a96c1a7270d674f954",
+          "included": false
+        }
+      },
+      {
+        "model": "A",
+        "architecture": "unet",
+        "seed": 44,
+        "run_id": "phase4_unet_focal_fp32_seed44",
+        "best_epoch": 10,
+        "configuration": "runs/phase4_unet_focal_fp32_seed44/config.yaml",
+        "official_float32_metrics": "runs/phase4_unet_focal_fp32_seed44/metrics.json",
+        "probabilities": "runs/phase4_unet_focal_fp32_seed44/val_pred.npy",
+        "receipt": "runs/phase4_unet_focal_fp32_seed44/verification.json",
+        "provenance": "runs/phase4_unet_focal_fp32_seed44/provenance.json",
+        "checkpoint": {
+          "path": "runs/phase4_unet_focal_fp32_seed44/best.pt",
+          "bytes": 31119455,
+          "sha256": "18472239c6c55028f81ebdf79944bee9ef93a6af12fdd9ec2f4c1a68bc8f5379",
+          "included": false
+        }
+      },
+      {
+        "model": "B",
+        "architecture": "segformer_b0_scratch",
+        "seed": 42,
+        "run_id": "phase4_segformer_focal_fp32_seed42",
+        "best_epoch": 29,
+        "configuration": "runs/phase4_segformer_focal_fp32_seed42/config.yaml",
+        "official_float32_metrics": "runs/phase4_segformer_focal_fp32_seed42/metrics.json",
+        "probabilities": "runs/phase4_segformer_focal_fp32_seed42/val_pred.npy",
+        "receipt": "runs/phase4_segformer_focal_fp32_seed42/verification.json",
+        "provenance": "runs/phase4_segformer_focal_fp32_seed42/provenance.json",
+        "checkpoint": {
+          "path": "runs/phase4_segformer_focal_fp32_seed42/best.pt",
+          "bytes": 14989149,
+          "sha256": "98b7b2c5a97dda35051acb8ee761d0fe0d12c3f2d3313d8c4c1cc8d379d4ee2d",
+          "included": false
+        }
+      },
+      {
+        "model": "B",
+        "architecture": "segformer_b0_scratch",
+        "seed": 43,
+        "run_id": "phase4_segformer_focal_fp32_seed43",
+        "best_epoch": 26,
+        "configuration": "runs/phase4_segformer_focal_fp32_seed43/config.yaml",
+        "official_float32_metrics": "runs/phase4_segformer_focal_fp32_seed43/metrics.json",
+        "probabilities": "runs/phase4_segformer_focal_fp32_seed43/val_pred.npy",
+        "receipt": "runs/phase4_segformer_focal_fp32_seed43/verification.json",
+        "provenance": "runs/phase4_segformer_focal_fp32_seed43/provenance.json",
+        "checkpoint": {
+          "path": "runs/phase4_segformer_focal_fp32_seed43/best.pt",
+          "bytes": 14989149,
+          "sha256": "7b3c80fb2f35c7cb3404cdd13a1939afcd5d0c6daf727d7c456b2e5843cbdae4",
+          "included": false
+        }
+      },
+      {
+        "model": "B",
+        "architecture": "segformer_b0_scratch",
+        "seed": 44,
+        "run_id": "phase4_segformer_focal_fp32_seed44",
+        "best_epoch": 30,
+        "configuration": "runs/phase4_segformer_focal_fp32_seed44/config.yaml",
+        "official_float32_metrics": "runs/phase4_segformer_focal_fp32_seed44/metrics.json",
+        "probabilities": "runs/phase4_segformer_focal_fp32_seed44/val_pred.npy",
+        "receipt": "runs/phase4_segformer_focal_fp32_seed44/verification.json",
+        "provenance": "runs/phase4_segformer_focal_fp32_seed44/provenance.json",
+        "checkpoint": {
+          "path": "runs/phase4_segformer_focal_fp32_seed44/best.pt",
+          "bytes": 14989149,
+          "sha256": "dc1b3b1ae02e374bd8662171744467785418548001e31a6f6eaeeb1567ad012b",
+          "included": false
+        }
+      },
+      {
+        "model": "C",
+        "architecture": "resnet18_unet_scratch",
+        "seed": 42,
+        "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed42",
+        "best_epoch": 6,
+        "configuration": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/config.yaml",
+        "official_float32_metrics": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/metrics.json",
+        "probabilities": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/val_pred.npy",
+        "receipt": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/verification.json",
+        "provenance": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/provenance.json",
+        "checkpoint": {
+          "path": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/best.pt",
+          "bytes": 50112795,
+          "sha256": "e795c26e2f15a3fa63a92c9baf104eb60d528181c4919cecf545a10290799f0f",
+          "included": false
+        }
+      },
+      {
+        "model": "C",
+        "architecture": "resnet18_unet_scratch",
+        "seed": 43,
+        "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed43",
+        "best_epoch": 8,
+        "configuration": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/config.yaml",
+        "official_float32_metrics": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/metrics.json",
+        "probabilities": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/val_pred.npy",
+        "receipt": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/verification.json",
+        "provenance": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/provenance.json",
+        "checkpoint": {
+          "path": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/best.pt",
+          "bytes": 50112795,
+          "sha256": "33ac971f53d63a9b41a0d52bbd01de5652d8b6bbed2808f555d1baa94fea5f27",
+          "included": false
+        }
+      },
+      {
+        "model": "C",
+        "architecture": "resnet18_unet_scratch",
+        "seed": 44,
+        "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed44",
+        "best_epoch": 5,
+        "configuration": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/config.yaml",
+        "official_float32_metrics": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/metrics.json",
+        "probabilities": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/val_pred.npy",
+        "receipt": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/verification.json",
+        "provenance": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/provenance.json",
+        "checkpoint": {
+          "path": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/best.pt",
+          "bytes": 50112795,
+          "sha256": "0816d54ea0139ce153334bf38338e60d7385c5f477e4ff3998cb057d8f7d8522",
+          "included": false
+        }
+      },
+      {
+        "model": "D",
+        "architecture": "resnet18_unet_pretrained",
+        "seed": 42,
+        "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed42",
+        "best_epoch": 5,
+        "configuration": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/config.yaml",
+        "official_float32_metrics": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/metrics.json",
+        "probabilities": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/val_pred.npy",
+        "receipt": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/verification.json",
+        "provenance": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/provenance.json",
+        "checkpoint": {
+          "path": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/best.pt",
+          "bytes": 50112795,
+          "sha256": "e3172d97cde155cd6b3d892f2c0c3cd9d09f87418b518a3e510d3f161a5aa61f",
+          "included": false
+        }
+      },
+      {
+        "model": "D",
+        "architecture": "resnet18_unet_pretrained",
+        "seed": 43,
+        "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed43",
+        "best_epoch": 10,
+        "configuration": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/config.yaml",
+        "official_float32_metrics": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/metrics.json",
+        "probabilities": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/val_pred.npy",
+        "receipt": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/verification.json",
+        "provenance": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/provenance.json",
+        "checkpoint": {
+          "path": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/best.pt",
+          "bytes": 50112795,
+          "sha256": "2dd49aeadacc0b78272e01e85597f4def4eb375ddbd702844631a0ecae1d4348",
+          "included": false
+        }
+      },
+      {
+        "model": "D",
+        "architecture": "resnet18_unet_pretrained",
+        "seed": 44,
+        "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed44",
+        "best_epoch": 5,
+        "configuration": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/config.yaml",
+        "official_float32_metrics": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/metrics.json",
+        "probabilities": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/val_pred.npy",
+        "receipt": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/verification.json",
+        "provenance": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/provenance.json",
+        "checkpoint": {
+          "path": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/best.pt",
+          "bytes": 50112795,
+          "sha256": "b9e1352e7f13c43f65b14ba040f6c889fda8eab2c78c728c75a50a5926755582",
+          "included": false
+        }
+      },
+      {
+        "model": "E",
+        "architecture": "resnet18_unet_frozen",
+        "seed": 42,
+        "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed42",
+        "best_epoch": 4,
+        "configuration": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/config.yaml",
+        "official_float32_metrics": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/metrics.json",
+        "probabilities": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/val_pred.npy",
+        "receipt": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/verification.json",
+        "provenance": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/provenance.json",
+        "checkpoint": {
+          "path": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/best.pt",
+          "bytes": 50112795,
+          "sha256": "e828260a50c39afbc6fa12694c9f394eb2163882bc07e4823c5c0a470eff84d0",
+          "included": false
+        }
+      },
+      {
+        "model": "E",
+        "architecture": "resnet18_unet_frozen",
+        "seed": 43,
+        "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed43",
+        "best_epoch": 6,
+        "configuration": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/config.yaml",
+        "official_float32_metrics": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/metrics.json",
+        "probabilities": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/val_pred.npy",
+        "receipt": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/verification.json",
+        "provenance": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/provenance.json",
+        "checkpoint": {
+          "path": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/best.pt",
+          "bytes": 50112795,
+          "sha256": "5832d0334219f677fbc4ed8750c6d31f2915ab3acc8c6cedff3b46bc505d9ffe",
+          "included": false
+        }
+      },
+      {
+        "model": "E",
+        "architecture": "resnet18_unet_frozen",
+        "seed": 44,
+        "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed44",
+        "best_epoch": 7,
+        "configuration": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/config.yaml",
+        "official_float32_metrics": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/metrics.json",
+        "probabilities": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/val_pred.npy",
+        "receipt": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/verification.json",
+        "provenance": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/provenance.json",
+        "checkpoint": {
+          "path": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/best.pt",
+          "bytes": 50112795,
+          "sha256": "7380997ae45a9070969911de7e509d2f2ee7fedf4b4a7be81973d331de96f5fb",
+          "included": false
+        }
+      }
+    ],
+    "files": {
+      "README.md": {
+        "bytes": 3493,
+        "sha256": "7b3f6828df2307747857d09bb15e31114c934281a803f24f1c90622a069b492b"
+      },
+      "results/phase4_multiseed_runs.csv": {
+        "bytes": 12047,
+        "sha256": "21c5d1ffb7e630078f0a8ebb74d30ae695ddc1a4ef350b00b27fc9299e079c09"
+      },
+      "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/config.yaml": {
+        "bytes": 299,
+        "sha256": "06ef6028e9afd455062a1f10ec28936aaf4922a1ee7cee49d2ec891f406642fb"
+      },
+      "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/metrics.json": {
+        "bytes": 7001,
+        "sha256": "e535a796aba0ca40cda4a2258f2b6c6550b5a13d246d177faeddc64f4395ef47"
+      },
+      "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/provenance.json": {
+        "bytes": 1892,
+        "sha256": "87c63ef1e168708a7faf489078a2de472ac4a1c7c79e82361ed7bf328721be47"
+      },
+      "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/val_pred.npy": {
+        "bytes": 15376512,
+        "sha256": "41d4e0541e230d6a03487d7de42d719ce7c45d8ff86cc55ddb1183c5642e15d8"
+      },
+      "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/verification.json": {
+        "bytes": 2457,
+        "sha256": "3ad48c7127f2094f7f532a64a570ba9b94458d5e1a0cf789a32691087f74451e"
+      },
+      "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/config.yaml": {
+        "bytes": 299,
+        "sha256": "6cf5e91869211f3f50d652c8f2397f456607625b54112c67f526eb853b919791"
+      },
+      "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/metrics.json": {
+        "bytes": 8284,
+        "sha256": "1fb77df7292b50a27489f6234b8c855bcfd984ce771b86e13d1ae82cfc00c9e6"
+      },
+      "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/provenance.json": {
+        "bytes": 1887,
+        "sha256": "cbcacedd5328829562c815796f441cbc085cc611a950c84d6d9f8d577d83394e"
+      },
+      "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/val_pred.npy": {
+        "bytes": 15376512,
+        "sha256": "4e148deeae1f844968437df7246bf40f7ae22a7fefcfc5cbe6eea4866ed31d5c"
+      },
+      "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/verification.json": {
+        "bytes": 2450,
+        "sha256": "5d17408dccff5258487d51649d521a2f46e35f7686e39e40cb382d63b8e9c886"
+      },
+      "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/config.yaml": {
+        "bytes": 299,
+        "sha256": "5613424e4ecb6d852a6e957ac9ff0b793876c5bb9c0ffff84c3ad6541a2a6159"
+      },
+      "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/metrics.json": {
+        "bytes": 8941,
+        "sha256": "f8fded56bd9b47feeaafc999c1478cbae925933169f5d2c659b396efd8f1f39f"
+      },
+      "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/provenance.json": {
+        "bytes": 1894,
+        "sha256": "0a9892192b760e39e3308ca603ff9b196e7f022fc3966065f744e175a1e28e19"
+      },
+      "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/val_pred.npy": {
+        "bytes": 15376512,
+        "sha256": "ff1b75dd32ecc13d41f09c9856dcebc1acf7527a5613ef491428c993ff12b819"
+      },
+      "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/verification.json": {
+        "bytes": 2475,
+        "sha256": "b68777edaefcb307f7b267c2e618e14c46c2712f3180068307cfaf2a0397a1e8"
+      },
+      "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/config.yaml": {
+        "bytes": 307,
+        "sha256": "9432e1ce69abe0a3c388c219517d67b422030e07588e3ad91c605677e094eb26"
+      },
+      "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/metrics.json": {
+        "bytes": 7646,
+        "sha256": "da76ca34a439e347bed0f99c5561196b6f8147c8f4bba16331479cba9f58f4a1"
+      },
+      "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/provenance.json": {
+        "bytes": 1873,
+        "sha256": "3b14108dcf44ca03b644f7d14d117a1ac71d30ccac55981417e035fad43bbd9b"
+      },
+      "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/val_pred.npy": {
+        "bytes": 15376512,
+        "sha256": "e183aa627b4292d01994c74773b847750301ceee751265a79741506c8e63d19b"
+      },
+      "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/verification.json": {
+        "bytes": 2479,
+        "sha256": "1e698c93e4d6112cc4a827b0495734b49606a7bf4fbc69502aeb979aaec41e87"
+      },
+      "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/config.yaml": {
+        "bytes": 307,
+        "sha256": "765b05fc3ae7b5ad957d35ff4ff59b1ef551dfac39911808d738d62c453ad88c"
+      },
+      "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/metrics.json": {
+        "bytes": 10894,
+        "sha256": "abcc5ddf2217a9e98e54c0e414dcd2174a931052e7506a8b571fca370b6fea0e"
+      },
+      "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/provenance.json": {
+        "bytes": 1877,
+        "sha256": "cc22aead6e31abc41683a25ae1342e6f8f0193fa655dd0e4b3da5e9d7b878e66"
+      },
+      "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/val_pred.npy": {
+        "bytes": 15376512,
+        "sha256": "be575be9a6a93bc84e6095be40d0301cb10f083642b89fcde1433b4fa61bf1f2"
+      },
+      "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/verification.json": {
+        "bytes": 2484,
+        "sha256": "8045121042fd7d0d2707d17426497eacae285e48ee44495416f6b0705ec116e9"
+      },
+      "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/config.yaml": {
+        "bytes": 307,
+        "sha256": "45f94823af23b8a51a1e7c62dad2e7f1e38fb6799e644f95e368611db8fb15a9"
+      },
+      "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/metrics.json": {
+        "bytes": 7726,
+        "sha256": "284aa3ab941dbec7404fe48508a3c2dbf40ee57bfd8e64a38708fc225893b76b"
+      },
+      "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/provenance.json": {
+        "bytes": 1875,
+        "sha256": "f7c4414e9350a4378601094c4eaecdd487cd01cdc6970fe81132200e0caa8a9c"
+      },
+      "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/val_pred.npy": {
+        "bytes": 15376512,
+        "sha256": "590e32ed32478822c6435a9d68e9965e01cb7b923827aa2afe2d98fc4a6dc0c0"
+      },
+      "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/verification.json": {
+        "bytes": 2466,
+        "sha256": "3bc812a5c11984e2eeeb347b02555adf588767204cac4c3b598cba71f954e9a8"
+      },
+      "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/config.yaml": {
+        "bytes": 301,
+        "sha256": "216d9732b9a3514331c82227a9d25fd80f8b2020e1d0089dbc15ae38adf23767"
+      },
+      "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/metrics.json": {
+        "bytes": 8292,
+        "sha256": "8835dbb22f365fcf1a3451ded4170c8e2d5ef8dee65ab83f5695c91b8e297a93"
+      },
+      "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/provenance.json": {
+        "bytes": 1845,
+        "sha256": "238eaca1347480dcde34c6192ca8ce9497475ad28dfa8b038d997c9826b7a3d8"
+      },
+      "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/val_pred.npy": {
+        "bytes": 15376512,
+        "sha256": "cb26c77c29da8cff3470d553a68eacab8bcc0e0ad5492f861e06d14b074a614b"
+      },
+      "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/verification.json": {
+        "bytes": 2475,
+        "sha256": "1a28decf5922c002807dc00a7b2e41300bb15f1139983970d7bfe74f8afeb4c3"
+      },
+      "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/config.yaml": {
+        "bytes": 301,
+        "sha256": "c84e2fe233065663f171ae67f490c5c88068a6b8fceb91caa11e34a553217fd7"
+      },
+      "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/metrics.json": {
+        "bytes": 9606,
+        "sha256": "1b00c745ef51f4f630b1c85a59be4d6af2d75760efe0d89c5200155f3606db28"
+      },
+      "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/provenance.json": {
+        "bytes": 1846,
+        "sha256": "753ac86b7e50d10316d04abf042306f23964503c21ea62a36d8c8ccdc64dd8d4"
+      },
+      "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/val_pred.npy": {
+        "bytes": 15376512,
+        "sha256": "4d2e2b046db81a62aac3df3bd4df182ae98bbfc699de304717a4fbe68ca08dc2"
+      },
+      "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/verification.json": {
+        "bytes": 2465,
+        "sha256": "870b8c4b3435b1e2a572b3cf3d6989d3d40935e11245e28daf991dfe27ea7e18"
+      },
+      "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/config.yaml": {
+        "bytes": 301,
+        "sha256": "e1b092417c3ced4b1f5c412cb6eb02be030395340e33a49a7df8e545b28109dd"
+      },
+      "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/metrics.json": {
+        "bytes": 7653,
+        "sha256": "bf7d5e4e37adabe250f768ea314146da651c6f2302de2249440c30db1d6431d5"
+      },
+      "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/provenance.json": {
+        "bytes": 1848,
+        "sha256": "fab9d7fc912c58a611af3d72a958973db0c4411ae9111fba8680adddb558e969"
+      },
+      "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/val_pred.npy": {
+        "bytes": 15376512,
+        "sha256": "8bb2ae1a774faf8ca6fadfd4d4bf6561e4dd3aae6f5f72f034c9c01a8e29e0a6"
+      },
+      "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/verification.json": {
+        "bytes": 2481,
+        "sha256": "a33e3670709754b5d5a16d994e4dff875457747102da57fa0ec5d7077245c1fb"
+      },
+      "runs/phase4_segformer_focal_fp32_seed42/config.yaml": {
+        "bytes": 288,
+        "sha256": "535bfe16fe1fd1568a7a1893d2590bce37550386ce9c38501b5068a4659d5fc9"
+      },
+      "runs/phase4_segformer_focal_fp32_seed42/metrics.json": {
+        "bytes": 19123,
+        "sha256": "2142580ad84c465d94a6a076f72554201fbee0c0daf783a6cef7051d99abb7f2"
+      },
+      "runs/phase4_segformer_focal_fp32_seed42/provenance.json": {
+        "bytes": 1753,
+        "sha256": "5b672b7f85de251acf6a9b492e6242ba7dd35c21c32c881e97116e60e12b1cee"
+      },
+      "runs/phase4_segformer_focal_fp32_seed42/val_pred.npy": {
+        "bytes": 15376512,
+        "sha256": "f28bccb447212d1561e2d897ab496df1f083cc0aa8dab39f942d854ba7c14fc7"
+      },
+      "runs/phase4_segformer_focal_fp32_seed42/verification.json": {
+        "bytes": 2285,
+        "sha256": "4f8d1dcc7bc01ac01860e2057edf402f1fa1d652687b701318537a2b050f68ba"
+      },
+      "runs/phase4_segformer_focal_fp32_seed43/config.yaml": {
+        "bytes": 288,
+        "sha256": "0a9c2124f8649e512cc19a16566c967fe52bb98fee9d73e2fa973dd996c669e3"
+      },
+      "runs/phase4_segformer_focal_fp32_seed43/metrics.json": {
+        "bytes": 19654,
+        "sha256": "aad30e9a6eb0a89b79fac80f3489b8dcd2836a48290f2a6121e0d231b8d19e28"
+      },
+      "runs/phase4_segformer_focal_fp32_seed43/provenance.json": {
+        "bytes": 1768,
+        "sha256": "74661389d9feb49308b3b03622649be7054ce3da0f47f0f68c0db35f9b38e9d6"
+      },
+      "runs/phase4_segformer_focal_fp32_seed43/val_pred.npy": {
+        "bytes": 15376512,
+        "sha256": "c8ae8380a75a90e70d9f98913e56c8dcb180e4d0b09b6dbc99b0ecfc8646e6ee"
+      },
+      "runs/phase4_segformer_focal_fp32_seed43/verification.json": {
+        "bytes": 2469,
+        "sha256": "0434186d8a14ba81cf2361ecabe6edc105e130780121932818e06b5aa0e5902f"
+      },
+      "runs/phase4_segformer_focal_fp32_seed44/config.yaml": {
+        "bytes": 288,
+        "sha256": "6f6c3393ca12a345a030187b7f4ffec76387a32fbf13bbb2767474a062986b03"
+      },
+      "runs/phase4_segformer_focal_fp32_seed44/metrics.json": {
+        "bytes": 19177,
+        "sha256": "f831b479c11db9b10f0509f262589b878cdd7ab28eeee143dee2770c25c2ad79"
+      },
+      "runs/phase4_segformer_focal_fp32_seed44/provenance.json": {
+        "bytes": 1767,
+        "sha256": "604ccce34b222de7664dc437aac343c34f55b4303bbcb33dafe5bdb5af798376"
+      },
+      "runs/phase4_segformer_focal_fp32_seed44/val_pred.npy": {
+        "bytes": 15376512,
+        "sha256": "8963bc6bb797894d6cb437dbfdaad6fb31a48448c5c0a8746872da2dcaa4773b"
+      },
+      "runs/phase4_segformer_focal_fp32_seed44/verification.json": {
+        "bytes": 2472,
+        "sha256": "3b3916f251c6d94e6f79ad340b3f22f4eac25377af95dbedfd88dd104d6cf656"
+      },
+      "runs/phase4_unet_focal_fp32_seed42/config.yaml": {
+        "bytes": 304,
+        "sha256": "f0fe7590de0c76b742e33bdf0cb116c65dee1d344438a6270e8a8d7b25b342cb"
+      },
+      "runs/phase4_unet_focal_fp32_seed42/metrics.json": {
+        "bytes": 12890,
+        "sha256": "1374851c3f7861113bcbf7d3d7832318c89bf93867eaae730271c6587a9705d6"
+      },
+      "runs/phase4_unet_focal_fp32_seed42/provenance.json": {
+        "bytes": 1714,
+        "sha256": "74f60045a963ad659c4d16d7c3897d084deb473735048bc0a9a22691afc33e94"
+      },
+      "runs/phase4_unet_focal_fp32_seed42/val_pred.npy": {
+        "bytes": 15376512,
+        "sha256": "f38e32c71cc77f456f366d009f4288567ad9e3755f6116e70546044f0b54669a"
+      },
+      "runs/phase4_unet_focal_fp32_seed42/verification.json": {
+        "bytes": 2465,
+        "sha256": "159154ed9a3e6e20a5218b5cdc09aa1030c82493a75912213e1a98515fcb879f"
+      },
+      "runs/phase4_unet_focal_fp32_seed43/config.yaml": {
+        "bytes": 304,
+        "sha256": "1594b5e195ac58623d69c58c838c8a7d0f9d0d316e0ea9015be530c6f8d477c6"
+      },
+      "runs/phase4_unet_focal_fp32_seed43/metrics.json": {
+        "bytes": 10305,
+        "sha256": "e8c260b1df4e11b8338e27efc3df01af32a4a568ba9cb7143392468907f02a54"
+      },
+      "runs/phase4_unet_focal_fp32_seed43/provenance.json": {
+        "bytes": 1706,
+        "sha256": "7d817f5062e1d4d2da198600dd90ce7e24dfdcb44993c5a89f7085ace34eb720"
+      },
+      "runs/phase4_unet_focal_fp32_seed43/val_pred.npy": {
+        "bytes": 15376512,
+        "sha256": "4bf13dc3c2f902a9ecbb327d93834a764aab3242558b8f0e888e4f918233a663"
+      },
+      "runs/phase4_unet_focal_fp32_seed43/verification.json": {
+        "bytes": 2459,
+        "sha256": "2ebda45980f01c6af8451dbf209634a792125d26b3863b92ffed1e8433d01ac3"
+      },
+      "runs/phase4_unet_focal_fp32_seed44/config.yaml": {
+        "bytes": 304,
+        "sha256": "c3b0aab0fd8a12000d54b193d8f42e87f8fc3b9f60b1f39aa715baa11a10abdd"
+      },
+      "runs/phase4_unet_focal_fp32_seed44/metrics.json": {
+        "bytes": 10945,
+        "sha256": "e322a2ee0e6b20dc6e7ec1656c9351aeb19d3d58a6e0a1a133f1abdb258e1346"
+      },
+      "runs/phase4_unet_focal_fp32_seed44/provenance.json": {
+        "bytes": 1714,
+        "sha256": "e012ef8cdf1648a38af74a8a636c58c398d1e1d1f46b653fc342a19802197744"
+      },
+      "runs/phase4_unet_focal_fp32_seed44/val_pred.npy": {
+        "bytes": 15376512,
+        "sha256": "8bfa840c540aaca350ebcc0ccc375da2f71331472de30888612fcb4c18b6ba26"
+      },
+      "runs/phase4_unet_focal_fp32_seed44/verification.json": {
+        "bytes": 2455,
+        "sha256": "1fa45d14137201caf6d7fe9c10726368a28220e3d5525577e2c2c4e3a03a3913"
+      },
+      "verify_handoff.py": {
+        "bytes": 1180,
+        "sha256": "c3a5885e1801dae361b3a040b6463dccdfe2ed8b36f7a4de62891cebac9d9fed"
+      }
+    }
+  },
+  "best_checkpoint_bytes": 589340967,
+  "last_checkpoint_bytes": 1750630509,
+  "float32_export_plan": {
+    "tiles": 28155,
+    "forward_batches": 885,
+    "payload_bytes": 461291520,
+    "additional_bytes_vs_replacing_float16": 230645760,
+    "sum_recorded_validation_stage_seconds_proxy": 51.80570328572278
+  }
+}

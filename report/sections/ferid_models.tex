@@ -1,0 +1,34 @@
+% Insert under Methods. The report owner controls the surrounding sections.
+\subsection{Controlled Model Configurations}
+\label{sec:ferid-models}
+
+We compare five segmentation configurations on the official NDWS splits
+\cite{huot2022ndws}. The control is the project U-Net, with feature widths
+32, 64, 128, and 256, following the encoder--decoder design with skip
+connections \cite{ronneberger2015unet}. SegFormer-B0 uses a four-stage MiT
+encoder and the SegFormer decoder \cite{xie2021segformer}. Its input stem
+accepts 12 channels and its binary head produces one logit per pixel.
+The ResNet18 U-Net uses a residual encoder \cite{he2015residual}, a
+bilinear decoder with skip connections, and one output logit.
+All models consume the same normalized $64\times64$ tiles.
+
+The ResNet18 encoder is either initialized from scratch or initialized
+from the verified torchvision ImageNet checkpoint. For the pretrained
+stem, each of the 12 input-channel kernels is the mean of the three RGB
+kernels multiplied by $3/12$. This preserves the summed response under
+identical inputs across channels, but does not preserve response
+variance for heterogeneous channels. The three ResNet variants share
+decoder and head initialization within each seed. The pretrained
+variants start from identical parameter and buffer tensors. In the
+frozen variant, \texttt{encoder.layer1} and \texttt{encoder.layer2}
+are excluded from optimization and their batch-normalization buffers
+remain fixed. The adapted stem remains trainable.
+
+The shared protocol uses FP32, batch size 32, AdamW with learning rate
+$10^{-3}$ and weight decay $10^{-4}$, and no scheduler. The focal loss
+uses $\gamma=2$, with neither alpha nor positive-class weighting, and
+averages over valid target pixels. For seeds 42, 43, and 44, the best
+checkpoint is selected by validation average precision (AP), with at
+most 30 epochs and patience of six epochs without strict AP improvement.
+The reported fixed-threshold metrics use 0.5 on the corresponding
+float32 validation probabilities.

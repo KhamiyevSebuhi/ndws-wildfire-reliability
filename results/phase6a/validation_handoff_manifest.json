@@ -1,0 +1,2045 @@
+{
+  "schema_version": 2,
+  "scope": "validation",
+  "dataset": "NDWS v2",
+  "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+  "validation_reconstruction_hashes": {
+    "data/processed/val_x.npy": {
+      "bytes": 369033344,
+      "sha256": "1974163946b7d0b43bda686623a7764ce6666e1dc6344c3dada2f228f6b58a25"
+    },
+    "data/processed/val_y.npy": {
+      "bytes": 7688320,
+      "sha256": "eae78e1ffba45f0d0d76d5267f8738777f4a22291e45b8ab20d62cc0a5d68511"
+    },
+    "data/processed/stats.json": {
+      "bytes": 2286,
+      "sha256": "db8a654e080ab6daaaeb3fd22d0cbde6cfde66f33300cc86df84c19ffd98d6d7"
+    }
+  },
+  "sequence": "Original validation sample index order; sequential sampler; no shuffle; no drop_last.",
+  "distribution": "Local internal noncommercial research handoff; checkpoints, source weights and dataset excluded.",
+  "runs": [
+    {
+      "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed42",
+      "configuration": "ResNet18 U-Net ImageNet frozen",
+      "seed": 42,
+      "architecture": "resnet18_unet_frozen",
+      "best_epoch": 4,
+      "code_commit": "54db202a82ceaa85a8dd27451c286e14453144b1",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/best.pt",
+        "sha256": "e828260a50c39afbc6fa12694c9f394eb2163882bc07e4823c5c0a470eff84d0"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/config.yaml",
+        "sha256": "06ef6028e9afd455062a1f10ec28936aaf4922a1ee7cee49d2ec891f406642fb"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_frozen",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/config.yaml",
+        "metrics.json": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/metrics.json",
+        "val_pred.npy": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/val_pred.npy",
+        "provenance.json": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.0001455776415308918,
+      "verification": {
+        "kind": "phase6a_validation_only_float32_replay",
+        "seconds": 6.706284200001392,
+        "batches": 59,
+        "exact_float16_export": true
+      },
+      "artifact_sha256": {
+        "config.yaml": "06ef6028e9afd455062a1f10ec28936aaf4922a1ee7cee49d2ec891f406642fb",
+        "best.pt": "e828260a50c39afbc6fa12694c9f394eb2163882bc07e4823c5c0a470eff84d0",
+        "last.pt": "0dae6d8791da26942daa03a31a702bb5c42364ba2eae0eb321f585e1b2088ec7",
+        "metrics.json": "e535a796aba0ca40cda4a2258f2b6c6550b5a13d246d177faeddc64f4395ef47",
+        "val_pred.npy": "41d4e0541e230d6a03487d7de42d719ce7c45d8ff86cc55ddb1183c5642e15d8",
+        "provenance.json": "87c63ef1e168708a7faf489078a2de472ac4a1c7c79e82361ed7bf328721be47",
+        "epoch_telemetry.jsonl": "c101e957857f0572d10afe8faa6c13285242cce77284c7030bb5b54618f31135"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed43",
+      "configuration": "ResNet18 U-Net ImageNet frozen",
+      "seed": 43,
+      "architecture": "resnet18_unet_frozen",
+      "best_epoch": 6,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/best.pt",
+        "sha256": "5832d0334219f677fbc4ed8750c6d31f2915ab3acc8c6cedff3b46bc505d9ffe"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/config.yaml",
+        "sha256": "6cf5e91869211f3f50d652c8f2397f456607625b54112c67f526eb853b919791"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_frozen",
+        "seed": 43,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/config.yaml",
+        "metrics.json": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/metrics.json",
+        "val_pred.npy": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/val_pred.npy",
+        "provenance.json": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.00015916615790556587,
+      "verification": {
+        "kind": "phase6a_validation_only_float32_replay",
+        "seconds": 6.946404000002076,
+        "batches": 59,
+        "exact_float16_export": true
+      },
+      "artifact_sha256": {
+        "config.yaml": "6cf5e91869211f3f50d652c8f2397f456607625b54112c67f526eb853b919791",
+        "best.pt": "5832d0334219f677fbc4ed8750c6d31f2915ab3acc8c6cedff3b46bc505d9ffe",
+        "last.pt": "aff930fed6822650205760e0b1edb3cb29213f9c9784ce06b989338e63b9b303",
+        "metrics.json": "1fb77df7292b50a27489f6234b8c855bcfd984ce771b86e13d1ae82cfc00c9e6",
+        "val_pred.npy": "4e148deeae1f844968437df7246bf40f7ae22a7fefcfc5cbe6eea4866ed31d5c",
+        "provenance.json": "cbcacedd5328829562c815796f441cbc085cc611a950c84d6d9f8d577d83394e",
+        "epoch_telemetry.jsonl": "dcd52c2846d0e76348a3335ffffe3ab81a506fc684fe0ec64fdb76ee1f563347"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed44",
+      "configuration": "ResNet18 U-Net ImageNet frozen",
+      "seed": 44,
+      "architecture": "resnet18_unet_frozen",
+      "best_epoch": 7,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/best.pt",
+        "sha256": "7380997ae45a9070969911de7e509d2f2ee7fedf4b4a7be81973d331de96f5fb"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/config.yaml",
+        "sha256": "5613424e4ecb6d852a6e957ac9ff0b793876c5bb9c0ffff84c3ad6541a2a6159"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_frozen",
+        "seed": 44,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/config.yaml",
+        "metrics.json": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/metrics.json",
+        "val_pred.npy": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/val_pred.npy",
+        "provenance.json": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.00013824859648337018,
+      "verification": {
+        "kind": "phase6a_validation_only_float32_replay",
+        "seconds": 6.824566600000253,
+        "batches": 59,
+        "exact_float16_export": true
+      },
+      "artifact_sha256": {
+        "config.yaml": "5613424e4ecb6d852a6e957ac9ff0b793876c5bb9c0ffff84c3ad6541a2a6159",
+        "best.pt": "7380997ae45a9070969911de7e509d2f2ee7fedf4b4a7be81973d331de96f5fb",
+        "last.pt": "aed6a523813d9c6a2c3977286fdc6f33c87cceebed0508986b1313c6466280b6",
+        "metrics.json": "f8fded56bd9b47feeaafc999c1478cbae925933169f5d2c659b396efd8f1f39f",
+        "val_pred.npy": "ff1b75dd32ecc13d41f09c9856dcebc1acf7527a5613ef491428c993ff12b819",
+        "provenance.json": "0a9892192b760e39e3308ca603ff9b196e7f022fc3966065f744e175a1e28e19",
+        "epoch_telemetry.jsonl": "04b54f3038755b9add3c02b6c84dfa5a5e9eccbf77c5ed98ab343ff7cee97241"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed42",
+      "configuration": "ResNet18 U-Net ImageNet full",
+      "seed": 42,
+      "architecture": "resnet18_unet_pretrained",
+      "best_epoch": 5,
+      "code_commit": "54db202a82ceaa85a8dd27451c286e14453144b1",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/best.pt",
+        "sha256": "e3172d97cde155cd6b3d892f2c0c3cd9d09f87418b518a3e510d3f161a5aa61f"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/config.yaml",
+        "sha256": "9432e1ce69abe0a3c388c219517d67b422030e07588e3ad91c605677e094eb26"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_pretrained",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/config.yaml",
+        "metrics.json": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/metrics.json",
+        "val_pred.npy": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/val_pred.npy",
+        "provenance.json": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.0001708663473242722,
+      "verification": {
+        "kind": "verified_prior_float32_replay",
+        "receipt": "results/phase5j/phase4_resnet18_unet_pretrained_focal_fp32_seed42_verification.json"
+      },
+      "artifact_sha256": {
+        "config.yaml": "9432e1ce69abe0a3c388c219517d67b422030e07588e3ad91c605677e094eb26",
+        "best.pt": "e3172d97cde155cd6b3d892f2c0c3cd9d09f87418b518a3e510d3f161a5aa61f",
+        "last.pt": "ebbd6d5d6f7c13af9f71b8290d9ed2c88ca220ff795082c077b2485ec0c25778",
+        "metrics.json": "da76ca34a439e347bed0f99c5561196b6f8147c8f4bba16331479cba9f58f4a1",
+        "val_pred.npy": "e183aa627b4292d01994c74773b847750301ceee751265a79741506c8e63d19b",
+        "provenance.json": "3b14108dcf44ca03b644f7d14d117a1ac71d30ccac55981417e035fad43bbd9b",
+        "epoch_telemetry.jsonl": "5ceb3b8a8c8790c3db32f35a5be198ac902e16a8e650d47be853f03517f15f50"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed43",
+      "configuration": "ResNet18 U-Net ImageNet full",
+      "seed": 43,
+      "architecture": "resnet18_unet_pretrained",
+      "best_epoch": 10,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/best.pt",
+        "sha256": "2dd49aeadacc0b78272e01e85597f4def4eb375ddbd702844631a0ecae1d4348"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/config.yaml",
+        "sha256": "765b05fc3ae7b5ad957d35ff4ff59b1ef551dfac39911808d738d62c453ad88c"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_pretrained",
+        "seed": 43,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/config.yaml",
+        "metrics.json": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/metrics.json",
+        "val_pred.npy": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/val_pred.npy",
+        "provenance.json": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.0001393088593374947,
+      "verification": {
+        "kind": "phase6a_validation_only_float32_replay",
+        "seconds": 6.876143000001321,
+        "batches": 59,
+        "exact_float16_export": true
+      },
+      "artifact_sha256": {
+        "config.yaml": "765b05fc3ae7b5ad957d35ff4ff59b1ef551dfac39911808d738d62c453ad88c",
+        "best.pt": "2dd49aeadacc0b78272e01e85597f4def4eb375ddbd702844631a0ecae1d4348",
+        "last.pt": "30c2e88bf7c567a38520220caeacf0fe3408141441c5bd53af34c99dfdf953b2",
+        "metrics.json": "abcc5ddf2217a9e98e54c0e414dcd2174a931052e7506a8b571fca370b6fea0e",
+        "val_pred.npy": "be575be9a6a93bc84e6095be40d0301cb10f083642b89fcde1433b4fa61bf1f2",
+        "provenance.json": "cc22aead6e31abc41683a25ae1342e6f8f0193fa655dd0e4b3da5e9d7b878e66",
+        "epoch_telemetry.jsonl": "38a427689302140ae803ca849e52a837d58c54008a547a26997ccdcd811b4a11"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed44",
+      "configuration": "ResNet18 U-Net ImageNet full",
+      "seed": 44,
+      "architecture": "resnet18_unet_pretrained",
+      "best_epoch": 5,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/best.pt",
+        "sha256": "b9e1352e7f13c43f65b14ba040f6c889fda8eab2c78c728c75a50a5926755582"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/config.yaml",
+        "sha256": "45f94823af23b8a51a1e7c62dad2e7f1e38fb6799e644f95e368611db8fb15a9"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_pretrained",
+        "seed": 44,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/config.yaml",
+        "metrics.json": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/metrics.json",
+        "val_pred.npy": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/val_pred.npy",
+        "provenance.json": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.00016968210356088642,
+      "verification": {
+        "kind": "phase6a_validation_only_float32_replay",
+        "seconds": 6.826335000005201,
+        "batches": 59,
+        "exact_float16_export": true
+      },
+      "artifact_sha256": {
+        "config.yaml": "45f94823af23b8a51a1e7c62dad2e7f1e38fb6799e644f95e368611db8fb15a9",
+        "best.pt": "b9e1352e7f13c43f65b14ba040f6c889fda8eab2c78c728c75a50a5926755582",
+        "last.pt": "a0a730fbf9b95e94a93a91fa78aee2d43432bb788ab6d723e4963e5ee103a78b",
+        "metrics.json": "284aa3ab941dbec7404fe48508a3c2dbf40ee57bfd8e64a38708fc225893b76b",
+        "val_pred.npy": "590e32ed32478822c6435a9d68e9965e01cb7b923827aa2afe2d98fc4a6dc0c0",
+        "provenance.json": "f7c4414e9350a4378601094c4eaecdd487cd01cdc6970fe81132200e0caa8a9c",
+        "epoch_telemetry.jsonl": "2343457d859ba39b93298d3e86044aca8d2a41c65ee72efc6886d25ace6cd20e"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed42",
+      "configuration": "ResNet18 U-Net scratch",
+      "seed": 42,
+      "architecture": "resnet18_unet_scratch",
+      "best_epoch": 6,
+      "code_commit": "54db202a82ceaa85a8dd27451c286e14453144b1",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/best.pt",
+        "sha256": "e795c26e2f15a3fa63a92c9baf104eb60d528181c4919cecf545a10290799f0f"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/config.yaml",
+        "sha256": "216d9732b9a3514331c82227a9d25fd80f8b2020e1d0089dbc15ae38adf23767"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_scratch",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/config.yaml",
+        "metrics.json": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/metrics.json",
+        "val_pred.npy": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/val_pred.npy",
+        "provenance.json": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.00017003404618953777,
+      "verification": {
+        "kind": "phase6a_validation_only_float32_replay",
+        "seconds": 10.974220800009789,
+        "batches": 59,
+        "exact_float16_export": true
+      },
+      "artifact_sha256": {
+        "config.yaml": "216d9732b9a3514331c82227a9d25fd80f8b2020e1d0089dbc15ae38adf23767",
+        "best.pt": "e795c26e2f15a3fa63a92c9baf104eb60d528181c4919cecf545a10290799f0f",
+        "last.pt": "eb604e0c052d79f3ff9fd83d4dede06ec5791e0392034ba9aac1ae0f49f1f5c0",
+        "metrics.json": "8835dbb22f365fcf1a3451ded4170c8e2d5ef8dee65ab83f5695c91b8e297a93",
+        "val_pred.npy": "cb26c77c29da8cff3470d553a68eacab8bcc0e0ad5492f861e06d14b074a614b",
+        "provenance.json": "238eaca1347480dcde34c6192ca8ce9497475ad28dfa8b038d997c9826b7a3d8",
+        "epoch_telemetry.jsonl": "299ed645a1705ed2113b2127b7bd32c037ba4b7b0860575c8f3e2238e6a7d594"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed43",
+      "configuration": "ResNet18 U-Net scratch",
+      "seed": 43,
+      "architecture": "resnet18_unet_scratch",
+      "best_epoch": 8,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/best.pt",
+        "sha256": "33ac971f53d63a9b41a0d52bbd01de5652d8b6bbed2808f555d1baa94fea5f27"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/config.yaml",
+        "sha256": "c84e2fe233065663f171ae67f490c5c88068a6b8fceb91caa11e34a553217fd7"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_scratch",
+        "seed": 43,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/config.yaml",
+        "metrics.json": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/metrics.json",
+        "val_pred.npy": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/val_pred.npy",
+        "provenance.json": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.00016581759881961755,
+      "verification": {
+        "kind": "phase6a_validation_only_float32_replay",
+        "seconds": 6.7609741000051145,
+        "batches": 59,
+        "exact_float16_export": true
+      },
+      "artifact_sha256": {
+        "config.yaml": "c84e2fe233065663f171ae67f490c5c88068a6b8fceb91caa11e34a553217fd7",
+        "best.pt": "33ac971f53d63a9b41a0d52bbd01de5652d8b6bbed2808f555d1baa94fea5f27",
+        "last.pt": "168b88d587d31701ad561423f0d01c866428a40c0076069e924106798f1f3fb4",
+        "metrics.json": "1b00c745ef51f4f630b1c85a59be4d6af2d75760efe0d89c5200155f3606db28",
+        "val_pred.npy": "4d2e2b046db81a62aac3df3bd4df182ae98bbfc699de304717a4fbe68ca08dc2",
+        "provenance.json": "753ac86b7e50d10316d04abf042306f23964503c21ea62a36d8c8ccdc64dd8d4",
+        "epoch_telemetry.jsonl": "1e4443f91f39951ba836cde4121bacc75b2b8405b16066ca6a8e0a3e5a1dd6ff"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed44",
+      "configuration": "ResNet18 U-Net scratch",
+      "seed": 44,
+      "architecture": "resnet18_unet_scratch",
+      "best_epoch": 5,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/best.pt",
+        "sha256": "0816d54ea0139ce153334bf38338e60d7385c5f477e4ff3998cb057d8f7d8522"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/config.yaml",
+        "sha256": "e1b092417c3ced4b1f5c412cb6eb02be030395340e33a49a7df8e545b28109dd"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_scratch",
+        "seed": 44,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/config.yaml",
+        "metrics.json": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/metrics.json",
+        "val_pred.npy": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/val_pred.npy",
+        "provenance.json": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.00017422429422109253,
+      "verification": {
+        "kind": "phase6a_validation_only_float32_replay",
+        "seconds": 6.781810600004974,
+        "batches": 59,
+        "exact_float16_export": true
+      },
+      "artifact_sha256": {
+        "config.yaml": "e1b092417c3ced4b1f5c412cb6eb02be030395340e33a49a7df8e545b28109dd",
+        "best.pt": "0816d54ea0139ce153334bf38338e60d7385c5f477e4ff3998cb057d8f7d8522",
+        "last.pt": "ce4e9693936a462c803553d33bc730f94644a9d84e8fe359be3404bed16d299b",
+        "metrics.json": "bf7d5e4e37adabe250f768ea314146da651c6f2302de2249440c30db1d6431d5",
+        "val_pred.npy": "8bb2ae1a774faf8ca6fadfd4d4bf6561e4dd3aae6f5f72f034c9c01a8e29e0a6",
+        "provenance.json": "fab9d7fc912c58a611af3d72a958973db0c4411ae9111fba8680adddb558e969",
+        "epoch_telemetry.jsonl": "5ea762244afa25e2afc8227a9f3217c5e291d7dc79d14bcb2bb29a28cb44b995"
+      }
+    },
+    {
+      "run_id": "phase4_segformer_focal_fp32_seed42",
+      "configuration": "SegFormer-B0 scratch",
+      "seed": 42,
+      "architecture": "segformer_b0_scratch",
+      "best_epoch": 29,
+      "code_commit": "0fe33aae4aff86d285b1f7c9466702a76d4c9d17",
+      "checkpoint": {
+        "path": "runs/phase4_segformer_focal_fp32_seed42/best.pt",
+        "sha256": "98b7b2c5a97dda35051acb8ee761d0fe0d12c3f2d3313d8c4c1cc8d379d4ee2d"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_segformer_focal_fp32_seed42/config.yaml",
+        "sha256": "535bfe16fe1fd1568a7a1893d2590bce37550386ce9c38501b5068a4659d5fc9"
+      },
+      "resolved_config": {
+        "model": "segformer_b0_scratch",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_segformer_focal_fp32_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase4_segformer_focal_fp32_seed42/config.yaml",
+        "metrics.json": "runs/phase4_segformer_focal_fp32_seed42/metrics.json",
+        "val_pred.npy": "runs/phase4_segformer_focal_fp32_seed42/val_pred.npy",
+        "provenance.json": "runs/phase4_segformer_focal_fp32_seed42/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.0001266418174614703,
+      "verification": {
+        "kind": "verified_prior_float32_replay",
+        "receipt": "results/phase5g/phase4_segformer_focal_fp32_seed42_verification.json"
+      },
+      "artifact_sha256": {
+        "config.yaml": "535bfe16fe1fd1568a7a1893d2590bce37550386ce9c38501b5068a4659d5fc9",
+        "best.pt": "98b7b2c5a97dda35051acb8ee761d0fe0d12c3f2d3313d8c4c1cc8d379d4ee2d",
+        "last.pt": "7de9536e7fa04ac101007ce9a4b4efeb47bf9eed1581ad5b21cdeb3b7be5e253",
+        "metrics.json": "2142580ad84c465d94a6a076f72554201fbee0c0daf783a6cef7051d99abb7f2",
+        "val_pred.npy": "f28bccb447212d1561e2d897ab496df1f083cc0aa8dab39f942d854ba7c14fc7",
+        "provenance.json": "5b672b7f85de251acf6a9b492e6242ba7dd35c21c32c881e97116e60e12b1cee",
+        "epoch_telemetry.jsonl": "cd5713919e3d5d595b7a1811b61019347d02dff4544896d8c08c078fdbf9aa71"
+      }
+    },
+    {
+      "run_id": "phase4_segformer_focal_fp32_seed43",
+      "configuration": "SegFormer-B0 scratch",
+      "seed": 43,
+      "architecture": "segformer_b0_scratch",
+      "best_epoch": 26,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_segformer_focal_fp32_seed43/best.pt",
+        "sha256": "7b3c80fb2f35c7cb3404cdd13a1939afcd5d0c6daf727d7c456b2e5843cbdae4"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_segformer_focal_fp32_seed43/config.yaml",
+        "sha256": "0a9c2124f8649e512cc19a16566c967fe52bb98fee9d73e2fa973dd996c669e3"
+      },
+      "resolved_config": {
+        "model": "segformer_b0_scratch",
+        "seed": 43,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_segformer_focal_fp32_seed43",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase4_segformer_focal_fp32_seed43/config.yaml",
+        "metrics.json": "runs/phase4_segformer_focal_fp32_seed43/metrics.json",
+        "val_pred.npy": "runs/phase4_segformer_focal_fp32_seed43/val_pred.npy",
+        "provenance.json": "runs/phase4_segformer_focal_fp32_seed43/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -9.552975923621254e-05,
+      "verification": {
+        "kind": "verified_prior_float32_replay",
+        "receipt": "results/phase5g/phase4_segformer_focal_fp32_seed43_verification.json"
+      },
+      "artifact_sha256": {
+        "config.yaml": "0a9c2124f8649e512cc19a16566c967fe52bb98fee9d73e2fa973dd996c669e3",
+        "best.pt": "7b3c80fb2f35c7cb3404cdd13a1939afcd5d0c6daf727d7c456b2e5843cbdae4",
+        "last.pt": "5b30a7fce1bde6d785d1de0a62d840a76ed55f802cfe69db2c6750d00d08da6e",
+        "metrics.json": "aad30e9a6eb0a89b79fac80f3489b8dcd2836a48290f2a6121e0d231b8d19e28",
+        "val_pred.npy": "c8ae8380a75a90e70d9f98913e56c8dcb180e4d0b09b6dbc99b0ecfc8646e6ee",
+        "provenance.json": "74661389d9feb49308b3b03622649be7054ce3da0f47f0f68c0db35f9b38e9d6",
+        "epoch_telemetry.jsonl": "012b7144c9dc06f8b8507226c68157ff35d94ac0e5dedd8685cbd26f70804051"
+      }
+    },
+    {
+      "run_id": "phase4_segformer_focal_fp32_seed44",
+      "configuration": "SegFormer-B0 scratch",
+      "seed": 44,
+      "architecture": "segformer_b0_scratch",
+      "best_epoch": 30,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_segformer_focal_fp32_seed44/best.pt",
+        "sha256": "dc1b3b1ae02e374bd8662171744467785418548001e31a6f6eaeeb1567ad012b"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_segformer_focal_fp32_seed44/config.yaml",
+        "sha256": "6f6c3393ca12a345a030187b7f4ffec76387a32fbf13bbb2767474a062986b03"
+      },
+      "resolved_config": {
+        "model": "segformer_b0_scratch",
+        "seed": 44,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_segformer_focal_fp32_seed44",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase4_segformer_focal_fp32_seed44/config.yaml",
+        "metrics.json": "runs/phase4_segformer_focal_fp32_seed44/metrics.json",
+        "val_pred.npy": "runs/phase4_segformer_focal_fp32_seed44/val_pred.npy",
+        "provenance.json": "runs/phase4_segformer_focal_fp32_seed44/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -9.774763136083386e-05,
+      "verification": {
+        "kind": "verified_prior_float32_replay",
+        "receipt": "results/phase5g/phase4_segformer_focal_fp32_seed44_verification.json"
+      },
+      "artifact_sha256": {
+        "config.yaml": "6f6c3393ca12a345a030187b7f4ffec76387a32fbf13bbb2767474a062986b03",
+        "best.pt": "dc1b3b1ae02e374bd8662171744467785418548001e31a6f6eaeeb1567ad012b",
+        "last.pt": "a5df68c3a0205efc7b3e2e4e3d7df001d87d2902e925feff8fdf620d9d9f6fc5",
+        "metrics.json": "f831b479c11db9b10f0509f262589b878cdd7ab28eeee143dee2770c25c2ad79",
+        "val_pred.npy": "8963bc6bb797894d6cb437dbfdaad6fb31a48448c5c0a8746872da2dcaa4773b",
+        "provenance.json": "604ccce34b222de7664dc437aac343c34f55b4303bbcb33dafe5bdb5af798376",
+        "epoch_telemetry.jsonl": "b246324c02228f7ef2e057429568c310b66e3813048a6011188a55fb89820b46"
+      }
+    },
+    {
+      "run_id": "phase4_unet_focal_fp32_seed42",
+      "configuration": "Standard U-Net",
+      "seed": 42,
+      "architecture": "unet",
+      "best_epoch": 13,
+      "code_commit": "54db202a82ceaa85a8dd27451c286e14453144b1",
+      "checkpoint": {
+        "path": "runs/phase4_unet_focal_fp32_seed42/best.pt",
+        "sha256": "f63b870e413832bbd5fd44f8d4a3acc85ef185b7e4a1c6c952f2ec0153872ae2"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_unet_focal_fp32_seed42/config.yaml",
+        "sha256": "f0fe7590de0c76b742e33bdf0cb116c65dee1d344438a6270e8a8d7b25b342cb"
+      },
+      "resolved_config": {
+        "model": "unet",
+        "features": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_unet_focal_fp32_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase4_unet_focal_fp32_seed42/config.yaml",
+        "metrics.json": "runs/phase4_unet_focal_fp32_seed42/metrics.json",
+        "val_pred.npy": "runs/phase4_unet_focal_fp32_seed42/val_pred.npy",
+        "provenance.json": "runs/phase4_unet_focal_fp32_seed42/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.00017608811563946114,
+      "verification": {
+        "kind": "verified_prior_float32_replay",
+        "receipt": "results/phase5d/phase4_unet_focal_fp32_seed42_verification.json"
+      },
+      "artifact_sha256": {
+        "config.yaml": "f0fe7590de0c76b742e33bdf0cb116c65dee1d344438a6270e8a8d7b25b342cb",
+        "best.pt": "f63b870e413832bbd5fd44f8d4a3acc85ef185b7e4a1c6c952f2ec0153872ae2",
+        "last.pt": "35a7002352f3953b5f7430a0d9270d4e16abc2f50532cd70f4e3ed7f558066fc",
+        "metrics.json": "1374851c3f7861113bcbf7d3d7832318c89bf93867eaae730271c6587a9705d6",
+        "val_pred.npy": "f38e32c71cc77f456f366d009f4288567ad9e3755f6116e70546044f0b54669a",
+        "provenance.json": "74f60045a963ad659c4d16d7c3897d084deb473735048bc0a9a22691afc33e94",
+        "epoch_telemetry.jsonl": "0055304968368294eb62a926efb5064f8e63c039dba8447a26aa5604633545e2"
+      }
+    },
+    {
+      "run_id": "phase4_unet_focal_fp32_seed43",
+      "configuration": "Standard U-Net",
+      "seed": 43,
+      "architecture": "unet",
+      "best_epoch": 9,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_unet_focal_fp32_seed43/best.pt",
+        "sha256": "95446498cd5117277fbac82cc810170819f302d79f14e0a96c1a7270d674f954"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_unet_focal_fp32_seed43/config.yaml",
+        "sha256": "1594b5e195ac58623d69c58c838c8a7d0f9d0d316e0ea9015be530c6f8d477c6"
+      },
+      "resolved_config": {
+        "model": "unet",
+        "features": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "seed": 43,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_unet_focal_fp32_seed43",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase4_unet_focal_fp32_seed43/config.yaml",
+        "metrics.json": "runs/phase4_unet_focal_fp32_seed43/metrics.json",
+        "val_pred.npy": "runs/phase4_unet_focal_fp32_seed43/val_pred.npy",
+        "provenance.json": "runs/phase4_unet_focal_fp32_seed43/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.0001745593741852569,
+      "verification": {
+        "kind": "phase6a_validation_only_float32_replay",
+        "seconds": 7.107953800004907,
+        "batches": 59,
+        "exact_float16_export": true
+      },
+      "artifact_sha256": {
+        "config.yaml": "1594b5e195ac58623d69c58c838c8a7d0f9d0d316e0ea9015be530c6f8d477c6",
+        "best.pt": "95446498cd5117277fbac82cc810170819f302d79f14e0a96c1a7270d674f954",
+        "last.pt": "5e9ea2275692ff2985ff8cedcd89e93142a9b6da3b89b07e4ccbc5a1ec210798",
+        "metrics.json": "e8c260b1df4e11b8338e27efc3df01af32a4a568ba9cb7143392468907f02a54",
+        "val_pred.npy": "4bf13dc3c2f902a9ecbb327d93834a764aab3242558b8f0e888e4f918233a663",
+        "provenance.json": "7d817f5062e1d4d2da198600dd90ce7e24dfdcb44993c5a89f7085ace34eb720",
+        "epoch_telemetry.jsonl": "8e6d8fef3951f7428ed06b0991e867100d56e0cfb3e4e32a94f162edc1e119a8"
+      }
+    },
+    {
+      "run_id": "phase4_unet_focal_fp32_seed44",
+      "configuration": "Standard U-Net",
+      "seed": 44,
+      "architecture": "unet",
+      "best_epoch": 10,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_unet_focal_fp32_seed44/best.pt",
+        "sha256": "18472239c6c55028f81ebdf79944bee9ef93a6af12fdd9ec2f4c1a68bc8f5379"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_unet_focal_fp32_seed44/config.yaml",
+        "sha256": "c3b0aab0fd8a12000d54b193d8f42e87f8fc3b9f60b1f39aa715baa11a10abdd"
+      },
+      "resolved_config": {
+        "model": "unet",
+        "features": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "seed": 44,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_unet_focal_fp32_seed44",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase4_unet_focal_fp32_seed44/config.yaml",
+        "metrics.json": "runs/phase4_unet_focal_fp32_seed44/metrics.json",
+        "val_pred.npy": "runs/phase4_unet_focal_fp32_seed44/val_pred.npy",
+        "provenance.json": "runs/phase4_unet_focal_fp32_seed44/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.00016737020252682866,
+      "verification": {
+        "kind": "phase6a_validation_only_float32_replay",
+        "seconds": 6.978605900003458,
+        "batches": 59,
+        "exact_float16_export": true
+      },
+      "artifact_sha256": {
+        "config.yaml": "c3b0aab0fd8a12000d54b193d8f42e87f8fc3b9f60b1f39aa715baa11a10abdd",
+        "best.pt": "18472239c6c55028f81ebdf79944bee9ef93a6af12fdd9ec2f4c1a68bc8f5379",
+        "last.pt": "192a9238b1d0f72dc4c3624b7e350145e33fdd34b6b275202e442cad17d136be",
+        "metrics.json": "e322a2ee0e6b20dc6e7ec1656c9351aeb19d3d58a6e0a1a133f1abdb258e1346",
+        "val_pred.npy": "8bfa840c540aaca350ebcc0ccc375da2f71331472de30888612fcb4c18b6ba26",
+        "provenance.json": "e012ef8cdf1648a38af74a8a636c58c398d1e1d1f46b653fc342a19802197744",
+        "epoch_telemetry.jsonl": "67574f736b8edc7b42dc6fc34673ab4c9bcf9b45671f78abdee9693a3ca503b2"
+      }
+    },
+    {
+      "run_id": "phase5f_a1_shared_lr_seed42",
+      "configuration": "SegFormer-B0 ImageNet shared LR",
+      "seed": 42,
+      "architecture": "segformer_b0_pretrained",
+      "best_epoch": 9,
+      "code_commit": "f45f5e44b84d8c1245a93ae0d632e7c0d2f001fc",
+      "checkpoint": {
+        "path": "runs/phase5f/phase5f_a1_shared_lr_seed42/best.pt",
+        "sha256": "14351d1923607526d038f825b480a502de6b56935879466b152815c8edfb673a"
+      },
+      "configuration_file": {
+        "path": "runs/phase5f/phase5f_a1_shared_lr_seed42/config.yaml",
+        "sha256": "91c7e843a483f9b6a1051d05f42c37d3f9a46f48ed9cec819a8f4044628134d4"
+      },
+      "resolved_config": {
+        "model": "segformer_b0_pretrained",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5f/phase5f_a1_shared_lr_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal",
+        "early_stopping": false,
+        "improvement_study": "phase5f_pretrained_segformer"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase5f/phase5f_a1_shared_lr_seed42/config.yaml",
+        "metrics.json": "runs/phase5f/phase5f_a1_shared_lr_seed42/metrics.json",
+        "val_pred.npy": "runs/phase5f/phase5f_a1_shared_lr_seed42/val_pred.npy",
+        "provenance.json": "runs/phase5f/phase5f_a1_shared_lr_seed42/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.00010326071230770673,
+      "verification": {
+        "kind": "verified_prior_float32_replay",
+        "receipt": "results/phase5g/phase5f_a1_shared_lr_seed42_verification.json"
+      },
+      "artifact_sha256": {
+        "config.yaml": "91c7e843a483f9b6a1051d05f42c37d3f9a46f48ed9cec819a8f4044628134d4",
+        "metrics.json": "4a46eb11b045a1ce2e7e1ab7ffc2de5623ebbc117c04e238c87db27b080e55ed",
+        "provenance.json": "62758f8426f63021d6753595bbdd9872d4954171449b4ba8a22f729a8cf80fc1",
+        "best.pt": "14351d1923607526d038f825b480a502de6b56935879466b152815c8edfb673a",
+        "last.pt": "27cab919bcdde87adaa51db2e0a2fe6593a638e56b1095a3882f9b9286451b67",
+        "epoch_telemetry.jsonl": "a3e22f2bce4352527595b25602ed0ae232d9a08ee3be97cb41c733175e337b11",
+        "val_pred.npy": "118d0a3c3eb854922b2116ec549e3c5f6d4583aa050af2127c644fe8587e6420"
+      }
+    },
+    {
+      "run_id": "phase5g_a1_shared_lr_seed43",
+      "configuration": "SegFormer-B0 ImageNet shared LR",
+      "seed": 43,
+      "architecture": "segformer_b0_pretrained",
+      "best_epoch": 8,
+      "code_commit": "6e2e52dd3a59ce40feda115e39254921d367d9d1",
+      "checkpoint": {
+        "path": "runs/phase5g/phase5g_a1_shared_lr_seed43/best.pt",
+        "sha256": "93bebffcad36a9ab386d7655668d73b06778270585ea343221e5250ec10c8c20"
+      },
+      "configuration_file": {
+        "path": "runs/phase5g/phase5g_a1_shared_lr_seed43/config.yaml",
+        "sha256": "da13bec3dddf5ad71f1eb0ae070258edcb4de31dc44a719dc0183ec295380c80"
+      },
+      "resolved_config": {
+        "model": "segformer_b0_pretrained",
+        "seed": 43,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5g/phase5g_a1_shared_lr_seed43",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal",
+        "early_stopping": false,
+        "improvement_study": "phase5g_segformer_replication"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase5g/phase5g_a1_shared_lr_seed43/config.yaml",
+        "metrics.json": "runs/phase5g/phase5g_a1_shared_lr_seed43/metrics.json",
+        "val_pred.npy": "runs/phase5g/phase5g_a1_shared_lr_seed43/val_pred.npy",
+        "provenance.json": "runs/phase5g/phase5g_a1_shared_lr_seed43/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.00011864905788966373,
+      "verification": {
+        "kind": "verified_prior_float32_replay",
+        "receipt": "results/phase5g/phase5g_a1_shared_lr_seed43_verification.json"
+      },
+      "artifact_sha256": {
+        "config.yaml": "da13bec3dddf5ad71f1eb0ae070258edcb4de31dc44a719dc0183ec295380c80",
+        "metrics.json": "34625b7490f86fd4d419dfdec4c20ee8a7a8da2f4fe9796589fa05f79c878bfd",
+        "provenance.json": "d61857cb7bf2ccd547d910c89bc59687fe9f1e8b82a0de8102c091b219efb16c",
+        "best.pt": "93bebffcad36a9ab386d7655668d73b06778270585ea343221e5250ec10c8c20",
+        "last.pt": "178e8e20b79b60c07b1b12dbab772aa781733f0d7e78990c0be33059631ca113",
+        "epoch_telemetry.jsonl": "298441ce5696097b163faf76dd94ce8983b19e5780c9939d491fc2d1e2f46812",
+        "val_pred.npy": "070496801c17911c362fb5bd0718f116af0eda421adb24e07858fbc31b24dc4e"
+      }
+    },
+    {
+      "run_id": "phase5g_a1_shared_lr_seed44",
+      "configuration": "SegFormer-B0 ImageNet shared LR",
+      "seed": 44,
+      "architecture": "segformer_b0_pretrained",
+      "best_epoch": 7,
+      "code_commit": "6e2e52dd3a59ce40feda115e39254921d367d9d1",
+      "checkpoint": {
+        "path": "runs/phase5g/phase5g_a1_shared_lr_seed44/best.pt",
+        "sha256": "8f9e3d76b3d5203cfd4a0988a04ac03c9247f0d07a2584e1598b18cb84e647e6"
+      },
+      "configuration_file": {
+        "path": "runs/phase5g/phase5g_a1_shared_lr_seed44/config.yaml",
+        "sha256": "9314d8b3b87097f7e08821e141ea54473454436a63fb339f92e3cf34af5dfa02"
+      },
+      "resolved_config": {
+        "model": "segformer_b0_pretrained",
+        "seed": 44,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5g/phase5g_a1_shared_lr_seed44",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal",
+        "early_stopping": false,
+        "improvement_study": "phase5g_segformer_replication"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase5g/phase5g_a1_shared_lr_seed44/config.yaml",
+        "metrics.json": "runs/phase5g/phase5g_a1_shared_lr_seed44/metrics.json",
+        "val_pred.npy": "runs/phase5g/phase5g_a1_shared_lr_seed44/val_pred.npy",
+        "provenance.json": "runs/phase5g/phase5g_a1_shared_lr_seed44/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.0001389551144047041,
+      "verification": {
+        "kind": "verified_prior_float32_replay",
+        "receipt": "results/phase5g/phase5g_a1_shared_lr_seed44_verification.json"
+      },
+      "artifact_sha256": {
+        "config.yaml": "9314d8b3b87097f7e08821e141ea54473454436a63fb339f92e3cf34af5dfa02",
+        "metrics.json": "150d66ee24849988c902c012fe28c4952c6d6c24a3875ac49515129cc4852168",
+        "provenance.json": "982382cc359ca6a361fc89844230fd8e0c6b332180d4f1b7c1ee926110daf50f",
+        "best.pt": "8f9e3d76b3d5203cfd4a0988a04ac03c9247f0d07a2584e1598b18cb84e647e6",
+        "last.pt": "992c922e35ce6a1f6d731abe87c8cae69ac871b3fe702d8bea1d0034cade1daa",
+        "epoch_telemetry.jsonl": "88d375a9f0a8b9a8a7db77fc99fbd980a5a198192ae41ec45466cfa78cac88aa",
+        "val_pred.npy": "8c5b88cf2d932982bac8eeb04283329c641aaf158b616b7bd60f28186dbdb7b1"
+      }
+    },
+    {
+      "run_id": "phase5d_l4_bce_seed42",
+      "configuration": "U-Net bce",
+      "seed": 42,
+      "architecture": "unet",
+      "best_epoch": 12,
+      "code_commit": "d82e0caf2d156c3c3d5fed0ca31edaabcd579d85",
+      "checkpoint": {
+        "path": "runs/phase5d_l4_bce_seed42/best.pt",
+        "sha256": "26896b217498a5c697344d098ca36877c6600ee1a431eec204c8e6389ee4ea40"
+      },
+      "configuration_file": {
+        "path": "runs/phase5d_l4_bce_seed42/config.yaml",
+        "sha256": "270142a248387804edc0deaef3ea1f5a01460ae6d3ee76d9090d4a5eaf87e8fb"
+      },
+      "resolved_config": {
+        "model": "unet",
+        "features": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5d_l4_bce_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 15,
+        "early_stopping": false,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "bce",
+        "improvement_study": "phase5d_loss_screen"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase5d_l4_bce_seed42/config.yaml",
+        "metrics.json": "runs/phase5d_l4_bce_seed42/metrics.json",
+        "val_pred.npy": "runs/phase5d_l4_bce_seed42/val_pred.npy",
+        "provenance.json": "runs/phase5d_l4_bce_seed42/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.0023772249833067804,
+      "verification": {
+        "kind": "verified_prior_float32_replay",
+        "receipt": "results/phase5d/phase5d_l4_bce_seed42_verification.json"
+      },
+      "artifact_sha256": {
+        "config.yaml": "270142a248387804edc0deaef3ea1f5a01460ae6d3ee76d9090d4a5eaf87e8fb",
+        "metrics.json": "791a8a76ac138bd153463ae9dad0ac6c313322a0dd419f56290d046924952cc3",
+        "provenance.json": "ecdf694b03346a4b92145cc47658cf6bdde25c05682ea04d7f8e4e65aec447e2",
+        "best.pt": "26896b217498a5c697344d098ca36877c6600ee1a431eec204c8e6389ee4ea40",
+        "last.pt": "df5dd5ece8c24bf0b9360bb28396c06adeda9a8e2fd90339d402d1f7fbdba4e9",
+        "epoch_telemetry.jsonl": "d14512c5ef43921019b907e8ab19b81fc21b53ed673174d227a36d693211fe6d",
+        "val_pred.npy": "a4c83f02df286eced759e13791d631d45b64b784d9fc4993b1c81d21eb53a86a"
+      }
+    },
+    {
+      "run_id": "phase5d_l2_bce_pos3_seed42",
+      "configuration": "U-Net bce_pos3",
+      "seed": 42,
+      "architecture": "unet",
+      "best_epoch": 10,
+      "code_commit": "d82e0caf2d156c3c3d5fed0ca31edaabcd579d85",
+      "checkpoint": {
+        "path": "runs/phase5d_l2_bce_pos3_seed42/best.pt",
+        "sha256": "5d925c4e21cbb8e4e8a6b67931edf9ce2fe710b218fd5f3406404105d0172bda"
+      },
+      "configuration_file": {
+        "path": "runs/phase5d_l2_bce_pos3_seed42/config.yaml",
+        "sha256": "79e8cd10996a19930a424e4ec009bda6caed52d43c678498413e1775decf1281"
+      },
+      "resolved_config": {
+        "model": "unet",
+        "features": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5d_l2_bce_pos3_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 15,
+        "early_stopping": false,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "bce_pos3",
+        "improvement_study": "phase5d_loss_screen"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase5d_l2_bce_pos3_seed42/config.yaml",
+        "metrics.json": "runs/phase5d_l2_bce_pos3_seed42/metrics.json",
+        "val_pred.npy": "runs/phase5d_l2_bce_pos3_seed42/val_pred.npy",
+        "provenance.json": "runs/phase5d_l2_bce_pos3_seed42/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.00010719708841733233,
+      "verification": {
+        "kind": "verified_prior_float32_replay",
+        "receipt": "results/phase5d/phase5d_l2_bce_pos3_seed42_verification.json"
+      },
+      "artifact_sha256": {
+        "config.yaml": "79e8cd10996a19930a424e4ec009bda6caed52d43c678498413e1775decf1281",
+        "metrics.json": "9e4ce0a41ec12b4e8110def6d293325b9e2505d1377e5623f1f57ebb89ddedc4",
+        "provenance.json": "190246ab96a3805c62e2b3a4dec07c33ac08c9bf98c3dd2e0c32699c8bb1cf7d",
+        "best.pt": "5d925c4e21cbb8e4e8a6b67931edf9ce2fe710b218fd5f3406404105d0172bda",
+        "last.pt": "11b9a5bd4215a967c83e8519354ca976af2845366267b5b3dec2286c092fc879",
+        "epoch_telemetry.jsonl": "36590531d7bd4299e2a094f26bb60d5fccf14f0c30cf470d77fcc6af080d7f33",
+        "val_pred.npy": "d8b8ec58dadc84acbc287e6ed9e018e792bd1f5c1350814360a4defb564db608"
+      }
+    },
+    {
+      "run_id": "phase5d_l1_bce_unweighted_seed42",
+      "configuration": "U-Net bce_unweighted",
+      "seed": 42,
+      "architecture": "unet",
+      "best_epoch": 13,
+      "code_commit": "d82e0caf2d156c3c3d5fed0ca31edaabcd579d85",
+      "checkpoint": {
+        "path": "runs/phase5d_l1_bce_unweighted_seed42/best.pt",
+        "sha256": "4726b5216ba170d107a5d95c24da420d55c163a111d8a49ae25c2b2cdd9e3055"
+      },
+      "configuration_file": {
+        "path": "runs/phase5d_l1_bce_unweighted_seed42/config.yaml",
+        "sha256": "af9a2950cc782bda262bceab8f98eb600dd8c60cc41e4d5097f856bfff314de4"
+      },
+      "resolved_config": {
+        "model": "unet",
+        "features": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5d_l1_bce_unweighted_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 15,
+        "early_stopping": false,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "bce_unweighted",
+        "improvement_study": "phase5d_loss_screen"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase5d_l1_bce_unweighted_seed42/config.yaml",
+        "metrics.json": "runs/phase5d_l1_bce_unweighted_seed42/metrics.json",
+        "val_pred.npy": "runs/phase5d_l1_bce_unweighted_seed42/val_pred.npy",
+        "provenance.json": "runs/phase5d_l1_bce_unweighted_seed42/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -6.358273743545251e-05,
+      "verification": {
+        "kind": "verified_prior_float32_replay",
+        "receipt": "results/phase5d/phase5d_l1_bce_unweighted_seed42_verification.json"
+      },
+      "artifact_sha256": {
+        "config.yaml": "af9a2950cc782bda262bceab8f98eb600dd8c60cc41e4d5097f856bfff314de4",
+        "metrics.json": "2ee62947f61ede9090ee1db3d7f9cc2636786c4698ae44723ca88acfaf05b898",
+        "provenance.json": "6642a3fd25ffb0ce4e9b62b05a5909e3f9318dbc1033a6ed0e9d0344014b466d",
+        "best.pt": "4726b5216ba170d107a5d95c24da420d55c163a111d8a49ae25c2b2cdd9e3055",
+        "last.pt": "8fd60cba2d5820aa4726edb5d1feabd93f6aab15555ffa8d2d22f9d3be48f918",
+        "epoch_telemetry.jsonl": "c8cd27e13fc59ced909dc4a00a302539252dbbf7f15c0a6f8fd580dc8ca726a1",
+        "val_pred.npy": "cc9f8e4c8f513aa50b9f5d7fc8ba8772bf938519eee63fbf190521b665c4c7cb"
+      }
+    },
+    {
+      "run_id": "phase5d_l3_focal_pos3_seed42",
+      "configuration": "U-Net focal_pos3",
+      "seed": 42,
+      "architecture": "unet",
+      "best_epoch": 13,
+      "code_commit": "d82e0caf2d156c3c3d5fed0ca31edaabcd579d85",
+      "checkpoint": {
+        "path": "runs/phase5d_l3_focal_pos3_seed42/best.pt",
+        "sha256": "3bc5c525c5683cc5f5e36299304f1367abe4bb2d5e948252599afbe071f0d420"
+      },
+      "configuration_file": {
+        "path": "runs/phase5d_l3_focal_pos3_seed42/config.yaml",
+        "sha256": "40e7fd5fd6d3f47805cd9ce1eda39963e7cb3910c62324e8189b9484e777c14f"
+      },
+      "resolved_config": {
+        "model": "unet",
+        "features": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5d_l3_focal_pos3_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 15,
+        "early_stopping": false,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal_pos3",
+        "improvement_study": "phase5d_loss_screen"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase5d_l3_focal_pos3_seed42/config.yaml",
+        "metrics.json": "runs/phase5d_l3_focal_pos3_seed42/metrics.json",
+        "val_pred.npy": "runs/phase5d_l3_focal_pos3_seed42/val_pred.npy",
+        "provenance.json": "runs/phase5d_l3_focal_pos3_seed42/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.00023322950757853622,
+      "verification": {
+        "kind": "verified_prior_float32_replay",
+        "receipt": "results/phase5d/phase5d_l3_focal_pos3_seed42_verification.json"
+      },
+      "artifact_sha256": {
+        "config.yaml": "40e7fd5fd6d3f47805cd9ce1eda39963e7cb3910c62324e8189b9484e777c14f",
+        "metrics.json": "31bd778d495a880f33fb94e66da303d87c24d1d204f9b9e6a59255641ee25e80",
+        "provenance.json": "b8f6d094d74892ce213ca9541f262cfcdb180e3a49b0cde2d05d2e654e8a1a7a",
+        "best.pt": "3bc5c525c5683cc5f5e36299304f1367abe4bb2d5e948252599afbe071f0d420",
+        "last.pt": "a50316f679013569c8eea30384194b208a35a23846edebcd9da66a84b14a89fc",
+        "epoch_telemetry.jsonl": "a442a7665fd96f0d797b55c99ab9a2227db22aa1a9a28cdb0a7db71c54109974",
+        "val_pred.npy": "c83860ecfb92053a736a6e5d2660c17db2fa217d664eef783081894cc4183666"
+      }
+    },
+    {
+      "run_id": "phase5j_resnet18_differential_seed42",
+      "configuration": "ResNet18 U-Net ImageNet differential LR",
+      "seed": 42,
+      "architecture": "resnet18_unet_pretrained",
+      "best_epoch": 5,
+      "code_commit": "efe865c38e3a17070a7254013840c326aca0762c",
+      "checkpoint": {
+        "path": "runs/phase5j/phase5j_resnet18_differential_seed42/best.pt",
+        "sha256": "dd775be2ba2cf0ac7293484b6f417103c6e290db6f725a045537e8448cdb0841"
+      },
+      "configuration_file": {
+        "path": "runs/phase5j/phase5j_resnet18_differential_seed42/config.yaml",
+        "sha256": "f7b6633ff4d3c345d2e7570e8180a2540545e9575fba06a5233d242b3827b2e9"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_pretrained",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5j/phase5j_resnet18_differential_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 11,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal",
+        "early_stopping": false,
+        "improvement_study": "phase5j_resnet18_differential",
+        "encoder_learning_rate": 0.0001,
+        "decoder_learning_rate": 0.001
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase5j/phase5j_resnet18_differential_seed42/config.yaml",
+        "metrics.json": "runs/phase5j/phase5j_resnet18_differential_seed42/metrics.json",
+        "val_pred.npy": "runs/phase5j/phase5j_resnet18_differential_seed42/val_pred.npy",
+        "provenance.json": "runs/phase5j/phase5j_resnet18_differential_seed42/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.00014111626633139807,
+      "verification": {
+        "kind": "verified_prior_float32_replay",
+        "receipt": "results/phase5j/phase5j_resnet18_differential_seed42_verification.json"
+      },
+      "artifact_sha256": {
+        "config.yaml": "f7b6633ff4d3c345d2e7570e8180a2540545e9575fba06a5233d242b3827b2e9",
+        "metrics.json": "f0b54a522e9e39a372f026c17ceab8faf4aed120f59359975d3b17d2bab635c2",
+        "provenance.json": "1ec3eb74900f21890a09bf8b9c231279bc9b6b856df31e03d05517cb85b1fa52",
+        "best.pt": "dd775be2ba2cf0ac7293484b6f417103c6e290db6f725a045537e8448cdb0841",
+        "last.pt": "824b98991773124e3a7739992ae9552a17251283f36ce6d31536ef25d2502ee1",
+        "epoch_telemetry.jsonl": "eaea07e406c0c5c39fe9dc21b3b00d2c2af3f2d52890ca3375a6444e007e4f97",
+        "val_pred.npy": "920d7549d67c27e55adc8cd58a85fa42708a0766e51821440304f065d52278fa"
+      }
+    },
+    {
+      "run_id": "phase5f_a2_differential_lr_seed42",
+      "configuration": "SegFormer-B0 ImageNet differential LR",
+      "seed": 42,
+      "architecture": "segformer_b0_pretrained",
+      "best_epoch": 3,
+      "code_commit": "f45f5e44b84d8c1245a93ae0d632e7c0d2f001fc",
+      "checkpoint": {
+        "path": "runs/phase5f/phase5f_a2_differential_lr_seed42/best.pt",
+        "sha256": "a5bae4712633a5e242edf7a95fc261c2986f455560a87b357eab0ccf7a833803"
+      },
+      "configuration_file": {
+        "path": "runs/phase5f/phase5f_a2_differential_lr_seed42/config.yaml",
+        "sha256": "59e5bdf8984cadb794fb6d8182ebf478ecd568f649436de2b7baa491c1956567"
+      },
+      "resolved_config": {
+        "model": "segformer_b0_pretrained",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5f/phase5f_a2_differential_lr_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal",
+        "early_stopping": false,
+        "improvement_study": "phase5f_pretrained_segformer",
+        "encoder_learning_rate": 0.0001,
+        "decoder_learning_rate": 0.001
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase5f/phase5f_a2_differential_lr_seed42/config.yaml",
+        "metrics.json": "runs/phase5f/phase5f_a2_differential_lr_seed42/metrics.json",
+        "val_pred.npy": "runs/phase5f/phase5f_a2_differential_lr_seed42/val_pred.npy",
+        "provenance.json": "runs/phase5f/phase5f_a2_differential_lr_seed42/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.00010761111394919087,
+      "verification": {
+        "kind": "verified_prior_float32_replay",
+        "receipt": "results/phase5f/phase5f_a2_differential_lr_seed42_verification.json"
+      },
+      "artifact_sha256": {
+        "config.yaml": "59e5bdf8984cadb794fb6d8182ebf478ecd568f649436de2b7baa491c1956567",
+        "metrics.json": "c71f97006872e462ce46c1ae9b58ab64b7dff820a9af154b8396993b3895eb12",
+        "provenance.json": "e6fc9e97990f3bd1931efa82a18ffa4427d12ce35ece61e7a4394e2cb73b88d6",
+        "best.pt": "a5bae4712633a5e242edf7a95fc261c2986f455560a87b357eab0ccf7a833803",
+        "last.pt": "e9a768227c06b1ea7b0b795fa4d30194d62f2b2853d4d8b6c54c65528b4cca33",
+        "epoch_telemetry.jsonl": "2150ebcee0f6ac2af3c7cbad7e56741d6e2b3c5f63dd13ed7bedf5a2e83b486d",
+        "val_pred.npy": "ad91eb407d3234925659f999d7c0eea0ffbc99470f23db0430903a89a7e215a2"
+      }
+    },
+    {
+      "run_id": "phase5h_resnet18_hybrid_unet_seed42",
+      "configuration": "Independent hybrid",
+      "seed": 42,
+      "architecture": "resnet18_hybrid_unet",
+      "best_epoch": 9,
+      "code_commit": "15d7a94e50389e1a0b4f3f2dcc6e715bb38bb788",
+      "checkpoint": {
+        "path": "runs/phase5h/phase5h_resnet18_hybrid_unet_seed42/best.pt",
+        "sha256": "12d3ac8e818481e748e529e3c6fd219c3d886409533ead4628ba53b3ad34802e"
+      },
+      "configuration_file": {
+        "path": "runs/phase5h/phase5h_resnet18_hybrid_unet_seed42/config.yaml",
+        "sha256": "079114c024cdc4b7bf01a110ec945e6ca09df131c19e6af747f9c33bd2a6762c"
+      },
+      "resolved_config": {
+        "model": "resnet18_hybrid_unet",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5h/phase5h_resnet18_hybrid_unet_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 11,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal",
+        "early_stopping": false,
+        "improvement_study": "phase5h_hybrid"
+      },
+      "artifacts": {
+        "config.yaml": "runs/phase5h/phase5h_resnet18_hybrid_unet_seed42/config.yaml",
+        "metrics.json": "runs/phase5h/phase5h_resnet18_hybrid_unet_seed42/metrics.json",
+        "val_pred.npy": "runs/phase5h/phase5h_resnet18_hybrid_unet_seed42/val_pred.npy",
+        "provenance.json": "runs/phase5h/phase5h_resnet18_hybrid_unet_seed42/provenance.json"
+      },
+      "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+      "prediction_shape": [
+        1877,
+        64,
+        64
+      ],
+      "prediction_dtype": "float16",
+      "official_metrics_score_precision": "float32",
+      "float16_minus_float32_ap": -0.00014862440295521084,
+      "verification": {
+        "kind": "verified_prior_float32_replay",
+        "receipt": "results/phase5h/phase5h_resnet18_hybrid_unet_seed42_verification.json"
+      },
+      "artifact_sha256": {
+        "config.yaml": "079114c024cdc4b7bf01a110ec945e6ca09df131c19e6af747f9c33bd2a6762c",
+        "metrics.json": "53c581a762259a8771245f9688c3ec1a21c1e4ea610e41e7538a4a69cb161c72",
+        "provenance.json": "d5b2ecb7aaaf0bb4d96879b00e0a9ee240bec4f19ed29aa1225032e9aea92e05",
+        "best.pt": "12d3ac8e818481e748e529e3c6fd219c3d886409533ead4628ba53b3ad34802e",
+        "last.pt": "6b1c6199971924309f0dcc109d3de9591bed6b55e67063f6d3d89f8d0b7e3635",
+        "epoch_telemetry.jsonl": "dede6c4b75568baf8508f4b84069de3a49024bc009fdaa234356842970ef8ad3",
+        "val_pred.npy": "5722173599a54be5db277ac7a9fdbec833791fed1ab5073afc2ccccaca08c3a2"
+      }
+    }
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 3346,
+      "sha256": "0c635cc96743776f00aeaddda601fde1eef6d2e39a1a947d8c071017451a9107"
+    },
+    "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/config.yaml": {
+      "bytes": 299,
+      "sha256": "06ef6028e9afd455062a1f10ec28936aaf4922a1ee7cee49d2ec891f406642fb"
+    },
+    "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/metrics.json": {
+      "bytes": 7001,
+      "sha256": "e535a796aba0ca40cda4a2258f2b6c6550b5a13d246d177faeddc64f4395ef47"
+    },
+    "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/provenance.json": {
+      "bytes": 1892,
+      "sha256": "87c63ef1e168708a7faf489078a2de472ac4a1c7c79e82361ed7bf328721be47"
+    },
+    "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "41d4e0541e230d6a03487d7de42d719ce7c45d8ff86cc55ddb1183c5642e15d8"
+    },
+    "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/config.yaml": {
+      "bytes": 299,
+      "sha256": "6cf5e91869211f3f50d652c8f2397f456607625b54112c67f526eb853b919791"
+    },
+    "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/metrics.json": {
+      "bytes": 8284,
+      "sha256": "1fb77df7292b50a27489f6234b8c855bcfd984ce771b86e13d1ae82cfc00c9e6"
+    },
+    "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/provenance.json": {
+      "bytes": 1887,
+      "sha256": "cbcacedd5328829562c815796f441cbc085cc611a950c84d6d9f8d577d83394e"
+    },
+    "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "4e148deeae1f844968437df7246bf40f7ae22a7fefcfc5cbe6eea4866ed31d5c"
+    },
+    "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/config.yaml": {
+      "bytes": 299,
+      "sha256": "5613424e4ecb6d852a6e957ac9ff0b793876c5bb9c0ffff84c3ad6541a2a6159"
+    },
+    "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/metrics.json": {
+      "bytes": 8941,
+      "sha256": "f8fded56bd9b47feeaafc999c1478cbae925933169f5d2c659b396efd8f1f39f"
+    },
+    "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/provenance.json": {
+      "bytes": 1894,
+      "sha256": "0a9892192b760e39e3308ca603ff9b196e7f022fc3966065f744e175a1e28e19"
+    },
+    "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "ff1b75dd32ecc13d41f09c9856dcebc1acf7527a5613ef491428c993ff12b819"
+    },
+    "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/config.yaml": {
+      "bytes": 307,
+      "sha256": "9432e1ce69abe0a3c388c219517d67b422030e07588e3ad91c605677e094eb26"
+    },
+    "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/metrics.json": {
+      "bytes": 7646,
+      "sha256": "da76ca34a439e347bed0f99c5561196b6f8147c8f4bba16331479cba9f58f4a1"
+    },
+    "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/provenance.json": {
+      "bytes": 1873,
+      "sha256": "3b14108dcf44ca03b644f7d14d117a1ac71d30ccac55981417e035fad43bbd9b"
+    },
+    "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "e183aa627b4292d01994c74773b847750301ceee751265a79741506c8e63d19b"
+    },
+    "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/config.yaml": {
+      "bytes": 307,
+      "sha256": "765b05fc3ae7b5ad957d35ff4ff59b1ef551dfac39911808d738d62c453ad88c"
+    },
+    "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/metrics.json": {
+      "bytes": 10894,
+      "sha256": "abcc5ddf2217a9e98e54c0e414dcd2174a931052e7506a8b571fca370b6fea0e"
+    },
+    "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/provenance.json": {
+      "bytes": 1877,
+      "sha256": "cc22aead6e31abc41683a25ae1342e6f8f0193fa655dd0e4b3da5e9d7b878e66"
+    },
+    "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "be575be9a6a93bc84e6095be40d0301cb10f083642b89fcde1433b4fa61bf1f2"
+    },
+    "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/config.yaml": {
+      "bytes": 307,
+      "sha256": "45f94823af23b8a51a1e7c62dad2e7f1e38fb6799e644f95e368611db8fb15a9"
+    },
+    "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/metrics.json": {
+      "bytes": 7726,
+      "sha256": "284aa3ab941dbec7404fe48508a3c2dbf40ee57bfd8e64a38708fc225893b76b"
+    },
+    "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/provenance.json": {
+      "bytes": 1875,
+      "sha256": "f7c4414e9350a4378601094c4eaecdd487cd01cdc6970fe81132200e0caa8a9c"
+    },
+    "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "590e32ed32478822c6435a9d68e9965e01cb7b923827aa2afe2d98fc4a6dc0c0"
+    },
+    "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/config.yaml": {
+      "bytes": 301,
+      "sha256": "216d9732b9a3514331c82227a9d25fd80f8b2020e1d0089dbc15ae38adf23767"
+    },
+    "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/metrics.json": {
+      "bytes": 8292,
+      "sha256": "8835dbb22f365fcf1a3451ded4170c8e2d5ef8dee65ab83f5695c91b8e297a93"
+    },
+    "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/provenance.json": {
+      "bytes": 1845,
+      "sha256": "238eaca1347480dcde34c6192ca8ce9497475ad28dfa8b038d997c9826b7a3d8"
+    },
+    "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "cb26c77c29da8cff3470d553a68eacab8bcc0e0ad5492f861e06d14b074a614b"
+    },
+    "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/config.yaml": {
+      "bytes": 301,
+      "sha256": "c84e2fe233065663f171ae67f490c5c88068a6b8fceb91caa11e34a553217fd7"
+    },
+    "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/metrics.json": {
+      "bytes": 9606,
+      "sha256": "1b00c745ef51f4f630b1c85a59be4d6af2d75760efe0d89c5200155f3606db28"
+    },
+    "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/provenance.json": {
+      "bytes": 1846,
+      "sha256": "753ac86b7e50d10316d04abf042306f23964503c21ea62a36d8c8ccdc64dd8d4"
+    },
+    "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "4d2e2b046db81a62aac3df3bd4df182ae98bbfc699de304717a4fbe68ca08dc2"
+    },
+    "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/config.yaml": {
+      "bytes": 301,
+      "sha256": "e1b092417c3ced4b1f5c412cb6eb02be030395340e33a49a7df8e545b28109dd"
+    },
+    "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/metrics.json": {
+      "bytes": 7653,
+      "sha256": "bf7d5e4e37adabe250f768ea314146da651c6f2302de2249440c30db1d6431d5"
+    },
+    "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/provenance.json": {
+      "bytes": 1848,
+      "sha256": "fab9d7fc912c58a611af3d72a958973db0c4411ae9111fba8680adddb558e969"
+    },
+    "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "8bb2ae1a774faf8ca6fadfd4d4bf6561e4dd3aae6f5f72f034c9c01a8e29e0a6"
+    },
+    "runs/phase4_segformer_focal_fp32_seed42/config.yaml": {
+      "bytes": 288,
+      "sha256": "535bfe16fe1fd1568a7a1893d2590bce37550386ce9c38501b5068a4659d5fc9"
+    },
+    "runs/phase4_segformer_focal_fp32_seed42/metrics.json": {
+      "bytes": 19123,
+      "sha256": "2142580ad84c465d94a6a076f72554201fbee0c0daf783a6cef7051d99abb7f2"
+    },
+    "runs/phase4_segformer_focal_fp32_seed42/provenance.json": {
+      "bytes": 1753,
+      "sha256": "5b672b7f85de251acf6a9b492e6242ba7dd35c21c32c881e97116e60e12b1cee"
+    },
+    "runs/phase4_segformer_focal_fp32_seed42/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "f28bccb447212d1561e2d897ab496df1f083cc0aa8dab39f942d854ba7c14fc7"
+    },
+    "runs/phase4_segformer_focal_fp32_seed43/config.yaml": {
+      "bytes": 288,
+      "sha256": "0a9c2124f8649e512cc19a16566c967fe52bb98fee9d73e2fa973dd996c669e3"
+    },
+    "runs/phase4_segformer_focal_fp32_seed43/metrics.json": {
+      "bytes": 19654,
+      "sha256": "aad30e9a6eb0a89b79fac80f3489b8dcd2836a48290f2a6121e0d231b8d19e28"
+    },
+    "runs/phase4_segformer_focal_fp32_seed43/provenance.json": {
+      "bytes": 1768,
+      "sha256": "74661389d9feb49308b3b03622649be7054ce3da0f47f0f68c0db35f9b38e9d6"
+    },
+    "runs/phase4_segformer_focal_fp32_seed43/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "c8ae8380a75a90e70d9f98913e56c8dcb180e4d0b09b6dbc99b0ecfc8646e6ee"
+    },
+    "runs/phase4_segformer_focal_fp32_seed44/config.yaml": {
+      "bytes": 288,
+      "sha256": "6f6c3393ca12a345a030187b7f4ffec76387a32fbf13bbb2767474a062986b03"
+    },
+    "runs/phase4_segformer_focal_fp32_seed44/metrics.json": {
+      "bytes": 19177,
+      "sha256": "f831b479c11db9b10f0509f262589b878cdd7ab28eeee143dee2770c25c2ad79"
+    },
+    "runs/phase4_segformer_focal_fp32_seed44/provenance.json": {
+      "bytes": 1767,
+      "sha256": "604ccce34b222de7664dc437aac343c34f55b4303bbcb33dafe5bdb5af798376"
+    },
+    "runs/phase4_segformer_focal_fp32_seed44/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "8963bc6bb797894d6cb437dbfdaad6fb31a48448c5c0a8746872da2dcaa4773b"
+    },
+    "runs/phase4_unet_focal_fp32_seed42/config.yaml": {
+      "bytes": 304,
+      "sha256": "f0fe7590de0c76b742e33bdf0cb116c65dee1d344438a6270e8a8d7b25b342cb"
+    },
+    "runs/phase4_unet_focal_fp32_seed42/metrics.json": {
+      "bytes": 12890,
+      "sha256": "1374851c3f7861113bcbf7d3d7832318c89bf93867eaae730271c6587a9705d6"
+    },
+    "runs/phase4_unet_focal_fp32_seed42/provenance.json": {
+      "bytes": 1714,
+      "sha256": "74f60045a963ad659c4d16d7c3897d084deb473735048bc0a9a22691afc33e94"
+    },
+    "runs/phase4_unet_focal_fp32_seed42/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "f38e32c71cc77f456f366d009f4288567ad9e3755f6116e70546044f0b54669a"
+    },
+    "runs/phase4_unet_focal_fp32_seed43/config.yaml": {
+      "bytes": 304,
+      "sha256": "1594b5e195ac58623d69c58c838c8a7d0f9d0d316e0ea9015be530c6f8d477c6"
+    },
+    "runs/phase4_unet_focal_fp32_seed43/metrics.json": {
+      "bytes": 10305,
+      "sha256": "e8c260b1df4e11b8338e27efc3df01af32a4a568ba9cb7143392468907f02a54"
+    },
+    "runs/phase4_unet_focal_fp32_seed43/provenance.json": {
+      "bytes": 1706,
+      "sha256": "7d817f5062e1d4d2da198600dd90ce7e24dfdcb44993c5a89f7085ace34eb720"
+    },
+    "runs/phase4_unet_focal_fp32_seed43/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "4bf13dc3c2f902a9ecbb327d93834a764aab3242558b8f0e888e4f918233a663"
+    },
+    "runs/phase4_unet_focal_fp32_seed44/config.yaml": {
+      "bytes": 304,
+      "sha256": "c3b0aab0fd8a12000d54b193d8f42e87f8fc3b9f60b1f39aa715baa11a10abdd"
+    },
+    "runs/phase4_unet_focal_fp32_seed44/metrics.json": {
+      "bytes": 10945,
+      "sha256": "e322a2ee0e6b20dc6e7ec1656c9351aeb19d3d58a6e0a1a133f1abdb258e1346"
+    },
+    "runs/phase4_unet_focal_fp32_seed44/provenance.json": {
+      "bytes": 1714,
+      "sha256": "e012ef8cdf1648a38af74a8a636c58c398d1e1d1f46b653fc342a19802197744"
+    },
+    "runs/phase4_unet_focal_fp32_seed44/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "8bfa840c540aaca350ebcc0ccc375da2f71331472de30888612fcb4c18b6ba26"
+    },
+    "runs/phase5d_l1_bce_unweighted_seed42/config.yaml": {
+      "bytes": 379,
+      "sha256": "af9a2950cc782bda262bceab8f98eb600dd8c60cc41e4d5097f856bfff314de4"
+    },
+    "runs/phase5d_l1_bce_unweighted_seed42/metrics.json": {
+      "bytes": 10161,
+      "sha256": "2ee62947f61ede9090ee1db3d7f9cc2636786c4698ae44723ca88acfaf05b898"
+    },
+    "runs/phase5d_l1_bce_unweighted_seed42/provenance.json": {
+      "bytes": 1778,
+      "sha256": "6642a3fd25ffb0ce4e9b62b05a5909e3f9318dbc1033a6ed0e9d0344014b466d"
+    },
+    "runs/phase5d_l1_bce_unweighted_seed42/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "cc9f8e4c8f513aa50b9f5d7fc8ba8772bf938519eee63fbf190521b665c4c7cb"
+    },
+    "runs/phase5d_l2_bce_pos3_seed42/config.yaml": {
+      "bytes": 367,
+      "sha256": "79e8cd10996a19930a424e4ec009bda6caed52d43c678498413e1775decf1281"
+    },
+    "runs/phase5d_l2_bce_pos3_seed42/metrics.json": {
+      "bytes": 10294,
+      "sha256": "9e4ce0a41ec12b4e8110def6d293325b9e2505d1377e5623f1f57ebb89ddedc4"
+    },
+    "runs/phase5d_l2_bce_pos3_seed42/provenance.json": {
+      "bytes": 1731,
+      "sha256": "190246ab96a3805c62e2b3a4dec07c33ac08c9bf98c3dd2e0c32699c8bb1cf7d"
+    },
+    "runs/phase5d_l2_bce_pos3_seed42/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "d8b8ec58dadc84acbc287e6ed9e018e792bd1f5c1350814360a4defb564db608"
+    },
+    "runs/phase5d_l3_focal_pos3_seed42/config.yaml": {
+      "bytes": 371,
+      "sha256": "40e7fd5fd6d3f47805cd9ce1eda39963e7cb3910c62324e8189b9484e777c14f"
+    },
+    "runs/phase5d_l3_focal_pos3_seed42/metrics.json": {
+      "bytes": 10323,
+      "sha256": "31bd778d495a880f33fb94e66da303d87c24d1d204f9b9e6a59255641ee25e80"
+    },
+    "runs/phase5d_l3_focal_pos3_seed42/provenance.json": {
+      "bytes": 1759,
+      "sha256": "b8f6d094d74892ce213ca9541f262cfcdb180e3a49b0cde2d05d2e654e8a1a7a"
+    },
+    "runs/phase5d_l3_focal_pos3_seed42/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "c83860ecfb92053a736a6e5d2660c17db2fa217d664eef783081894cc4183666"
+    },
+    "runs/phase5d_l4_bce_seed42/config.yaml": {
+      "bytes": 357,
+      "sha256": "270142a248387804edc0deaef3ea1f5a01460ae6d3ee76d9090d4a5eaf87e8fb"
+    },
+    "runs/phase5d_l4_bce_seed42/metrics.json": {
+      "bytes": 10305,
+      "sha256": "791a8a76ac138bd153463ae9dad0ac6c313322a0dd419f56290d046924952cc3"
+    },
+    "runs/phase5d_l4_bce_seed42/provenance.json": {
+      "bytes": 1689,
+      "sha256": "ecdf694b03346a4b92145cc47658cf6bdde25c05682ea04d7f8e4e65aec447e2"
+    },
+    "runs/phase5d_l4_bce_seed42/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "a4c83f02df286eced759e13791d631d45b64b784d9fc4993b1c81d21eb53a86a"
+    },
+    "runs/phase5f/phase5f_a1_shared_lr_seed42/config.yaml": {
+      "bytes": 364,
+      "sha256": "91c7e843a483f9b6a1051d05f42c37d3f9a46f48ed9cec819a8f4044628134d4"
+    },
+    "runs/phase5f/phase5f_a1_shared_lr_seed42/metrics.json": {
+      "bytes": 22675,
+      "sha256": "4a46eb11b045a1ce2e7e1ab7ffc2de5623ebbc117c04e238c87db27b080e55ed"
+    },
+    "runs/phase5f/phase5f_a1_shared_lr_seed42/provenance.json": {
+      "bytes": 2089,
+      "sha256": "62758f8426f63021d6753595bbdd9872d4954171449b4ba8a22f729a8cf80fc1"
+    },
+    "runs/phase5f/phase5f_a1_shared_lr_seed42/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "118d0a3c3eb854922b2116ec549e3c5f6d4583aa050af2127c644fe8587e6420"
+    },
+    "runs/phase5f/phase5f_a2_differential_lr_seed42/config.yaml": {
+      "bytes": 431,
+      "sha256": "59e5bdf8984cadb794fb6d8182ebf478ecd568f649436de2b7baa491c1956567"
+    },
+    "runs/phase5f/phase5f_a2_differential_lr_seed42/metrics.json": {
+      "bytes": 22771,
+      "sha256": "c71f97006872e462ce46c1ae9b58ab64b7dff820a9af154b8396993b3895eb12"
+    },
+    "runs/phase5f/phase5f_a2_differential_lr_seed42/provenance.json": {
+      "bytes": 2143,
+      "sha256": "e6fc9e97990f3bd1931efa82a18ffa4427d12ce35ece61e7a4394e2cb73b88d6"
+    },
+    "runs/phase5f/phase5f_a2_differential_lr_seed42/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "ad91eb407d3234925659f999d7c0eea0ffbc99470f23db0430903a89a7e215a2"
+    },
+    "runs/phase5g/phase5g_a1_shared_lr_seed43/config.yaml": {
+      "bytes": 365,
+      "sha256": "da13bec3dddf5ad71f1eb0ae070258edcb4de31dc44a719dc0183ec295380c80"
+    },
+    "runs/phase5g/phase5g_a1_shared_lr_seed43/metrics.json": {
+      "bytes": 22699,
+      "sha256": "34625b7490f86fd4d419dfdec4c20ee8a7a8da2f4fe9796589fa05f79c878bfd"
+    },
+    "runs/phase5g/phase5g_a1_shared_lr_seed43/provenance.json": {
+      "bytes": 2097,
+      "sha256": "d61857cb7bf2ccd547d910c89bc59687fe9f1e8b82a0de8102c091b219efb16c"
+    },
+    "runs/phase5g/phase5g_a1_shared_lr_seed43/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "070496801c17911c362fb5bd0718f116af0eda421adb24e07858fbc31b24dc4e"
+    },
+    "runs/phase5g/phase5g_a1_shared_lr_seed44/config.yaml": {
+      "bytes": 365,
+      "sha256": "9314d8b3b87097f7e08821e141ea54473454436a63fb339f92e3cf34af5dfa02"
+    },
+    "runs/phase5g/phase5g_a1_shared_lr_seed44/metrics.json": {
+      "bytes": 22623,
+      "sha256": "150d66ee24849988c902c012fe28c4952c6d6c24a3875ac49515129cc4852168"
+    },
+    "runs/phase5g/phase5g_a1_shared_lr_seed44/provenance.json": {
+      "bytes": 2096,
+      "sha256": "982382cc359ca6a361fc89844230fd8e0c6b332180d4f1b7c1ee926110daf50f"
+    },
+    "runs/phase5g/phase5g_a1_shared_lr_seed44/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "8c5b88cf2d932982bac8eeb04283329c641aaf158b616b7bd60f28186dbdb7b1"
+    },
+    "runs/phase5h/phase5h_resnet18_hybrid_unet_seed42/config.yaml": {
+      "bytes": 355,
+      "sha256": "079114c024cdc4b7bf01a110ec945e6ca09df131c19e6af747f9c33bd2a6762c"
+    },
+    "runs/phase5h/phase5h_resnet18_hybrid_unet_seed42/metrics.json": {
+      "bytes": 7656,
+      "sha256": "53c581a762259a8771245f9688c3ec1a21c1e4ea610e41e7538a4a69cb161c72"
+    },
+    "runs/phase5h/phase5h_resnet18_hybrid_unet_seed42/provenance.json": {
+      "bytes": 1865,
+      "sha256": "d5b2ecb7aaaf0bb4d96879b00e0a9ee240bec4f19ed29aa1225032e9aea92e05"
+    },
+    "runs/phase5h/phase5h_resnet18_hybrid_unet_seed42/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "5722173599a54be5db277ac7a9fdbec833791fed1ab5073afc2ccccaca08c3a2"
+    },
+    "runs/phase5j/phase5j_resnet18_differential_seed42/config.yaml": {
+      "bytes": 436,
+      "sha256": "f7b6633ff4d3c345d2e7570e8180a2540545e9575fba06a5233d242b3827b2e9"
+    },
+    "runs/phase5j/phase5j_resnet18_differential_seed42/metrics.json": {
+      "bytes": 8655,
+      "sha256": "f0b54a522e9e39a372f026c17ceab8faf4aed120f59359975d3b17d2bab635c2"
+    },
+    "runs/phase5j/phase5j_resnet18_differential_seed42/provenance.json": {
+      "bytes": 2112,
+      "sha256": "1ec3eb74900f21890a09bf8b9c231279bc9b6b856df31e03d05517cb85b1fa52"
+    },
+    "runs/phase5j/phase5j_resnet18_differential_seed42/val_pred.npy": {
+      "bytes": 15376512,
+      "sha256": "920d7549d67c27e55adc8cd58a85fa42708a0766e51821440304f065d52278fa"
+    },
+    "verify_handoff.py": {
+      "bytes": 1180,
+      "sha256": "c3a5885e1801dae361b3a040b6463dccdfe2ed8b36f7a4de62891cebac9d9fed"
+    }
+  }
+}

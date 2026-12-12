@@ -1,0 +1,1000 @@
+{
+  "status": "DRAFT_PENDING_TEAM_APPROVAL",
+  "scope": "proposed one-time final evaluation; not executed",
+  "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+  "primary_reference_run_ids": [
+    "phase4_unet_focal_fp32_seed42",
+    "phase4_unet_focal_fp32_seed43",
+    "phase4_unet_focal_fp32_seed44"
+  ],
+  "proposed_main_roster": [
+    {
+      "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed42",
+      "configuration": "ResNet18 U-Net ImageNet frozen",
+      "seed": 42,
+      "architecture": "resnet18_unet_frozen",
+      "best_epoch": 4,
+      "code_commit": "54db202a82ceaa85a8dd27451c286e14453144b1",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/best.pt",
+        "sha256": "e828260a50c39afbc6fa12694c9f394eb2163882bc07e4823c5c0a470eff84d0"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42/config.yaml",
+        "sha256": "06ef6028e9afd455062a1f10ec28936aaf4922a1ee7cee49d2ec891f406642fb"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_frozen",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed43",
+      "configuration": "ResNet18 U-Net ImageNet frozen",
+      "seed": 43,
+      "architecture": "resnet18_unet_frozen",
+      "best_epoch": 6,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/best.pt",
+        "sha256": "5832d0334219f677fbc4ed8750c6d31f2915ab3acc8c6cedff3b46bc505d9ffe"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43/config.yaml",
+        "sha256": "6cf5e91869211f3f50d652c8f2397f456607625b54112c67f526eb853b919791"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_frozen",
+        "seed": 43,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed43",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed44",
+      "configuration": "ResNet18 U-Net ImageNet frozen",
+      "seed": 44,
+      "architecture": "resnet18_unet_frozen",
+      "best_epoch": 7,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/best.pt",
+        "sha256": "7380997ae45a9070969911de7e509d2f2ee7fedf4b4a7be81973d331de96f5fb"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44/config.yaml",
+        "sha256": "5613424e4ecb6d852a6e957ac9ff0b793876c5bb9c0ffff84c3ad6541a2a6159"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_frozen",
+        "seed": 44,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_frozen_focal_fp32_seed44",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed42",
+      "configuration": "ResNet18 U-Net ImageNet full",
+      "seed": 42,
+      "architecture": "resnet18_unet_pretrained",
+      "best_epoch": 5,
+      "code_commit": "54db202a82ceaa85a8dd27451c286e14453144b1",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/best.pt",
+        "sha256": "e3172d97cde155cd6b3d892f2c0c3cd9d09f87418b518a3e510d3f161a5aa61f"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42/config.yaml",
+        "sha256": "9432e1ce69abe0a3c388c219517d67b422030e07588e3ad91c605677e094eb26"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_pretrained",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed43",
+      "configuration": "ResNet18 U-Net ImageNet full",
+      "seed": 43,
+      "architecture": "resnet18_unet_pretrained",
+      "best_epoch": 10,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/best.pt",
+        "sha256": "2dd49aeadacc0b78272e01e85597f4def4eb375ddbd702844631a0ecae1d4348"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43/config.yaml",
+        "sha256": "765b05fc3ae7b5ad957d35ff4ff59b1ef551dfac39911808d738d62c453ad88c"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_pretrained",
+        "seed": 43,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed43",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed44",
+      "configuration": "ResNet18 U-Net ImageNet full",
+      "seed": 44,
+      "architecture": "resnet18_unet_pretrained",
+      "best_epoch": 5,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/best.pt",
+        "sha256": "b9e1352e7f13c43f65b14ba040f6c889fda8eab2c78c728c75a50a5926755582"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44/config.yaml",
+        "sha256": "45f94823af23b8a51a1e7c62dad2e7f1e38fb6799e644f95e368611db8fb15a9"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_pretrained",
+        "seed": 44,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_pretrained_focal_fp32_seed44",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed42",
+      "configuration": "ResNet18 U-Net scratch",
+      "seed": 42,
+      "architecture": "resnet18_unet_scratch",
+      "best_epoch": 6,
+      "code_commit": "54db202a82ceaa85a8dd27451c286e14453144b1",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/best.pt",
+        "sha256": "e795c26e2f15a3fa63a92c9baf104eb60d528181c4919cecf545a10290799f0f"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42/config.yaml",
+        "sha256": "216d9732b9a3514331c82227a9d25fd80f8b2020e1d0089dbc15ae38adf23767"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_scratch",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed43",
+      "configuration": "ResNet18 U-Net scratch",
+      "seed": 43,
+      "architecture": "resnet18_unet_scratch",
+      "best_epoch": 8,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/best.pt",
+        "sha256": "33ac971f53d63a9b41a0d52bbd01de5652d8b6bbed2808f555d1baa94fea5f27"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43/config.yaml",
+        "sha256": "c84e2fe233065663f171ae67f490c5c88068a6b8fceb91caa11e34a553217fd7"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_scratch",
+        "seed": 43,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed43",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      }
+    },
+    {
+      "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed44",
+      "configuration": "ResNet18 U-Net scratch",
+      "seed": 44,
+      "architecture": "resnet18_unet_scratch",
+      "best_epoch": 5,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/best.pt",
+        "sha256": "0816d54ea0139ce153334bf38338e60d7385c5f477e4ff3998cb057d8f7d8522"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44/config.yaml",
+        "sha256": "e1b092417c3ced4b1f5c412cb6eb02be030395340e33a49a7df8e545b28109dd"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_scratch",
+        "seed": 44,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_resnet18_unet_scratch_focal_fp32_seed44",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      }
+    },
+    {
+      "run_id": "phase4_segformer_focal_fp32_seed42",
+      "configuration": "SegFormer-B0 scratch",
+      "seed": 42,
+      "architecture": "segformer_b0_scratch",
+      "best_epoch": 29,
+      "code_commit": "0fe33aae4aff86d285b1f7c9466702a76d4c9d17",
+      "checkpoint": {
+        "path": "runs/phase4_segformer_focal_fp32_seed42/best.pt",
+        "sha256": "98b7b2c5a97dda35051acb8ee761d0fe0d12c3f2d3313d8c4c1cc8d379d4ee2d"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_segformer_focal_fp32_seed42/config.yaml",
+        "sha256": "535bfe16fe1fd1568a7a1893d2590bce37550386ce9c38501b5068a4659d5fc9"
+      },
+      "resolved_config": {
+        "model": "segformer_b0_scratch",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_segformer_focal_fp32_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      }
+    },
+    {
+      "run_id": "phase4_segformer_focal_fp32_seed43",
+      "configuration": "SegFormer-B0 scratch",
+      "seed": 43,
+      "architecture": "segformer_b0_scratch",
+      "best_epoch": 26,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_segformer_focal_fp32_seed43/best.pt",
+        "sha256": "7b3c80fb2f35c7cb3404cdd13a1939afcd5d0c6daf727d7c456b2e5843cbdae4"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_segformer_focal_fp32_seed43/config.yaml",
+        "sha256": "0a9c2124f8649e512cc19a16566c967fe52bb98fee9d73e2fa973dd996c669e3"
+      },
+      "resolved_config": {
+        "model": "segformer_b0_scratch",
+        "seed": 43,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_segformer_focal_fp32_seed43",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      }
+    },
+    {
+      "run_id": "phase4_segformer_focal_fp32_seed44",
+      "configuration": "SegFormer-B0 scratch",
+      "seed": 44,
+      "architecture": "segformer_b0_scratch",
+      "best_epoch": 30,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_segformer_focal_fp32_seed44/best.pt",
+        "sha256": "dc1b3b1ae02e374bd8662171744467785418548001e31a6f6eaeeb1567ad012b"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_segformer_focal_fp32_seed44/config.yaml",
+        "sha256": "6f6c3393ca12a345a030187b7f4ffec76387a32fbf13bbb2767474a062986b03"
+      },
+      "resolved_config": {
+        "model": "segformer_b0_scratch",
+        "seed": 44,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_segformer_focal_fp32_seed44",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      }
+    },
+    {
+      "run_id": "phase4_unet_focal_fp32_seed42",
+      "configuration": "Standard U-Net",
+      "seed": 42,
+      "architecture": "unet",
+      "best_epoch": 13,
+      "code_commit": "54db202a82ceaa85a8dd27451c286e14453144b1",
+      "checkpoint": {
+        "path": "runs/phase4_unet_focal_fp32_seed42/best.pt",
+        "sha256": "f63b870e413832bbd5fd44f8d4a3acc85ef185b7e4a1c6c952f2ec0153872ae2"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_unet_focal_fp32_seed42/config.yaml",
+        "sha256": "f0fe7590de0c76b742e33bdf0cb116c65dee1d344438a6270e8a8d7b25b342cb"
+      },
+      "resolved_config": {
+        "model": "unet",
+        "features": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_unet_focal_fp32_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      }
+    },
+    {
+      "run_id": "phase4_unet_focal_fp32_seed43",
+      "configuration": "Standard U-Net",
+      "seed": 43,
+      "architecture": "unet",
+      "best_epoch": 9,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_unet_focal_fp32_seed43/best.pt",
+        "sha256": "95446498cd5117277fbac82cc810170819f302d79f14e0a96c1a7270d674f954"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_unet_focal_fp32_seed43/config.yaml",
+        "sha256": "1594b5e195ac58623d69c58c838c8a7d0f9d0d316e0ea9015be530c6f8d477c6"
+      },
+      "resolved_config": {
+        "model": "unet",
+        "features": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "seed": 43,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_unet_focal_fp32_seed43",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      }
+    },
+    {
+      "run_id": "phase4_unet_focal_fp32_seed44",
+      "configuration": "Standard U-Net",
+      "seed": 44,
+      "architecture": "unet",
+      "best_epoch": 10,
+      "code_commit": "db36d52ea8acc6e394bde20a52bef4d5bbd5780b",
+      "checkpoint": {
+        "path": "runs/phase4_unet_focal_fp32_seed44/best.pt",
+        "sha256": "18472239c6c55028f81ebdf79944bee9ef93a6af12fdd9ec2f4c1a68bc8f5379"
+      },
+      "configuration_file": {
+        "path": "runs/phase4_unet_focal_fp32_seed44/config.yaml",
+        "sha256": "c3b0aab0fd8a12000d54b193d8f42e87f8fc3b9f60b1f39aa715baa11a10abdd"
+      },
+      "resolved_config": {
+        "model": "unet",
+        "features": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "seed": 44,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase4_unet_focal_fp32_seed44",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal"
+      }
+    },
+    {
+      "run_id": "phase5f_a1_shared_lr_seed42",
+      "configuration": "SegFormer-B0 ImageNet shared LR",
+      "seed": 42,
+      "architecture": "segformer_b0_pretrained",
+      "best_epoch": 9,
+      "code_commit": "f45f5e44b84d8c1245a93ae0d632e7c0d2f001fc",
+      "checkpoint": {
+        "path": "runs/phase5f/phase5f_a1_shared_lr_seed42/best.pt",
+        "sha256": "14351d1923607526d038f825b480a502de6b56935879466b152815c8edfb673a"
+      },
+      "configuration_file": {
+        "path": "runs/phase5f/phase5f_a1_shared_lr_seed42/config.yaml",
+        "sha256": "91c7e843a483f9b6a1051d05f42c37d3f9a46f48ed9cec819a8f4044628134d4"
+      },
+      "resolved_config": {
+        "model": "segformer_b0_pretrained",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5f/phase5f_a1_shared_lr_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal",
+        "early_stopping": false,
+        "improvement_study": "phase5f_pretrained_segformer"
+      }
+    },
+    {
+      "run_id": "phase5g_a1_shared_lr_seed43",
+      "configuration": "SegFormer-B0 ImageNet shared LR",
+      "seed": 43,
+      "architecture": "segformer_b0_pretrained",
+      "best_epoch": 8,
+      "code_commit": "6e2e52dd3a59ce40feda115e39254921d367d9d1",
+      "checkpoint": {
+        "path": "runs/phase5g/phase5g_a1_shared_lr_seed43/best.pt",
+        "sha256": "93bebffcad36a9ab386d7655668d73b06778270585ea343221e5250ec10c8c20"
+      },
+      "configuration_file": {
+        "path": "runs/phase5g/phase5g_a1_shared_lr_seed43/config.yaml",
+        "sha256": "da13bec3dddf5ad71f1eb0ae070258edcb4de31dc44a719dc0183ec295380c80"
+      },
+      "resolved_config": {
+        "model": "segformer_b0_pretrained",
+        "seed": 43,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5g/phase5g_a1_shared_lr_seed43",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal",
+        "early_stopping": false,
+        "improvement_study": "phase5g_segformer_replication"
+      }
+    },
+    {
+      "run_id": "phase5g_a1_shared_lr_seed44",
+      "configuration": "SegFormer-B0 ImageNet shared LR",
+      "seed": 44,
+      "architecture": "segformer_b0_pretrained",
+      "best_epoch": 7,
+      "code_commit": "6e2e52dd3a59ce40feda115e39254921d367d9d1",
+      "checkpoint": {
+        "path": "runs/phase5g/phase5g_a1_shared_lr_seed44/best.pt",
+        "sha256": "8f9e3d76b3d5203cfd4a0988a04ac03c9247f0d07a2584e1598b18cb84e647e6"
+      },
+      "configuration_file": {
+        "path": "runs/phase5g/phase5g_a1_shared_lr_seed44/config.yaml",
+        "sha256": "9314d8b3b87097f7e08821e141ea54473454436a63fb339f92e3cf34af5dfa02"
+      },
+      "resolved_config": {
+        "model": "segformer_b0_pretrained",
+        "seed": 44,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5g/phase5g_a1_shared_lr_seed44",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal",
+        "early_stopping": false,
+        "improvement_study": "phase5g_segformer_replication"
+      }
+    }
+  ],
+  "optional_exploratory_roster": [
+    {
+      "run_id": "phase5d_l4_bce_seed42",
+      "configuration": "U-Net bce",
+      "seed": 42,
+      "architecture": "unet",
+      "best_epoch": 12,
+      "code_commit": "d82e0caf2d156c3c3d5fed0ca31edaabcd579d85",
+      "checkpoint": {
+        "path": "runs/phase5d_l4_bce_seed42/best.pt",
+        "sha256": "26896b217498a5c697344d098ca36877c6600ee1a431eec204c8e6389ee4ea40"
+      },
+      "configuration_file": {
+        "path": "runs/phase5d_l4_bce_seed42/config.yaml",
+        "sha256": "270142a248387804edc0deaef3ea1f5a01460ae6d3ee76d9090d4a5eaf87e8fb"
+      },
+      "resolved_config": {
+        "model": "unet",
+        "features": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5d_l4_bce_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 15,
+        "early_stopping": false,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "bce",
+        "improvement_study": "phase5d_loss_screen"
+      }
+    },
+    {
+      "run_id": "phase5d_l2_bce_pos3_seed42",
+      "configuration": "U-Net bce_pos3",
+      "seed": 42,
+      "architecture": "unet",
+      "best_epoch": 10,
+      "code_commit": "d82e0caf2d156c3c3d5fed0ca31edaabcd579d85",
+      "checkpoint": {
+        "path": "runs/phase5d_l2_bce_pos3_seed42/best.pt",
+        "sha256": "5d925c4e21cbb8e4e8a6b67931edf9ce2fe710b218fd5f3406404105d0172bda"
+      },
+      "configuration_file": {
+        "path": "runs/phase5d_l2_bce_pos3_seed42/config.yaml",
+        "sha256": "79e8cd10996a19930a424e4ec009bda6caed52d43c678498413e1775decf1281"
+      },
+      "resolved_config": {
+        "model": "unet",
+        "features": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5d_l2_bce_pos3_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 15,
+        "early_stopping": false,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "bce_pos3",
+        "improvement_study": "phase5d_loss_screen"
+      }
+    },
+    {
+      "run_id": "phase5d_l1_bce_unweighted_seed42",
+      "configuration": "U-Net bce_unweighted",
+      "seed": 42,
+      "architecture": "unet",
+      "best_epoch": 13,
+      "code_commit": "d82e0caf2d156c3c3d5fed0ca31edaabcd579d85",
+      "checkpoint": {
+        "path": "runs/phase5d_l1_bce_unweighted_seed42/best.pt",
+        "sha256": "4726b5216ba170d107a5d95c24da420d55c163a111d8a49ae25c2b2cdd9e3055"
+      },
+      "configuration_file": {
+        "path": "runs/phase5d_l1_bce_unweighted_seed42/config.yaml",
+        "sha256": "af9a2950cc782bda262bceab8f98eb600dd8c60cc41e4d5097f856bfff314de4"
+      },
+      "resolved_config": {
+        "model": "unet",
+        "features": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5d_l1_bce_unweighted_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 15,
+        "early_stopping": false,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "bce_unweighted",
+        "improvement_study": "phase5d_loss_screen"
+      }
+    },
+    {
+      "run_id": "phase5d_l3_focal_pos3_seed42",
+      "configuration": "U-Net focal_pos3",
+      "seed": 42,
+      "architecture": "unet",
+      "best_epoch": 13,
+      "code_commit": "d82e0caf2d156c3c3d5fed0ca31edaabcd579d85",
+      "checkpoint": {
+        "path": "runs/phase5d_l3_focal_pos3_seed42/best.pt",
+        "sha256": "3bc5c525c5683cc5f5e36299304f1367abe4bb2d5e948252599afbe071f0d420"
+      },
+      "configuration_file": {
+        "path": "runs/phase5d_l3_focal_pos3_seed42/config.yaml",
+        "sha256": "40e7fd5fd6d3f47805cd9ce1eda39963e7cb3910c62324e8189b9484e777c14f"
+      },
+      "resolved_config": {
+        "model": "unet",
+        "features": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5d_l3_focal_pos3_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 15,
+        "early_stopping": false,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal_pos3",
+        "improvement_study": "phase5d_loss_screen"
+      }
+    },
+    {
+      "run_id": "phase5j_resnet18_differential_seed42",
+      "configuration": "ResNet18 U-Net ImageNet differential LR",
+      "seed": 42,
+      "architecture": "resnet18_unet_pretrained",
+      "best_epoch": 5,
+      "code_commit": "efe865c38e3a17070a7254013840c326aca0762c",
+      "checkpoint": {
+        "path": "runs/phase5j/phase5j_resnet18_differential_seed42/best.pt",
+        "sha256": "dd775be2ba2cf0ac7293484b6f417103c6e290db6f725a045537e8448cdb0841"
+      },
+      "configuration_file": {
+        "path": "runs/phase5j/phase5j_resnet18_differential_seed42/config.yaml",
+        "sha256": "f7b6633ff4d3c345d2e7570e8180a2540545e9575fba06a5233d242b3827b2e9"
+      },
+      "resolved_config": {
+        "model": "resnet18_unet_pretrained",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5j/phase5j_resnet18_differential_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 11,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal",
+        "early_stopping": false,
+        "improvement_study": "phase5j_resnet18_differential",
+        "encoder_learning_rate": 0.0001,
+        "decoder_learning_rate": 0.001
+      }
+    },
+    {
+      "run_id": "phase5f_a2_differential_lr_seed42",
+      "configuration": "SegFormer-B0 ImageNet differential LR",
+      "seed": 42,
+      "architecture": "segformer_b0_pretrained",
+      "best_epoch": 3,
+      "code_commit": "f45f5e44b84d8c1245a93ae0d632e7c0d2f001fc",
+      "checkpoint": {
+        "path": "runs/phase5f/phase5f_a2_differential_lr_seed42/best.pt",
+        "sha256": "a5bae4712633a5e242edf7a95fc261c2986f455560a87b357eab0ccf7a833803"
+      },
+      "configuration_file": {
+        "path": "runs/phase5f/phase5f_a2_differential_lr_seed42/config.yaml",
+        "sha256": "59e5bdf8984cadb794fb6d8182ebf478ecd568f649436de2b7baa491c1956567"
+      },
+      "resolved_config": {
+        "model": "segformer_b0_pretrained",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5f/phase5f_a2_differential_lr_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 30,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal",
+        "early_stopping": false,
+        "improvement_study": "phase5f_pretrained_segformer",
+        "encoder_learning_rate": 0.0001,
+        "decoder_learning_rate": 0.001
+      }
+    },
+    {
+      "run_id": "phase5h_resnet18_hybrid_unet_seed42",
+      "configuration": "Independent hybrid",
+      "seed": 42,
+      "architecture": "resnet18_hybrid_unet",
+      "best_epoch": 9,
+      "code_commit": "15d7a94e50389e1a0b4f3f2dcc6e715bb38bb788",
+      "checkpoint": {
+        "path": "runs/phase5h/phase5h_resnet18_hybrid_unet_seed42/best.pt",
+        "sha256": "12d3ac8e818481e748e529e3c6fd219c3d886409533ead4628ba53b3ad34802e"
+      },
+      "configuration_file": {
+        "path": "runs/phase5h/phase5h_resnet18_hybrid_unet_seed42/config.yaml",
+        "sha256": "079114c024cdc4b7bf01a110ec945e6ca09df131c19e6af747f9c33bd2a6762c"
+      },
+      "resolved_config": {
+        "model": "resnet18_hybrid_unet",
+        "seed": 42,
+        "data_dir": "data/processed",
+        "run_dir": "runs/phase5h/phase5h_resnet18_hybrid_unet_seed42",
+        "device": "cuda",
+        "amp": false,
+        "epochs": 11,
+        "patience": 6,
+        "batch_size": 32,
+        "num_workers": 0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "crop_size": null,
+        "channels": null,
+        "loss": "focal",
+        "early_stopping": false,
+        "improvement_study": "phase5h_hybrid"
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "study": "phase5i_encoder_body",
+      "status": "blocked_by_provenance",
+      "checkpoint_license": "CC-BY-4.0",
+      "technical_compatibility": "verified",
+      "bounded_non_scoring_smoke": "passed_both_arms",
+      "geographic_domain_overlap": "contiguous United States",
+      "published_temporal_range_intersection": 2020,
+      "record_level_overlap": "unverified",
+      "direct_target_label_leakage": "none documented",
+      "clearance": "authoritative record-to-footprint/date and pretraining membership audit, or documented team acceptance of the unresolved overlap",
+      "official_runs_started": 0,
+      "official_optimizer_updates": 0,
+      "official_validation_metrics": null
+    }
+  ],
+  "seed_policy": "Use every prespecified seed (42, 43, 44) of every included multi-seed family; report each seed and mean/sample SD. No validation-seed selection. Keep optional seed-42 screens separate.",
+  "val_pass_time_proxy_seconds": {
+    "main": 63.102923675710116,
+    "all": 85.84585238804002
+  },
+  "checkpoint_rule": "Use the existing first maximum validation AP checkpoint; freeze exact paths and SHA-256s before access.",
+  "populations": {
+    "overall": "observed target, label != -1",
+    "new_fire": "overall mask intersected with raw observed previous fire == 0",
+    "distance_bins": "pending team freeze; proposed previous-fire distance and no observed previous fire as separate groups"
+  },
+  "metrics": {
+    "primary": "valid-pixel stepwise average precision (src.metrics.average_precision)",
+    "secondary": [
+      "new-fire AP",
+      "precision/recall/F1/IoU at frozen thresholds",
+      "descriptive top 0.5%, 1%, 2% alert-budget metrics and per-tile false-alert burden"
+    ],
+    "budget_ties": "analytically allocate the expected fraction of the tied group at the boundary; no coordinate-based tie breaking"
+  },
+  "classical_baselines": {
+    "source": "results/baselines_val.csv",
+    "historical_validation_rows": [
+      {
+        "model": "persistence",
+        "threshold": "0.5000",
+        "precision": "0.2605",
+        "recall": "0.1866",
+        "f1": "0.2175",
+        "iou": "0.1220",
+        "auc_pr": "0.0597"
+      },
+      {
+        "model": "logreg",
+        "threshold": "0.1513",
+        "precision": "0.2923",
+        "recall": "0.1787",
+        "f1": "0.2218",
+        "iou": "0.1247",
+        "auc_pr": "0.0908"
+      },
+      {
+        "model": "logreg_nbr",
+        "threshold": "0.0317",
+        "precision": "0.2511",
+        "recall": "0.2480",
+        "f1": "0.2495",
+        "iou": "0.1426",
+        "auc_pr": "0.1033"
+      }
+    ],
+    "policy": "Persistence uses the previous-fire mask at 0.5. Logistic fits use training only, with features and thresholds frozen from validated recipes before evaluation."
+  },
+  "calibration": {
+    "status": "pending",
+    "parameters": null,
+    "operating_thresholds": null,
+    "requirement": "Predefine calibration fit and diagnostic evaluation groups within validation. Freeze method, inputs and parameters before opening final evaluation."
+  },
+  "failure_analysis": [
+    "previous-fire distance",
+    "new-fire versus existing footprint",
+    "tile prevalence",
+    "weather and missingness",
+    "ecoregion if available"
+  ],
+  "uncertainty": "Pending team freeze. Propose paired event-level bootstrap (tile-level fallback), repeated seeds summarized separately; lock grouping, repeats and interval method.",
+  "reproduction": "Verify checksums; strictly restore checkpoint offline; record environment, code and evaluator hashes, FP32 math settings and exact sequential validation alignment; mask before computing metrics.",
+  "authorization_required": [
+    "freeze roster and baselines",
+    "freeze populations, strata and metrics",
+    "freeze seed and checkpoint policy",
+    "freeze calibration method and parameters",
+    "freeze threshold policy and values",
+    "freeze uncertainty design",
+    "leakage-review evaluator",
+    "team approval before test access"
+  ]
+}

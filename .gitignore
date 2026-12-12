@@ -2,6 +2,8 @@
 __pycache__/
 *.pyc
 .venv/
+.venv-gpu/
+.torch-cache/
 .pytest_cache/
 
 # Data (too large for git; download with scripts/download_data.*)
@@ -11,6 +13,15 @@ data/processed/
 # Run outputs: keep config + metrics, drop big arrays and checkpoints
 runs/**/*.pt
 runs/**/*.npy
+runs/smoke/
+runs/experiment_registry.jsonl
+/runs/phase5d_*
+/runs/phase5f/
+/runs/phase5g/
+/runs/phase5h/
+/runs/phase5i/
+/runs/phase5j/
+/handoff/
 wandb/
 mlruns/
 
@@ -20,6 +31,8 @@ results/*log*.txt
 # Local-only notes and editor / AI-assistant settings (only README.md is published)
 *.md
 !README.md
+!docs/models.md
+!docs/phase5a_*.md
 .vscode/
 
 # Kaggle credentials

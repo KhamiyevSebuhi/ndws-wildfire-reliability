@@ -107,6 +107,10 @@ python -m src.prepare_data --raw-dir data/raw_fake --out-dir data/processed_fake
 ```
 Then pass `data_dir="data/processed_fake"`. The fake values are random, so **never report them**.
 
+## Ferid models
+
+See [model APIs, environment setup and validation](docs/models.md).
+
 ## License / citation
 
 Check the dataset license on the Kaggle page and cite: F. Huot et al., "Next Day Wildfire Spread: A Machine Learning

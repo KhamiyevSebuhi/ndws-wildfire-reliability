@@ -1,0 +1,61 @@
+{
+  "verified": true,
+  "run_id": "phase5j_resnet18_differential_seed42",
+  "data_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+  "sha256": {
+    "config.yaml": "f7b6633ff4d3c345d2e7570e8180a2540545e9575fba06a5233d242b3827b2e9",
+    "metrics.json": "f0b54a522e9e39a372f026c17ceab8faf4aed120f59359975d3b17d2bab635c2",
+    "provenance.json": "1ec3eb74900f21890a09bf8b9c231279bc9b6b856df31e03d05517cb85b1fa52",
+    "best.pt": "dd775be2ba2cf0ac7293484b6f417103c6e290db6f725a045537e8448cdb0841",
+    "last.pt": "824b98991773124e3a7739992ae9552a17251283f36ce6d31536ef25d2502ee1",
+    "epoch_telemetry.jsonl": "eaea07e406c0c5c39fe9dc21b3b00d2c2af3f2d52890ca3375a6444e007e4f97",
+    "val_pred.npy": "920d7549d67c27e55adc8cd58a85fa42708a0766e51821440304f065d52278fa"
+  },
+  "source_revision": null,
+  "source_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "code_commit": "efe865c38e3a17070a7254013840c326aca0762c",
+  "prediction_shape": [
+    1877,
+    64,
+    64
+  ],
+  "prediction_dtype": "float16",
+  "exact_match_to_reexported_best_checkpoint": true,
+  "validation_order": "original sequential order",
+  "best_epoch": 5,
+  "optimizer_slots_verified": true,
+  "learning_rates": {
+    "encoder": 0.0001,
+    "decoder": 0.001
+  },
+  "train_order": "11 observed hashes match preflight",
+  "official_float32_metrics": {
+    "precision": 0.5707579378627518,
+    "recall": 0.06517925024855255,
+    "f1": 0.11699763800192459,
+    "iou": 0.06213355881177815,
+    "auc_pr": 0.2716717955901605,
+    "tp": 6687,
+    "fp": 5029,
+    "fn": 95907,
+    "tn": 7392762,
+    "n_valid": 7500385,
+    "pos_rate": 0.013678497837111028,
+    "threshold": 0.5,
+    "loss": 0.01461304361376116
+  },
+  "serialized_float16_metrics": {
+    "precision": 0.5707487040027195,
+    "recall": 0.06546191785094645,
+    "f1": 0.11745262808125148,
+    "iou": 0.0623902642946723,
+    "auc_pr": 0.2715306793238291,
+    "tp": 6716,
+    "fp": 5051,
+    "fn": 95878,
+    "tn": 7392740,
+    "n_valid": 7500385,
+    "pos_rate": 0.013678497837111028,
+    "threshold": 0.5
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "phase4_resnet18_unet_frozen_focal_fp32_seed42": {
+    "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed42",
+    "code_commit": "54db202a82ceaa85a8dd27451c286e14453144b1",
+    "best_epoch": 4,
+    "hashes": {
+      "config.yaml": "06ef6028e9afd455062a1f10ec28936aaf4922a1ee7cee49d2ec891f406642fb",
+      "best.pt": "e828260a50c39afbc6fa12694c9f394eb2163882bc07e4823c5c0a470eff84d0",
+      "val_pred.npy": "41d4e0541e230d6a03487d7de42d719ce7c45d8ff86cc55ddb1183c5642e15d8"
+    },
+    "strict_offline_restore": true,
+    "parameters": 12505249,
+    "trainable": 11831713,
+    "frozen": 673536,
+    "parameter_bytes": 50020996,
+    "best_checkpoint_bytes": 50112795,
+    "last_checkpoint_bytes": 144817372
+  },
+  "phase4_resnet18_unet_pretrained_focal_fp32_seed42": {
+    "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed42",
+    "code_commit": "54db202a82ceaa85a8dd27451c286e14453144b1",
+    "best_epoch": 5,
+    "hashes": {
+      "config.yaml": "9432e1ce69abe0a3c388c219517d67b422030e07588e3ad91c605677e094eb26",
+      "best.pt": "e3172d97cde155cd6b3d892f2c0c3cd9d09f87418b518a3e510d3f161a5aa61f",
+      "val_pred.npy": "e183aa627b4292d01994c74773b847750301ceee751265a79741506c8e63d19b"
+    },
+    "strict_offline_restore": true,
+    "parameters": 12505249,
+    "trainable": 12505249,
+    "frozen": 0,
+    "parameter_bytes": 50020996,
+    "best_checkpoint_bytes": 50112795,
+    "last_checkpoint_bytes": 150224967
+  },
+  "phase4_resnet18_unet_scratch_focal_fp32_seed42": {
+    "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed42",
+    "code_commit": "54db202a82ceaa85a8dd27451c286e14453144b1",
+    "best_epoch": 6,
+    "hashes": {
+      "config.yaml": "216d9732b9a3514331c82227a9d25fd80f8b2020e1d0089dbc15ae38adf23767",
+      "best.pt": "e795c26e2f15a3fa63a92c9baf104eb60d528181c4919cecf545a10290799f0f",
+      "val_pred.npy": "cb26c77c29da8cff3470d553a68eacab8bcc0e0ad5492f861e06d14b074a614b"
+    },
+    "strict_offline_restore": true,
+    "parameters": 12505249,
+    "trainable": 12505249,
+    "frozen": 0,
+    "parameter_bytes": 50020996,
+    "best_checkpoint_bytes": 50112795,
+    "last_checkpoint_bytes": 150225159
+  },
+  "phase4_segformer_focal_fp32_seed42": {
+    "run_id": "phase4_segformer_focal_fp32_seed42",
+    "code_commit": "0fe33aae4aff86d285b1f7c9466702a76d4c9d17",
+    "best_epoch": 29,
+    "hashes": {
+      "config.yaml": "535bfe16fe1fd1568a7a1893d2590bce37550386ce9c38501b5068a4659d5fc9",
+      "best.pt": "98b7b2c5a97dda35051acb8ee761d0fe0d12c3f2d3313d8c4c1cc8d379d4ee2d",
+      "val_pred.npy": "f28bccb447212d1561e2d897ab496df1f083cc0aa8dab39f942d854ba7c14fc7"
+    },
+    "strict_offline_restore": true,
+    "parameters": 3728513,
+    "trainable": 3728513,
+    "frozen": 0,
+    "parameter_bytes": 14914052,
+    "best_checkpoint_bytes": 14989149,
+    "last_checkpoint_bytes": 44974672
+  },
+  "phase4_unet_focal_fp32_seed42": {
+    "run_id": "phase4_unet_focal_fp32_seed42",
+    "code_commit": "54db202a82ceaa85a8dd27451c286e14453144b1",
+    "best_epoch": 13,
+    "hashes": {
+      "config.yaml": "f0fe7590de0c76b742e33bdf0cb116c65dee1d344438a6270e8a8d7b25b342cb",
+      "best.pt": "f63b870e413832bbd5fd44f8d4a3acc85ef185b7e4a1c6c952f2ec0153872ae2",
+      "val_pred.npy": "f38e32c71cc77f456f366d009f4288567ad9e3755f6116e70546044f0b54669a"
+    },
+    "strict_offline_restore": true,
+    "parameters": 7765633,
+    "trainable": 7765633,
+    "frozen": 0,
+    "parameter_bytes": 31062532,
+    "best_checkpoint_bytes": 31119455,
+    "last_checkpoint_bytes": 93301013
+  },
+  "phase5f_a1_shared_lr_seed42": {
+    "run_id": "phase5f_a1_shared_lr_seed42",
+    "code_commit": "f45f5e44b84d8c1245a93ae0d632e7c0d2f001fc",
+    "best_epoch": 9,
+    "hashes": {
+      "config.yaml": "91c7e843a483f9b6a1051d05f42c37d3f9a46f48ed9cec819a8f4044628134d4",
+      "best.pt": "14351d1923607526d038f825b480a502de6b56935879466b152815c8edfb673a",
+      "val_pred.npy": "118d0a3c3eb854922b2116ec549e3c5f6d4583aa050af2127c644fe8587e6420"
+    },
+    "strict_offline_restore": true,
+    "parameters": 3728513,
+    "trainable": 3728513,
+    "frozen": 0,
+    "parameter_bytes": 14914052,
+    "best_checkpoint_bytes": 14989149,
+    "last_checkpoint_bytes": 44976080
+  },
+  "phase5h_resnet18_hybrid_unet_seed42": {
+    "run_id": "phase5h_resnet18_hybrid_unet_seed42",
+    "code_commit": "15d7a94e50389e1a0b4f3f2dcc6e715bb38bb788",
+    "best_epoch": 9,
+    "hashes": {
+      "config.yaml": "079114c024cdc4b7bf01a110ec945e6ca09df131c19e6af747f9c33bd2a6762c",
+      "best.pt": "12d3ac8e818481e748e529e3c6fd219c3d886409533ead4628ba53b3ad34802e",
+      "val_pred.npy": "5722173599a54be5db277ac7a9fdbec833791fed1ab5073afc2ccccaca08c3a2"
+    },
+    "strict_offline_restore": true,
+    "parameters": 12641185,
+    "trainable": 12641185,
+    "frozen": 0,
+    "parameter_bytes": 50564740,
+    "best_checkpoint_bytes": 50662578,
+    "last_checkpoint_bytes": 151877027
+  }
+}
