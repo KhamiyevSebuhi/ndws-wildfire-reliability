@@ -27,10 +27,11 @@ CLIP_PCT = (0.1, 99.9)  # robust clip range, from train only
 STATS_TILES = 2000      # tiles used to estimate the percentiles
 
 
-def find_files(raw_dir):
+def find_files(raw_dir, splits=SPLITS):
     raw_dir = Path(raw_dir)
     files = {}
-    for split, key in SPLIT_FILE_KEYS.items():
+    for split in splits:
+        key = SPLIT_FILE_KEYS[split]
         found = sorted(p for p in raw_dir.rglob("*.tfrecord*") if f"_{key}_" in p.name or p.name.startswith(f"{key}_"))
         files[split] = found
     if not any(files.values()):
@@ -126,7 +127,7 @@ def write_notes(meta, stats, path):
              "Confirmed from the raw files, not assumed.", "",
              "| Split | Samples | Files | Fire % (valid px) | Unknown (-1) % | PrevFireMask -1 % | Weather missing % |",
              "|---|---|---|---|---|---|---|"]
-    for s in SPLITS:
+    for s in meta["splits"]:
         m, l = meta["splits"][s], meta["labels"][s]
         lines.append(f"| {s} | {m['n']} | {len(m['files'])} | {100 * l['fire_frac_of_valid']:.2f} | "
                      f"{100 * l['unknown_frac']:.2f} | {100 * l['prev_unknown_frac']:.2f} | "
@@ -135,7 +136,7 @@ def write_notes(meta, stats, path):
               "Channel order used everywhere (x[:, c]):", ""]
     lines += [f"{c}. `{n}`" for c, n in enumerate(INPUT_CHANNELS)]
     lines += ["", f"Target: `{TARGET}` (1 fire, 0 no fire, -1 unknown -> excluded from loss and metrics via `valid`).", "",
-              f"Train/val/test overlap (identical samples): {meta['overlap']}", "",
+              f"Overlap among processed splits (identical samples): {meta['overlap']}", "",
               f"NaN values in train: {meta['splits']['train']['nan_counts']}", "",
               "Normalization (train only): clip to [p0.1, p99.9], then (x - mean) / std. "
               "PrevFireMask is kept binary (-1 mapped to 0).", "",
@@ -157,26 +158,37 @@ def main(argv=None):
     p.add_argument("--notes", default="docs/data_notes.md")
     p.add_argument("--subset", type=int, default=None, help="max tiles per split (quick dev run)")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--train-val-only", action="store_true",
+                   help="Prepare only train and validation TFRecords.")
     a = p.parse_args(argv)
 
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
-    files = find_files(a.raw_dir)
+    splits = ("train", "val") if a.train_val_only else SPLITS
+    files = find_files(a.raw_dir, splits)
     meta, all_hashes = {"splits": {}, "subset": a.subset}, {}
-    for split in SPLITS:
+    for split in splits:
         print(f"[prepare] {split}: {len(files[split])} files ...", flush=True)
         meta["splits"][split], all_hashes[split] = convert_split(files[split], out, split, a.subset)
         print(f"[prepare] {split}: {meta['splits'][split]['n']} samples", flush=True)
 
     overlap = {}
-    for i, s1 in enumerate(SPLITS):
-        for s2 in SPLITS[i + 1:]:
+    for i, s1 in enumerate(splits):
+        for s2 in splits[i + 1:]:
             overlap[f"{s1}-{s2}"] = len(set(all_hashes[s1]) & set(all_hashes[s2]))
     meta["overlap"] = overlap
     if any(overlap.values()):
         print(f"[prepare] WARNING: identical samples across splits: {overlap}")
 
     stats = train_stats(out, a.seed)
-    meta["labels"] = {s: label_summary(out, s) for s in SPLITS}
+    fingerprint = hashlib.sha256()
+    for split in splits:
+        fingerprint.update(split.encode())
+        for record_hash in all_hashes[split]:
+            fingerprint.update(bytes.fromhex(record_hash))
+    fingerprint.update(json.dumps({"channels": INPUT_CHANNELS, "stats": stats},
+                                  sort_keys=True).encode())
+    meta["dataset_fingerprint_sha256"] = fingerprint.hexdigest()
+    meta["labels"] = {s: label_summary(out, s) for s in splits}
     (out / "stats.json").write_text(json.dumps({"channels": INPUT_CHANNELS, "stats": stats}, indent=2))
     (out / "meta.json").write_text(json.dumps(meta, indent=2))
     write_notes(meta, stats, a.notes)

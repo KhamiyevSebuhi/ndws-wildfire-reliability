@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Single-seed validation screens. Deltas are candidate minus control. Recall is measured at a matched 1\% alert budget in percentage points.}
+\label{tab:ferid-final-screens}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrr}
+\hline
+Comparison & $\Delta$AP & $\Delta$NF AP & $\Delta$Rec. \\
+\hline
+BCE vs. Focal & +0.0000 & -0.0034 & +0.88 \\
+BCE 3:1 vs. Focal & +0.0022 & +0.0010 & +0.51 \\
+Focal 3:1 vs. Focal & -0.0037 & -0.0096 & +0.41 \\
+BCE 90:1 vs. Focal & -0.0161 & -0.0100 & -1.46 \\
+SegF. split vs. shared LR & -0.0225 & -0.0282 & -1.84 \\
+ResNet split vs. shared LR & -0.0160 & -0.0229 & -0.74 \\
+Hybrid vs. ResNet ImageNet & +0.0038 & -0.0012 & +0.70 \\
+\hline
+\end{tabular}
+\end{table}

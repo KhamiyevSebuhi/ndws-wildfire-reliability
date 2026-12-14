@@ -1,0 +1,17 @@
+seed: 42
+data_dir: data/processed
+run_dir: runs/unet_dual_concat
+device: auto
+amp: true
+epochs: 30
+patience: 6
+batch_size: 32
+num_workers: 2
+learning_rate: 0.001
+weight_decay: 0.0001
+features: [32, 64, 128, 256]
+crop_size: null
+channels: null
+loss: focal
+spread_loss_weight: 1.0
+encoder_fusion: concat

@@ -1,0 +1,60 @@
+% Insert under Discussion. Reserve calibration and failure-analysis conclusions for Yaqub.
+\subsection{Architecture and Transfer Learning}
+\label{sec:ferid-discussion}
+
+Under the matched protocol, U-Net attained higher validation AP than
+SegFormer-B0 in all three seeds, with a mean paired advantage of 0.07153
+(sample standard deviation 0.01949). The tile resolution and a decoder
+with fine-scale skip connections may favor localization by this U-Net.
+Capacity and training budget offer other plausible explanations.
+SegFormer had fewer parameters and selected checkpoints at epochs
+29, 26, and 30, with all runs reaching the cap. A longer budget might
+change the comparison, but the present results support a conclusion
+only for the tested configurations.
+
+Scratch ResNet18 U-Net exceeded full ImageNet initialization in all
+three seeds. The mean paired AP change from scratch to ImageNet was
+$-0.00976$. Physical raster channels differ from RGB imagery. Domain
+mismatch and the symmetric stem adaptation are plausible explanations
+for the observed result, but this experiment cannot isolate their effects
+or establish that ImageNet pretraining is generally ineffective.
+
+Freezing the first two residual stages reduced trainable parameters by
+5.39\% and lowered mean epoch time in each paired seed. The frozen-minus-full
+AP difference averaged $-0.00149$ with sample standard deviation 0.00281
+and changed sign across seeds. This supports a per-epoch cost reduction.
+Performance equivalence and AP preservation remain unestablished.
+
+\subsection{Fixed-Threshold Reliability}
+
+All 15 runs exceeded the logistic regression with neighborhood features
+in validation AP. At threshold 0.5, however, all fell below persistence
+in $F_1$ and the highest recall was 0.12109. Improved ranking can coexist
+with a poor operating point because AP pools performance across score
+cutoffs and does not assess the consequences of one decision rule.
+Low fixed-threshold recall does not diagnose miscalibration. Calibration,
+threshold selection, and new-fire-spread conclusions await a separately
+verified analysis. The logistic regression $F_1$ at its validation-selected
+threshold of 0.0317 cannot be interpreted as a matched-threshold comparison.
+
+\subsection{Limitations and Future Work}
+
+Three seeds offer limited descriptive replication, and all runs use one
+validation dataset for checkpoint selection and comparison. The results
+provide no independent estimate of final test performance. Shared
+hyperparameters may favor some architectures, which also differ in
+parameter count and realized optimizer updates. The additive loader
+seed rule produces shifted reuse of sample orders across seeds. Matched
+orders were checked at execution for seeds 43 and 44; seed 42 lacks
+contemporaneous hashes. ImageNet initialization and input adaptation are
+inseparable in this comparison. Laptop timing depends on caching, load,
+and observation overhead. Float16 export changes score ties and can
+move pixels across 0.5, so official metrics use the original float32 scores.
+
+Future work should register a longer SegFormer budget, architecture-specific
+tuning, domain-specific pretraining, and alternative physical-channel
+adaptation as separate experiments. More seeds with independently
+derived data-order streams and cross-region or temporal evaluation
+would help assess robustness. Operational use requires an explicit
+threshold and calibration protocol, evaluation on independent examples,
+and analysis of missed newly burning areas.

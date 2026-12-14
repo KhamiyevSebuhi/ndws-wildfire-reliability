@@ -1,0 +1,15 @@
+{
+  "study": "phase5i_encoder_body",
+  "status": "blocked_by_provenance",
+  "checkpoint_license": "CC-BY-4.0",
+  "technical_compatibility": "verified",
+  "bounded_non_scoring_smoke": "passed_both_arms",
+  "geographic_domain_overlap": "contiguous United States",
+  "published_temporal_range_intersection": 2020,
+  "record_level_overlap": "unverified",
+  "direct_target_label_leakage": "none documented",
+  "clearance": "authoritative record-to-footprint/date and pretraining membership audit, or documented team acceptance of the unresolved overlap",
+  "official_runs_started": 0,
+  "official_optimizer_updates": 0,
+  "official_validation_metrics": null
+}

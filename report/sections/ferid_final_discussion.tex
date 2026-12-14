@@ -1,0 +1,53 @@
+\subsection{Interpretation and Limitations}
+\label{sec:ferid-final-discussion}
+The U-Net advantage applies to these complete configurations under the
+shared protocol. Capacity, spatial feature pathways, and realized update
+budgets differed. The experiments used three training seeds on the same
+validation tiles and selected checkpoints by validation AP, so seed
+dispersion describes run variability within this design. Additive loader
+seeding shifted and reused epoch-permutation streams across adjacent seeds.
+Seed 42 did not log contemporaneous sample-order hashes. Shared settings
+may favor certain families, particularly when both SegFormer configurations
+reached the epoch cap.
+
+The transfer outcomes differed by architecture. ImageNet initialization
+and the required channel adaptation were jointly varied, so the data
+cannot identify which caused the observed AP differences. Differential LR
+compares an optimizer policy including its effective decoupled decay.
+Preservation of pretrained representations was unmeasured. The hybrid
+changes attention, local processing, and capacity together. A
+parameter-matched convolutional ablation would be needed before attributing
+any improvement to attention. Sentinel-2 transfer remains untested in the
+official study because record-level pretraining overlap is unresolved.
+
+All 18 multi-seed learned runs exceeded the historical neighborhood
+logistic-regression AP of 0.1033, while their F1 at threshold 0.5 remained
+below persistence's 0.2175. The single-seed weighted-loss improvements in
+F1 at 0.5 were much larger than their changes in matched-budget recall
+and AP. This pattern is consistent with changed score scale, while
+imperfect ranking and low new-fire AP still constrain fire discrimination.
+The neighborhood logistic baseline's F1 of 0.2495 was obtained at a
+validation-selected threshold of 0.0317. These operating-point results
+cannot establish calibration or deployment reliability. Calibration,
+independent threshold assessment, and final evaluation remain pending.
+
+FP16 prediction serialization can create score ties. Tables use FP32
+evaluation scores, and the original FP16 probabilities are preserved for
+handoff. Windows file caching, background workload, and monitoring
+overhead can affect the timing estimates. The same held-out validation
+tiles informed model selection across studies. Test generalization and
+cross-region or temporal robustness remain unknown.
+
+The inference comparison in Fig.~\ref{fig:ferid-inference-pareto} pairs
+seed-42 costs with three-seed mean validation AP except for the one-seed
+hybrid. Standard U-Net led the GPU latency and throughput frontiers.
+Scratch ResNet18 U-Net and pretrained SegFormer offered lower allocated
+GPU memory at lower AP. SegFormer used the fewest parameters, yet its
+GPU median latency was higher than U-Net across the tested batches.
+Initialization and training-time freezing preserve the inference topology.
+Small timing differences among models with that topology can reflect
+round variability. CUDA BF16 autocast increased median forward latency in
+all configurations and batches in this session. It changed up to seven
+decisions at the fixed 0.5 reference threshold on the 64-tile validation
+subset. These results apply to eager execution on one laptop and exclude
+data ingestion and system-level service overhead.

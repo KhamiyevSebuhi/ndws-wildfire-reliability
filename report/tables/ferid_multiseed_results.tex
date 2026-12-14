@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Validation performance at AP-selected checkpoints over seeds 42--44.
+All metrics except AP use threshold 0.5. Values are mean $\pm$ sample SD ($n=3$).}
+\label{tab:ferid-validation}
+\small
+\begin{tabular}{lccccc}
+\hline
+Model & AP & $F_1$ & IoU & Precision & Recall \\
+\hline
+Standard U-Net & $0.31232\pm 0.00263$ & $0.17129\pm 0.04632$ & $0.09413\pm 0.02732$ & $0.59561\pm 0.07358$ & $0.10190\pm 0.03240$ \\
+SegFormer-B0 & $0.24078\pm 0.01758$ & $0.03450\pm 0.03018$ & $0.01771\pm 0.01550$ & $0.64328\pm 0.30906$ & $0.01827\pm 0.01600$ \\
+ResNet18 U-Net scratch & $0.29821\pm 0.00542$ & $0.17084\pm 0.02136$ & $0.09350\pm 0.01273$ & $0.54720\pm 0.00764$ & $0.10149\pm 0.01512$ \\
+ResNet18 U-Net ImageNet full & $0.28844\pm 0.00357$ & $0.14387\pm 0.01377$ & $0.07755\pm 0.00803$ & $0.55459\pm 0.00757$ & $0.08274\pm 0.00911$ \\
+ResNet18 U-Net ImageNet frozen & $0.28695\pm 0.00529$ & $0.14497\pm 0.01638$ & $0.07821\pm 0.00949$ & $0.54190\pm 0.01419$ & $0.08386\pm 0.01114$ \\
+\hline
+\end{tabular}
+\end{table*}

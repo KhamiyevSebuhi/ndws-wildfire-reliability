@@ -1,0 +1,254 @@
+[
+  {
+    "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed42",
+    "evaluation_mode": true,
+    "fp32_logits_and_probabilities_finite": true,
+    "output_shape": [
+      32,
+      1,
+      64,
+      64
+    ],
+    "repeat_exact": true,
+    "repeat_max_abs": 0.0,
+    "archived_float16": {
+      "mean_abs": 1.374109251628397e-05,
+      "max_abs": 0.00024390220642089844,
+      "threshold_changes": 0,
+      "threshold_change_fraction": 0.0,
+      "requantized_exact_fraction_all_pixels": 1.0
+    },
+    "cpu_vs_gpu_fp32": {
+      "mean_abs": 1.4028358236828353e-05,
+      "max_abs": 0.00031051039695739746,
+      "threshold_changes": 0,
+      "threshold_change_fraction": 0.0
+    },
+    "subset_fp32_ap": 0.2820600372354281,
+    "bf16": {
+      "mean_abs": 0.0002841415407601744,
+      "max_abs": 0.006150282919406891,
+      "threshold_changes": 0,
+      "threshold_change_fraction": 0.0,
+      "eligible": true,
+      "subset_ap": 0.2825416748960728,
+      "subset_ap_delta": 0.00048163766064468483
+    }
+  },
+  {
+    "run_id": "phase4_resnet18_unet_pretrained_focal_fp32_seed42",
+    "evaluation_mode": true,
+    "fp32_logits_and_probabilities_finite": true,
+    "output_shape": [
+      32,
+      1,
+      64,
+      64
+    ],
+    "repeat_exact": true,
+    "repeat_max_abs": 0.0,
+    "archived_float16": {
+      "mean_abs": 1.4462131730397232e-05,
+      "max_abs": 0.0002440810203552246,
+      "threshold_changes": 0,
+      "threshold_change_fraction": 0.0,
+      "requantized_exact_fraction_all_pixels": 1.0
+    },
+    "cpu_vs_gpu_fp32": {
+      "mean_abs": 1.0068748451885767e-05,
+      "max_abs": 0.0001798868179321289,
+      "threshold_changes": 0,
+      "threshold_change_fraction": 0.0
+    },
+    "subset_fp32_ap": 0.29373285420160167,
+    "bf16": {
+      "mean_abs": 0.00020937150111421943,
+      "max_abs": 0.0028587430715560913,
+      "threshold_changes": 3,
+      "threshold_change_fraction": 1.1926153259020147e-05,
+      "eligible": true,
+      "subset_ap": 0.29369554256493907,
+      "subset_ap_delta": -3.731163666259585e-05
+    }
+  },
+  {
+    "run_id": "phase4_resnet18_unet_scratch_focal_fp32_seed42",
+    "evaluation_mode": true,
+    "fp32_logits_and_probabilities_finite": true,
+    "output_shape": [
+      32,
+      1,
+      64,
+      64
+    ],
+    "repeat_exact": true,
+    "repeat_max_abs": 0.0,
+    "archived_float16": {
+      "mean_abs": 1.4243404621083755e-05,
+      "max_abs": 0.00024402141571044922,
+      "threshold_changes": 3,
+      "threshold_change_fraction": 1.1926153259020147e-05,
+      "requantized_exact_fraction_all_pixels": 1.0
+    },
+    "cpu_vs_gpu_fp32": {
+      "mean_abs": 7.582324997201795e-06,
+      "max_abs": 0.00015878677368164062,
+      "threshold_changes": 0,
+      "threshold_change_fraction": 0.0
+    },
+    "subset_fp32_ap": 0.3188498026334615,
+    "bf16": {
+      "mean_abs": 0.00021812137856613845,
+      "max_abs": 0.003103703260421753,
+      "threshold_changes": 7,
+      "threshold_change_fraction": 2.7827690937713676e-05,
+      "eligible": true,
+      "subset_ap": 0.31846615235840836,
+      "subset_ap_delta": -0.00038365027505316007
+    }
+  },
+  {
+    "run_id": "phase4_segformer_focal_fp32_seed42",
+    "evaluation_mode": true,
+    "fp32_logits_and_probabilities_finite": true,
+    "output_shape": [
+      32,
+      1,
+      64,
+      64
+    ],
+    "repeat_exact": true,
+    "repeat_max_abs": 0.0,
+    "archived_float16": {
+      "mean_abs": 1.6510379282408394e-05,
+      "max_abs": 0.00012221932411193848,
+      "threshold_changes": 0,
+      "threshold_change_fraction": 0.0,
+      "requantized_exact_fraction_all_pixels": 0.99969482421875
+    },
+    "cpu_vs_gpu_fp32": {
+      "mean_abs": 4.24324389314279e-06,
+      "max_abs": 0.0002910196781158447,
+      "threshold_changes": 0,
+      "threshold_change_fraction": 0.0
+    },
+    "subset_fp32_ap": 0.23707897112872314,
+    "bf16": {
+      "mean_abs": 0.0004486936086323112,
+      "max_abs": 0.004229530692100525,
+      "threshold_changes": 0,
+      "threshold_change_fraction": 0.0,
+      "eligible": true,
+      "subset_ap": 0.2374714309767418,
+      "subset_ap_delta": 0.00039245984801866696
+    }
+  },
+  {
+    "run_id": "phase4_unet_focal_fp32_seed42",
+    "evaluation_mode": true,
+    "fp32_logits_and_probabilities_finite": true,
+    "output_shape": [
+      32,
+      1,
+      64,
+      64
+    ],
+    "repeat_exact": true,
+    "repeat_max_abs": 0.0,
+    "archived_float16": {
+      "mean_abs": 1.3951979781268165e-05,
+      "max_abs": 0.00024366378784179688,
+      "threshold_changes": 1,
+      "threshold_change_fraction": 3.975384419673382e-06,
+      "requantized_exact_fraction_all_pixels": 1.0
+    },
+    "cpu_vs_gpu_fp32": {
+      "mean_abs": 6.446400220738724e-06,
+      "max_abs": 0.00019410252571105957,
+      "threshold_changes": 0,
+      "threshold_change_fraction": 0.0
+    },
+    "subset_fp32_ap": 0.39667703448153147,
+    "bf16": {
+      "mean_abs": 0.00033196224831044674,
+      "max_abs": 0.002416655421257019,
+      "threshold_changes": 3,
+      "threshold_change_fraction": 1.1926153259020147e-05,
+      "eligible": true,
+      "subset_ap": 0.39614953946741044,
+      "subset_ap_delta": -0.0005274950141210266
+    }
+  },
+  {
+    "run_id": "phase5f_a1_shared_lr_seed42",
+    "evaluation_mode": true,
+    "fp32_logits_and_probabilities_finite": true,
+    "output_shape": [
+      32,
+      1,
+      64,
+      64
+    ],
+    "repeat_exact": true,
+    "repeat_max_abs": 0.0,
+    "archived_float16": {
+      "mean_abs": 1.1676364920276683e-05,
+      "max_abs": 0.00024396181106567383,
+      "threshold_changes": 2,
+      "threshold_change_fraction": 7.950768839346765e-06,
+      "requantized_exact_fraction_all_pixels": 0.9993972778320312
+    },
+    "cpu_vs_gpu_fp32": {
+      "mean_abs": 4.267513304512249e-06,
+      "max_abs": 0.00011083483695983887,
+      "threshold_changes": 0,
+      "threshold_change_fraction": 0.0
+    },
+    "subset_fp32_ap": 0.21672575091318508,
+    "bf16": {
+      "mean_abs": 0.00031870382372289896,
+      "max_abs": 0.006120264530181885,
+      "threshold_changes": 6,
+      "threshold_change_fraction": 2.3852306518040294e-05,
+      "eligible": true,
+      "subset_ap": 0.2169140082818657,
+      "subset_ap_delta": 0.00018825736868061105
+    }
+  },
+  {
+    "run_id": "phase5h_resnet18_hybrid_unet_seed42",
+    "evaluation_mode": true,
+    "fp32_logits_and_probabilities_finite": true,
+    "output_shape": [
+      32,
+      1,
+      64,
+      64
+    ],
+    "repeat_exact": true,
+    "repeat_max_abs": 0.0,
+    "archived_float16": {
+      "mean_abs": 1.3298727935762145e-05,
+      "max_abs": 0.00024437904357910156,
+      "threshold_changes": 2,
+      "threshold_change_fraction": 7.950768839346765e-06,
+      "requantized_exact_fraction_all_pixels": 0.9902839660644531
+    },
+    "cpu_vs_gpu_fp32": {
+      "mean_abs": 9.301596037403215e-06,
+      "max_abs": 0.0002194046974182129,
+      "threshold_changes": 0,
+      "threshold_change_fraction": 0.0
+    },
+    "subset_fp32_ap": 0.3490446428784916,
+    "bf16": {
+      "mean_abs": 0.0003222414234187454,
+      "max_abs": 0.0028322041034698486,
+      "threshold_changes": 7,
+      "threshold_change_fraction": 2.7827690937713676e-05,
+      "eligible": true,
+      "subset_ap": 0.34944133732682986,
+      "subset_ap_delta": 0.00039669444833828615
+    }
+  }
+]

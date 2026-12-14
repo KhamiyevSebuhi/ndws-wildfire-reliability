@@ -1,0 +1,61 @@
+\subsection{Validation Results and Training Efficiency}
+\label{sec:ferid-final-results}
+Table~\ref{tab:ferid-final-validation} summarizes the six three-seed
+configurations. Standard U-Net had the highest mean AP (0.31232) and led
+scratch SegFormer in every seed, with a mean paired AP difference of
+$+0.07153$. For ResNet18 U-Net, ImageNet initialization with the adapted
+stem reduced AP against scratch in all three pairs (mean $-0.00976$).
+Partial freezing reduced mean epoch time from 22.50 to 20.13\,s, while the
+AP differences varied in sign (mean $-0.00149$). These data give no
+equivalence margin for freezing.
+
+Shared-LR ImageNet SegFormer improved over its scratch counterpart in all
+three seeds (mean paired AP gain $+0.02205$). The associated mean new-fire
+AP improvement was $+0.02878$. Recall at the same 1\% alert budget rose
+by about 1.46 percentage points on average. Both SegFormer configurations
+reached the 30-epoch cap. Scratch peaked at epochs 26--30, whereas the
+pretrained runs peaked at epochs 7--9
+(Fig.~\ref{fig:ferid-final-convergence}). The scratch trajectories leave
+open whether a longer budget would reduce the observed transfer advantage.
+
+Table~\ref{tab:ferid-final-screens} reports exploratory seed-42 comparisons.
+Weighted BCE at 3:1 gained 0.00217 AP over the archived U-Net Focal
+control while increasing fixed-threshold F1 from 0.1972 to 0.3448.
+Differential LR reduced AP for the tested SegFormer and ResNet policies.
+The hybrid gained 0.00382 AP and lost 0.00125 new-fire AP against the
+matched ResNet; its 1\% alert-budget recall rose by about 0.70 percentage
+points. Both the loss screen and hybrid screen fell below their
+preregistered $+0.02$ overall AP target.
+
+Table~\ref{tab:ferid-final-efficiency} reports FP32 training on a Windows
+RTX 5060 Laptop GPU with PyTorch 2.11.0 and CUDA 12.8. U-Net processed
+about 1,026 tiles/s in the training loop, compared with 473--485 tiles/s
+for SegFormer. SegFormer used roughly 239\,MiB peak allocated memory
+versus 465\,MiB for U-Net, alongside a longer realized training horizon.
+Allocated and reserved peaks are PyTorch allocator statistics. The host
+working set is process resident memory. Training-loop throughput excludes
+validation and report writing; end-to-end throughput divides seen training
+tiles by the recorded full trainer wall time. These measurements characterize
+training under the observed laptop workload.
+
+\paragraph{Inference}
+Table~\ref{tab:ferid-inference} and Fig.~\ref{fig:ferid-inference-scaling}
+report a separate benchmark of the AP-selected seed-42 checkpoints on
+deterministic synthetic $64\times64$ inputs. We used evaluation and
+inference modes, three warmed rounds per setting, CUDA events for
+resident-input GPU forward passes, and four CPU intra-op threads. FP32
+matmul used highest precision and cuDNN allowed TF32. Inference peaks
+include resident parameters, buffers, inputs and forward allocations.
+They exclude training state. The separately timed host request used
+pinned transfers and returned raw logits.
+
+Standard U-Net had the lowest GPU batch-1 median (4.11\,ms) and the
+highest batch-32 throughput (5,653 tiles/s). Its batch-32 allocated peak
+was 187.7\,MiB. ResNet18 U-Net scratch used 112.6\,MiB at 5,498 tiles/s.
+The pretrained SegFormer had the smallest parameter footprint
+(3.73 million) and shared the lowest batch-32 allocated peak
+(103.3\,MiB), but took 11.65\,ms at GPU batch 1. It also had the highest
+measured four-thread CPU batch-8 throughput, at roughly 330 tiles/s.
+The hybrid added about 17\% to GPU batch-1 median latency versus the
+matched ImageNet ResNet18 U-Net. The three ResNet18 U-Net variants
+had identical CUDA allocator peaks at each tested FP32 batch size.

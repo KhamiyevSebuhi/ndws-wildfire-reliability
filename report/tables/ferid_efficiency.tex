@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Real-data training efficiency across three seeds. Wall time is mean
+$\pm$ sample SD. Other entries are means of per-run values. GPU values are
+allocator peaks; host is peak process working set.}
+\label{tab:ferid-efficiency}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\hline
+& \multicolumn{2}{c}{Parameters (M)} & & & & \multicolumn{2}{c}{Tiles/s} & & \\
+Model & Total & Trainable & Wall (s) & Epoch (s) & Updates & Train & E2E & GPU A/R (MiB) & Host (GiB) \\
+\hline
+Standard U-Net & 7.766 & 7.766 & $315.0\pm 13.7$ & 18.75 & 7800 & 1025.9 & 792.9 & 464.6/630.0 & 4.17 \\
+SegFormer-B0 & 3.729 & 3.729 & $1107.6\pm 69.4$ & 36.31 & 14040 & 473.2 & 406.7 & 238.6/288.0 & 4.64 \\
+ResNet18 U-Net scratch & 12.505 & 12.505 & $277.2\pm 31.0$ & 21.93 & 5772 & 850.1 & 666.4 & 286.0/318.0 & 4.32 \\
+ResNet18 U-Net ImageNet full & 12.505 & 12.505 & $289.9\pm 53.9$ & 22.50 & 5928 & 833.3 & 653.0 & 286.0/318.0 & 4.36 \\
+ResNet18 U-Net ImageNet frozen & 12.505 & 11.832 & $241.5\pm 29.7$ & 20.13 & 5460 & 941.3 & 723.0 & 280.8/312.0 & 4.38 \\
+\hline
+\end{tabular}
+}
+\end{table*}

@@ -1,0 +1,48 @@
+\subsection{Model Development and Validation Protocol}
+\label{sec:ferid-final-methods}
+We used the Next Day Wildfire Spread raster dataset \cite{huot2022ndws}
+with the official training and validation split, 12 original physical channels,
+and native $64\times64$ tiles. We fitted normalization statistics on training
+data and excluded unknown targets from the loss and evaluation. The standard
+U-Net control uses Senan's implementation with widths $(32,64,128,256)$ and
+its optional enhancements disabled \cite{ronneberger2015unet}. The other
+families use a ResNet18 encoder with a bilinear U-Net decoder
+\cite{he2015residual} or a MiT-B0 encoder with the SegFormer segmentation
+decoder \cite{xie2021segformer}. All models generate one logit per pixel.
+
+For ImageNet initialization, we retained the same randomly initialized
+segmentation decoder as in the same-seed scratch counterpart. We initialized
+the 12-channel projection by taking the mean of the three RGB filters,
+replicating it across all 12 channels, and scaling by $3/12$. This preserves
+the summed filter response for identical channel inputs. It makes no
+assumption of spectral correspondence between the physical channels and RGB.
+The partial-freezing variant keeps ResNet18 stages 1 and 2, including their
+batch-normalization statistics, fixed and leaves the adapted stem trainable.
+
+The independent hybrid adds a refinement to the ResNet18 stride-16 decoder
+skip only. For each $4 \times 4$ feature grid, it projects 16 tokens from
+256 to 64 features, adds learnable positions, and mixes them with normalized
+four-head self-attention and a residual feed-forward network. A parallel
+depthwise $3 \times 3$ convolution and pointwise projection refine local
+features. A 0.1-scaled sum of the projected branch outputs is added to the
+original skip. The encoder and decoder share initial tensors with the
+matched pretrained ResNet18 U-Net control.
+
+Unless varied explicitly, training used AdamW (learning rate $10^{-3}$,
+weight decay $10^{-4}$), batch size 32, and valid-pixel mean Focal loss with
+$\gamma=2$ and no class weighting. The original runs allowed 30 epochs
+with six-epoch patience. The shared-LR pretrained SegFormer extension ran
+30 fixed epochs. The four seed-42 U-Net loss arms ran 15 fixed epochs:
+unweighted BCE, BCE with positive weights 3 and approximately 90, and
+Focal with positive and negative weights 3 and 1. The archived Focal
+control selected epoch 13, within the comparison horizon. Separate
+fine-tuning studies reduced only the encoder LR to $10^{-4}$, which also
+changes the encoder's per-update decoupled decay. The hybrid and
+differential-LR ResNet used the matched comparator's realized 11-epoch
+budget. Checkpoints were selected by pooled validation average precision (AP).
+
+We computed overall AP on observed targets and new-fire AP on the
+observed-target subset with an observed previous-fire value of zero.
+Alongside the fixed probability threshold 0.5, we calculated descriptive
+validation diagnostics at 0.5\%, 1\%, and 2\% alert budgets over observed
+pixels using fractional expected counts for boundary score ties.

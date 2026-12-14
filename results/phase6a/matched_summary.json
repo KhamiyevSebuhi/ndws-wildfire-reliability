@@ -1,0 +1,332 @@
+{
+  "Standard U-Net minus scratch SegFormer": {
+    "delta_overall_ap": {
+      "mean": 0.07153488110225442,
+      "sample_sd": 0.01949051006118687
+    },
+    "delta_new_fire_ap": {
+      "mean": 0.06928610903128203,
+      "sample_sd": 0.023236773208408976
+    },
+    "delta_budget_0.01_recall": {
+      "mean": 0.044300836306216756,
+      "sample_sd": 0.01715962582514562
+    },
+    "delta_fixed_f1": {
+      "mean": 0.13678615962741308,
+      "sample_sd": 0.06890818667630502
+    },
+    "delta_wall_seconds": {
+      "mean": -792.614872933443,
+      "sample_sd": 75.40886073206808
+    },
+    "delta_optimizer_updates": {
+      "mean": -6240,
+      "sample_sd": 974.2196877501501
+    },
+    "delta_peak_gpu_allocated_mib": {
+      "mean": 226.0556640625,
+      "sample_sd": 0.0
+    }
+  },
+  "Pretrained minus scratch ResNet": {
+    "delta_overall_ap": {
+      "mean": -0.009764754488916597,
+      "sample_sd": 0.004678606237157188
+    },
+    "delta_new_fire_ap": {
+      "mean": -0.005993886680343637,
+      "sample_sd": 0.0026313657114135592
+    },
+    "delta_budget_0.01_recall": {
+      "mean": -0.002615487585368892,
+      "sample_sd": 0.0031767713391398114
+    },
+    "delta_fixed_f1": {
+      "mean": -0.026969551492051075,
+      "sample_sd": 0.024409266124860444
+    },
+    "delta_wall_seconds": {
+      "mean": 12.743367600021884,
+      "sample_sd": 26.92359150129137
+    },
+    "delta_optimizer_updates": {
+      "mean": 156,
+      "sample_sd": 714.881808413111
+    },
+    "delta_peak_gpu_allocated_mib": {
+      "mean": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  "Frozen minus full ResNet": {
+    "delta_overall_ap": {
+      "mean": -0.0014868469170179848,
+      "sample_sd": 0.0028126278390141657
+    },
+    "delta_new_fire_ap": {
+      "mean": -0.003541404435463367,
+      "sample_sd": 0.008557255168037908
+    },
+    "delta_budget_0.01_recall": {
+      "mean": -0.001387345588760876,
+      "sample_sd": 0.004081864439057168
+    },
+    "delta_fixed_f1": {
+      "mean": 0.0011005917002085603,
+      "sample_sd": 0.017810446771409246
+    },
+    "delta_wall_seconds": {
+      "mean": -48.39846170002905,
+      "sample_sd": 65.42862193301967
+    },
+    "delta_optimizer_updates": {
+      "mean": -468,
+      "sample_sd": 1404.0
+    },
+    "delta_peak_gpu_allocated_mib": {
+      "mean": -5.1513671875,
+      "sample_sd": 0.0
+    }
+  },
+  "Pretrained minus scratch SegFormer": {
+    "delta_overall_ap": {
+      "mean": 0.02205235159865691,
+      "sample_sd": 0.02367671136177114
+    },
+    "delta_new_fire_ap": {
+      "mean": 0.028779386668201058,
+      "sample_sd": 0.027655141916448404
+    },
+    "delta_budget_0.01_recall": {
+      "mean": 0.014636983319362426,
+      "sample_sd": 0.023843316114474405
+    },
+    "delta_fixed_f1": {
+      "mean": 0.039440323166860754,
+      "sample_sd": 0.03385123534358366
+    },
+    "delta_wall_seconds": {
+      "mean": -23.025455800117925,
+      "sample_sd": 218.11331526102427
+    },
+    "delta_optimizer_updates": {
+      "mean": 0,
+      "sample_sd": 0.0
+    },
+    "delta_peak_gpu_allocated_mib": {
+      "mean": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  "SegFormer differential minus shared LR": {
+    "delta_overall_ap": {
+      "mean": -0.02254541715684466,
+      "sample_sd": null
+    },
+    "delta_new_fire_ap": {
+      "mean": -0.028165067551335243,
+      "sample_sd": null
+    },
+    "delta_budget_0.01_recall": {
+      "mean": -0.018392888473010127,
+      "sample_sd": null
+    },
+    "delta_fixed_f1": {
+      "mean": -0.037803281218536516,
+      "sample_sd": null
+    },
+    "delta_wall_seconds": {
+      "mean": -104.216002299916,
+      "sample_sd": null
+    },
+    "delta_optimizer_updates": {
+      "mean": 0,
+      "sample_sd": null
+    },
+    "delta_peak_gpu_allocated_mib": {
+      "mean": 0.0,
+      "sample_sd": null
+    }
+  },
+  "ResNet differential minus shared LR": {
+    "delta_overall_ap": {
+      "mean": -0.015975371013138062,
+      "sample_sd": null
+    },
+    "delta_new_fire_ap": {
+      "mean": -0.022920937346145642,
+      "sample_sd": null
+    },
+    "delta_budget_0.01_recall": {
+      "mean": -0.007398093455757648,
+      "sample_sd": null
+    },
+    "delta_fixed_f1": {
+      "mean": -0.017897208490243566,
+      "sample_sd": null
+    },
+    "delta_wall_seconds": {
+      "mean": -54.83601380001346,
+      "sample_sd": null
+    },
+    "delta_optimizer_updates": {
+      "mean": 0,
+      "sample_sd": null
+    },
+    "delta_peak_gpu_allocated_mib": {
+      "mean": 0.0,
+      "sample_sd": null
+    }
+  },
+  "Hybrid minus full ResNet": {
+    "delta_overall_ap": {
+      "mean": 0.0038170711956088677,
+      "sample_sd": null
+    },
+    "delta_new_fire_ap": {
+      "mean": -0.0012495516158233244,
+      "sample_sd": null
+    },
+    "delta_budget_0.01_recall": {
+      "mean": 0.007027701425034616,
+      "sample_sd": null
+    },
+    "delta_fixed_f1": {
+      "mean": 0.013898491373229543,
+      "sample_sd": null
+    },
+    "delta_wall_seconds": {
+      "mean": -11.681873000008636,
+      "sample_sd": null
+    },
+    "delta_optimizer_updates": {
+      "mean": 0,
+      "sample_sd": null
+    },
+    "delta_peak_gpu_allocated_mib": {
+      "mean": 21.3349609375,
+      "sample_sd": null
+    }
+  },
+  "U-Net bce minus archived Focal": {
+    "delta_overall_ap": {
+      "mean": -0.01614385401715518,
+      "sample_sd": null
+    },
+    "delta_new_fire_ap": {
+      "mean": -0.01001265832040249,
+      "sample_sd": null
+    },
+    "delta_budget_0.01_recall": {
+      "mean": -0.01462073805485703,
+      "sample_sd": null
+    },
+    "delta_fixed_f1": {
+      "mean": -0.0008453540553842731,
+      "sample_sd": null
+    },
+    "delta_wall_seconds": {
+      "mean": -75.10862489999272,
+      "sample_sd": null
+    },
+    "delta_optimizer_updates": {
+      "mean": -1872,
+      "sample_sd": null
+    },
+    "delta_peak_gpu_allocated_mib": {
+      "mean": 0.00048828125,
+      "sample_sd": null
+    }
+  },
+  "U-Net bce_pos3 minus archived Focal": {
+    "delta_overall_ap": {
+      "mean": 0.0021678577097241636,
+      "sample_sd": null
+    },
+    "delta_new_fire_ap": {
+      "mean": 0.0010253077703577529,
+      "sample_sd": null
+    },
+    "delta_budget_0.01_recall": {
+      "mean": 0.005107511160496736,
+      "sample_sd": null
+    },
+    "delta_fixed_f1": {
+      "mean": 0.1476032445446377,
+      "sample_sd": null
+    },
+    "delta_wall_seconds": {
+      "mean": -75.98088980000466,
+      "sample_sd": null
+    },
+    "delta_optimizer_updates": {
+      "mean": -1872,
+      "sample_sd": null
+    },
+    "delta_peak_gpu_allocated_mib": {
+      "mean": 0.00048828125,
+      "sample_sd": null
+    }
+  },
+  "U-Net bce_unweighted minus archived Focal": {
+    "delta_overall_ap": {
+      "mean": 1.0502151691571537e-05,
+      "sample_sd": null
+    },
+    "delta_new_fire_ap": {
+      "mean": -0.0034450456244739525,
+      "sample_sd": null
+    },
+    "delta_budget_0.01_recall": {
+      "mean": 0.008830925785133614,
+      "sample_sd": null
+    },
+    "delta_fixed_f1": {
+      "mean": -0.030793861039541792,
+      "sample_sd": null
+    },
+    "delta_wall_seconds": {
+      "mean": -60.01924200006761,
+      "sample_sd": null
+    },
+    "delta_optimizer_updates": {
+      "mean": -1872,
+      "sample_sd": null
+    },
+    "delta_peak_gpu_allocated_mib": {
+      "mean": 0.00048828125,
+      "sample_sd": null
+    }
+  },
+  "U-Net focal_pos3 minus archived Focal": {
+    "delta_overall_ap": {
+      "mean": -0.003721074540027236,
+      "sample_sd": null
+    },
+    "delta_new_fire_ap": {
+      "mean": -0.009561004439781029,
+      "sample_sd": null
+    },
+    "delta_budget_0.01_recall": {
+      "mean": 0.004093806655359966,
+      "sample_sd": null
+    },
+    "delta_fixed_f1": {
+      "mean": 0.1582254470427304,
+      "sample_sd": null
+    },
+    "delta_wall_seconds": {
+      "mean": -72.07592420000583,
+      "sample_sd": null
+    },
+    "delta_optimizer_updates": {
+      "mean": -1872,
+      "sample_sd": null
+    },
+    "delta_peak_gpu_allocated_mib": {
+      "mean": 0.0,
+      "sample_sd": null
+    }
+  }
+}

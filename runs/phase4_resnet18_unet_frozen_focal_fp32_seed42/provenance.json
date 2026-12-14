@@ -1,0 +1,52 @@
+{
+  "run_id": "phase4_resnet18_unet_frozen_focal_fp32_seed42",
+  "kind": "official",
+  "status": "completed",
+  "architecture": "resnet18_unet_frozen",
+  "initialization": "imagenet1k_v1",
+  "frozen": [
+    "encoder.layer1",
+    "encoder.layer2"
+  ],
+  "seed": 42,
+  "loss": "focal",
+  "precision": "fp32",
+  "dataset_fingerprint": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+  "code_commit": "54db202a82ceaa85a8dd27451c286e14453144b1",
+  "tracked_code_dirty": false,
+  "config_fingerprint": "06ef6028e9afd455062a1f10ec28936aaf4922a1ee7cee49d2ec891f406642fb",
+  "epochs_completed": 10,
+  "optimizer_steps": 4680,
+  "best_epoch": 4,
+  "validation": {
+    "precision": 0.558277541083384,
+    "recall": 0.07152465056436048,
+    "f1": 0.12680364271025937,
+    "iou": 0.06769372693726937,
+    "auc_pr": 0.28889499982449784,
+    "tp": 7338,
+    "fp": 5806,
+    "fn": 95256,
+    "tn": 7391985,
+    "n_valid": 7500385,
+    "pos_rate": 0.013678497837111028,
+    "threshold": 0.5,
+    "loss": 0.013624484984770781
+  },
+  "runtime_seconds": 208.6053297999315,
+  "device": "cuda",
+  "torch_version": "2.11.0+cu128",
+  "host_peak_working_set_mib": 4480.4609375,
+  "peak_allocated_gpu_mib": 280.798828125,
+  "peak_reserved_gpu_mib": 312.0,
+  "artifacts": {
+    "config.yaml": "runs\\phase4_resnet18_unet_frozen_focal_fp32_seed42\\config.yaml",
+    "best.pt": "runs\\phase4_resnet18_unet_frozen_focal_fp32_seed42\\best.pt",
+    "last.pt": "runs\\phase4_resnet18_unet_frozen_focal_fp32_seed42\\last.pt",
+    "metrics.json": "runs\\phase4_resnet18_unet_frozen_focal_fp32_seed42\\metrics.json",
+    "val_pred.npy": "runs\\phase4_resnet18_unet_frozen_focal_fp32_seed42\\val_pred.npy",
+    "provenance.json": "runs\\phase4_resnet18_unet_frozen_focal_fp32_seed42\\provenance.json"
+  },
+  "validation_scope": "full",
+  "resumed": false
+}
