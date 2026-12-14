@@ -1,0 +1,250 @@
+{
+  "source_revision": "dd5a5231d6b96cb6ecabc78063a98a794ac84c9d",
+  "paired_validation": {
+    "tiles": 625,
+    "eligible_pixels": 2443112,
+    "positives": 29504,
+    "pairs": [
+      {
+        "seed": 42,
+        "baseline": {
+          "ap_new": 0.25007101650365315,
+          "alerts": 24431,
+          "hits": 7693,
+          "alerts_on_zero_growth_tiles": 811,
+          "epoch": 4
+        },
+        "aux_count": {
+          "ap_new": 0.2576688968573434,
+          "alerts": 24431,
+          "hits": 8043,
+          "alerts_on_zero_growth_tiles": 440,
+          "epoch": 6
+        },
+        "delta_ap_new": 0.007597880353690245
+      },
+      {
+        "seed": 43,
+        "baseline": {
+          "ap_new": 0.2560683256468058,
+          "alerts": 24431,
+          "hits": 8072,
+          "alerts_on_zero_growth_tiles": 779,
+          "epoch": 5
+        },
+        "aux_count": {
+          "ap_new": 0.2472619099103453,
+          "alerts": 24431,
+          "hits": 7845,
+          "alerts_on_zero_growth_tiles": 528,
+          "epoch": 5
+        },
+        "delta_ap_new": -0.008806415736460516
+      },
+      {
+        "seed": 44,
+        "baseline": {
+          "ap_new": 0.25420135860341847,
+          "alerts": 24431,
+          "hits": 7726,
+          "alerts_on_zero_growth_tiles": 887,
+          "epoch": 7
+        },
+        "aux_count": {
+          "ap_new": 0.262143050253715,
+          "alerts": 24431,
+          "hits": 8108,
+          "alerts_on_zero_growth_tiles": 301,
+          "epoch": 7
+        },
+        "delta_ap_new": 0.007941691650296512
+      }
+    ],
+    "statistics": {
+      "baseline": {
+        "mean_ap_new": 0.25344690025129246,
+        "sd_ap_new": 0.0030690120223705753
+      },
+      "aux_count": {
+        "mean_ap_new": 0.2556912856738012,
+        "sd_ap_new": 0.007635135491575737
+      }
+    },
+    "mean_delta_ap_new": 0.002244385422508747
+  },
+  "input_sensitivity": {
+    "steps": 1020,
+    "tiles": 1877,
+    "replacement": "zero after train-stat normalization",
+    "models": {
+      "concat": {
+        "ap_new": 0.19185857944084805,
+        "delta_ap_new": {
+          "wind": -0.0010669471659302359,
+          "temperature": -0.0066279618134248985,
+          "humidity": -0.0008277968835491886,
+          "vegetation": -0.0014407280009824015,
+          "terrain": -0.0013486798081525826
+        }
+      },
+      "attention": {
+        "ap_new": 0.1919144369024901,
+        "delta_ap_new": {
+          "wind": -9.500468060447131e-06,
+          "temperature": -0.0023886606000136,
+          "humidity": -0.0020559652952292598,
+          "vegetation": 0.0014939797219808055,
+          "terrain": -0.0009108812371176981
+        }
+      }
+    }
+  },
+  "historical_test": {
+    "source": "results/final_model_benchmark/summary.json",
+    "tiles": 1689,
+    "rule": "max F1 on validation, reused on test",
+    "scope": "previously reported, separate thresholds per population, no new test run",
+    "attention_model": "cross_attention_slope_wind_1360",
+    "attention_mean": {
+      "all": {
+        "auc_pr": 0.31754736459774496,
+        "precision": 0.2993366121622635,
+        "recall": 0.5507820374476764,
+        "f1": 0.38779509336611223,
+        "iou": 0.24053845164904952
+      },
+      "new": {
+        "auc_pr": 0.23541866253303145,
+        "precision": 0.21723399919634256,
+        "recall": 0.4740884602302029,
+        "f1": 0.2979444791754608,
+        "iou": 0.17504983666903642
+      }
+    },
+    "attention_seeds": [
+      {
+        "seed": 42,
+        "all": {
+          "precision": 0.2936890190918345,
+          "recall": 0.5610985284177823,
+          "f1": 0.3855659266562639,
+          "iou": 0.23882420039469235,
+          "auc_pr": 0.3219720783003917,
+          "tp": 47318,
+          "fp": 113798,
+          "fn": 37013,
+          "tn": 6529570,
+          "n_valid": 6727699,
+          "pos_rate": 0.012534894917266661,
+          "threshold": 0.36296918988227844
+        },
+        "new": {
+          "precision": 0.21753627242690698,
+          "recall": 0.47355080812403305,
+          "f1": 0.2981230021603867,
+          "iou": 0.17517306041437086,
+          "auc_pr": 0.23940162025212564,
+          "tp": 28772,
+          "fp": 103491,
+          "fn": 31986,
+          "tn": 6425093,
+          "n_valid": 6589342,
+          "pos_rate": 0.009220647524441742,
+          "threshold": 0.3415825068950653
+        }
+      },
+      {
+        "seed": 43,
+        "all": {
+          "precision": 0.3009555065993914,
+          "recall": 0.5523947302889803,
+          "f1": 0.3896318972222919,
+          "iou": 0.24195207080307893,
+          "auc_pr": 0.3133668838137343,
+          "tp": 46584,
+          "fp": 108203,
+          "fn": 37747,
+          "tn": 6535165,
+          "n_valid": 6727699,
+          "pos_rate": 0.012534894917266661,
+          "threshold": 0.3602639436721802
+        },
+        "new": {
+          "precision": 0.21707026061638438,
+          "recall": 0.4761019125053491,
+          "f1": 0.29818729093542384,
+          "iou": 0.17521745451021248,
+          "auc_pr": 0.23484498352559155,
+          "tp": 28927,
+          "fp": 104334,
+          "fn": 31831,
+          "tn": 6424250,
+          "n_valid": 6589342,
+          "pos_rate": 0.009220647524441742,
+          "threshold": 0.3293917179107666
+        }
+      },
+      {
+        "seed": 44,
+        "all": {
+          "precision": 0.30336531079556456,
+          "recall": 0.5388528536362667,
+          "f1": 0.38818745621978096,
+          "iou": 0.24083908374937726,
+          "auc_pr": 0.31730313167910895,
+          "tp": 45442,
+          "fp": 104351,
+          "fn": 38889,
+          "tn": 6539017,
+          "n_valid": 6727699,
+          "pos_rate": 0.012534894917266661,
+          "threshold": 0.3584653437137604
+        },
+        "new": {
+          "precision": 0.21709546454573633,
+          "recall": 0.4726126600612265,
+          "f1": 0.2975231444305719,
+          "iou": 0.17475899508252593,
+          "auc_pr": 0.23200938382137715,
+          "tp": 28715,
+          "fp": 103554,
+          "fn": 32043,
+          "tn": 6425030,
+          "n_valid": 6589342,
+          "pos_rate": 0.009220647524441742,
+          "threshold": 0.328529417514801
+        }
+      }
+    ],
+    "auxiliary_seed42": {
+      "all": {
+        "precision": 0.29060513653761433,
+        "recall": 0.6023170601558145,
+        "f1": 0.39205304147145315,
+        "iou": 0.24382212323112076,
+        "auc_pr": 0.3623284987264715,
+        "tp": 50794,
+        "fp": 123993,
+        "fn": 33537,
+        "tn": 6519375,
+        "n_valid": 6727699,
+        "pos_rate": 0.012534894917266661,
+        "threshold": 0.35724198818206787
+      },
+      "new": {
+        "precision": 0.23418257482277224,
+        "recall": 0.47791237367918626,
+        "f1": 0.3143365935773013,
+        "iou": 0.18647648894768615,
+        "auc_pr": 0.27485814171799905,
+        "tp": 29037,
+        "fp": 94956,
+        "fn": 31721,
+        "tn": 6433628,
+        "n_valid": 6589342,
+        "pos_rate": 0.009220647524441742,
+        "threshold": 0.35142332315444946
+      }
+    }
+  }
+}

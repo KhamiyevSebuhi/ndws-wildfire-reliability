@@ -107,3 +107,47 @@ def grouped_folds(initial, assess, groups, seed, folds=5):
         if not len(train):
             raise ValueError("No unlinked fit tiles for this fold")
         yield train, np.isin(held, chosen)
+
+
+def matched_windows(x, assess, components):
+    """Choose one pair per component, using only input geometry.
+
+    Maximize locations changing between central and outer zones. Exclude a
+    one-pixel rim in both views to preserve the logistic control's 3x3 context.
+    Break ties by the first pair in the deterministic scan.
+    """
+    n = x.shape[-1]
+    center = np.zeros((n, n), bool)
+    center[n // 4:3 * n // 4, n // 4:3 * n // 4] = True
+    interior = np.zeros_like(center)
+    interior[1:-1, 1:-1] = True
+    held = set(assess)
+    cases = {}
+    for i, j, dy, dx, _ in translated_pairs(x):
+        if i not in held or j not in held:
+            continue
+        yr, ys = _slices(n, dy)
+        xr, xs = _slices(n, dx)
+        changed = ((center[yr, xr] != center[ys, xs])
+                   & interior[yr, xr] & interior[ys, xs])
+        group = components[i]
+        if changed.any() and (group not in cases or changed.sum() > cases[group][2].sum()):
+            cases[group] = ((i, yr, xr), (j, ys, xs), changed, center[yr, xr])
+    return list(cases.values())
+
+
+def matched_counts(cases, previous, target, scores, threshold):
+    """Pair identical observed targets with a clear prior in both views."""
+    rows = []
+    for left, right, changed, center in cases:
+        if not np.array_equal(target[left], target[right]):
+            raise ValueError("Aligned labels differ, inspect the input pairing")
+        keep = changed & (previous[left] == 0) & (previous[right] == 0) & (target[left] != -1)
+        fire = target[left][keep] == 1
+        a = scores[left][keep].astype(float) >= threshold
+        b = scores[right][keep].astype(float) >= threshold
+        inner = np.where(center[keep], a, b)
+        outer = np.where(center[keep], b, a)
+        rows.append([len(fire), fire.sum(), (fire & inner).sum(), (fire & outer).sum(),
+                     (~fire & inner).sum(), (~fire & outer).sum()])
+    return np.array(rows, dtype=np.int64)
