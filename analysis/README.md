@@ -1,9 +1,13 @@
 # How reliable are next-day fire probabilities?
 
-All reported outcomes use NDWS validation labels. Training inputs define the
+[Integrated IEEE report](../report/report.pdf) ·
+[Interactive results in Azerbaijani](../report/reliability/overview.html) ·
+[Validation study](#4-spatial-overlap-and-reliability)
+
+All new measurements use NDWS validation labels. Training inputs define the
 environmental groups. The histogram and pixel-level analyses use different
-bins and tile sets. See [the overlap study](#4-spatial-overlap-and-reliability)
-for the 25 model exports and three baselines.
+bins and tile sets. Section 5 also audits previously published aggregate
+benchmark scores. None of these commands opens test arrays or runs test inference.
 
 ## 1. What can we tell from the committed results?
 
@@ -236,3 +240,77 @@ decisions before averaging across seeds. Overall F1 is 0.3556 and new-fire
 recall is 31.72%. Each fold uses its own threshold. See `sensitivity` in
 the protocol for the separate fits. All these results remain internal
 validation diagnostics because checkpoints already used validation scores.
+
+## 5. Reproduce the integrated results
+
+To read the report or open the HTML overview, no environment or downloads
+are required. To reproduce the additional tables, use the repository root
+and the environment in section 2. The pinned companion commit must exist
+locally for the archive audit. A shallow or single-branch clone may need
+`git fetch origin dd5a5231d6b96cb6ecabc78063a98a794ac84c9d` first.
+The audit reads JSON and text directly from Git without switching branches.
+
+```bash
+python -m analysis.evaluation
+python -m pytest -q tests/test_budget.py tests/test_evaluation.py
+```
+
+For a full calculation with the local inputs from sections 2 and 3, run
+the following in order. The final command also checks the documented
+FP16 minus FP32 AP for each export against the measured difference.
+
+```bash
+python -m analysis.study
+python -m analysis.budget
+python -m analysis.spatial
+python -m analysis.evaluation --verify-maps
+```
+
+Build the paper with `tectonic report.tex` from `report/`. The source
+uses the IEEEtran conference class, shared dataset statistics, model
+tables and bibliographies. The shorter report in `report/reliability/`
+documents the earlier validation-only experiment. The integrated report
+covers the subsequent checks below.
+
+### Matched windows and spatial calibration
+
+[Paired measurements and fitted parameters](../results/reliability/study/spatial.json)
+use at most one pair of assessment views per component. Select the largest
+number of locations switching between central and outer zones, omitting
+the one-pixel rim of both tiles. Resolve ties by scan order before checking
+labels. Verify label agreement and retain only observed targets with
+previous mask zero. Resample 88 pairs jointly across seeds and views.
+The 95% interval for the mean recall difference is 12.90–30.15 percentage
+points. Local context is aligned, though the surrounding window changes.
+
+The spatial transform uses the original 789 selection tiles for all fits.
+Fit one curve for current fire and six for previously clear pixels
+(two positions by three distance bands). Unknown current observations,
+no prior fire in the window and unsupported groups use the global fit.
+Mean Brier score is 0.011930 versus 0.011954 for global scaling. The
+screened threshold results from section 4 continue to use raw scores.
+
+### Same number of alerts
+
+The [budget table](../results/reliability/study/budget.csv) ranks all
+observed assessment pixels, with the unallocated fraction divided equally
+among ties. The 1% and 2% budgets use no positive labels for ranking.
+The exploratory reserve in `spatial.json` retains the same total and assigns
+at least 10% of that total to distant outer candidates. The pooled rule is
+unchanged if it already meets the floor. At 2%, mean U-Net detections in
+this group increase from 6.3 to 137.3, while overall F1 changes from
+0.3568 to 0.3390. The floor is illustrative. The pooled rule remains the
+reference comparison.
+
+### Archive audit
+
+[Benchmark records](../results/reliability/study/benchmark.json) identify
+the source revision. The paired validation comparison verifies the 625
+indices, AP-new checkpoint selection and ranking counts for six runs.
+It uses 1% of clear-today candidates only, unlike the pooled budgets.
+The environmental comparisons replace inputs at inference with training
+means. The historical test rows use independent cuts for overall and
+new-fire populations. We check their confusion counts, derived metrics
+and seed means. The archived test scores do not evaluate the new
+calibration or reserve policies. An optional original seed-42 auxiliary
+FP32 map can be checked via the replay command in section 3.
