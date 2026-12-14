@@ -1,5 +1,6 @@
 # Minimal environment for validation analysis, tested with Python 3.11.9 on CPU.
 numpy==2.4.6
+scipy==1.17.1
 matplotlib==3.11.2
 PyYAML==6.0.4
 torch==2.15.0

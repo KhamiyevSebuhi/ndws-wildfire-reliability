@@ -1,0 +1,32 @@
+\section{Related Work}
+\label{sec:ndws-related}
+
+Huot et al.~\cite{huot2022ndws} assembled the Next Day Wildfire Spread
+(NDWS) benchmark from daily fire observations and spatial covariates.
+They compared a spatial neural model with logistic regression and random
+forests. Our question concerns the meaning of the resulting scores.
+When two training objectives rank pixels similarly, do they assign
+comparable probabilities to those pixels?
+
+Gerard et al.~\cite{gerard2023wildfirespreadts} organized WildfireSpreadTS
+around sequences of daily observations from 607 fire events. The authors
+describe measurement noise from smoke, clouds and imperfect detection.
+This motivates a distinction in our analysis. A previous observation
+of no fire can define a candidate location for newly detected fire,
+whereas a missing observation provides no such evidence. We therefore
+separate the observed-clear subset when measuring next-day detection.
+
+Lahrichi et al.~\cite{lahrichi2026wstsplus} compared single-day and
+multi-day inputs under controlled conditions and extended the temporal
+coverage of WildfireSpreadTS by four years. Their results motivate
+testing the stability of a fixed decision threshold across years and
+incidents. The NDWS arrays used here do not provide reliable incident
+identifiers for this analysis. Our validation estimates are conditional
+on the available tile sample and cannot establish year-to-year stability.
+
+Guo et al.~\cite{guo2017calibration} studied the calibration of neural
+classification confidence. We adapt the binned calibration diagnostic
+to the probability of the positive class. A pixel with a low fire score
+contributes that score directly, even if the predicted class is clear.
+We retain bin counts and report the Brier score because a single
+frequency-weighted error can obscure failures among rare high scores.

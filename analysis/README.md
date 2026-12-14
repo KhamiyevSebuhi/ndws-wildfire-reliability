@@ -1,7 +1,9 @@
 # How reliable are next-day fire probabilities?
 
-This analysis uses the NDWS validation split only. The two experiments answer
-different questions. Their ECE values use different bins and tile sets.
+All reported outcomes use NDWS validation labels. Training inputs define the
+environmental groups. The histogram and pixel-level analyses use different
+bins and tile sets. See [the overlap study](#4-spatial-overlap-and-reliability)
+for the 25 model exports and three baselines.
 
 ## 1. What can we tell from the committed results?
 
@@ -136,3 +138,101 @@ The replay check compares full validation TP and FP at 0.5 and AP (absolute
 tolerance 1e-8) to the source records. This is a consistency check. Confirm
 checkpoint identity and row order with the producer before interpreting a replay.
 Neither FP16 conversion nor recasting is a substitute for an original FP32 export.
+
+## 4. Spatial overlap and reliability
+
+[Validation report (PDF)](../report/reliability/validation_reliability.pdf) ·
+[Interactive overview in Azerbaijani](../report/reliability/overview.html)
+
+Open the HTML file in a local checkout to switch between the overall and
+new-fire populations. To rebuild the standalone report, run
+`tectonic validation_reliability.tex` from `report/reliability/` with
+the study figures in place.
+
+Use the train/validation arrays, baseline exports and verified archive from
+sections 2 and 3. After unpacking, the following command reads the maps
+directly. Generating individual handoff plots is optional.
+
+```bash
+python -m analysis.study
+python -m pytest -q tests/test_study.py tests/test_strata.py tests/test_gallery.py
+```
+
+[Summary](../results/reliability/study/summary.csv) ·
+[Strata](../results/reliability/study/strata.csv) ·
+[Protocol](../results/reliability/study/protocol.json) ·
+[Diagnostics](../results/reliability/study/diagnostics.png) ·
+[Gallery](../results/reliability/study/gallery.png) ·
+[Gallery counts](../results/reliability/study/gallery.csv)
+
+### Spatial dependence
+
+The unmodified permutation separates tile indices. To check for shared
+content, search integer translations of the raw inputs. A match requires
+an overlap of at least 2,048 pixels and exact equality in all 12 channels
+throughout that rectangle. The anchor hash only proposes candidates.
+The grouping does not use targets. We found 1,917 validation pairs, 882
+crossing the partition. Of 625 assessment tiles, 320 were directly matched
+and five more were linked indirectly. No train/validation pairs met this
+criterion. Smaller overlaps, shared incidents and changed observations
+can go undetected.
+
+Keep all 625 assessment tiles. Remove all 463 selection tiles in components
+that intersect assessment. The positive rate changes from 1.322% on the
+original 1,252 selection tiles to 0.505% on the remaining 789, versus 1.459%
+on assessment. Changes in performance therefore mix two effects, less
+overlap and a different population for fitting.
+
+### Reading the outputs
+
+* In the summary, unprefixed decisions use the threshold fitted on 789
+  tiles, `fixed_*` uses 0.5 and `initial_*` uses the original selection
+  tiles. AP, ECE and Brier use raw scores on the same 625 assessment
+  tiles. The `tiles` column counts tiles with eligible pixels. Two have
+  no observed target. Each model uses one threshold for both populations.
+* For the neural runs, fit a positive-slope affine transform of the logit,
+  then apply the sigmoid. Clip input probabilities to [1e-6, 1-1e-6].
+  Minimize observed-pixel log loss on the retained selection tiles.
+  `scaled_*` measures probability quality only. The baselines are left
+  unscaled. Protocol records contain coefficients, hashes and the 15-bin
+  overall reliability diagrams for the three standard U-Net runs.
+* Environmental groups use training terciles of tile medians. Ties go to
+  the lower group. Missing groups are recorded in the protocol. Empty
+  pixel subsets have no metric row. Spatial comparisons concern new-fire
+  candidates only. Center denotes the central 32 by 32 pixels. Distance
+  is Euclidean to the nearest observed current fire within the tile.
+  Adjacent includes diagonals. The middle band extends through five pixels.
+  Intersections such as `location/outside/over_5px` are exploratory.
+* The 95% percentile intervals resample 472 connected components with
+  replacement 1,000 times (seed 2026), at a fixed threshold. They exclude
+  draws with no positives and condition on the trained models. Components
+  can still share events. The gallery ranks the 431 tiles with at least
+  ten observed fire pixels by tile F1 for seed 42, breaking ties by index.
+
+### Results on the 625 assessment tiles
+
+| Model | Overall F1 | New-fire recall | Raw ECE | Scaled ECE |
+|---|---:|---:|---:|---:|
+| Logistic, 3×3 context | 0.2466 | 7.96% | 0.00416 | — |
+| Standard U-Net, mean of seeds 42–44 | 0.3402 | 22.45% | 0.06956 | 0.00543 |
+| U-Net, unweighted BCE, seed 42 only | 0.3503 | 23.62% | 0.00422 | 0.00517 |
+
+Recalibration increased ECE in the unweighted BCE run. Check calibration
+on held data for each loss before choosing a transformation.
+
+At the screened thresholds, mean new-fire recall for standard U-Net was
+30.44% in the center and 4.63% outside. Among the 4,725 positive outer
+pixels more than five pixels from current fire, the three seeds detected
+3, 4 and 0. Within the same distance band the center had 9,686 positives
+and mean recall of 20.88%. These are associations at specific thresholds.
+An equal-alert-budget comparison on independent events would help
+separate ranking errors from the effects of threshold selection.
+
+As a sensitivity check for these three runs, randomly partition the 472
+assessment components into five folds. For each fold, remove only its
+linked components from the original selection tiles. No assessment tile
+enters any fit. The five fits use 1,136–1,180 tiles each. Pool held-fold
+decisions before averaging across seeds. Overall F1 is 0.3556 and new-fire
+recall is 31.72%. Each fold uses its own threshold. See `sensitivity` in
+the protocol for the separate fits. All these results remain internal
+validation diagnostics because checkpoints already used validation scores.

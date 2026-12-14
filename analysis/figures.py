@@ -3,6 +3,47 @@
 import numpy as np
 
 
+def plot_study(out, record, scores, labels, row):
+    """Raw decision trade-off and calibration on the same observed pixels."""
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import PercentFormatter
+    from .reliability import sweep
+
+    ink, teal, orange, muted = "#19324A", "#007971", "#B34C21", "#516679"
+    fig, (left, right) = plt.subplots(1, 2, figsize=(11.2, 4.65))
+    fig.subplots_adjust(top=.77, bottom=.15, left=.078, right=.965, wspace=.31)
+    for ax, title in zip((left, right), ("Fire probability", "Decision threshold")):
+        ax.set_title(title, color=ink, weight="bold", fontsize=15, loc="left", pad=39)
+        ax.spines[:].set_visible(False)
+        ax.grid(color="#DFE7EB", linewidth=.8)
+        ax.tick_params(colors=muted, length=0, pad=6, labelsize=11)
+        ax.set_axisbelow(True)
+        ax.set(xlim=(-.01, 1.01), ylim=(-.015, 1.015))
+        ax.set_yticks(np.arange(5) / 4)
+        ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    left.plot([0, 1], [0, 1], "--", color=muted, lw=1.3)
+    for k, color, label, marker in [("raw_bins", orange, "Raw", "o"),
+                                    ("scaled_bins", teal, "Recalibrated", "s")]:
+        bins = [b for b in record[k] if b["pixels"]]
+        left.scatter([b["mean_score"] for b in bins], [b["fire_rate"] for b in bins],
+                     s=[20 + 17 * np.log10(b["pixels"]) for b in bins],
+                     color=color, edgecolor="white", marker=marker, label=label, zorder=3)
+    left.set(xlabel="Mean predicted probability", ylabel="Observed fire rate")
+    t = row["threshold"]
+    points = sweep(scores, labels, t)
+    for k, color, label in [("recall", orange, "Recall"), ("f1", teal, "F1")]:
+        right.plot([r["threshold"] for r in points], [r[k] for r in points],
+                   color=color, lw=2.4, label=label)
+        right.scatter(t, row[k], color=color, edgecolor="white", s=68, zorder=3)
+    right.axvline(t, ls="--", color=ink, lw=1.4, label=f"Fit {t:.3f}")
+    right.set(xlabel="Raw score threshold", ylabel="Assessment performance")
+    for ax in (left, right):
+        ax.legend(loc="lower left", bbox_to_anchor=(0, 1.01), borderaxespad=0,
+                  frameon=False, ncol=3, fontsize=11, handlelength=1.7, columnspacing=1.3)
+    fig.savefig(out / "diagnostics.png", dpi=210)
+    plt.close(fig)
+
+
 def plot(out, tables, record):
     import matplotlib
     matplotlib.use("Agg")

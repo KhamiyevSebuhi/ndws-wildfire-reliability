@@ -1,0 +1,1230 @@
+{
+  "scope": "internal validation only",
+  "dataset": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+  "train_x_sha256": "fcd15b5b442043861cfdd712b64e81f983dccd54fcbf269d0ec8c7536bef1c4a",
+  "split_seed": 2026,
+  "index_sha256": {
+    "fit": "5cbf276d02bd53a3e22acb05860a1e610fb1871a42249e9edbe83b9e50bb810f",
+    "assessment": "057ccc46d44ade6eaef843f29e1950ea635e23cd2bdbf64b1ad8f98494404429"
+  },
+  "overlap": {
+    "area_min": 0.5,
+    "pairs": 1917,
+    "components": 1113,
+    "fit_initial": 1252,
+    "assessment": 625,
+    "fit_retained": 789,
+    "assessment_components": 472,
+    "cross_pairs": 882,
+    "fit_direct_matches": 454,
+    "assessment_direct_matches": 320,
+    "assessment_linked_tiles": 325,
+    "assessment_linked_components": 196,
+    "train_val_pairs": 0
+  },
+  "terciles": {
+    "wind": {
+      "channel": "vs",
+      "unit": "m/s",
+      "lower": 2.9720889727274575,
+      "upper": 3.9484616915384927,
+      "train_counts": {
+        "low": 4993,
+        "middle": 4993,
+        "high": 4993,
+        "missing": 0
+      },
+      "assessment_counts": {
+        "low": 175,
+        "middle": 184,
+        "high": 266,
+        "missing": 0
+      }
+    },
+    "elevation": {
+      "channel": "elevation",
+      "unit": "m",
+      "lower": 239.0,
+      "upper": 1303.0,
+      "train_counts": {
+        "low": 5005,
+        "middle": 4982,
+        "high": 4992,
+        "missing": 0
+      },
+      "assessment_counts": {
+        "low": 177,
+        "middle": 230,
+        "high": 218,
+        "missing": 0
+      }
+    },
+    "ndvi": {
+      "channel": "NDVI",
+      "unit": "raw NDWS index",
+      "lower": 4612.0,
+      "upper": 6413.333333333332,
+      "train_counts": {
+        "low": 4994,
+        "middle": 4992,
+        "high": 4993,
+        "missing": 0
+      },
+      "assessment_counts": {
+        "low": 336,
+        "middle": 146,
+        "high": 143,
+        "missing": 0
+      }
+    }
+  },
+  "equal_width_bins": 15,
+  "support": {
+    "initial": {
+      "tiles": 1252,
+      "observed": 4995471,
+      "fires": 66052
+    },
+    "retained": {
+      "tiles": 789,
+      "observed": 3111777,
+      "fires": 15707
+    },
+    "assessment": {
+      "tiles": 625,
+      "observed": 2504914,
+      "fires": 36542
+    }
+  },
+  "component_bootstrap": {
+    "draws": 1000,
+    "seed": 2026
+  },
+  "runs": {
+    "persistence": {
+      "sha256": "caf78b63a2dc5c813cb7e2863b145471f77119e5ab3f291ff3118942bee20cbc",
+      "dtype": "float32"
+    },
+    "logreg": {
+      "sha256": "84f19a61b12363c6f94b467fe8c48df3eae389e16384dde8f6ab6e1b17cf1fe7",
+      "dtype": "float32"
+    },
+    "logreg_nbr": {
+      "sha256": "ae9afa06a3fe44b0d7f578b29d8bf8f97dae44387f81888a9473c1d0d5de3fd6",
+      "dtype": "float32"
+    },
+    "phase4_resnet18_unet_frozen_focal_fp32_seed42": {
+      "sha256": "41d4e0541e230d6a03487d7de42d719ce7c45d8ff86cc55ddb1183c5642e15d8",
+      "dtype": "float16",
+      "slope": 2.558881836129115,
+      "intercept": -0.2628307492746455
+    },
+    "phase4_resnet18_unet_frozen_focal_fp32_seed43": {
+      "sha256": "4e148deeae1f844968437df7246bf40f7ae22a7fefcfc5cbe6eea4866ed31d5c",
+      "dtype": "float16",
+      "slope": 2.612964054320294,
+      "intercept": -0.2641259585223976
+    },
+    "phase4_resnet18_unet_frozen_focal_fp32_seed44": {
+      "sha256": "ff1b75dd32ecc13d41f09c9856dcebc1acf7527a5613ef491428c993ff12b819",
+      "dtype": "float16",
+      "slope": 2.623880854089077,
+      "intercept": -0.5316589356240908
+    },
+    "phase4_resnet18_unet_pretrained_focal_fp32_seed42": {
+      "sha256": "e183aa627b4292d01994c74773b847750301ceee751265a79741506c8e63d19b",
+      "dtype": "float16",
+      "slope": 2.656708311562374,
+      "intercept": -0.367277097499152
+    },
+    "phase4_resnet18_unet_pretrained_focal_fp32_seed43": {
+      "sha256": "be575be9a6a93bc84e6095be40d0301cb10f083642b89fcde1433b4fa61bf1f2",
+      "dtype": "float16",
+      "slope": 2.479300266068363,
+      "intercept": -0.18637760927870534
+    },
+    "phase4_resnet18_unet_pretrained_focal_fp32_seed44": {
+      "sha256": "590e32ed32478822c6435a9d68e9965e01cb7b923827aa2afe2d98fc4a6dc0c0",
+      "dtype": "float16",
+      "slope": 2.8140193550044588,
+      "intercept": -0.2997981927687486
+    },
+    "phase4_resnet18_unet_scratch_focal_fp32_seed42": {
+      "sha256": "cb26c77c29da8cff3470d553a68eacab8bcc0e0ad5492f861e06d14b074a614b",
+      "dtype": "float16",
+      "slope": 2.5334759209634523,
+      "intercept": -0.4867007988249104
+    },
+    "phase4_resnet18_unet_scratch_focal_fp32_seed43": {
+      "sha256": "4d2e2b046db81a62aac3df3bd4df182ae98bbfc699de304717a4fbe68ca08dc2",
+      "dtype": "float16",
+      "slope": 2.528994285079127,
+      "intercept": -0.4444479878575496
+    },
+    "phase4_resnet18_unet_scratch_focal_fp32_seed44": {
+      "sha256": "8bb2ae1a774faf8ca6fadfd4d4bf6561e4dd3aae6f5f72f034c9c01a8e29e0a6",
+      "dtype": "float16",
+      "slope": 2.64724211901446,
+      "intercept": -0.27159033066072746
+    },
+    "phase4_segformer_focal_fp32_seed42": {
+      "sha256": "f28bccb447212d1561e2d897ab496df1f083cc0aa8dab39f942d854ba7c14fc7",
+      "dtype": "float16",
+      "slope": 2.9027634217817515,
+      "intercept": 0.08356755142318238
+    },
+    "phase4_segformer_focal_fp32_seed43": {
+      "sha256": "c8ae8380a75a90e70d9f98913e56c8dcb180e4d0b09b6dbc99b0ecfc8646e6ee",
+      "dtype": "float16",
+      "slope": 2.433257605216786,
+      "intercept": -0.25643945548140057
+    },
+    "phase4_segformer_focal_fp32_seed44": {
+      "sha256": "8963bc6bb797894d6cb437dbfdaad6fb31a48448c5c0a8746872da2dcaa4773b",
+      "dtype": "float16",
+      "slope": 2.4919815294322647,
+      "intercept": -0.3398727110220812
+    },
+    "phase4_unet_focal_fp32_seed42": {
+      "sha256": "f38e32c71cc77f456f366d009f4288567ad9e3755f6116e70546044f0b54669a",
+      "dtype": "float16",
+      "slope": 2.459553850914274,
+      "intercept": -0.5775462322363316,
+      "sensitivity": {
+        "folds": [
+          {
+            "fit": {
+              "tiles": 1141,
+              "observed": 4542930,
+              "fires": 51767
+            },
+            "assessed": 132,
+            "threshold": 0.37255859375,
+            "slope": 2.2389388697687185,
+            "intercept": -0.24652923152551354
+          },
+          {
+            "fit": {
+              "tiles": 1177,
+              "observed": 4691057,
+              "fires": 58068
+            },
+            "assessed": 116,
+            "threshold": 0.37548828125,
+            "slope": 2.1403339297259696,
+            "intercept": -0.31418547053785184
+          },
+          {
+            "fit": {
+              "tiles": 1163,
+              "observed": 4631841,
+              "fires": 58492
+            },
+            "assessed": 114,
+            "threshold": 0.363037109375,
+            "slope": 2.1640732129861124,
+            "intercept": -0.22956733308982577
+          },
+          {
+            "fit": {
+              "tiles": 1180,
+              "observed": 4702738,
+              "fires": 61744
+            },
+            "assessed": 115,
+            "threshold": 0.36328125,
+            "slope": 2.1645911228074626,
+            "intercept": -0.23952512277913104
+          },
+          {
+            "fit": {
+              "tiles": 1136,
+              "observed": 4525095,
+              "fires": 49844
+            },
+            "assessed": 148,
+            "threshold": 0.37548828125,
+            "slope": 2.2395087519052486,
+            "intercept": -0.28159016544324666
+          }
+        ],
+        "overall": {
+          "f1": 0.3514176757261196,
+          "recall": 0.41735537190082644,
+          "fp": 35004,
+          "ece": 0.001550857556924298,
+          "brier": 0.011841401136336277,
+          "mean_score": 0.014153722982634589,
+          "fire_rate": 0.014588125580359245
+        },
+        "new_fire": {
+          "f1": 0.3009270781483325,
+          "recall": 0.3278538503253796,
+          "fp": 25111,
+          "ece": 0.0016575928707122508,
+          "brier": 0.010248684609414995,
+          "mean_score": 0.01172990409117339,
+          "fire_rate": 0.012076400918173216
+        }
+      },
+      "raw_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.06666666666666667,
+          "pixels": 1553208,
+          "fires": 1869,
+          "mean_score": 0.04552594170056987,
+          "fire_rate": 0.001203315975709628
+        },
+        {
+          "lower": 0.06666666666666667,
+          "upper": 0.13333333333333333,
+          "pixels": 654812,
+          "fires": 3991,
+          "mean_score": 0.08674528120165598,
+          "fire_rate": 0.0060948791408831846
+        },
+        {
+          "lower": 0.13333333333333333,
+          "upper": 0.2,
+          "pixels": 116634,
+          "fires": 3361,
+          "mean_score": 0.16260910302373505,
+          "fire_rate": 0.02881664008779601
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.26666666666666666,
+          "pixels": 62763,
+          "fires": 3783,
+          "mean_score": 0.23102909713737094,
+          "fire_rate": 0.060274365470101815
+        },
+        {
+          "lower": 0.26666666666666666,
+          "upper": 0.3333333333333333,
+          "pixels": 46194,
+          "fires": 4831,
+          "mean_score": 0.2989427380145419,
+          "fire_rate": 0.10458068147378448
+        },
+        {
+          "lower": 0.3333333333333333,
+          "upper": 0.4,
+          "pixels": 34552,
+          "fires": 6048,
+          "mean_score": 0.36465877348362613,
+          "fire_rate": 0.17504051863857376
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.4666666666666667,
+          "pixels": 22540,
+          "fires": 6115,
+          "mean_score": 0.43069826818295254,
+          "fire_rate": 0.2712954747116238
+        },
+        {
+          "lower": 0.4666666666666667,
+          "upper": 0.5333333333333333,
+          "pixels": 10057,
+          "fires": 3893,
+          "mean_score": 0.49360850185194394,
+          "fire_rate": 0.3870935666699811
+        },
+        {
+          "lower": 0.5333333333333333,
+          "upper": 0.6,
+          "pixels": 2869,
+          "fires": 1599,
+          "mean_score": 0.5600339158896828,
+          "fire_rate": 0.557337051237365
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.6666666666666666,
+          "pixels": 647,
+          "fires": 458,
+          "mean_score": 0.6253494191943586,
+          "fire_rate": 0.7078825347758887
+        },
+        {
+          "lower": 0.6666666666666666,
+          "upper": 0.7333333333333333,
+          "pixels": 155,
+          "fires": 130,
+          "mean_score": 0.6926820816532258,
+          "fire_rate": 0.8387096774193549
+        },
+        {
+          "lower": 0.7333333333333333,
+          "upper": 0.8,
+          "pixels": 120,
+          "fires": 110,
+          "mean_score": 0.7690144856770833,
+          "fire_rate": 0.9166666666666666
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.8666666666666667,
+          "pixels": 183,
+          "fires": 175,
+          "mean_score": 0.832396793886612,
+          "fire_rate": 0.9562841530054644
+        },
+        {
+          "lower": 0.8666666666666667,
+          "upper": 0.9333333333333333,
+          "pixels": 165,
+          "fires": 164,
+          "mean_score": 0.8940281723484849,
+          "fire_rate": 0.9939393939393939
+        },
+        {
+          "lower": 0.9333333333333333,
+          "upper": 1.0,
+          "pixels": 15,
+          "fires": 15,
+          "mean_score": 0.9455078125,
+          "fire_rate": 1.0
+        }
+      ],
+      "scaled_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.06666666666666667,
+          "pixels": 2412920,
+          "fires": 15351,
+          "mean_score": 0.0025833620941061956,
+          "fire_rate": 0.00636200122672944
+        },
+        {
+          "lower": 0.06666666666666667,
+          "upper": 0.13333333333333333,
+          "pixels": 41964,
+          "fires": 5936,
+          "mean_score": 0.09538259048618723,
+          "fire_rate": 0.14145458011629014
+        },
+        {
+          "lower": 0.13333333333333333,
+          "upper": 0.2,
+          "pixels": 20523,
+          "fires": 4242,
+          "mean_score": 0.16330969860947755,
+          "fire_rate": 0.20669492764215758
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.26666666666666666,
+          "pixels": 12451,
+          "fires": 3479,
+          "mean_score": 0.23055246062670504,
+          "fire_rate": 0.27941530800738895
+        },
+        {
+          "lower": 0.26666666666666666,
+          "upper": 0.3333333333333333,
+          "pixels": 7397,
+          "fires": 2619,
+          "mean_score": 0.29651638565011224,
+          "fire_rate": 0.35406245775314316
+        },
+        {
+          "lower": 0.3333333333333333,
+          "upper": 0.4,
+          "pixels": 4043,
+          "fires": 1620,
+          "mean_score": 0.36249841941032923,
+          "fire_rate": 0.4006925550333911
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.4666666666666667,
+          "pixels": 2271,
+          "fires": 1047,
+          "mean_score": 0.43019288727204175,
+          "fire_rate": 0.4610303830911493
+        },
+        {
+          "lower": 0.4666666666666667,
+          "upper": 0.5333333333333333,
+          "pixels": 1246,
+          "fires": 680,
+          "mean_score": 0.4974814821693216,
+          "fire_rate": 0.5457463884430177
+        },
+        {
+          "lower": 0.5333333333333333,
+          "upper": 0.6,
+          "pixels": 777,
+          "fires": 492,
+          "mean_score": 0.564023199707374,
+          "fire_rate": 0.6332046332046332
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.6666666666666666,
+          "pixels": 415,
+          "fires": 280,
+          "mean_score": 0.6292196452489662,
+          "fire_rate": 0.6746987951807228
+        },
+        {
+          "lower": 0.6666666666666666,
+          "upper": 0.7333333333333333,
+          "pixels": 216,
+          "fires": 162,
+          "mean_score": 0.6985504644728875,
+          "fire_rate": 0.75
+        },
+        {
+          "lower": 0.7333333333333333,
+          "upper": 0.8,
+          "pixels": 135,
+          "fires": 113,
+          "mean_score": 0.7646355427002144,
+          "fire_rate": 0.837037037037037
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.8666666666666667,
+          "pixels": 71,
+          "fires": 55,
+          "mean_score": 0.8316086463656002,
+          "fire_rate": 0.7746478873239436
+        },
+        {
+          "lower": 0.8666666666666667,
+          "upper": 0.9333333333333333,
+          "pixels": 88,
+          "fires": 81,
+          "mean_score": 0.9024817930925694,
+          "fire_rate": 0.9204545454545454
+        },
+        {
+          "lower": 0.9333333333333333,
+          "upper": 1.0,
+          "pixels": 397,
+          "fires": 385,
+          "mean_score": 0.9746697494926315,
+          "fire_rate": 0.9697732997481109
+        }
+      ]
+    },
+    "phase4_unet_focal_fp32_seed43": {
+      "sha256": "4bf13dc3c2f902a9ecbb327d93834a764aab3242558b8f0e888e4f918233a663",
+      "dtype": "float16",
+      "slope": 2.8715647151786308,
+      "intercept": -0.015720524229735085,
+      "sensitivity": {
+        "folds": [
+          {
+            "fit": {
+              "tiles": 1141,
+              "observed": 4542930,
+              "fires": 51767
+            },
+            "assessed": 132,
+            "threshold": 0.346923828125,
+            "slope": 2.5489976502326073,
+            "intercept": 0.18743808905012588
+          },
+          {
+            "fit": {
+              "tiles": 1177,
+              "observed": 4691057,
+              "fires": 58068
+            },
+            "assessed": 116,
+            "threshold": 0.340576171875,
+            "slope": 2.471096515672051,
+            "intercept": 0.13814534322329322
+          },
+          {
+            "fit": {
+              "tiles": 1163,
+              "observed": 4631841,
+              "fires": 58492
+            },
+            "assessed": 114,
+            "threshold": 0.338134765625,
+            "slope": 2.4571290116114777,
+            "intercept": 0.18751601897729508
+          },
+          {
+            "fit": {
+              "tiles": 1180,
+              "observed": 4702738,
+              "fires": 61744
+            },
+            "assessed": 115,
+            "threshold": 0.340576171875,
+            "slope": 2.4316777091900805,
+            "intercept": 0.14815615602585544
+          },
+          {
+            "fit": {
+              "tiles": 1136,
+              "observed": 4525095,
+              "fires": 49844
+            },
+            "assessed": 148,
+            "threshold": 0.340576171875,
+            "slope": 2.512490898613413,
+            "intercept": 0.14510537420296907
+          }
+        ],
+        "overall": {
+          "f1": 0.35980633039456567,
+          "recall": 0.4087625198401839,
+          "fp": 31549,
+          "ece": 0.0011925496518328629,
+          "brier": 0.011815912040267279,
+          "mean_score": 0.01379748668780276,
+          "fire_rate": 0.014588125580359245
+        },
+        "new_fire": {
+          "f1": 0.30193756727664156,
+          "recall": 0.30422993492407807,
+          "fp": 20976,
+          "ece": 0.0012241589138435734,
+          "brier": 0.01026383052774697,
+          "mean_score": 0.011244633128542326,
+          "fire_rate": 0.012076400918173216
+        }
+      },
+      "raw_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.06666666666666667,
+          "pixels": 1256302,
+          "fires": 1498,
+          "mean_score": 0.045489685060010256,
+          "fire_rate": 0.001192388454368456
+        },
+        {
+          "lower": 0.06666666666666667,
+          "upper": 0.13333333333333333,
+          "pixels": 906506,
+          "fires": 4633,
+          "mean_score": 0.08785610464634007,
+          "fire_rate": 0.005110832140107181
+        },
+        {
+          "lower": 0.13333333333333333,
+          "upper": 0.2,
+          "pixels": 155671,
+          "fires": 3525,
+          "mean_score": 0.16127063179693674,
+          "fire_rate": 0.022643909270191623
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.26666666666666666,
+          "pixels": 81410,
+          "fires": 4473,
+          "mean_score": 0.22984823965642656,
+          "fire_rate": 0.054944110060189164
+        },
+        {
+          "lower": 0.26666666666666666,
+          "upper": 0.3333333333333333,
+          "pixels": 53479,
+          "fires": 6510,
+          "mean_score": 0.2980116035981998,
+          "fire_rate": 0.12173002486957497
+        },
+        {
+          "lower": 0.3333333333333333,
+          "upper": 0.4,
+          "pixels": 30280,
+          "fires": 7008,
+          "mean_score": 0.3630426081830003,
+          "fire_rate": 0.23143989431968295
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.4666666666666667,
+          "pixels": 15126,
+          "fires": 5322,
+          "mean_score": 0.42895183389218067,
+          "fire_rate": 0.35184450614835383
+        },
+        {
+          "lower": 0.4666666666666667,
+          "upper": 0.5333333333333333,
+          "pixels": 4243,
+          "fires": 2142,
+          "mean_score": 0.49303822334212233,
+          "fire_rate": 0.5048314871553147
+        },
+        {
+          "lower": 0.5333333333333333,
+          "upper": 0.6,
+          "pixels": 1180,
+          "fires": 791,
+          "mean_score": 0.5594796908103814,
+          "fire_rate": 0.6703389830508475
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.6666666666666666,
+          "pixels": 299,
+          "fires": 242,
+          "mean_score": 0.630204522888796,
+          "fire_rate": 0.8093645484949833
+        },
+        {
+          "lower": 0.6666666666666666,
+          "upper": 0.7333333333333333,
+          "pixels": 147,
+          "fires": 128,
+          "mean_score": 0.6951763127125851,
+          "fire_rate": 0.8707482993197279
+        },
+        {
+          "lower": 0.7333333333333333,
+          "upper": 0.8,
+          "pixels": 164,
+          "fires": 164,
+          "mean_score": 0.7702071027057927,
+          "fire_rate": 1.0
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.8666666666666667,
+          "pixels": 98,
+          "fires": 97,
+          "mean_score": 0.8270537707270408,
+          "fire_rate": 0.9897959183673469
+        },
+        {
+          "lower": 0.8666666666666667,
+          "upper": 0.9333333333333333,
+          "pixels": 9,
+          "fires": 9,
+          "mean_score": 0.8827582465277778,
+          "fire_rate": 1.0
+        },
+        {
+          "lower": 0.9333333333333333,
+          "upper": 1.0,
+          "pixels": 0,
+          "fires": 0,
+          "mean_score": null,
+          "fire_rate": null
+        }
+      ],
+      "scaled_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.06666666666666667,
+          "pixels": 2417508,
+          "fires": 15772,
+          "mean_score": 0.0026531773853204666,
+          "fire_rate": 0.006524073550118551
+        },
+        {
+          "lower": 0.06666666666666667,
+          "upper": 0.13333333333333333,
+          "pixels": 41985,
+          "fires": 6013,
+          "mean_score": 0.09480051120633606,
+          "fire_rate": 0.1432178158866262
+        },
+        {
+          "lower": 0.13333333333333333,
+          "upper": 0.2,
+          "pixels": 18310,
+          "fires": 4298,
+          "mean_score": 0.16322306494964142,
+          "fire_rate": 0.23473511742217368
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.26666666666666666,
+          "pixels": 10054,
+          "fires": 2837,
+          "mean_score": 0.2309585988684739,
+          "fire_rate": 0.28217624825939924
+        },
+        {
+          "lower": 0.26666666666666666,
+          "upper": 0.3333333333333333,
+          "pixels": 6590,
+          "fires": 2233,
+          "mean_score": 0.29795580042852143,
+          "fire_rate": 0.3388467374810319
+        },
+        {
+          "lower": 0.3333333333333333,
+          "upper": 0.4,
+          "pixels": 4265,
+          "fires": 1795,
+          "mean_score": 0.3639683233962099,
+          "fire_rate": 0.4208675263774912
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.4666666666666667,
+          "pixels": 2190,
+          "fires": 1023,
+          "mean_score": 0.4289975086428129,
+          "fire_rate": 0.4671232876712329
+        },
+        {
+          "lower": 0.4666666666666667,
+          "upper": 0.5333333333333333,
+          "pixels": 1289,
+          "fires": 675,
+          "mean_score": 0.4984312849460455,
+          "fire_rate": 0.5236617532971296
+        },
+        {
+          "lower": 0.5333333333333333,
+          "upper": 0.6,
+          "pixels": 906,
+          "fires": 513,
+          "mean_score": 0.5643475153728477,
+          "fire_rate": 0.5662251655629139
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.6666666666666666,
+          "pixels": 600,
+          "fires": 376,
+          "mean_score": 0.6311478959927278,
+          "fire_rate": 0.6266666666666667
+        },
+        {
+          "lower": 0.6666666666666666,
+          "upper": 0.7333333333333333,
+          "pixels": 405,
+          "fires": 289,
+          "mean_score": 0.6966188767989657,
+          "fire_rate": 0.7135802469135802
+        },
+        {
+          "lower": 0.7333333333333333,
+          "upper": 0.8,
+          "pixels": 200,
+          "fires": 160,
+          "mean_score": 0.76392695473089,
+          "fire_rate": 0.8
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.8666666666666667,
+          "pixels": 170,
+          "fires": 137,
+          "mean_score": 0.8324857823989825,
+          "fire_rate": 0.8058823529411765
+        },
+        {
+          "lower": 0.8666666666666667,
+          "upper": 0.9333333333333333,
+          "pixels": 141,
+          "fires": 123,
+          "mean_score": 0.8984585265525454,
+          "fire_rate": 0.8723404255319149
+        },
+        {
+          "lower": 0.9333333333333333,
+          "upper": 1.0,
+          "pixels": 301,
+          "fires": 298,
+          "mean_score": 0.9729954924517662,
+          "fire_rate": 0.9900332225913622
+        }
+      ]
+    },
+    "phase4_unet_focal_fp32_seed44": {
+      "sha256": "8bfa840c540aaca350ebcc0ccc375da2f71331472de30888612fcb4c18b6ba26",
+      "dtype": "float16",
+      "slope": 2.490019033691224,
+      "intercept": -0.5193945979256629,
+      "sensitivity": {
+        "folds": [
+          {
+            "fit": {
+              "tiles": 1141,
+              "observed": 4542930,
+              "fires": 51767
+            },
+            "assessed": 132,
+            "threshold": 0.3671875,
+            "slope": 2.225437184551681,
+            "intercept": -0.2575050676556902
+          },
+          {
+            "fit": {
+              "tiles": 1177,
+              "observed": 4691057,
+              "fires": 58068
+            },
+            "assessed": 116,
+            "threshold": 0.36279296875,
+            "slope": 2.176985451442467,
+            "intercept": -0.27523582565478194
+          },
+          {
+            "fit": {
+              "tiles": 1163,
+              "observed": 4631841,
+              "fires": 58492
+            },
+            "assessed": 114,
+            "threshold": 0.35791015625,
+            "slope": 2.1536638289960934,
+            "intercept": -0.23433757945307787
+          },
+          {
+            "fit": {
+              "tiles": 1180,
+              "observed": 4702738,
+              "fires": 61744
+            },
+            "assessed": 115,
+            "threshold": 0.35791015625,
+            "slope": 2.1436058640768043,
+            "intercept": -0.25846842088210287
+          },
+          {
+            "fit": {
+              "tiles": 1136,
+              "observed": 4525095,
+              "fires": 49844
+            },
+            "assessed": 148,
+            "threshold": 0.36279296875,
+            "slope": 2.215472819355863,
+            "intercept": -0.3020182668855551
+          }
+        ],
+        "overall": {
+          "f1": 0.35548080910473207,
+          "recall": 0.4222538448908106,
+          "fp": 34840,
+          "ece": 0.0013331596386691078,
+          "brier": 0.011840648413316897,
+          "mean_score": 0.013822412166745245,
+          "fire_rate": 0.014588125580359245
+        },
+        "new_fire": {
+          "f1": 0.3036226050555466,
+          "recall": 0.3195837852494577,
+          "fp": 23177,
+          "ece": 0.001280011551005348,
+          "brier": 0.010243258012867129,
+          "mean_score": 0.01114115101179304,
+          "fire_rate": 0.012076400918173216
+        }
+      },
+      "raw_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.06666666666666667,
+          "pixels": 1491426,
+          "fires": 2344,
+          "mean_score": 0.04754800481860579,
+          "fire_rate": 0.0015716502193203015
+        },
+        {
+          "lower": 0.06666666666666667,
+          "upper": 0.13333333333333333,
+          "pixels": 703907,
+          "fires": 4082,
+          "mean_score": 0.08650173575078655,
+          "fire_rate": 0.005799061523752427
+        },
+        {
+          "lower": 0.13333333333333333,
+          "upper": 0.2,
+          "pixels": 134970,
+          "fires": 3598,
+          "mean_score": 0.1615042012736048,
+          "fire_rate": 0.02665777580203008
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.26666666666666666,
+          "pixels": 63731,
+          "fires": 3652,
+          "mean_score": 0.23027917910092813,
+          "fire_rate": 0.0573033531562348
+        },
+        {
+          "lower": 0.26666666666666666,
+          "upper": 0.3333333333333333,
+          "pixels": 44532,
+          "fires": 4874,
+          "mean_score": 0.2986041156148949,
+          "fire_rate": 0.10944938471211713
+        },
+        {
+          "lower": 0.3333333333333333,
+          "upper": 0.4,
+          "pixels": 32722,
+          "fires": 5946,
+          "mean_score": 0.3642209623518772,
+          "fire_rate": 0.1817126092537131
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.4666666666666667,
+          "pixels": 19762,
+          "fires": 5420,
+          "mean_score": 0.4305574594510614,
+          "fire_rate": 0.2742637384880073
+        },
+        {
+          "lower": 0.4666666666666667,
+          "upper": 0.5333333333333333,
+          "pixels": 9478,
+          "fires": 3890,
+          "mean_score": 0.4932840978779806,
+          "fire_rate": 0.41042414011394807
+        },
+        {
+          "lower": 0.5333333333333333,
+          "upper": 0.6,
+          "pixels": 2871,
+          "fires": 1572,
+          "mean_score": 0.5603620050178509,
+          "fire_rate": 0.5475444096133751
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.6666666666666666,
+          "pixels": 954,
+          "fires": 646,
+          "mean_score": 0.6267693797497379,
+          "fire_rate": 0.6771488469601677
+        },
+        {
+          "lower": 0.6666666666666666,
+          "upper": 0.7333333333333333,
+          "pixels": 294,
+          "fires": 254,
+          "mean_score": 0.6952377630739796,
+          "fire_rate": 0.8639455782312925
+        },
+        {
+          "lower": 0.7333333333333333,
+          "upper": 0.8,
+          "pixels": 167,
+          "fires": 164,
+          "mean_score": 0.7661483673278443,
+          "fire_rate": 0.9820359281437125
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.8666666666666667,
+          "pixels": 95,
+          "fires": 95,
+          "mean_score": 0.8267783717105263,
+          "fire_rate": 1.0
+        },
+        {
+          "lower": 0.8666666666666667,
+          "upper": 0.9333333333333333,
+          "pixels": 5,
+          "fires": 5,
+          "mean_score": 0.8783203125,
+          "fire_rate": 1.0
+        },
+        {
+          "lower": 0.9333333333333333,
+          "upper": 1.0,
+          "pixels": 0,
+          "fires": 0,
+          "mean_score": null,
+          "fire_rate": null
+        }
+      ],
+      "scaled_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.06666666666666667,
+          "pixels": 2417114,
+          "fires": 15879,
+          "mean_score": 0.002651262619774895,
+          "fire_rate": 0.0065694046701976
+        },
+        {
+          "lower": 0.06666666666666667,
+          "upper": 0.13333333333333333,
+          "pixels": 40017,
+          "fires": 5613,
+          "mean_score": 0.09551608809323556,
+          "fire_rate": 0.14026538721043558
+        },
+        {
+          "lower": 0.13333333333333333,
+          "upper": 0.2,
+          "pixels": 19066,
+          "fires": 4115,
+          "mean_score": 0.16300092058660473,
+          "fire_rate": 0.21582922479806987
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.26666666666666666,
+          "pixels": 11027,
+          "fires": 3031,
+          "mean_score": 0.23067670238562224,
+          "fire_rate": 0.2748707717420876
+        },
+        {
+          "lower": 0.26666666666666666,
+          "upper": 0.3333333333333333,
+          "pixels": 7153,
+          "fires": 2480,
+          "mean_score": 0.2977900700815155,
+          "fire_rate": 0.3467076751013561
+        },
+        {
+          "lower": 0.3333333333333333,
+          "upper": 0.4,
+          "pixels": 4273,
+          "fires": 1811,
+          "mean_score": 0.3632773968749616,
+          "fire_rate": 0.4238240112333255
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.4666666666666667,
+          "pixels": 2277,
+          "fires": 1065,
+          "mean_score": 0.4305234190243384,
+          "fire_rate": 0.46772068511198944
+        },
+        {
+          "lower": 0.4666666666666667,
+          "upper": 0.5333333333333333,
+          "pixels": 1389,
+          "fires": 724,
+          "mean_score": 0.4979315543149843,
+          "fire_rate": 0.5212383009359252
+        },
+        {
+          "lower": 0.5333333333333333,
+          "upper": 0.6,
+          "pixels": 870,
+          "fires": 513,
+          "mean_score": 0.564465685394337,
+          "fire_rate": 0.5896551724137931
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.6666666666666666,
+          "pixels": 618,
+          "fires": 408,
+          "mean_score": 0.631169537859928,
+          "fire_rate": 0.6601941747572816
+        },
+        {
+          "lower": 0.6666666666666666,
+          "upper": 0.7333333333333333,
+          "pixels": 402,
+          "fires": 271,
+          "mean_score": 0.6980482064080102,
+          "fire_rate": 0.6741293532338308
+        },
+        {
+          "lower": 0.7333333333333333,
+          "upper": 0.8,
+          "pixels": 240,
+          "fires": 188,
+          "mean_score": 0.763810090012662,
+          "fire_rate": 0.7833333333333333
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.8666666666666667,
+          "pixels": 168,
+          "fires": 151,
+          "mean_score": 0.8311302792007935,
+          "fire_rate": 0.8988095238095238
+        },
+        {
+          "lower": 0.8666666666666667,
+          "upper": 0.9333333333333333,
+          "pixels": 149,
+          "fires": 143,
+          "mean_score": 0.8999107289476294,
+          "fire_rate": 0.959731543624161
+        },
+        {
+          "lower": 0.9333333333333333,
+          "upper": 1.0,
+          "pixels": 151,
+          "fires": 150,
+          "mean_score": 0.9582078589244529,
+          "fire_rate": 0.9933774834437086
+        }
+      ]
+    },
+    "phase5f_a1_shared_lr_seed42": {
+      "sha256": "118d0a3c3eb854922b2116ec549e3c5f6d4583aa050af2127c644fe8587e6420",
+      "dtype": "float16",
+      "slope": 2.4286480944127864,
+      "intercept": -0.19348045840724393
+    },
+    "phase5g_a1_shared_lr_seed43": {
+      "sha256": "070496801c17911c362fb5bd0718f116af0eda421adb24e07858fbc31b24dc4e",
+      "dtype": "float16",
+      "slope": 2.45048795695634,
+      "intercept": -0.422547642633132
+    },
+    "phase5g_a1_shared_lr_seed44": {
+      "sha256": "8c5b88cf2d932982bac8eeb04283329c641aaf158b616b7bd60f28186dbdb7b1",
+      "dtype": "float16",
+      "slope": 2.518310198129173,
+      "intercept": -0.2935339919840375
+    },
+    "phase5d_l4_bce_seed42": {
+      "sha256": "a4c83f02df286eced759e13791d631d45b64b784d9fc4993b1c81d21eb53a86a",
+      "dtype": "float16",
+      "slope": 0.8842007129253481,
+      "intercept": -4.91555073312019
+    },
+    "phase5d_l2_bce_pos3_seed42": {
+      "sha256": "d8b8ec58dadc84acbc287e6ed9e018e792bd1f5c1350814360a4defb564db608",
+      "dtype": "float16",
+      "slope": 1.0243384820065276,
+      "intercept": -1.3084036300353226
+    },
+    "phase5d_l1_bce_unweighted_seed42": {
+      "sha256": "cc9f8e4c8f513aa50b9f5d7fc8ba8772bf938519eee63fbf190521b665c4c7cb",
+      "dtype": "float16",
+      "slope": 0.9350358312298461,
+      "intercept": -0.3227017141553408
+    },
+    "phase5d_l3_focal_pos3_seed42": {
+      "sha256": "c83860ecfb92053a736a6e5d2660c17db2fa217d664eef783081894cc4183666",
+      "dtype": "float16",
+      "slope": 2.4212154152187124,
+      "intercept": -1.4536276453224835
+    },
+    "phase5j_resnet18_differential_seed42": {
+      "sha256": "920d7549d67c27e55adc8cd58a85fa42708a0766e51821440304f065d52278fa",
+      "dtype": "float16",
+      "slope": 2.5708512749623,
+      "intercept": -0.23731531593838615
+    },
+    "phase5f_a2_differential_lr_seed42": {
+      "sha256": "ad91eb407d3234925659f999d7c0eea0ffbc99470f23db0430903a89a7e215a2",
+      "dtype": "float16",
+      "slope": 2.4249180234658967,
+      "intercept": -0.3437707033799897
+    },
+    "phase5h_resnet18_hybrid_unet_seed42": {
+      "sha256": "5722173599a54be5db277ac7a9fdbec833791fed1ab5073afc2ccccaca08c3a2",
+      "dtype": "float16",
+      "slope": 2.507487153141768,
+      "intercept": -0.26637278178191115
+    }
+  }
+}

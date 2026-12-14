@@ -1,0 +1,195 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,graphicx,booktabs}
+\graphicspath{{../../results/reliability/study/}}
+\title{How Reliable Are Next-Day Wildfire Predictions?\\Calibration and Spatial Errors on NDWS}
+\author{\IEEEauthorblockN{Validation study}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare 25 neural prediction exports and three baselines on a common set
+of 625 next-day wildfire maps. With operating points fitted on 789 maps
+after screening for spatial overlap, standard U-Net detected 22.45\% of
+newly observed fire pixels on average across three training seeds.
+Recall fell to 4.63\% outside the central square. Recalibration reduced
+the mean Brier score from 0.01819 to 0.01195, but the average adjusted
+probability still underestimated fire frequency. These results describe
+internal validation only.
+\end{abstract}
+
+\section{Question and evidence}
+A good ranking can still produce unreliable probabilities. We ask which
+fires the decision rule misses and whether probability estimates agree
+with observed frequencies. We use the official NDWS training and validation
+splits with 14,979 and 1,877 tiles respectively. Each tile spans $64\times64$
+pixels. We analyze 6 configurations with three seeds each, 7 exploratory
+runs with one seed, and persistence and two logistic baselines. The
+prediction archive contains half-precision scores. We verify array hashes
+and compare against locally reproduced single-precision baselines.
+Score rounding may introduce ties or change threshold decisions.
+
+\input{related_work}
+
+\section{Evaluation design}
+\subsection{Spatial overlap}
+A fixed permutation (seed 2026) assigned 625 validation tiles to assessment
+and 1,252 to threshold selection. We linked tiles whenever an integer
+translation gave exact agreement across all 12 raw input channels over
+at least half the tile. We used no next-day labels for matching. We
+found 882 cross-partition pairs. Of the 625 assessment tiles, 320 matched
+directly and another 5 belonged to a connected component with a selection
+tile. We retained the assessment set and removed the 463 linked selection
+tiles. The same search found zero train--validation matches. Smaller
+overlaps, differing measurements and shared events can escape this check.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.88\textwidth]{diagnostics.png}
+\caption{Standard U-Net, seed 42, on all observed assessment pixels.
+Left panel points show nonempty probability bins. Larger marks indicate more
+pixels. Perfect calibration lies on the diagonal. The right panel marks the threshold chosen on the 789 selection tiles. The peak of
+the assessment curve was never used for threshold selection.}
+\label{fig:operating}
+\end{figure*}
+
+\subsection{Decision rule and calibration}
+We pool observed next-day targets, excluding $-1$. For the new-fire
+population we additionally require today's observed label to be zero,
+retaining both outcomes tomorrow. A positive may represent spread, a new
+ignition or detection noise. For each scored model we maximize
+$F_1=2TP/(2TP+FP+FN)$ over raw selection scores, favoring the highest
+threshold in a tie. A score at least as large as the threshold triggers
+an alert. We use one operating point across subgroups. Persistence stays
+at 0.5. We report pixel counts rather than numbers of incidents.
+
+For each neural run we also fit a positive-slope logistic transformation
+$\sigma(a\,\mathrm{logit}(p)+b)$ by minimizing binary log loss on the
+789 tiles, clipping input scores to $[10^{-6},1-10^{-6}]$. Assessment
+labels do not enter the fit. We use these transformed values only for
+probability diagnostics. For $N$ valid pixels and 15 equal-width bins,
+\begin{equation*}
+\mathrm{ECE}=\frac{1}{N}\sum_b\left|\sum_{i\in B_b}(p_i-y_i)\right|,
+\quad \mathrm{Brier}=\frac{1}{N}\sum_i(p_i-y_i)^2 .
+\end{equation*}
+
+\section{Results}
+\subsection{Decision costs}
+The three standard U-Net runs averaged 0.3402 overall $F_1$ versus
+0.2466 for logistic regression with $3\times3$ context. New-fire recall
+was 22.45\% versus 7.96\%. Persistence cannot flag a pixel observed
+as clear today. Of 36,542 observed positive targets, 29,504 belonged
+to the new-fire subset.
+
+\begin{table}[t]
+\centering
+\caption{Operating points for seed 42 on the same 625 tiles.}
+\label{tab:threshold}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Selection & Cut & $TP$ & $FP$ & Recall & $F_1$\\
+\midrule
+Fixed & .5000 & 4,167 & 3,560 & .114 & .188\\
+Original & .3633 & 16,049 & 38,252 & .439 & .353\\
+Screened & .4211 & 10,772 & 17,795 & .295 & .331\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Screening changed the mix of fires. The positive rate dropped from
+1.322\% to 0.505\% on the selection side, compared with 1.459\% on
+assessment. The stricter seed-42 threshold removed 20,457 false alerts
+and lost 5,277 true detections (Table~\ref{tab:threshold}). The change
+combines reduced overlap with a different selection population.
+As a sensitivity check we split the 472 assessment components
+into five groups. Each fit used only original selection tiles, excluding
+those linked to the current group. With 1,136--1,180 tiles per fit,
+three-seed mean new-fire recall reached 31.72\% and overall $F_1$ reached
+0.3556. Each group used its own threshold. These pooled results do
+not specify a single operating point.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{gallery.png}
+\caption{The six highest and six lowest per-tile $F_1$ values among 431
+assessment tiles with at least ten next-day fire pixels. Ranking ties
+favor the lower validation index. These examples can share a fire
+and illustrate extremes rather than typical performance.}
+\label{fig:gallery}
+\end{figure*}
+
+\subsection{Probability quality}
+Mean positive-class ECE across the three U-Net seeds fell from 6.96
+to 0.54 percentage points after scaling (Fig.~\ref{fig:operating}).
+Their mean predicted probability shifted from 8.40\% to 0.92\%, below
+the observed 1.46\%. The unweighted binary cross-entropy run already had
+a raw ECE of 0.42 percentage points at seed 42. One run is insufficient
+to establish a general advantage for its training objective.
+
+\begin{table}[t]
+\centering
+\caption{New-fire results. Counts are observed positive pixels. Metrics
+are means across three standard U-Net seeds. Each block partitions
+the same 29,504 positives.}
+\label{tab:strata}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrr}
+\toprule
+Group & Positives & Recall (\%) & $F_1$\\
+\midrule
+Center ($32\times32$) & 20,373 & 30.44 & .330\\
+Outside center & 9,131 & 4.63 & .076\\
+\midrule
+Eight neighbors & 6,189 & 44.48 & .370\\
+Beyond neighbors to 5 px & 8,904 & 20.75 & .257\\
+Over 5 px & 14,411 & 14.05 & .209\\
+\midrule
+Wind, low & 5,615 & 32.00 & .319\\
+Wind, middle & 8,290 & 26.56 & .305\\
+Wind, high & 15,599 & 16.84 & .230\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Failure analysis}
+We partitioned tile medians using training terciles for wind speed,
+elevation and vegetation index. The wind cut points were 2.97 and
+3.95 m/s. The highest wind group contained more than half of all new
+positives (Table~\ref{tab:strata}). Low vegetation index and middle
+elevation groups also had low recall, 19.91\% and 19.96\% respectively.
+These conditions co-occur and the comparisons are descriptive.
+
+At seed 42, only 333 of 9,131 new positives outside the center were
+detected. A 95\% percentile interval for this recall was 1.83--7.12\%,
+resampling the 472 assessment components 1,000 times at fixed threshold.
+These groups approximate spatial dependence. Incident identifiers would
+be needed for an event-level interval.
+
+Figure~\ref{fig:gallery} shows two contrasting errors. Tile 1796 had
+12 observed fire pixels and no alerts. Tile 1735 had 848 fire pixels
+and the model detected just three. The high-scoring maps on the left
+contain small, concentrated targets. Reporting only a few such examples
+would conceal large missed areas.
+
+\subsection{What to check next}
+Distance alone does not account for the spatial gap. Among new
+positives more than five pixels from the nearest observed fire, the
+center contained 9,686 and the outer area 4,725. Mean recall was
+20.88\% and 0.049\%, respectively. The three runs detected 3, 4 and
+0 of those 4,725 outer positives at their screened thresholds.
+The outer region also contains most eligible negatives. A useful
+follow-up would hold the false-alert budget fixed and score the same
+physical pixels after changing their location in the input window.
+This exploratory slice needs replication on distinct incidents.
+
+\section{Conclusion}
+The largest observed weakness is detection far from known fire outside the center.
+The next evaluation should compare models at a common alert budget,
+within distance bands, on regions or incidents excluded from model
+selection. Checkpoints already used validation scores. Neither the overlap
+screen nor the bootstrap establishes independent test performance.
+
+\bibliographystyle{IEEEtran}
+\bibliography{../references,reliability}
+\end{document}
