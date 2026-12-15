@@ -44,7 +44,7 @@ def main():
         half=metrics(p,x,y)
         reproduced.append(dict(id=row['id'],stage='fresh',protocol='P1 historical',model=ref['configuration'],seed=42,epochs=len(r['history']),best_epoch=r['best_epoch'],updates=sum(b['optimizer_steps'] for b in r['history']),presentations=sum(b['samples_seen'] for b in r['history']),wall_seconds=train['seconds'],peak_mib=train['peak'],reserved_mib=train['reserved'],ap=r['val']['auc_pr'],f1=r['val']['f1'],iou=r['val']['iou'],half_new_ap=half['new_ap'],half_recall_1pct=half['recall_0.01'],ap_delta=r['val']['auc_pr']-float(ref['overall_ap'])))
     table(R/'per_run.csv',replay+reproduced+allruns)
-    table(R/'multiseed_summary.csv',aggregate(replay+a+[r for r in allruns if r['stage']=='screen']))
+    table(R/'multiseed_summary.csv',aggregate(replay+a+[r for r in allruns if r['stage']=='ablate']+[r for r in allruns if r['stage']=='screen']))
     paired=[];sensitivity=[];abl=[];fail=[];counts={}
     for r in a:
         p=np.load(RUN/r['id']/'pred.npy',mmap_mode='r')
@@ -62,7 +62,8 @@ def main():
         if r['stage']=='native':
             sensitivity.append(dict(seed=42,model=r['model'],comparison='native minus fixed P2',**diff(r,find(r['model'],'P2',42))))
         if r['stage']=='ablate':
-            abl.append(dict(stage='P1',treatment=m,control=r['model'],**diff(find(m,'P1',42),r)))
+            assert r['order_hash']==find(m,'P1',r['seed'])['order_hash']
+            abl.append(dict(stage='P1',seed=r['seed'],treatment=m,control=r['model'],**diff(find(m,'P1',r['seed']),r)))
     screen={r['model']:r for r in allruns if r['stage']=='screen'}
     for name,control in [('stride1','resnet'),('nopool','resnet'),('density','unet'),('route','unet'),('propagate','route'),('propagate','density'),('attention','local'),('local','unet')]:
         abl.append(dict(stage='dev',treatment=name,control=control,**diff(screen[name],screen[control])))

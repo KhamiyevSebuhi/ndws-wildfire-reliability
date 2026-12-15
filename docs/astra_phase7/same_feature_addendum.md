@@ -1,0 +1,5 @@
+﻿# Conditional ablation addendum
+
+Recorded after internal screening and assessment and before any P1/P2 candidate confirmation. The fixed selected model is density. The original factorial screen compares it with the zero-feature U-Net and with conditional routing. A further same-feature control is needed to identify whether the pointwise projection is useful beyond exposure to the same detections. This addendum cannot change promotion.
+
+In P1 only, repeat seeds 42 to 44 at the fixed 6,552 updates. Direct concatenates the same 3 and 9 window observed-positive means as two additional first-layer channels with initially zero kernels. Shared tensors are identically initialized. Compare with the projection, which constrains the effective additional kernels through the 12 input channels. This changes parameterization and capacity by design. Score terminal checkpoints and preserve all paired differences. Credit Senan for previously investigating fire neighborhood features. Target under 20 extra minutes, within the same six-hour Astra allocation. GPU and CPU model-only comparisons include this arm.
