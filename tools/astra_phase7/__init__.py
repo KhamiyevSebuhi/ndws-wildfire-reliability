@@ -1,0 +1,1 @@
+﻿"""Isolated NDWS validation research."""
