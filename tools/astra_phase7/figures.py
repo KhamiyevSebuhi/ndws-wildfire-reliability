@@ -107,27 +107,29 @@ def main():
         a.barh([r['model'] for r in eff],[float(r[k]) for r in eff])
         a.set(xlabel=title)
     publish('efficiency')
-    _,axes=fig(m=2,h=5.6)
-    summary=rows(R/'multiseed_summary.csv')
-    for a,stage,title in zip(axes,['screen','confirm'],['Internal screening, seed 42','Reused validation, three seeds']):
+    _,axes=fig(2,2,h=6.6)
+    summary=rows(R/('all_summaries.csv' if (R/'all_summaries.csv').exists() else 'multiseed_summary.csv'))
+    for a,stage,title in zip(axes.flat,['screen','archive','P1','P2'],['Development, seed 42','Historical, AP-selected','P1, fixed updates','P2, fixed updates']):
         pts=[]
-        for r in summary:
-            if r['stage']!=stage or r['protocol']=='P2':continue
-            latency=next(float(t['cuda1_ms']) for t in eff if t['model']==r['model'])
-            pts.append((latency,float(r['ap']),r['model']))
-        if stage=='confirm':
+        if stage=='archive':
             for r in rows(ROOT/'results/phase6c/summary.csv'):
                 if r['device']=='cuda' and r['interval']=='forward' and r['precision']=='fp32' and r['batch']=='1' and r['ap_seeds']=='3':
-                    pts.append((float(r['median_ms']),float(r['validation_ap']),'H '+r['configuration'].replace('ResNet18 U-Net ','R ').replace('ImageNet','I').replace('SegFormer-B0','S').replace(' shared LR','')))
+                    pts.append((float(r['median_ms']),float(r['validation_ap']),r['configuration'].replace('ResNet18 U-Net ','R ').replace('ImageNet','IN').replace('SegFormer-B0','S').replace(' shared LR','')))
+        else:
+            for r in summary:
+                if stage=='screen' and r['stage']!='screen':continue
+                if stage!='screen' and (r['stage'] not in ['confirm','ablate'] or r['protocol']!=stage):continue
+                latency=next(float(t['cuda1_ms']) for t in eff if t['model']==r['model'])
+                pts.append((latency,float(r['ap']),r['model']))
         best=-1;front=[]
         for j,(lat,ap,k) in enumerate(sorted(pts)):
-            a.scatter(lat,ap,color='#136989' if not k.startswith('H ') else '#777777',s=20)
-            a.annotate(str(j+1),(lat,ap),xytext=(3,4),textcoords='offset points',fontsize=7)
+            a.scatter(lat,ap,color='#136989',s=20)
+            dx,dy={'route':(-36,-9),'propagate':(4,-2),'R IN frozen':(6,-10),'R IN full':(6,1),'R scratch':(6,0),'stride1':(-36,6),'resnet':(-30,5),'local':(3,4),'attention':(3,3),'S scratch':(-36,7),'S IN':(-22,5),'direct':(2,-12)}.get(k,(3,4))
+            a.annotate(k,(lat,ap),xytext=(dx,dy),textcoords='offset points',fontsize=7)
             if ap>best:front.append((lat,ap));best=ap
-        a.plot(*zip(*front),color='#c34d25',lw=.9)
+        a.plot(*zip(*front),color='#c34d25',lw=.9,zorder=1)
         a.set(title=title,xlabel='GPU B1 median (ms)',ylabel='AP')
-        a.margins(.15)
-        a.text(0,-.31,'\n'.join(f'{j+1}  {k}' for j,(_,_,k) in enumerate(sorted(pts))),transform=a.transAxes,va='top',fontsize=7)
+        a.margins(.19,.17)
     publish('pareto')
 if __name__=='__main__':main()
 

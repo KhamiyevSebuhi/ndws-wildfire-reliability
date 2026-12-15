@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-16T01:49:27.843034",
+ "archive_replayed": 25,
+ "fresh_retrained": 5,
+ "astra_training_runs": 36,
+ "strict_restores": 41,
+ "fresh_wall_seconds": 2666.220197400078,
+ "astra_block_seconds": 5376.923530099797,
+ "combined_seconds": 8043.143727499875,
+ "training_budget_seconds": 43200,
+ "official_test_access": false,
+ "baseline_hashes": 481
+}
