@@ -1,4 +1,6 @@
-﻿# Phase 7A gate report, 15 December 2026
+﻿**Historical gate record.** Resumption was authorized. See [completed audit](architecture_hypotheses.md) and [final results](final_research_report.md).
+
+# Phase 7A gate report, 15 December 2026
 
 **RESEARCH BLOCKED BY METHODOLOGICAL OR RESOURCE CONSTRAINTS**
 
@@ -52,3 +54,4 @@ $env:ASTRA_OUTPUT = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
 ```
 
 Results use zero-based array indices. The CSV preserves every pair. The JSON lists all repeated groups. The first occurrence is used only for the sensitivity counts.
+

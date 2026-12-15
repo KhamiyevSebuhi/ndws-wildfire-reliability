@@ -43,8 +43,12 @@ Invoke-AstraStage benchmark
 Invoke-AstraStage analysis
 Invoke-AstraStage figures
 Invoke-AstraStage validate
+Invoke-AstraStage direct_p2 @('enroll')
+Invoke-AstraStage direct_p2
+Invoke-AstraStage figures
 ```
 
 The conditional direct and schedule addenda describe this campaign's selected density candidate. A different winner on an independent rerun requires a new conditional addendum. The direct guard rejects that case. The final validation script checks counts for this exact branch of the protocol. The engine's --resume flag recovers interrupted runs from completed block checkpoints only. Exact recovery assumes the same machine, installed environment and input files. Historical trainer restoration uses src.train.train with the saved resolved config and resume=True. The original scheduling scripts were for sequencing this session only, including the December 18 deadline. Do not run both the manual sequence and those wrappers.
 
 Large checkpoint files and FP32 arrays remain local under runs/astra_phase7. Results, hashes, configuration manifests and analysis scripts are separately tracked. Run the integrity check from the original checkout as documented in the initial audit.
+For the final integrity check use the original checkout user for verify.py. The writer account could not open the v2 ZIP. The original account verified all files including both handoffs at closure. protected_close.json records the original process output, exit code, preservation manifest digest and timestamp. close.py checks this evidence against the manifest bytes and rehashes the new artifacts. The input receipt is session-specific. Creating a fresh receipt requires a fresh original-account verification. Use the exact original preservation manifest bytes because Git can normalize Windows line endings.
