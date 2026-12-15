@@ -44,7 +44,7 @@ def main():
         half=metrics(p,x,y)
         reproduced.append(dict(id=row['id'],stage='fresh',protocol='P1 historical',model=ref['configuration'],seed=42,epochs=len(r['history']),best_epoch=r['best_epoch'],updates=sum(b['optimizer_steps'] for b in r['history']),presentations=sum(b['samples_seen'] for b in r['history']),wall_seconds=train['seconds'],peak_mib=train['peak'],reserved_mib=train['reserved'],ap=r['val']['auc_pr'],f1=r['val']['f1'],iou=r['val']['iou'],half_new_ap=half['new_ap'],half_recall_1pct=half['recall_0.01'],ap_delta=r['val']['auc_pr']-float(ref['overall_ap'])))
     table(R/'per_run.csv',replay+reproduced+allruns)
-    table(R/'multiseed_summary.csv',aggregate(replay+a+[r for r in allruns if r['stage']=='ablate']+[r for r in allruns if r['stage']=='screen']))
+    table(R/'multiseed_summary.csv',aggregate(replay+a+[r for r in allruns if r['stage']=='schedule']+[r for r in allruns if r['stage']=='ablate']+[r for r in allruns if r['stage']=='screen']))
     paired=[];sensitivity=[];abl=[];fail=[];counts={}
     for r in a:
         p=np.load(RUN/r['id']/'pred.npy',mmap_mode='r')
@@ -70,6 +70,15 @@ def main():
     for r in allruns:
         if r['stage']=='recipe':
             abl.append(dict(stage='dev',treatment=r['id'],control=r['model'],**diff(r,screen[r['model']])))
+    schedule=[r for r in allruns if r['stage']=='schedule']
+    assert len(schedule)==6
+    for seed in [42,43,44]:
+        u,v=[next(r for r in schedule if r['seed']==seed and r['model']==model) for model in ('unet',m)]
+        for r in (u,v):
+            base=find(r['model'],'P1',seed)
+            assert base['order_hash']==r['order_hash']
+            abl.append(dict(stage='P1 schedule',seed=seed,treatment=r['model']+' cosine',control=r['model'],**diff(r,base)))
+        paired.append(dict(seed=seed,protocol='P1 exploratory cosine',model=m,reference='unet',**diff(v,u)))
     table(R/'matched_comparisons.csv',paired)
     table(R/'duplicate_sensitivity_results.csv',sensitivity)
     table(R/'ablation_results.csv',abl)
