@@ -1,0 +1,15 @@
+﻿{
+  "stage": "7A halted",
+  "files_reverified": 481,
+  "sha256_mismatches": 0,
+  "runs_hash_verified": 25,
+  "zip_verified": 2,
+  "raw_training_rows_verified": 14979,
+  "duplicate_excess": 424,
+  "distinct_val_target_matches": 15,
+  "training_seconds": 0,
+  "retrained": 0,
+  "checkpoint_replays": 0,
+  "formal_tests": 0,
+  "original_clean": true
+}
