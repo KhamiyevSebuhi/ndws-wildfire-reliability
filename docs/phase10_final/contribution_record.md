@@ -1,0 +1,11 @@
+﻿# Ferid’s individual contribution record
+
+|Work|Evidence and ownership|
+|---|---|
+|Original engineering|Implemented the 12-channel SegFormer wrapper, matched scratch, full and frozen ResNet18 U-Nets, transfer mapping, differential learning rates, masked loss extensions and the independent stride-16 CNN–Transformer hybrid. Integrated CUDA checks and reproducible training into the shared code. [Original contribution record](../phase6a_ferid_contributions.md) lists commits and the blocked Sentinel-2 experiment.|
+|Evaluation and efficiency|Implemented checkpoint and prediction replay, experiment provenance, validation handoff, fixed-budget metrics, loss comparisons and resident CPU/GPU timing. The 25 original runs include team baselines.|
+|Phase 7|Audited exact input-target repetitions and class exposure, grouped development partitions and deterministic sensitivity controls. Compared high-resolution encoders, propagation features, density projection and direct feature ablations. Prior team work informed these choices.|
+|Phase 8|Evaluated persistence and expansion routing, environmental conditioning, capacity, input and recipe controls. Recovered interrupted evidence and checked averaging and batch normalization. Retained negative full-data comparisons.|
+|Phases 9 and 10|Verified both supplied packages, instrumented the Ferid launcher externally, captured update controls, implemented and paired supplemental transfer and source-order experiments, measured feature reliance, evaluated bounded combinations and prepared local teammate ZIPs. [Inventory](../../results/phase10_final/inventory.csv) separates new fits from replays and continuations.|
+
+Sanan (Sənan) supplied the original Standard U-Net and shared trainer. Sebuhi supplied data processing, constants, baselines, shared metrics, both FireComp packages and launchers. Yaqub’s assessment convention informed the spatial diagnostics. Calibration, deployment thresholds and team report assembly remain separate responsibilities. The architectures, source datasets and pretrained weights retain their original attribution. This record describes experimental and engineering contributions without assigning percentages or claiming external dissemination.
