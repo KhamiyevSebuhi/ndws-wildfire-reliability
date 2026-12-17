@@ -45,3 +45,12 @@ report/*.out
 report/*.bbl
 report/*.blg
 report/*.synctex.gz
+
+/run.ps1
+/mixed_ndws.py
+/MIXED_NDWS.md
+/firecomp_ndws_masks.npz
+/data/ndws_firecomp_mixed/
+/runs/phase9_firecomp/
+/runs/segformer_ndws_firecomp_*/
+/configs/segformer_ndws_firecomp_*.yaml
