@@ -3,27 +3,34 @@
 \input{generated/dataset_stats}
 \graphicspath{{../results/reliability/study/}{figures/}}
 \title{Reliability of Next-Day Wildfire Predictions\\under Spatial Overlap and Limited Alert Budgets}
-\author{\IEEEauthorblockN{NDWS Wildfire Reliability Study}}
+\usepackage{fontspec}
+\usepackage[hidelinks]{hyperref}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{DejaVu Serif}}
+\author{\IEEEauthorblockN{Səbuhi Xamiyev\qquad Fərid Səmədov\qquad Yaqub Xəlilli\qquad Sənan Hacıyev}}
+\hypersetup{pdfauthor={Səbuhi Xamiyev and Fərid Səmədov and Yaqub Xəlilli and Sənan Hacıyev},pdftitle={Reliability of Next-Day Wildfire Predictions under Spatial Overlap and Limited Alert Budgets}}
+\XeTeXgenerateactualtext=1
 \begin{document}
 \maketitle
 \pagestyle{plain}
 \thispagestyle{plain}
 
 \begin{abstract}
-A fire map can rank pixels well while missing newly detected fire
-outside its central region. We examine this distinction on Next Day
-Wildfire Spread (NDWS) using three baselines and 25 neural training
-runs. Standard U-Net achieved the highest mean validation average
-precision among six replicated configurations, 0.3123 across three
-seeds. We investigated probability calibration and decision costs on
-625 validation tiles after excluding linked tiles from threshold fitting.
-An increasing logistic transformation reduced mean Brier score from
-0.01819 to 0.01195. In a paired comparison of 2,106 positive pixels
-observed in shifted windows, U-Net recall averaged 26.18\% in central
-views and 5.87\% in outer views. We quantify the coverage trade-off of
-reserving a share of a fixed alert budget for distant outer locations.
-This exploratory analysis supports reporting spatial coverage alongside
-average precision and calibration.
+How well do next-day wildfire models detect fire in locations
+that appear inactive today? We study three baselines, an initial
+25-run benchmark and two frozen ensembles on Next Day Wildfire
+Spread. We exclude overlapping scenes from threshold and calibration
+fitting and compare both ensembles on the same 625 validation tiles.
+A four-model average achieved higher average precision on distant
+new detections than a proximity U-Net ensemble (0.22459 versus
+0.20585). At individually fitted decision thresholds, the proximity
+ensemble recovered more of those detections (19.76\% versus 17.11\%).
+Calibration reduced both models' probability errors. With alerts
+limited to 2\% of observed pixels, the four-model ensemble reached only
+four of 4,725 distant outer positives. Reserving capacity for this group
+increased that count to 243 at the cost of 712 fewer correct alerts
+overall. This internal validation study quantifies a spatial coverage
+trade-off for satellite monitoring. The project repository is available at
+\url{https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability}.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -377,7 +384,200 @@ At 2\%, mean detections on distant outer positives rose from 6.3 to
 We retain pooled ranking as the reference. An operational choice
 would require external costs and independent evaluation.
 
+\section{Comparison of frozen ensembles}
+\subsection{Shared protocol and model selection}
+We evaluated the original single-precision scores of two ensembles.
+The proximity ensemble (NDWS v1, revision \texttt{f3de413}) averages
+three U-Nets with seeds 43, 44 and 45. It adds $1/(1+d)$ to the
+twelve channels, where $d$ is distance to today's nearest detected fire.
+Training included an auxiliary count loss. AP-new on the initial
+1,252 selection tiles determined epochs 5, 7 and 3, respectively.
+The release uses separate thresholds for all, new and distant pixels.
+We reproduced its six sets of reference metrics on full validation
+and assessment. For our comparison, we refit a single raw-score
+threshold per ensemble on the same screened 789 tiles and apply it
+unchanged to every region. This screen cannot undo earlier model
+selection.
+
+The four-model ensemble (\texttt{trio\_A1}) averages probabilities
+from a standard focal U-Net, a density-based U-Net, a U-Net with
+direct fire features and a SegFormer-B0 trained with supplemental
+FireComp masks. We reconstructed every score exactly from its four
+members. This exploratory combination was selected using validation
+results. Training inputs and optimization budgets differ between
+the two ensembles, so the comparison concerns the released predictors.
+
+\begin{table}[t]
+\centering\small
+\caption{Frozen ensembles on 625 common validation tiles. The same
+789 tiles determine both raw-score thresholds and the separate
+calibration fits. Distant pixels are new-fire candidates more than
+five pixels from an observed fire in the same tile.}
+\label{tab:ensembles}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Measure & Proximity & Four models\\
+\midrule
+Overall AP & .30840 & .32364\\
+New-fire AP & .26402 & .27689\\
+Distant new-fire AP & .20585 & .22459\\
+\midrule
+Screened threshold & .40120 & .41156\\
+$F_1$ at 0.5 & .16253 & .31321\\
+$F_1$ at screened threshold & .35500 & .36508\\
+Overall recall (\%) & 36.37 & 36.36\\
+New-fire recall (\%) & 25.45 & 26.72\\
+Distant new-fire recall (\%) & 19.76 & 17.11\\
+False positive pixels & 25,046 & 22,960\\
+\midrule
+Raw Brier & .021511 & .014038\\
+Calibrated Brier & .011871 & .011760\\
+Raw ECE (\%) & 8.87 & 3.79\\
+Calibrated ECE (\%) & .50 & .52\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ranking, thresholds and probability error}
+Across all 1,877 validation tiles, AP was 0.32000 for the proximity
+ensemble and 0.33290 for the four-model ensemble. Table~\ref{tab:ensembles}
+restricts both to the same 625 tiles. The four-model ensemble ranked
+distant new positives better, yet the proximity ensemble detected a
+larger fraction at the fitted cuts. Each cut maximized overall $F_1$
+on the screened fitting set. Neither optimized distant recall.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.88\textwidth]{../results/reliability/comparison.png}
+\caption{Fire probabilities on the same 2,504,914 observed assessment
+pixels. Each point represents a nonempty probability bin. Larger markers
+indicate greater support. The dashed line represents agreement between
+mean score and observed frequency.}
+\label{fig:finalcal}
+\end{figure*}
+
+We resampled the 472 connected assessment components 1,000 times,
+keeping both models and their calibration functions fixed in each
+paired draw. Brier score fell by 0.00964 for the proximity ensemble
+(95\% percentile interval 0.00857--0.01064) and by 0.00228 for the
+four-model ensemble (0.00151--0.00295).
+After calibration, the difference between the four-model and proximity
+scores was $-0.000111$ (95\% interval $[-0.000252,0.000030]$).
+The interval includes zero. The evidence for improvement within each
+model is stronger than the evidence for a difference between the two
+calibrated predictors (Fig.~\ref{fig:finalcal}).
+
+\subsection{Where the alerts go}
+On the same 88 paired windows, central and outer recall were
+33.33\% and 4.70\% for the proximity ensemble and 30.29\% and
+7.31\% for the four-model ensemble. On the full assessment set,
+new-fire recall fell from 34.51\% to 20.31\% between the lowest and
+highest wind groups for the proximity ensemble, and from 39.48\% to
+19.66\% for the four-model ensemble.
+
+We applied the same fixed 10\% reserve described above to both
+ensembles at 2\% total capacity (Table~\ref{tab:reserve}). This policy
+changes the geographic allocation of alerts without retraining.
+A monitoring team would need to decide how much overall coverage
+it could trade for coverage of distant areas.
+
+\begin{table}[t]
+\centering\small
+\caption{Expected detections at 2\% capacity, rounded to whole pixels.
+The outer column counts only the 4,725 distant outer positives.
+The total column includes all regions.}
+\label{tab:reserve}
+\begin{tabular}{llrrr}
+\toprule
+Model & Policy & Outer & Total & $F_1$\\
+\midrule
+Proximity & Pooled & 0 & 15,655 & .3614\\
+Proximity & Reserve & 285 & 14,936 & .3448\\
+Four models & Pooled & 4 & 16,170 & .3733\\
+Four models & Reserve & 243 & 15,458 & .3568\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Matched transfer experiment}
+We separately compared six pairs of U-Net runs (seeds 42, 43, 44,
+101, 202 and 303) with 6,552 optimizer updates per run. The control
+used NDWS alone. The transfer arm used supplemental FireComp masks
+for pretraining followed by NDWS fine-tuning. Missing environmental
+inputs were represented by neutral values. The expanded training
+pool contained 32,952 examples. We verified the full-validation
+rankings from the original probabilities. In all six pairs, transfer
+improved overall AP and AP-new. Raw Brier improved in four pairs.
+Table~\ref{tab:transfer} distinguishes these results from the screened
+assessment. The six repeats reuse the same scenes.
+
+\begin{table}[t]
+\centering\small
+\caption{Mean across six paired U-Net runs. The first three rows
+use full validation. The last two use separate fits on the screened
+789 tiles and evaluation on 625 tiles.}
+\label{tab:transfer}
+\begin{tabular}{lrr}
+\toprule
+Metric & NDWS only & Transfer\\
+\midrule
+Overall AP & .29866 & .30946\\
+New-fire AP & .24856 & .26074\\
+Raw Brier & .012964 & .012878\\
+\midrule
+Calibrated Brier & .012016 & .011955\\
+Screened $F_1$ & .34195 & .34153\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.87\textwidth]{gallery.png}
+\caption{Standard U-Net at seed 42. Six highest and six lowest tile $F_1$ values among 431 tiles
+with at least ten positives. Ties favor the lower index. Examples may share a fire.}
+\label{fig:gallery}
+\end{figure*}
+
 \section{Additional model evidence}
+\subsection{Training strategy and model choice}
+The companion NDWS study at revision
+\href{https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/models/NDWS_Sanan_v1}{\texttt{f3de413}}
+also examined direct mixing of \href{https://huggingface.co/datasets/justuskarlsson/FireComp}{FireComp}
+masks and a two-encoder architecture. The 17,973 additional mask pairs
+account for 54.5\% of the combined pool. They supply no new measurements
+for the eleven environmental channels. In the seed-42 mixture comparison
+(Table~\ref{tab:choice}), direct mixing produced a small decline in
+AP-new. This comparison and the six-seed transfer study differ in
+schedule, model and evaluation population.
+
+\begin{table}[t]
+\centering\small
+\caption{Archived NDWS experiments on the 625 comparison tiles.
+Within the lower block, the dual encoder separates fire and proximity
+inputs from environmental inputs. Each ensemble averages three seeds.}
+\label{tab:choice}
+\begin{tabular}{lrr}
+\toprule
+Configuration & AP-new & Distant AP-new\\
+\midrule
+NDWS only, seed 42 & .25767 & .19890\\
+NDWS and FireComp, seed 42 & .25680 & .19726\\
+\midrule
+Proximity ensemble & .26402 & .20585\\
+Dual encoder ensemble & .26884 & .20459\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The dual encoder achieved higher assessment AP-new. The release
+retained the proximity model because the dual encoder fell short of
+the selection criterion on the 1,252 selection tiles (AP-new .28505
+versus .28552). The separate WildfireSpreadTS experiments use a
+different pixel size and observation history. We exclude them from
+this NDWS comparison.
+
 \subsection{Distance channel and auxiliary count}
 We checked six additional archived U-Net runs in the companion
 experiment revision~\cite{ndwsrecords}. Each distance model takes the
@@ -475,13 +675,7 @@ Count, 42 & New & .275 & .234 & .478 & .314\\
 \end{tabular}
 \end{table}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.87\textwidth]{gallery.png}
-\caption{Standard U-Net at seed 42. Six highest and six lowest tile $F_1$ values among 431 tiles
-with at least ten positives. Ties favor the lower index. Examples may share a fire.}
-\label{fig:gallery}
-\end{figure*}
+
 
 The archived benchmark comprises 6,727,699 observed pixels and
 84,331 positives overall. Its new-fire population includes 60,758
@@ -492,17 +686,16 @@ provides historical context. It cannot establish out-of-sample
 performance of the newly proposed calibration or allocation rules.
 
 \section{Discussion and conclusion}
-At the same screened decision rule, tile 623 contains 34 detections
+Under the standard U-Net seed-42 rule, tile 623 contains 34 detections
 among 39 fire pixels. Tile 1735 contains three among 848
 (Fig.~\ref{fig:gallery}).
 
-Standard U-Net had
-the strongest replicated full-validation ranking under the observed
-training budgets. Calibration improved mean probability quality,
-with a small further gain from spatial grouping. Paired views
-identified a location-dependent detection gap even when aligned
-local inputs agreed. Reserving capacity improved distant coverage at
-a measurable cost elsewhere.
+In the initial six-configuration benchmark, standard U-Net had
+the strongest average ranking. The later four-model ensemble led
+on assessment AP, while the proximity ensemble detected more
+distant new positives at its screened threshold. Calibration reduced
+the error of both ensembles. These results support reporting detection
+coverage by location together with ranking and probability error.
 
 The overlap screen cannot identify all shared incidents. Prior use of
 the official test split and validation-based checkpoint selection limit
@@ -510,7 +703,11 @@ generalization claims. The next study should fix its alert budget before
 evaluation, compare overlapping views of each location, and reserve
 incidents from unseen regions and dates for a prospective assessment.
 
-\IEEEtriggeratref{2}
+
+\subsection*{Reproducibility}
+The command \texttt{python -m analysis.comparison} checks the tracked counts, binned calibration errors and alert allocations. The pixel-level replay additionally requires the original NDWS validation data, training inputs for environmental cut points and the archived four-model probabilities. The analysis guide lists the data fingerprints and source revisions.
+
+\newpage
 \bibliographystyle{IEEEtran}
 \bibliography{references,ferid_references,reliability/reliability}
 \end{document}
