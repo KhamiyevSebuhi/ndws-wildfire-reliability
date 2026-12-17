@@ -1,0 +1,158 @@
+phase,id,group,protocol,kind,seed,scope,updates,endpoints
+0-6,phase4_resnet18_unet_frozen_focal_fp32_seed42,ResNet18 U-Net ImageNet frozen,P1 historical,fresh start,42,validation,4680,1
+0-6,phase4_resnet18_unet_frozen_focal_fp32_seed43,ResNet18 U-Net ImageNet frozen,P1 historical,fresh start,43,validation,5616,1
+0-6,phase4_resnet18_unet_frozen_focal_fp32_seed44,ResNet18 U-Net ImageNet frozen,P1 historical,fresh start,44,validation,6084,1
+0-6,phase4_resnet18_unet_pretrained_focal_fp32_seed42,ResNet18 U-Net ImageNet full,P1 historical,fresh start,42,validation,5148,1
+0-6,phase4_resnet18_unet_pretrained_focal_fp32_seed43,ResNet18 U-Net ImageNet full,P1 historical,fresh start,43,validation,7488,1
+0-6,phase4_resnet18_unet_pretrained_focal_fp32_seed44,ResNet18 U-Net ImageNet full,P1 historical,fresh start,44,validation,5148,1
+0-6,phase4_resnet18_unet_scratch_focal_fp32_seed42,ResNet18 U-Net scratch,P1 historical,fresh start,42,validation,5616,1
+0-6,phase4_resnet18_unet_scratch_focal_fp32_seed43,ResNet18 U-Net scratch,P1 historical,fresh start,43,validation,6552,1
+0-6,phase4_resnet18_unet_scratch_focal_fp32_seed44,ResNet18 U-Net scratch,P1 historical,fresh start,44,validation,5148,1
+0-6,phase4_segformer_focal_fp32_seed42,SegFormer-B0 scratch,P1 historical,fresh start,42,validation,14040,1
+0-6,phase4_segformer_focal_fp32_seed43,SegFormer-B0 scratch,P1 historical,fresh start,43,validation,14040,1
+0-6,phase4_segformer_focal_fp32_seed44,SegFormer-B0 scratch,P1 historical,fresh start,44,validation,14040,1
+0-6,phase4_unet_focal_fp32_seed42,Standard U-Net,P1 historical,fresh start,42,validation,8892,1
+0-6,phase4_unet_focal_fp32_seed43,Standard U-Net,P1 historical,fresh start,43,validation,7020,1
+0-6,phase4_unet_focal_fp32_seed44,Standard U-Net,P1 historical,fresh start,44,validation,7488,1
+0-6,phase5f_a1_shared_lr_seed42,SegFormer-B0 ImageNet shared LR,P1 historical,fresh start,42,validation,14040,1
+0-6,phase5g_a1_shared_lr_seed43,SegFormer-B0 ImageNet shared LR,P1 historical,fresh start,43,validation,14040,1
+0-6,phase5g_a1_shared_lr_seed44,SegFormer-B0 ImageNet shared LR,P1 historical,fresh start,44,validation,14040,1
+0-6,phase5d_l4_bce_seed42,U-Net bce,P1 historical,fresh start,42,validation,7020,1
+0-6,phase5d_l2_bce_pos3_seed42,U-Net bce_pos3,P1 historical,fresh start,42,validation,7020,1
+0-6,phase5d_l1_bce_unweighted_seed42,U-Net bce_unweighted,P1 historical,fresh start,42,validation,7020,1
+0-6,phase5d_l3_focal_pos3_seed42,U-Net focal_pos3,P1 historical,fresh start,42,validation,7020,1
+0-6,phase5j_resnet18_differential_seed42,ResNet18 U-Net ImageNet differential LR,P1 historical,fresh start,42,validation,5148,1
+0-6,phase5f_a2_differential_lr_seed42,SegFormer-B0 ImageNet differential LR,P1 historical,fresh start,42,validation,14040,1
+0-6,phase5h_resnet18_hybrid_unet_seed42,Independent hybrid,P1 historical,fresh start,42,validation,5148,1
+7,fresh_phase4_unet_focal_fp32_seed42,Standard U-Net,P1 historical,fresh start,42,validation,8892,1
+7,fresh_phase4_resnet18_unet_scratch_focal_fp32_seed42,ResNet18 U-Net scratch,P1 historical,fresh start,42,validation,7020,1
+7,fresh_phase4_resnet18_unet_pretrained_focal_fp32_seed42,ResNet18 U-Net ImageNet full,P1 historical,fresh start,42,validation,6552,1
+7,fresh_phase4_segformer_focal_fp32_seed42,SegFormer-B0 scratch,P1 historical,fresh start,42,validation,7020,1
+7,fresh_phase5f_a1_shared_lr_seed42,SegFormer-B0 ImageNet shared LR,P1 historical,fresh start,42,validation,14040,1
+7,ablate_P1_direct_bce3_constant_42,direct ablate bce3 constant,P1,fresh start,42,validation,6552,1
+7,ablate_P1_direct_bce3_constant_43,direct ablate bce3 constant,P1,fresh start,43,validation,6552,1
+7,ablate_P1_direct_bce3_constant_44,direct ablate bce3 constant,P1,fresh start,44,validation,6552,1
+7,confirm_P1_density_bce3_constant_42,density confirm bce3 constant,P1,fresh start,42,validation,6552,1
+7,confirm_P1_density_bce3_constant_43,density confirm bce3 constant,P1,fresh start,43,validation,6552,1
+7,confirm_P1_density_bce3_constant_44,density confirm bce3 constant,P1,fresh start,44,validation,6552,1
+7,confirm_P1_unet_bce3_constant_42,unet confirm bce3 constant,P1,fresh start,42,validation,6552,1
+7,confirm_P1_unet_bce3_constant_43,unet confirm bce3 constant,P1,fresh start,43,validation,6552,1
+7,confirm_P1_unet_bce3_constant_44,unet confirm bce3 constant,P1,fresh start,44,validation,6552,1
+7,confirm_P2_density_bce3_constant_42,density confirm bce3 constant,P2,fresh start,42,validation,6552,1
+7,confirm_P2_density_bce3_constant_43,density confirm bce3 constant,P2,fresh start,43,validation,6552,1
+7,confirm_P2_density_bce3_constant_44,density confirm bce3 constant,P2,fresh start,44,validation,6552,1
+7,confirm_P2_unet_bce3_constant_42,unet confirm bce3 constant,P2,fresh start,42,validation,6552,1
+7,confirm_P2_unet_bce3_constant_43,unet confirm bce3 constant,P2,fresh start,43,validation,6552,1
+7,confirm_P2_unet_bce3_constant_44,unet confirm bce3 constant,P2,fresh start,44,validation,6552,1
+7,native_P2native_density_bce3_constant_42,density native bce3 constant,P2native,fresh start,42,validation,6552,1
+7,native_P2native_unet_bce3_constant_42,unet native bce3 constant,P2native,fresh start,42,validation,6552,1
+7,recipe_internal_density_bce3_cosine_42,density recipe bce3 cosine,internal,fresh start,42,development,1905,1
+7,recipe_internal_density_focal_constant_42,density recipe focal constant,internal,fresh start,42,development,1905,1
+7,recipe_internal_unet_bce3_cosine_42,unet recipe bce3 cosine,internal,fresh start,42,development,1905,1
+7,recipe_internal_unet_focal_constant_42,unet recipe focal constant,internal,fresh start,42,development,1905,1
+7,schedule_P1_density_bce3_cosine_42,density schedule bce3 cosine,P1,fresh start,42,validation,6552,1
+7,schedule_P1_density_bce3_cosine_43,density schedule bce3 cosine,P1,fresh start,43,validation,6552,1
+7,schedule_P1_density_bce3_cosine_44,density schedule bce3 cosine,P1,fresh start,44,validation,6552,1
+7,schedule_P1_unet_bce3_cosine_42,unet schedule bce3 cosine,P1,fresh start,42,validation,6552,1
+7,schedule_P1_unet_bce3_cosine_43,unet schedule bce3 cosine,P1,fresh start,43,validation,6552,1
+7,schedule_P1_unet_bce3_cosine_44,unet schedule bce3 cosine,P1,fresh start,44,validation,6552,1
+7,screen_internal_attention_bce3_constant_42,attention screen bce3 constant,internal,fresh start,42,development,1905,1
+7,screen_internal_density_bce3_constant_42,density screen bce3 constant,internal,fresh start,42,development,1905,1
+7,screen_internal_local_bce3_constant_42,local screen bce3 constant,internal,fresh start,42,development,1905,1
+7,screen_internal_nopool_bce3_constant_42,nopool screen bce3 constant,internal,fresh start,42,development,1905,1
+7,screen_internal_propagate_bce3_constant_42,propagate screen bce3 constant,internal,fresh start,42,development,1905,1
+7,screen_internal_resnet_bce3_constant_42,resnet screen bce3 constant,internal,fresh start,42,development,1905,1
+7,screen_internal_route_bce3_constant_42,route screen bce3 constant,internal,fresh start,42,development,1905,1
+7,screen_internal_stride1_bce3_constant_42,stride1 screen bce3 constant,internal,fresh start,42,development,1905,1
+7,screen_internal_unet_bce3_constant_42,unet screen bce3 constant,internal,fresh start,42,development,1905,1
+7,followup_P2_direct_bce3_constant_42,direct followup bce3 constant,P2,fresh start,42,validation,6552,1
+7,followup_P2_direct_bce3_constant_43,direct followup bce3 constant,P2,fresh start,43,validation,6552,1
+7,followup_P2_direct_bce3_constant_44,direct followup bce3 constant,P2,fresh start,44,validation,6552,1
+8,opt_fit_unet_standard_42,unet standard,fit,fresh start,42,development,6552,2
+8,opt_fit_unet_standard_43,unet standard,fit,fresh start,43,development,6552,2
+8,opt_fit_unet_focal_42,unet focal,fit,fresh start,42,development,6552,2
+8,opt_fit_unet_focal_43,unet focal,fit,fresh start,43,development,6552,2
+8,opt_fit_unet_lower_42,unet lower,fit,fresh start,42,development,6552,2
+8,opt_fit_unet_lower_43,unet lower,fit,fresh start,43,development,6552,2
+8,opt_fit_unet_long_42,unet long,fit,fresh start,42,development,9828,2
+8,opt_fit_unet_long_43,unet long,fit,fresh start,43,development,9828,2
+8,screen_fit_binary_long_42,binary long,fit,fresh start,42,development,9828,1
+8,screen_fit_binary_long_43,binary long,fit,fresh start,43,development,9828,1
+8,screen_fit_strata_long_42,strata long,fit,fresh start,42,development,9828,1
+8,screen_fit_strata_long_43,strata long,fit,fresh start,43,development,9828,1
+8,screen_fit_heads_long_42,heads long,fit,fresh start,42,development,9828,1
+8,screen_fit_heads_long_43,heads long,fit,fresh start,43,development,9828,1
+8,screen_fit_pe_long_42,pe long,fit,fresh start,42,development,9828,1
+8,screen_fit_pe_long_43,pe long,fit,fresh start,43,development,9828,1
+8,screen_fit_capacity_long_42,capacity long,fit,fresh start,42,development,9828,1
+8,screen_fit_capacity_long_43,capacity long,fit,fresh start,43,development,9828,1
+8,screen_fit_pe_plain_long_42,pe_plain long,fit,fresh start,42,development,9828,1
+8,screen_fit_pe_plain_long_43,pe_plain long,fit,fresh start,43,development,9828,1
+8,screen_fit_ems_long_42,ems long,fit,fresh start,42,development,9828,1
+8,screen_fit_ems_long_43,ems long,fit,fresh start,43,development,9828,1
+8,screen_fit_mixed_long_42,mixed long,fit,fresh start,42,development,9828,1
+8,screen_fit_mixed_long_43,mixed long,fit,fresh start,43,development,9828,1
+8,paired_P1_unet_long_42,unet long,P1,fresh start,42,validation,9828,1
+8,paired_P1_unet_long_43,unet long,P1,fresh start,43,validation,9828,1
+8,paired_P1_unet_long_44,unet long,P1,fresh start,44,validation,9828,1
+8,paired_P1_ems_long_42,ems long,P1,fresh start,42,validation,9828,1
+8,paired_P1_ems_long_43,ems long,P1,fresh start,43,validation,9828,1
+8,paired_P1_ems_long_44,ems long,P1,fresh start,44,validation,9828,1
+8,reference_P1_unet_standard_42,unet standard,P1,fresh start,42,validation,6552,1
+8,reference_P1_unet_standard_43,unet standard,P1,fresh start,43,validation,6552,1
+8,reference_P1_unet_standard_44,unet standard,P1,fresh start,44,validation,6552,1
+8,ablate_P1_mixed_long_42,mixed long,P1,fresh start,42,validation,9828,1
+8,ablate_P1_mixed_long_43,mixed long,P1,fresh start,43,validation,9828,1
+8,ablate_P1_mixed_long_44,mixed long,P1,fresh start,44,validation,9828,1
+8,paired_P2_unet_long_42,unet long,P2,fresh start,42,validation,9828,1
+8,paired_P2_unet_long_43,unet long,P2,fresh start,43,validation,9828,1
+8,paired_P2_unet_long_44,unet long,P2,fresh start,44,validation,9828,1
+8,paired_P2_ems_long_42,ems long,P2,fresh start,42,validation,9828,1
+8,paired_P2_ems_long_43,ems long,P2,fresh start,43,validation,9828,1
+8,paired_P2_ems_long_44,ems long,P2,fresh start,44,validation,9828,1
+8,followup_P1_pe_plain_long_42,pe_plain long,P1,fresh start,42,validation,9828,1
+8,followup_P1_pe_plain_long_43,pe_plain long,P1,fresh start,43,validation,9828,1
+8,followup_P1_pe_plain_long_44,pe_plain long,P1,fresh start,44,validation,9828,1
+8,followup_P1_capacity_long_42,capacity long,P1,fresh start,42,validation,9828,1
+8,followup_P1_capacity_long_43,capacity long,P1,fresh start,43,validation,9828,1
+8,followup_P1_capacity_long_44,capacity long,P1,fresh start,44,validation,9828,1
+8,followup_P1_binary_long_42,binary long,P1,fresh start,42,validation,9828,1
+8,followup_P1_binary_long_43,binary long,P1,fresh start,43,validation,9828,1
+8,followup_P1_binary_long_44,binary long,P1,fresh start,44,validation,9828,1
+9,F1_42,F1,primary,fresh start,42,validation,21090,2
+9,extended_42,extended,primary,continuation,42,validation,21090,1
+9,F2_42,F2,primary,continuation,42,validation,14040,1
+9,F3_42,F3,primary,fresh start,42,validation,14040,1
+9,F3_43,F3,primary,fresh start,43,validation,14040,1
+9,F3_44,F3,primary,fresh start,44,validation,14040,1
+9,Ubase_42,Ubase,primary,fresh start,42,validation,6552,1
+9,Ubase_43,Ubase,primary,fresh start,43,validation,6552,1
+9,Ubase_44,Ubase,primary,fresh start,44,validation,6552,1
+9,Utransfer_42,Utransfer,primary,fresh start,42,validation,6552,1
+9,Utransfer_43,Utransfer,primary,fresh start,43,validation,6552,1
+9,Utransfer_44,Utransfer,primary,fresh start,44,validation,6552,1
+9,Ubase_101,Ubase,extra,fresh start,101,validation,6552,1
+9,Ubase_202,Ubase,extra,fresh start,202,validation,6552,1
+9,Ubase_303,Ubase,extra,fresh start,303,validation,6552,1
+9,Uhidden_42,Uhidden,primary,fresh start,42,validation,6552,1
+9,Uhidden_43,Uhidden,primary,fresh start,43,validation,6552,1
+9,Uhidden_44,Uhidden,primary,fresh start,44,validation,6552,1
+9,Uinterleave_42,Uinterleave,primary,fresh start,42,validation,6552,1
+9,Uinterleave_43,Uinterleave,primary,fresh start,43,validation,6552,1
+9,Uinterleave_44,Uinterleave,primary,fresh start,44,validation,6552,1
+9,Ushort_42,Ushort,primary,fresh start,42,validation,4368,1
+9,Ushort_43,Ushort,primary,fresh start,43,validation,4368,1
+9,Ushort_44,Ushort,primary,fresh start,44,validation,4368,1
+9,Utransfer_101,Utransfer,extra,fresh start,101,validation,6552,1
+9,Utransfer_202,Utransfer,extra,fresh start,202,validation,6552,1
+9,Utransfer_303,Utransfer,extra,fresh start,303,validation,6552,1
+10,expanded_42,expanded,expanded primary,fresh start,42,validation,30870,2
+10,fork_14040,fork,expanded primary 14040,continuation,42,validation,14040,1
+10,fork_21090,fork,expanded primary 21090,continuation,42,validation,21090,1
+10,T2_42,T2,expanded primary,fresh start,42,validation,6552,1
+10,T2_43,T2,expanded primary,fresh start,43,validation,6552,1
+10,T2_44,T2,expanded primary,fresh start,44,validation,6552,1
+10,T2_101,T2,expanded extra,fresh start,101,validation,6552,1
+10,T2_202,T2,expanded extra,fresh start,202,validation,6552,1
+10,T2_303,T2,expanded extra,fresh start,303,validation,6552,1
+10,Atransfer_42,Atransfer,expanded primary,fresh start,42,validation,14040,1

@@ -1,0 +1,411 @@
+{
+ "source": {
+  "command": [
+   "powershell",
+   "-NoProfile",
+   "-ExecutionPolicy",
+   "Bypass",
+   "-File",
+   "C:\\Users\\ADMIN\\ndws-astra-phase8\\run_32952.ps1",
+   "-Model",
+   "Ferid",
+   "-Python",
+   "C:\\Users\\ADMIN\\ndws-wildfire-reliability\\.venv-gpu\\Scripts\\python.exe"
+  ],
+  "path": "runs/segformer_ndws_firecomp_32952_20261217_190421_816",
+  "config": "88f0a3778931aa56e47d1ec0b3c1351f438f6e0400ec45c6e2c75c9a9e2ec274",
+  "base": "a10f1b14113b1d8f71c7a1b82e4fd866bfa510fc"
+ },
+ "audit": "be1181f5985137f0089841c1c93f83d917ff63f48bbeeee90d0a9d916ae425a9",
+ "jobs": [
+  {
+   "name": "expanded",
+   "path": "runs/segformer_ndws_firecomp_32952_20261217_190421_816",
+   "config": {
+    "model": "segformer_b0_pretrained",
+    "seed": 42,
+    "data_dir": "data/ndws_firecomp_32952",
+    "run_dir": "runs/segformer_ndws_firecomp_32952_20261217_190421_816",
+    "device": "cuda",
+    "amp": false,
+    "epochs": 30,
+    "patience": 6,
+    "batch_size": 32,
+    "num_workers": 0,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "crop_size": null,
+    "channels": null,
+    "loss": "focal",
+    "early_stopping": false,
+    "improvement_study": "phase5f_pretrained_segformer"
+   },
+   "info": {
+    "order": "415e77b4af09f19edbf27909ce4f2f69f4ab3897fa291fdf2cd01df6d42e218d",
+    "updates": 30870,
+    "ndws": 449048,
+    "supplemental": 538792,
+    "unique": 17973,
+    "exposures": {
+     "30": 17578,
+     "29": 392,
+     "28": 3
+    },
+    "files": {
+     "best.pt": "412d545d3c99d98bb010b0622660ac71a7955f5eb761b8ac1c27718c141053e5",
+     "config.yaml": "88f0a3778931aa56e47d1ec0b3c1351f438f6e0400ec45c6e2c75c9a9e2ec274",
+     "last.pt": "e794c82332c2bd725cc2ce88c1b261acbadf235d9b06048049a43eeb5651c22b",
+     "metrics.json": "e6567d4e1c309eb616c3c13786b751f237999104f96676fdba814fabf1b9ac2f",
+     "val_pred.npy": "7be663b74623ec39107349087d26515c94c9b830722269e4c2e9adf712306da2"
+    },
+    "initial": {
+     "state": "65cdc47a813b0d99455e999bee5112ea357cbf0995593cfdfc29ed4e316cb0a2",
+     "decoder": "74ec55c99821d2c607a855aa22a752e5c046e32f1cfc43003b612a6d80cce41d"
+    },
+    "fp16_exact": true,
+    "validation": 1877,
+    "ordered": true,
+    "package": "b1ab8d5705ff69fd4230fbbde84996fb2da4dceef1d94c5f52015c75be266199",
+    "device_used_mib": 433,
+    "host_peak_bytes": 7059480576
+   }
+  },
+  {
+   "name": "fork_14040",
+   "path": "runs/phase10_final/fork_14040",
+   "config": {
+    "order": "286f2069217d761c45cb4e0895a12f6ccbc549c402e14d51d1883526484e8fd8",
+    "updates": 14040,
+    "ndws": 204273,
+    "supplemental": 245007,
+    "unique": 17973,
+    "exposures": {
+     "14": 11420,
+     "13": 6491,
+     "12": 62
+    },
+    "seed": 42,
+    "parent": "4852814767010300983e433c974b51c213eb216f14d08a479ff2482e7972c6c9",
+    "prior": 13377
+   },
+   "files": {
+    "agreement.json": "ced7085669d9a0561e51116b255ec29dddf69d57a18ceb254911427799ab864c",
+    "config.json": "b7d6fcd261ccab455b64332cba8afdef8309e925e224acab3705835dda0472c0",
+    "last.pt": "5ba6ffe95e4d07f3acb1f9eab4e28448f4f2252e2339f8dc5f59f631f3f66f4c",
+    "metrics.json": "eee9b703ec78095cb3afd1d7fe3d427ab4abce3003a039e173fa905f41522785",
+    "terminal.pt": "b1e195bc7a50961b3b314559d7d165214c9f9bc0f2b46443bae69f8a040d4b86"
+   },
+   "peak_allocated_mib": 528.69873046875
+  },
+  {
+   "name": "fork_21090",
+   "path": "runs/phase10_final/fork_21090",
+   "config": {
+    "order": "4f7cfb078e16f026efd8ae1757636b2de784ed71817285f18cc0a1066992c907",
+    "updates": 21090,
+    "ndws": 306811,
+    "supplemental": 368069,
+    "unique": 17973,
+    "exposures": {
+     "20": 9075,
+     "21": 8754,
+     "19": 143,
+     "18": 1
+    },
+    "seed": 42,
+    "parent": "406a8b8f38630323a47b55e8c63cacb37e2e605b14eee884f384cd8f7c68add3",
+    "prior": 20580
+   },
+   "files": {
+    "agreement.json": "2684bfa76294ae98d2c9d31b11a9e1bc6cf47708c4938e444c62b46ce8f7ca0b",
+    "config.json": "ba87f65de211cb826b0a538ca21e18fadeeb0dac1e1b90d204559c3c113d679d",
+    "last.pt": "b9c74c321eedd0ad6b6f7574da987e2e6fee7308299e4465ad77ffc3f1df1564",
+    "metrics.json": "9c1d76786d5753f8878d67e5f95894ee8e3a87535a8f18ef6b3aa05827477143",
+    "terminal.pt": "baf8f8a98cb73b4cfbc37f5755b2ef5c2d4dadbb53aadb404bfed8ac74a27d34"
+   },
+   "peak_allocated_mib": 528.69873046875
+  },
+  {
+   "name": "T2_42",
+   "path": "runs/phase10_final/T2_42",
+   "config": {
+    "arm": "T2",
+    "seed": 42,
+    "initial": "b1c552767c8c1e081c3053845ef191cf8f637a4e70d77c6a181decbe83f03688",
+    "order": "b233e68e8d36fb2336de559a603733053b840df51011bfec123ac3b42e27c3d4",
+    "updates": 6552,
+    "ndws": 139776,
+    "supplemental": 69888,
+    "unique": 17973,
+    "exposures": {
+     "4": 15975,
+     "3": 1992,
+     "2": 6
+    },
+    "suffix": "6b561c88dc2f6b949a40813da5d09d5a204f4f45915519768a09312c3655a41d",
+    "prefix_steps": 2184,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "decay": 0.0001,
+    "loss": "bce3",
+    "schedule": "cosine",
+    "data": "be1181f5985137f0089841c1c93f83d917ff63f48bbeeee90d0a9d916ae425a9",
+    "reference_config": "ddfad1df8eb91491bf46f6b7c274bd0744057f62818e096b5527d2813efe0659"
+   },
+   "files": {
+    "config.json": "e45c2ceba3d62ae792d071b4cc124a2d9a0f86f7a7bcbdd904f4de63553a9649",
+    "last.pt": "0fb23e58724054e7dc58f32de11d5af60b3edd5428a9843dac95d53525c94272",
+    "metrics.json": "a8f5dc5df48fb0131ee78a09e05f9ff32e3b6a67f63c2e78c202249f59f2917f",
+    "terminal.pt": "2ecfe4627ee3532db1b84518a095eb717cccd6d17cc644a1435c7473a50a58ad"
+   },
+   "peak_allocated_mib": 3679.73291015625
+  },
+  {
+   "name": "T2_43",
+   "path": "runs/phase10_final/T2_43",
+   "config": {
+    "arm": "T2",
+    "seed": 43,
+    "initial": "3771b884aa98de48a71fd48f7df938b1dbea5c9ceaf4cd0ea773b1ef5f35465d",
+    "order": "ec3ec0b69472eea3c09b156756d4eda625dc32b916c0b1727bfb83c3ba034e2f",
+    "updates": 6552,
+    "ndws": 139776,
+    "supplemental": 69888,
+    "unique": 17973,
+    "exposures": {
+     "3": 1992,
+     "4": 15975,
+     "2": 6
+    },
+    "suffix": "b68b5456d24e13a8bad5015a322e98041b2b9c6880fd89a675941f6d27779c92",
+    "prefix_steps": 2184,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "decay": 0.0001,
+    "loss": "bce3",
+    "schedule": "cosine",
+    "data": "be1181f5985137f0089841c1c93f83d917ff63f48bbeeee90d0a9d916ae425a9",
+    "reference_config": "b8a5ae4bd83f22c12e73a32167b49acfafd0be3c52274293692c3d7d1019fad8"
+   },
+   "files": {
+    "config.json": "40e487b4a185081e1daf1cbed970043c4769fff2457f5f8844d96714cf2582e1",
+    "last.pt": "a55a6637b53926d4a6557a3c4dc2855dcf4a3a09a2f66b1fd714e18a21b891f9",
+    "metrics.json": "2cf7ac082e5788a9ce64d6efb0e74e93b3e74b5d34ed48b9d3064ab18500b552",
+    "terminal.pt": "c70b9dd9a03b5da2cec9b1aeb7e1ef90497511f240ff959dba872adc8541d49f"
+   },
+   "peak_allocated_mib": 3679.5849609375
+  },
+  {
+   "name": "T2_44",
+   "path": "runs/phase10_final/T2_44",
+   "config": {
+    "arm": "T2",
+    "seed": 44,
+    "initial": "e5171e5f4920b49a377a1fe060db827a800419c8f7f1eb17315ede023f2daab7",
+    "order": "4301923b9a92eedf20a04b3e284aae7876aab4ab569a76800b0fed33450c7e12",
+    "updates": 6552,
+    "ndws": 139776,
+    "supplemental": 69888,
+    "unique": 17973,
+    "exposures": {
+     "4": 15974,
+     "3": 1994,
+     "2": 5
+    },
+    "suffix": "61b0f1b6cd7a0485b7e7ccd6690efa80e636a47e64d3f11c1f53a352b0338a67",
+    "prefix_steps": 2184,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "decay": 0.0001,
+    "loss": "bce3",
+    "schedule": "cosine",
+    "data": "be1181f5985137f0089841c1c93f83d917ff63f48bbeeee90d0a9d916ae425a9",
+    "reference_config": "ce5dd28a08c2656c9c8f4cf8ea3f5ff425b2c2f76fd4198e3d76034e1eb9f4d0"
+   },
+   "files": {
+    "config.json": "e899a1f633984bc56da5a7334285f6b27b6dc5833531ffbbf0f3574d5566c7ea",
+    "last.pt": "95dd22627b8afdc4d3b18b58c3fa7934130002adc0dc989c0384f650fd8daedf",
+    "metrics.json": "faf6782d9353527c64faf924267fff4bbd56bab8c6d40412b35c84cc5af6cd8a",
+    "terminal.pt": "5e0866265d76d0953047037bda470554348de0bbcd66b9bacf8ad5a597007596"
+   },
+   "peak_allocated_mib": 3679.5849609375
+  },
+  {
+   "name": "T2_101",
+   "path": "runs/phase10_final/T2_101",
+   "config": {
+    "arm": "T2",
+    "seed": 101,
+    "initial": "c1e6c91edeebfad5da4c75dcf7c4fd19395a3de317cb4dbf39a3b13f69cd2971",
+    "order": "ed72fda59bb0b50bfb19414c7282493d12fa90ea47123be1d6ea2051f720db7c",
+    "updates": 6552,
+    "ndws": 139776,
+    "supplemental": 69888,
+    "unique": 17973,
+    "exposures": {
+     "4": 15974,
+     "3": 1994,
+     "2": 5
+    },
+    "suffix": "17d7f2ae6f5c5fd83afc2bd2177ce4a971f9b656726412194dcb39885b47d52d",
+    "prefix_steps": 2184,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "decay": 0.0001,
+    "loss": "bce3",
+    "schedule": "cosine",
+    "data": "be1181f5985137f0089841c1c93f83d917ff63f48bbeeee90d0a9d916ae425a9",
+    "reference_config": "44a4385854b513f90917ec7a35752b4446d3fd9761d3d2af1f3e4ca7a15d80b9"
+   },
+   "files": {
+    "config.json": "43986d1e650064774e193598f76429b3a645256e79a36155f7a3e948871befa9",
+    "last.pt": "9a93cb7dc0884d451d7bf40315cbc89f8bbe97eeaf69bb7fabade841c2e67715",
+    "metrics.json": "cd75954c09e7cbf59da31781c26e569fbad1bee5669acfb429188c6510de329a",
+    "terminal.pt": "0ec0c49ab7f8cf481db7b154879b55de5cf089789b6507c83f75bec699434ecb"
+   },
+   "peak_allocated_mib": 3679.5849609375
+  },
+  {
+   "name": "T2_202",
+   "path": "runs/phase10_final/T2_202",
+   "config": {
+    "arm": "T2",
+    "seed": 202,
+    "initial": "4846943d6a4091cc0401eeeb56a8ad4f37190f7d1df1cef71f25093b49398863",
+    "order": "4ecf33481bc5a6531441a1b803b4813f50b473169e05472791c46f48c8491ff4",
+    "updates": 6552,
+    "ndws": 139776,
+    "supplemental": 69888,
+    "unique": 17973,
+    "exposures": {
+     "4": 15975,
+     "3": 1992,
+     "2": 6
+    },
+    "suffix": "fe827def7d81a84c27ac3a224e253997f925e913afacd86af1d96156c27b21bd",
+    "prefix_steps": 2184,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "decay": 0.0001,
+    "loss": "bce3",
+    "schedule": "cosine",
+    "data": "be1181f5985137f0089841c1c93f83d917ff63f48bbeeee90d0a9d916ae425a9",
+    "reference_config": "9d8f20a3261169792d636e8fbd3523675f902f2bc1ac7f862be956a9fd8c9596"
+   },
+   "files": {
+    "config.json": "4bfdfcf113e5adcde3fd61da4f1abda1078aade0a321b0877f472ec2ef1c2c51",
+    "last.pt": "8af550f0dd20efca6427027e6b4b091ad0d555385cf1860e91de6e6c1933ce2f",
+    "metrics.json": "c68b715623e10cb34ac75ce4ea1bad0ff3611085c4d01c09a503c072eacc3571",
+    "terminal.pt": "6d21321c8859c532b6ca6174d2c858c76dc4a246af9bae769746059c00599902"
+   },
+   "peak_allocated_mib": 3679.5849609375
+  },
+  {
+   "name": "T2_303",
+   "path": "runs/phase10_final/T2_303",
+   "config": {
+    "arm": "T2",
+    "seed": 303,
+    "initial": "dbc948b33ed6dc73428528fad6455c4c1e85aec664b802be49f84c7054eda575",
+    "order": "2f44ec66cea5d8882211d7473e50291182ebb28f429951444279536b9f1e1c5f",
+    "updates": 6552,
+    "ndws": 139776,
+    "supplemental": 69888,
+    "unique": 17973,
+    "exposures": {
+     "4": 15971,
+     "3": 2000,
+     "2": 2
+    },
+    "suffix": "d90522a8fab991b17ef763b4cf6a57fbc9bb4eb5bb0f91ba25f3bb98bba77d3d",
+    "prefix_steps": 2184,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "decay": 0.0001,
+    "loss": "bce3",
+    "schedule": "cosine",
+    "data": "be1181f5985137f0089841c1c93f83d917ff63f48bbeeee90d0a9d916ae425a9",
+    "reference_config": "fab423fff7210b0171d8763ef975fe74288809c4d1c956017581921c02bdd3bd"
+   },
+   "files": {
+    "config.json": "2c85fcdcc2084f51252818b8a6a77cfe494f3140f29562dd1e89a251efa59fc6",
+    "last.pt": "aef7aa1bc44635eeaaa44052863269926e8c439e17a3d99424cd212e5cf640d3",
+    "metrics.json": "84c9c598773613aecbc790ab540eeee14e72329946721741f2c20cbc51001b72",
+    "terminal.pt": "c99e4de7fe984304744bf89d0b279dae065b256e6597185c48ebcfab757f0fc1"
+   },
+   "peak_allocated_mib": 3679.5849609375
+  },
+  {
+   "name": "Atransfer_42",
+   "path": "runs/phase10_final/Atransfer_42",
+   "config": {
+    "arm": "Atransfer",
+    "seed": 42,
+    "initial": "65cdc47a813b0d99455e999bee5112ea357cbf0995593cfdfc29ed4e316cb0a2",
+    "order": "b9b5ac21a6b6db1df164797fe714d3d0ba14a294b73f5ae534cecb90dcd90f6b",
+    "updates": 14040,
+    "ndws": 299520,
+    "supplemental": 149760,
+    "unique": 17973,
+    "exposures": {
+     "8": 11791,
+     "9": 6079,
+     "7": 103
+    },
+    "suffix": "967f5df109b8db9f7899af6f3d55046b640d92750e1b22c82c5de65e31660a49",
+    "prefix_steps": 4680,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "decay": 0.0001,
+    "loss": "focal",
+    "schedule": "fixed",
+    "data": "be1181f5985137f0089841c1c93f83d917ff63f48bbeeee90d0a9d916ae425a9",
+    "reference_config": "2030380b01fd0de458f10bcab32ab7767e088cbad7c2cf76228731f92bfc7fdc"
+   },
+   "files": {
+    "config.json": "d8998e075c3221feb390b1f3049e5565f41b452a114c414b890b124b427a964a",
+    "last.pt": "daddab504e372a2cd0d78516b74f8f4e94b2a09cd41a68b76f3cde9f55777cc1",
+    "metrics.json": "17fa7982b068eed692acce44ce3d61c3327f6b32b02e2e5ba40bccaf60575e73",
+    "terminal.pt": "74bed6be6ff87b20af271478652e0f90331f381e07190b617c44c3a19123e13e"
+   },
+   "peak_allocated_mib": 3546.8974609375
+  }
+ ],
+ "files": {
+  "runs/phase10_final/Atransfer_42.npy": "c8ea5032ef76fa840280525cb29a99403400dc04bf618a269500d5d424a32014",
+  "runs/phase10_final/e13.pt": "4852814767010300983e433c974b51c213eb216f14d08a479ff2482e7972c6c9",
+  "runs/phase10_final/e20.pt": "406a8b8f38630323a47b55e8c63cacb37e2e605b14eee884f384cd8f7c68add3",
+  "runs/phase10_final/expanded_best.npy": "af800c542b3ee81ebdeefbbbf10fac769e691ff3f64b84f0c09b3046922bb804",
+  "runs/phase10_final/expanded_terminal.npy": "984b33bdc2505d5334eddf29536a0c661b259c262ea4181205535cd109a897fc",
+  "runs/phase10_final/fork_14040.npy": "b5e2a0df67c27826dbe20bd10f7337d739564c512204ba9d7ff7e08211e93590",
+  "runs/phase10_final/fork_21090.npy": "27d1163469500ef26857b1fd90e8793be1698c2bec592f163cbe5e85c2d44de5",
+  "runs/phase10_final/T2_101.npy": "3ea5a8d55b5247e8a7e81eeb1447622547af0da433dfae1385963cce7153eb72",
+  "runs/phase10_final/T2_202.npy": "65064988760711c344a4f58507593e24d5dbb30d1417010ccea48774d6fa077f",
+  "runs/phase10_final/T2_303.npy": "6c3a12d9da088da3acdcaf571e202cb451664e8131551012c046c3e8da703c0c",
+  "runs/phase10_final/T2_42.npy": "465beee02aa621f8c76179053407e29a29df3071d72ffab5c37c0337490f7154",
+  "runs/phase10_final/T2_43.npy": "b8dddb1df73bd82ff8dfb95f5aa810d951bc2ad4c5b5e03f4718ce377f2cdfa9",
+  "runs/phase10_final/T2_44.npy": "e55d63e3f66947bab9955fa2de28d7f03958af2f5c43f7eb9610c61499799aa6"
+ },
+ "ledger": {
+  "phase7": 8638.560361700016,
+  "phase8": 14773.553965199797,
+  "phase9": 7440.431912399828,
+  "previous": 30852.54623929964,
+  "reserve": 120,
+  "timers": {
+   "Atransfer_42": 684.7152863999945,
+   "expanded": 2041.6312825999921,
+   "fork_14040": 95.11496340000303,
+   "fork_21090": 80.13793899997836,
+   "T2_101": 173.23932679998688,
+   "T2_202": 173.40809260000242,
+   "T2_303": 173.20656690001488,
+   "T2_42": 173.66813290002756,
+   "T2_43": 173.1201613000012,
+   "T2_44": 173.21221989998594
+  },
+  "phase10": 3941.453971799987,
+  "total": 34794.00021109963,
+  "remaining": 8285.999788900372
+ }
+}

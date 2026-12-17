@@ -85,7 +85,7 @@ def replay(d):
  c=read(d/'config.json');a=read(d/'metrics.json');state=checkpoint(d/'terminal.pt')
  net=UNET().cuda() if d.name.startswith('T2_') else model(c['seed'])
  net.load_state_dict(state);last=checkpoint(d/'last.pt')
- assert c==last['config'] and all(torch.equal(last['model'][k],v) for k,v in state.items())
+ assert c==json.loads(json.dumps(last['config'])) and all(torch.equal(last['model'][k],v) for k,v in state.items())
  assert all(int(v['step'])==c['updates'] for v in last['optimizer']['state'].values())
  p,y=val(net);assert np.array_equal(p,np.load(U/(d.name+'.npy')))
  z=measure(p,get('val')[0],y)
@@ -105,7 +105,8 @@ def main():
  assert (R/'handoff.json').exists()
  out=[]
  for n in (14040,21090):
-  fork(n);out.append(replay(U/f'fork_{n}'))
+  if not (U/f'fork_{n}'/'agreement.json').exists():fork(n)
+  out.append(replay(U/f'fork_{n}'))
  table(R/'forks.csv',out)
  pack=cache()
  def trial(k,s):

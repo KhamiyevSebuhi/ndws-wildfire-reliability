@@ -1,0 +1,37 @@
+{
+ "historical": [
+  "hist42",
+  "hist43",
+  "hist44"
+ ],
+ "trio": [
+  "hist42",
+  "density",
+  "direct"
+ ],
+ "expanded_transfer": [
+  "T2_42",
+  "T2_43",
+  "T2_44"
+ ],
+ "historical_T2": [
+  "hist42",
+  "T2_42"
+ ],
+ "density_T2": [
+  "density",
+  "T2_42"
+ ],
+ "trio_T2": [
+  "hist42",
+  "density",
+  "direct",
+  "T2_42"
+ ],
+ "trio_A1": [
+  "hist42",
+  "density",
+  "direct",
+  "expanded_best"
+ ]
+}
