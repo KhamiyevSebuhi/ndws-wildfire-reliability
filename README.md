@@ -41,6 +41,8 @@ set to the train mean (0 after normalization).
 Target `FireMask`: 1 fire, 0 no fire, **-1 unknown → excluded from loss and metrics** through the `valid` mask.
 Normalization: clip each channel to its train 0.1–99.9 percentile, then standardize with the **train-only** mean/std.
 
+For the supplemental train experiments, see [Səbuhi's FireComp data preparation guide](docs/sebuhi_firecomp_data.md).
+
 ## Team interfaces (frozen on day 2)
 
 | Component | Contract | Owner |
