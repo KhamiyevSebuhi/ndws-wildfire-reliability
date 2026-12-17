@@ -9,6 +9,10 @@ __pycache__/
 # Data (too large for git; download with scripts/download_data.*)
 data/raw/
 data/processed/
+/data/next_day_v3/
+/data/firecomp_ndws_masks*.npz
+/data/ndws_firecomp_22511*/
+/data/ndws_firecomp_32952*/
 
 # Run outputs: keep config + metrics, drop big arrays and checkpoints
 runs/**/*.pt
@@ -31,6 +35,7 @@ results/*log*.txt
 # Local-only notes and editor / AI-assistant settings (only README.md is published)
 *.md
 !README.md
+!docs/sebuhi_firecomp_data.md
 !docs/models.md
 !docs/phase5a_*.md
 .vscode/
