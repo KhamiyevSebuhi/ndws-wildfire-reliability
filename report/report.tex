@@ -58,9 +58,17 @@ team benchmarks so their thresholds and populations remain explicit.
 
 \section{Data and design}
 \subsection{Observed populations}
-NDWS contains \NTotal{} daily map pairs from the contiguous United
-States~\cite{huot2022ndws}. We preserve the official \NTrain{}
-training, \NVal{} validation and \NTest{} test tiles. Each tile has
+We chose \href{https://www.kaggle.com/datasets/fantineh/next-day-wildfire-spread}{NDWS}~\cite{huot2022ndws}
+because daily fire masks and environmental measurements share a
+grid, so we can evaluate new detections by distance and weather.
+Our processed files contain \NTotal{} map pairs from the contiguous
+United States in the original splits (\NTrain{} train, \NVal{}
+validation, \NTest{} test). We also used
+\href{https://huggingface.co/datasets/justuskarlsson/FireComp}{FireComp}
+masks, adapted to the NDWS grid for training only. Both datasets
+are available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+Each NDWS tile has
 $64\times64$ cells at approximately 1\,km resolution. Inputs comprise
 the current fire mask, elevation, wind direction and speed, minimum and
 maximum temperature, specific humidity, precipitation, drought index,
@@ -333,16 +341,34 @@ any label checks. We omit the outermost pixel in both views to keep
 the local $3\times3$ neighborhood intact. Aligned next-day labels
 must agree. We count a clear, observed location once per pair.
 
-The 88 selected pairs contain 55,533 such positions, with 2,106 positive
-targets across 41 pairs. Under the screened thresholds, mean U-Net
-recall was 26.18\% in central views and 5.87\% in outer views.
-The mean paired difference was 20.31 percentage points. Its 95\%
-percentile interval was 12.90--30.15 points in 1,000 whole-pair
-resamples, keeping the same seeds and thresholds. The contextual
-logistic model detected exactly the same 167 positives in each view.
-This control supports the alignment. U-Net also sees different
-surrounding context in each window, so this comparison cannot isolate
-position from context or padding.
+The 88 pairs contain 55,533 eligible positions. Of these, 2,106
+were positive across 41 pairs. The neighborhood logistic model
+detected the same 167 positives in both views. This agreement
+supports the alignment. Mean U-Net recall fell by 20.31 percentage
+points in outer views (Table~\ref{tab:views}). Moving a location
+toward the edge also changes its surrounding context. We cannot
+separate the effects of context, padding and position.
+
+\begin{table}[t]
+\centering\small
+\caption{New-fire recall (\%) at the same locations in 88 window pairs.
+The gap is central minus outer recall in percentage points. The 95\%
+percentile intervals use 1,000 whole-pair resamples with fixed thresholds.
+U-Net averages three seeds. The last two rows use the ensembles in
+Section~\ref{sec:frozen}.}
+\label{tab:views}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Central & Outer & Gap & 95\% interval\\
+\midrule
+Logistic $3\times3$ & 7.93 & 7.93 & 0.00 & [0.00, 0.00]\\
+U-Net & 26.18 & 5.87 & 20.31 & [12.90, 30.15]\\
+Proximity & 33.33 & 4.70 & 28.63 & [21.40, 36.24]\\
+Four models & 30.29 & 7.31 & 22.98 & [15.28, 33.33]\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Fixed alert capacity}
 For a common alert allowance, we rank all 2,504,914 observed assessment
@@ -385,6 +411,7 @@ We retain pooled ranking as the reference. An operational choice
 would require external costs and independent evaluation.
 
 \section{Comparison of frozen ensembles}
+\label{sec:frozen}
 \subsection{Shared protocol and model selection}
 We evaluated the original single-precision scores of two ensembles.
 The proximity ensemble (NDWS v1, revision \texttt{f3de413}) averages
@@ -409,17 +436,19 @@ the two ensembles, so the comparison concerns the released predictors.
 
 \begin{table}[t]
 \centering\small
-\caption{Frozen ensembles on 625 common validation tiles. The same
-789 tiles determine both raw-score thresholds and the separate
-calibration fits. Distant pixels are new-fire candidates more than
-five pixels from an observed fire in the same tile.}
+\caption{Frozen ensembles. The first row covers all validation tiles.
+Other results use 625 assessment tiles, with thresholds and calibration
+fitted on 789 separate tiles. Distant candidates are more than five
+pixels from observed fire. Wind groups use training cut points.}
 \label{tab:ensembles}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrr}
 \toprule
 Measure & Proximity & Four models\\
 \midrule
-Overall AP & .30840 & .32364\\
+Full validation AP (1,877 tiles) & .32000 & .33290\\
+\midrule
+Assessment AP (625 tiles) & .30840 & .32364\\
 New-fire AP & .26402 & .27689\\
 Distant new-fire AP & .20585 & .22459\\
 \midrule
@@ -429,6 +458,8 @@ $F_1$ at screened threshold & .35500 & .36508\\
 Overall recall (\%) & 36.37 & 36.36\\
 New-fire recall (\%) & 25.45 & 26.72\\
 Distant new-fire recall (\%) & 19.76 & 17.11\\
+New-fire recall, low wind (\%) & 34.51 & 39.48\\
+New-fire recall, high wind (\%) & 20.31 & 19.66\\
 False positive pixels & 25,046 & 22,960\\
 \midrule
 Raw Brier & .021511 & .014038\\
@@ -440,9 +471,8 @@ Calibrated ECE (\%) & .50 & .52\\
 \end{table}
 
 \subsection{Ranking, thresholds and probability error}
-Across all 1,877 validation tiles, AP was 0.32000 for the proximity
-ensemble and 0.33290 for the four-model ensemble. Table~\ref{tab:ensembles}
-restricts both to the same 625 tiles. The four-model ensemble ranked
+The four-model ensemble led on AP across full validation and on
+the 625 assessment tiles (Table~\ref{tab:ensembles}). It also ranked
 distant new positives better, yet the proximity ensemble detected a
 larger fraction at the fitted cuts. Each cut maximized overall $F_1$
 on the screened fitting set. Neither optimized distant recall.
@@ -469,12 +499,12 @@ model is stronger than the evidence for a difference between the two
 calibrated predictors (Fig.~\ref{fig:finalcal}).
 
 \subsection{Where the alerts go}
-On the same 88 paired windows, central and outer recall were
-33.33\% and 4.70\% for the proximity ensemble and 30.29\% and
-7.31\% for the four-model ensemble. On the full assessment set,
-new-fire recall fell from 34.51\% to 20.31\% between the lowest and
-highest wind groups for the proximity ensemble, and from 39.48\% to
-19.66\% for the four-model ensemble.
+Both ensembles detected fewer than one in twelve new positives
+in the outer view of the matched locations (Table~\ref{tab:views}).
+On the full assessment set, both also had lower new-fire recall
+in the highest wind group than in the lowest
+(Table~\ref{tab:ensembles}). These groups cover different locations,
+so the comparison cannot isolate the effect of wind.
 
 We applied the same fixed 10\% reserve described above to both
 ensembles at 2\% total capacity (Table~\ref{tab:reserve}). This policy
@@ -544,7 +574,7 @@ with at least ten positives. Ties favor the lower index. Examples may share a fi
 \subsection{Training strategy and model choice}
 The companion NDWS study at revision
 \href{https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/models/NDWS_Sanan_v1}{\texttt{f3de413}}
-also examined direct mixing of \href{https://huggingface.co/datasets/justuskarlsson/FireComp}{FireComp}
+also examined direct mixing of FireComp
 masks and a two-encoder architecture. The 17,973 additional mask pairs
 account for 54.5\% of the combined pool. They supply no new measurements
 for the eleven environmental channels. In the seed-42 mixture comparison
