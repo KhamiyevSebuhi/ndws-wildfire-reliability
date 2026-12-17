@@ -1,4 +1,4 @@
-﻿"""Secondary, frozen before full-data outcomes."""
+﻿"""Secondary, frozen before inspecting full-data outcomes."""
 from .stages import register,execute,specification,summarize
 from .common import *
 import sys

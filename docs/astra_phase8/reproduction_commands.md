@@ -1,0 +1,3 @@
+﻿# Replay
+
+From the renamed worktree use the environment in [Phase 9 commands](../phase9_firecomp/reproduction_commands.md). Run the verification module tools.phase9_firecomp.verify8 only in a separate output copy to preserve receipt bytes. The original module predates the full-data BN buffer fix. In a separate fresh research checkout with empty dedicated output paths, the recorded order was tools.astra_phase8.audit, registry, train, stages screen, stages final, followup --run, evaluate, benchmark, then figures, each invoked via Python -B -m. The registry needs the verified preservation manifest. Production guards prevent late runs. Do not retrain against occupied paths. Local large files remain necessary for replay.
