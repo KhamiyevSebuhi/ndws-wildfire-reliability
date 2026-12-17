@@ -1,0 +1,32 @@
+{
+  "sha256": "e0eb4b5318407dc0ac909b2bea852ab4c2709b60dcf813c258777c78e47df085",
+  "train": 32952,
+  "ndws": 14979,
+  "val": 1877,
+  "firecomp": 17973,
+  "firecomp_mask_pair_unique": 17931,
+  "fc_rows_matching_val_pair": 0,
+  "fc_pairs_matching_nd_train": 4,
+  "nd_pairs_matching_val": 10,
+  "ndws_summary": {
+    "positive_new": 482818,
+    "eligible": 58870350,
+    "unknown": 0.023485206763427132,
+    "empty_current": 0,
+    "empty_new": 2080
+  },
+  "firecomp_summary": {
+    "positive_new": 691223,
+    "eligible": 65883065,
+    "unknown": 0.09213798997106772,
+    "empty_current": 125,
+    "empty_new": 670
+  },
+  "val_summary": {
+    "positive_new": 83088,
+    "eligible": 7342003,
+    "unknown": 0.024427979946390517,
+    "empty_current": 0,
+    "empty_new": 248
+  }
+}

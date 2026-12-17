@@ -250,11 +250,16 @@ def train(cfg, resume=False):
     if fire_feature_mode is not None and fire_feature_mode not in FIRE_FEATURE_MODES:
         raise ValueError(f"fire_feature_mode must be one of: {', '.join(FIRE_FEATURE_MODES)}.")
     fusion = cfg.get("encoder_fusion")
-    if fusion not in (None, "concat", "attention"):
-        raise ValueError("encoder_fusion must be concat or attention.")
+    if fusion not in (None, "concat", "attention", "fire_environment_gate"):
+        raise ValueError("Unknown encoder_fusion mode.")
     if fusion and cfg.get("multiscale_context", False):
         raise ValueError("multiscale_context requires the single-stream encoder.")
     weather_channels = {"th", "vs", "tmmn", "tmmx", "sph", "pr"}
+    if fusion == "fire_environment_gate":
+        if channels != INPUT_CHANNELS or fire_feature_mode != "distance":
+            raise ValueError("H1 requires full NDWS inputs plus distance.")
+        # Keep fire mask and derived proximity together, all environmental inputs separate.
+        weather_channels = set(INPUT_CHANNELS) - {"PrevFireMask"}
     weather_indices = (
         tuple(index for index, name in enumerate(channels) if name in weather_channels)
         if fusion else None
@@ -264,11 +269,26 @@ def train(cfg, resume=False):
         out_channels=2 if distance_heads else 1,
         bottleneck_attention=cfg.get("bottleneck_attention", False),
         multiscale_context=cfg.get("multiscale_context", False),
-        weather_indices=weather_indices, fusion_attention=fusion == "attention",
+        weather_indices=weather_indices, fusion_attention=fusion in ("attention", "fire_environment_gate"),
         auxiliary_count=count_weight > 0,
+        spatial_dropout=cfg.get("spatial_dropout", 0.0),
     ).to(device)
+    # Optional weights-only initialization. A resumed run restores its own state below.
+    if not resume and cfg.get("initial_weights"):
+        initial = torch.load(cfg["initial_weights"], map_location="cpu", weights_only=True)
+        model.load_state_dict(initial, strict=True)
+        del initial
+    parameters = model.parameters()
+    if cfg.get("ndws_band_context", False):
+        from .models.ndws_band_context import NDWSBandContext
+        if channels != INPUT_CHANNELS or fusion or len(cfg["features"]) != 4:
+            raise ValueError("NDWS BandGraph requires the full NDWS channel order and four encoder levels.")
+        backbone = list(model.parameters())
+        model.band_context = NDWSBandContext(cfg["features"][3]).to(device)
+        parameters = [{"params": backbone}, {"params": model.band_context.parameters(),
+                       "lr": cfg.get("graph_lr", cfg["learning_rate"])}]
     optimizer = torch.optim.AdamW(
-        model.parameters(), lr=cfg["learning_rate"], weight_decay=cfg["weight_decay"],
+        parameters, lr=cfg["learning_rate"], weight_decay=cfg["weight_decay"],
     )
     history = []
     best_epoch = 0

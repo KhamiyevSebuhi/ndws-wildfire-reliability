@@ -1,0 +1,202 @@
+{
+  "2023_remaining": {
+    "windows": 191,
+    "events": 37,
+    "positive_events": 21,
+    "positive_windows": 60,
+    "positives": 877,
+    "pixels": 2997507,
+    "largest_event": 154,
+    "top3": 397,
+    "within_10px": 380,
+    "distance": {
+      "pooled": 0.00295575089212401,
+      "positive_window_macro": 0.025125315018463604,
+      "positive_weighted": 0.026097345431572334
+    },
+    "unet_seeds": [
+      {
+        "pooled": 0.0028117220252364067,
+        "positive_window_macro": 0.031208149833229438,
+        "positive_weighted": 0.038812013883987924,
+        "half": 0.003278951646736634,
+        "unit": 0.0037203202319286825,
+        "empty_share_top1": 0.5721100917431192
+      },
+      {
+        "pooled": 0.002327411291039385,
+        "positive_window_macro": 0.03854732534636099,
+        "positive_weighted": 0.04695163940653952,
+        "half": 0.00272425123041583,
+        "unit": 0.003148542395461966,
+        "empty_share_top1": 0.6056380316930776
+      },
+      {
+        "pooled": 0.0019692166953256323,
+        "positive_window_macro": 0.052671647810618547,
+        "positive_weighted": 0.05088536735292195,
+        "half": 0.002748728563203528,
+        "unit": 0.0033139347822302703,
+        "empty_share_top1": 0.6073728106755629
+      }
+    ],
+    "unet": {
+      "pooled": 0.0023694500038671414,
+      "positive_window_macro": 0.04080904099673632,
+      "positive_weighted": 0.045549673547816465,
+      "half": 0.0029173104801186642,
+      "unit": 0.0033942658032069723,
+      "empty_share_top1": 0.5950403113705865
+    }
+  },
+  "2023_original": {
+    "windows": 133,
+    "events": 23,
+    "positive_events": 16,
+    "positive_windows": 60,
+    "positives": 1049,
+    "pixels": 2018403,
+    "largest_event": 228,
+    "top3": 531,
+    "within_10px": 482,
+    "distance": {
+      "pooled": 0.003409863149271321,
+      "positive_window_macro": 0.017832379352349673,
+      "positive_weighted": 0.0384029865044265
+    },
+    "unet_seeds": [
+      {
+        "pooled": 0.011030291796171255,
+        "positive_window_macro": 0.04013352565081897,
+        "positive_weighted": 0.07352891705563101,
+        "half": 0.00883311075854004,
+        "unit": 0.006967562574999054,
+        "empty_share_top1": 0.3592449464922711
+      },
+      {
+        "pooled": 0.009862719486679706,
+        "positive_window_macro": 0.043230848444439925,
+        "positive_weighted": 0.07037614624321722,
+        "half": 0.00810630222251453,
+        "unit": 0.006312138313087961,
+        "empty_share_top1": 0.33813912009512487
+      },
+      {
+        "pooled": 0.01014363957236827,
+        "positive_window_macro": 0.06567907095312243,
+        "positive_weighted": 0.0737171295584385,
+        "half": 0.009150589225179312,
+        "unit": 0.00822173920383289,
+        "empty_share_top1": 0.31822235434007135
+      }
+    ],
+    "unet": {
+      "pooled": 0.010345550285073076,
+      "positive_window_macro": 0.04968114834946045,
+      "positive_weighted": 0.07254073095242891,
+      "half": 0.008696667402077961,
+      "unit": 0.007167146697306635,
+      "empty_share_top1": 0.3385354736424891
+    }
+  },
+  "2022": {
+    "windows": 84,
+    "events": 20,
+    "positive_events": 11,
+    "positive_windows": 31,
+    "positives": 919,
+    "pixels": 1346741,
+    "largest_event": 317,
+    "top3": 603,
+    "within_10px": 144,
+    "distance": {
+      "pooled": 0.0016959567873799347,
+      "positive_window_macro": 0.01666041320492982,
+      "positive_weighted": 0.016080256979307286
+    },
+    "unet_seeds": [
+      {
+        "pooled": 0.0031411782141064445,
+        "positive_window_macro": 0.029388492238773756,
+        "positive_weighted": 0.02245112903925826,
+        "half": 0.002715209636702508,
+        "unit": 0.0022134215971150555,
+        "empty_share_top1": 0.33489270067572585
+      },
+      {
+        "pooled": 0.0027341078092454787,
+        "positive_window_macro": 0.03843065348016367,
+        "positive_weighted": 0.028495065256248574,
+        "half": 0.003156300122766031,
+        "unit": 0.0029767877893166427,
+        "empty_share_top1": 0.28692359100022274
+      },
+      {
+        "pooled": 0.003597341433024044,
+        "positive_window_macro": 0.034516946344501594,
+        "positive_weighted": 0.022746588767559018,
+        "half": 0.0036335669051930173,
+        "unit": 0.003123226823957952,
+        "empty_share_top1": 0.27793866488453256
+      }
+    ],
+    "unet": {
+      "pooled": 0.0031575424854586556,
+      "positive_window_macro": 0.03411203068781301,
+      "positive_weighted": 0.024564261021021952,
+      "half": 0.003168358888220519,
+      "unit": 0.002771145403463217,
+      "empty_share_top1": 0.29991831885349374
+    }
+  },
+  "2016": {
+    "windows": 164,
+    "events": 24,
+    "positive_events": 20,
+    "positive_windows": 90,
+    "positives": 10426,
+    "pixels": 2467081,
+    "largest_event": 1484,
+    "top3": 3974,
+    "within_10px": 2760,
+    "distance": {
+      "pooled": 0.011362578613577062,
+      "positive_window_macro": 0.037748868243431655,
+      "positive_weighted": 0.057023063167867594
+    },
+    "unet_seeds": [
+      {
+        "pooled": 0.013359401579274097,
+        "positive_window_macro": 0.06149992376050684,
+        "positive_weighted": 0.06628614720669711,
+        "half": 0.015258337450904103,
+        "unit": 0.013293093544023128,
+        "empty_share_top1": 0.18573165788406973
+      },
+      {
+        "pooled": 0.015087067293741038,
+        "positive_window_macro": 0.06424711594698734,
+        "positive_weighted": 0.10111356085979029,
+        "half": 0.01945849061834177,
+        "unit": 0.015955750041781493,
+        "empty_share_top1": 0.20226996351844345
+      },
+      {
+        "pooled": 0.01551879337291025,
+        "positive_window_macro": 0.05700556436651047,
+        "positive_weighted": 0.07792358922203142,
+        "half": 0.016170081970490427,
+        "unit": 0.014712100648640002,
+        "empty_share_top1": 0.20462099716254561
+      }
+    ],
+    "unet": {
+      "pooled": 0.01465508741530846,
+      "positive_window_macro": 0.06091753469133488,
+      "positive_weighted": 0.08177443242950627,
+      "half": 0.016962303346578767,
+      "unit": 0.014653648078148207,
+      "empty_share_top1": 0.19754087285501956
+    }
+  }
+}

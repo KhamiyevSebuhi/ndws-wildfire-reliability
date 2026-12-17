@@ -89,7 +89,8 @@ class UNET(nn.Module):
 
     def __init__(self, in_channels=12, out_channels=1, features=(32, 64, 128, 256),
                  *, bottleneck_attention=False, multiscale_context=False,
-                 weather_indices=None, fusion_attention=False, auxiliary_count=False):
+                 weather_indices=None, fusion_attention=False, auxiliary_count=False,
+                 spatial_dropout=0.0):
         super(UNET, self).__init__()
         self.ups = nn.ModuleList()
         self.downs = nn.ModuleList()
@@ -143,13 +144,20 @@ class UNET(nn.Module):
         self.count_head = nn.Linear(bottleneck_channels, 1) if auxiliary_count else None
         self.decoder_refinement = nn.Identity()
         self.high_resolution_skip_gate = None
+        self.band_context = None
+        if not 0 <= spatial_dropout < 1:
+            raise ValueError("spatial_dropout must be in [0, 1)")
+        self.spatial_dropout = nn.Dropout2d(spatial_dropout) if spatial_dropout else nn.Identity()
 
     def forward(self, x, *, return_count=False):
         skip_connections = []
+        inputs = x
 
         if self.weather_indices is None:
             for level, down in enumerate(self.downs):
                 x = down(x)
+                if level == 3 and self.band_context is not None:
+                    x = self.band_context(x, inputs)
                 if level == self.context_level:
                     x = self.encoder_context(x)
                 skip_connections.append(x)
@@ -167,7 +175,9 @@ class UNET(nn.Module):
                 fire, weather = self.pool(fire), self.pool(weather)
             x = self.pool(skip_connections[-1])
 
-        x = self.bottleneck_attention(self.bottleneck(x))
+        # Regularize only deep features, preserving high-resolution local fire cues.
+        skip_connections[-1] = self.spatial_dropout(skip_connections[-1])
+        x = self.spatial_dropout(self.bottleneck_attention(self.bottleneck(x)))
         if return_count:
             if self.count_head is None:
                 raise ValueError("return_count requires an auxiliary count head.")

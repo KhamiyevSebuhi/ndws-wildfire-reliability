@@ -1,0 +1,257 @@
+{
+  "0": {
+    "windows": 275,
+    "positive_windows": 102,
+    "eligible": 4226139,
+    "positives": 4859,
+    "prevalence": 0.0011497492155369239,
+    "top_events": [
+      [
+        829,
+        "2019_fire_22938749"
+      ],
+      [
+        710,
+        "2021_fire_25294706"
+      ],
+      [
+        641,
+        "2021_fire_25410700"
+      ],
+      [
+        466,
+        "2021_fire_25547912"
+      ],
+      [
+        329,
+        "2021_fire_25295931"
+      ]
+    ],
+    "distance_ap": 0.01142316394452079,
+    "model_ap": 0.057556267232107036,
+    "mean_within_positive": 0.08727750052859608,
+    "positive_windows_only_ap": 0.07229976637696348,
+    "empty_window_alert_fraction": 0.2678355931000213,
+    "5to15": {
+      "positives": 3276,
+      "hits": 1865,
+      "alerts": 37280
+    },
+    "over15": {
+      "positives": 1583,
+      "hits": 179,
+      "alerts": 4981
+    },
+    "percentile": {
+      "ap": 0.013496494815622855,
+      "top_1pct_hits": 964,
+      "top_1pct_precision": 0.022810629185300867,
+      "top_1pct_recall": 0.19839473142621938
+    },
+    "alert_events": [
+      [
+        9519,
+        "2021_fire_25410700",
+        641,
+        516
+      ],
+      [
+        4439,
+        "2021_fire_25294706",
+        710,
+        472
+      ],
+      [
+        3161,
+        "2021_fire_25204812",
+        240,
+        123
+      ],
+      [
+        3103,
+        "2021_fire_25204815",
+        240,
+        126
+      ],
+      [
+        2941,
+        "2019_fire_22938749",
+        829,
+        226
+      ]
+    ],
+    "largest_event_alerts": 2941,
+    "largest_event_hits": 226,
+    "without_largest_event_ap": 0.0577758143077222
+  },
+  "1": {
+    "windows": 266,
+    "positive_windows": 108,
+    "eligible": 4113683,
+    "positives": 4204,
+    "prevalence": 0.0010219552649049525,
+    "top_events": [
+      [
+        1449,
+        "2021_fire_25294735"
+      ],
+      [
+        259,
+        "2019_fire_23036804"
+      ],
+      [
+        244,
+        "2019_fire_23160475"
+      ],
+      [
+        218,
+        "2021_fire_25295843"
+      ],
+      [
+        197,
+        "2019_fire_23410616"
+      ]
+    ],
+    "distance_ap": 0.008992468349843998,
+    "model_ap": 0.06530059558381122,
+    "mean_within_positive": 0.08961445147901786,
+    "positive_windows_only_ap": 0.1061865263308887,
+    "empty_window_alert_fraction": 0.4902032283158304,
+    "5to15": {
+      "positives": 2785,
+      "hits": 1677,
+      "alerts": 38678
+    },
+    "over15": {
+      "positives": 1419,
+      "hits": 79,
+      "alerts": 2458
+    },
+    "percentile": {
+      "ap": 0.016322365900847187,
+      "top_1pct_hits": 985,
+      "top_1pct_precision": 0.02394496304939712,
+      "top_1pct_recall": 0.23430066603235014
+    },
+    "alert_events": [
+      [
+        6247,
+        "2021_fire_25294735",
+        1449,
+        908
+      ],
+      [
+        2966,
+        "2021_fire_25295818",
+        122,
+        47
+      ],
+      [
+        2830,
+        "2021_fire_25295099",
+        88,
+        53
+      ],
+      [
+        2754,
+        "2021_fire_25295843",
+        218,
+        159
+      ],
+      [
+        2669,
+        "2019_fire_23160475",
+        244,
+        204
+      ]
+    ],
+    "largest_event_alerts": 6247,
+    "largest_event_hits": 908,
+    "without_largest_event_ap": 0.024821210691802285
+  },
+  "2": {
+    "windows": 257,
+    "positive_windows": 96,
+    "eligible": 3979092,
+    "positives": 3994,
+    "prevalence": 0.0010037465833913869,
+    "top_events": [
+      [
+        1108,
+        "2019_fire_23410594"
+      ],
+      [
+        401,
+        "2021_fire_25639187"
+      ],
+      [
+        310,
+        "2021_fire_25204859"
+      ],
+      [
+        298,
+        "2021_fire_25411777"
+      ],
+      [
+        259,
+        "2021_fire_25410483"
+      ]
+    ],
+    "distance_ap": 0.009094049402717326,
+    "model_ap": 0.010491674541746116,
+    "mean_within_positive": 0.10334930519520709,
+    "positive_windows_only_ap": 0.01991521564002248,
+    "empty_window_alert_fraction": 0.4741643629052526,
+    "5to15": {
+      "positives": 2719,
+      "hits": 654,
+      "alerts": 33318
+    },
+    "over15": {
+      "positives": 1275,
+      "hits": 6,
+      "alerts": 6472
+    },
+    "percentile": {
+      "ap": 0.009972153864829445,
+      "top_1pct_hits": 674,
+      "top_1pct_precision": 0.016938929379241015,
+      "top_1pct_recall": 0.16875312969454181
+    },
+    "alert_events": [
+      [
+        4606,
+        "2021_fire_25411006",
+        168,
+        64
+      ],
+      [
+        3133,
+        "2019_fire_23300669",
+        12,
+        10
+      ],
+      [
+        3058,
+        "2019_fire_23410594",
+        1108,
+        186
+      ],
+      [
+        2190,
+        "2019_fire_23410601",
+        47,
+        47
+      ],
+      [
+        1639,
+        "2019_fire_22939556",
+        0,
+        0
+      ]
+    ],
+    "largest_event_alerts": 3058,
+    "largest_event_hits": 186,
+    "without_largest_event_ap": 0.009053728916406583
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "windows": 133,
+  "eligible": 2018403,
+  "ap_only": {
+    "standard": {
+      "ap": 0.01122183132522393,
+      "hits": 257,
+      "alerts": 20184,
+      "far_hits": 0,
+      "far_alerts": 305,
+      "far_ap": 0.0012691962709196504,
+      "positives": 1049
+    },
+    "pair": {
+      "ap": 0.021349410392126636,
+      "hits": 301,
+      "alerts": 20184,
+      "far_hits": 20,
+      "far_alerts": 233,
+      "far_ap": 0.007473439510008296,
+      "positives": 1049
+    },
+    "hybrid": {
+      "ap": 0.02334311780638063,
+      "hits": 274,
+      "alerts": 20184,
+      "far_hits": 8,
+      "far_alerts": 167,
+      "far_ap": 0.005029025152402003,
+      "positives": 1049
+    },
+    "smooth_ap": {
+      "ap": 0.012355289141444554,
+      "hits": 251,
+      "alerts": 20184,
+      "far_hits": 3,
+      "far_alerts": 84,
+      "far_ap": 0.0028516613607434986,
+      "positives": 1049
+    }
+  },
+  "edge_positives": 849,
+  "pooled": {
+    "archive": {
+      "ap": 0.02226481148749218,
+      "hits": 286,
+      "alerts": 20184,
+      "far_hits": 18,
+      "far_alerts": 1063,
+      "far_ap": 0.0033656718687179433,
+      "positives": 1049,
+      "edge_hits": 186,
+      "false_alarms": 19898
+    },
+    "standard": {
+      "ap": 0.019126439974106617,
+      "hits": 281,
+      "alerts": 20184,
+      "far_hits": 13,
+      "far_alerts": 1044,
+      "far_ap": 0.002524897760350069,
+      "positives": 1049,
+      "edge_hits": 181,
+      "false_alarms": 19903
+    },
+    "pair": {
+      "ap": 0.011251459649188873,
+      "hits": 264,
+      "alerts": 20184,
+      "far_hits": 1,
+      "far_alerts": 270,
+      "far_ap": 0.002154356141048617,
+      "positives": 1049,
+      "edge_hits": 171,
+      "false_alarms": 19920
+    },
+    "hybrid": {
+      "ap": 0.025944827454791645,
+      "hits": 272,
+      "alerts": 20184,
+      "far_hits": 7,
+      "far_alerts": 319,
+      "far_ap": 0.0036960248619424853,
+      "positives": 1049,
+      "edge_hits": 171,
+      "false_alarms": 19912
+    },
+    "smooth_ap": {
+      "ap": 0.009768366683103569,
+      "hits": 220,
+      "alerts": 20184,
+      "far_hits": 0,
+      "far_alerts": 0,
+      "far_ap": 0.001128849995238521,
+      "positives": 1049,
+      "edge_hits": 153,
+      "false_alarms": 19964
+    }
+  }
+}

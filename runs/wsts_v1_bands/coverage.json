@@ -1,0 +1,38 @@
+{
+  "validation": {
+    "0": {
+      "pixels": 0,
+      "positives": 0
+    },
+    "1": {
+      "pixels": 908431,
+      "positives": 446
+    },
+    "2": {
+      "pixels": 84252,
+      "positives": 318
+    },
+    "3": {
+      "pixels": 6071,
+      "positives": 69
+    }
+  },
+  "additional": {
+    "0": {
+      "pixels": 0,
+      "positives": 0
+    },
+    "1": {
+      "pixels": 2793476,
+      "positives": 441
+    },
+    "2": {
+      "pixels": 191598,
+      "positives": 370
+    },
+    "3": {
+      "pixels": 12433,
+      "positives": 66
+    }
+  }
+}

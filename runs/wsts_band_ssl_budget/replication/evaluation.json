@@ -1,0 +1,1503 @@
+{
+  "2023_remaining": {
+    "bands": {
+      "near_ap": 0.003897164973161826,
+      "far_ap": 0.0007231780366329734,
+      "ap": 0.0025932181013473632,
+      "hits": 124,
+      "alerts": 29975,
+      "positives": 877,
+      "far_hits": 5,
+      "far_total": 389,
+      "far_alerts": 2710,
+      "individual": {
+        "45": {
+          "near_ap": 0.004461173137932514,
+          "far_ap": 0.0006770208215437906,
+          "ap": 0.0028828000612445715,
+          "hits": 133,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 2,
+          "far_total": 389,
+          "far_alerts": 2954
+        },
+        "46": {
+          "near_ap": 0.003532974829840066,
+          "far_ap": 0.0005960163507199976,
+          "ap": 0.0022398885560516325,
+          "hits": 108,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 4,
+          "far_total": 389,
+          "far_alerts": 2300
+        },
+        "47": {
+          "near_ap": 0.0035107054955185193,
+          "far_ap": 0.0006752223906430973,
+          "ap": 0.002192164940928716,
+          "hits": 96,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 9,
+          "far_total": 389,
+          "far_alerts": 6631
+        }
+      },
+      "events": {
+        "2023_fire_AZ3150111115820230701": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_AZ3370210944920231026": {
+          "positives": 6,
+          "alerts": 80,
+          "hits": 0
+        },
+        "2023_fire_CA3389011707120230714": {
+          "positives": 0,
+          "alerts": 509,
+          "hits": 0
+        },
+        "2023_fire_CA3559211985820230806": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_CA3806111999220230909": {
+          "positives": 8,
+          "alerts": 14,
+          "hits": 0
+        },
+        "2023_fire_CA4063812358720230816": {
+          "positives": 0,
+          "alerts": 32,
+          "hits": 0
+        },
+        "2023_fire_CA4093612292720230815": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_CA4177812304120230815": {
+          "positives": 74,
+          "alerts": 22,
+          "hits": 0
+        },
+        "2023_fire_CA4178812378820230818": {
+          "positives": 4,
+          "alerts": 104,
+          "hits": 0
+        },
+        "2023_fire_CA4185912384020230815": {
+          "positives": 8,
+          "alerts": 216,
+          "hits": 2
+        },
+        "2023_fire_ID4470311374220230719": {
+          "positives": 68,
+          "alerts": 601,
+          "hits": 0
+        },
+        "2023_fire_ID4550411531520230724": {
+          "positives": 0,
+          "alerts": 112,
+          "hits": 0
+        },
+        "2023_fire_MT4619011381320230721": {
+          "positives": 0,
+          "alerts": 272,
+          "hits": 0
+        },
+        "2023_fire_MT4714211396720230724": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4735311366620230718": {
+          "positives": 0,
+          "alerts": 71,
+          "hits": 0
+        },
+        "2023_fire_MT4752211441520230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4782811459320230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4790411360420230730": {
+          "positives": 4,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4836711395520230730": {
+          "positives": 4,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4853011485520230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_NM3302810845420230722": {
+          "positives": 102,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_NM3339610844820230803": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_NM3369910755620230723": {
+          "positives": 4,
+          "alerts": 239,
+          "hits": 0
+        },
+        "2023_fire_NM3371010845920230715": {
+          "positives": 78,
+          "alerts": 256,
+          "hits": 3
+        },
+        "2023_fire_OR4251612403720230716": {
+          "positives": 5,
+          "alerts": 7,
+          "hits": 0
+        },
+        "2023_fire_OR4274612434420230825": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_OR4292712167320230923": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_OR4306012146920230520": {
+          "positives": 9,
+          "alerts": 1,
+          "hits": 0
+        },
+        "2023_fire_OR4337712360720230825": {
+          "positives": 6,
+          "alerts": 3,
+          "hits": 0
+        },
+        "2023_fire_OR4590811915320230613": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4583112045920230721": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4607911882620230619": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4624811961520230613": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4727811999320230710": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4772012350820230901": {
+          "positives": 9,
+          "alerts": 171,
+          "hits": 0
+        },
+        "2023_fire_WA4803411723020230818": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4872212113620230729": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        }
+      }
+    },
+    "bands_old": {
+      "near_ap": 0.003942004529998823,
+      "far_ap": 0.0010647586803642763,
+      "ap": 0.002773564525934233,
+      "hits": 113,
+      "alerts": 29975,
+      "positives": 877,
+      "far_hits": 4,
+      "far_total": 389,
+      "far_alerts": 2633,
+      "individual": {
+        "42": {
+          "near_ap": 0.0043513362900799765,
+          "far_ap": 0.0007275216886657633,
+          "ap": 0.0028269058570853326,
+          "hits": 142,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 5,
+          "far_total": 389,
+          "far_alerts": 2141
+        },
+        "43": {
+          "near_ap": 0.0034129650375108486,
+          "far_ap": 0.0005928570331584798,
+          "ap": 0.0021381837516148985,
+          "hits": 80,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 1,
+          "far_total": 389,
+          "far_alerts": 3117
+        },
+        "44": {
+          "near_ap": 0.0036817647010093262,
+          "far_ap": 0.0014759014983800477,
+          "ap": 0.002722218032521887,
+          "hits": 117,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 4,
+          "far_total": 389,
+          "far_alerts": 3671
+        }
+      },
+      "events": {
+        "2023_fire_AZ3150111115820230701": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_AZ3370210944920231026": {
+          "positives": 6,
+          "alerts": 179,
+          "hits": 0
+        },
+        "2023_fire_CA3389011707120230714": {
+          "positives": 0,
+          "alerts": 503,
+          "hits": 0
+        },
+        "2023_fire_CA3559211985820230806": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_CA3806111999220230909": {
+          "positives": 8,
+          "alerts": 35,
+          "hits": 0
+        },
+        "2023_fire_CA4063812358720230816": {
+          "positives": 0,
+          "alerts": 6,
+          "hits": 0
+        },
+        "2023_fire_CA4093612292720230815": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_CA4177812304120230815": {
+          "positives": 74,
+          "alerts": 5,
+          "hits": 0
+        },
+        "2023_fire_CA4178812378820230818": {
+          "positives": 4,
+          "alerts": 95,
+          "hits": 0
+        },
+        "2023_fire_CA4185912384020230815": {
+          "positives": 8,
+          "alerts": 130,
+          "hits": 2
+        },
+        "2023_fire_ID4470311374220230719": {
+          "positives": 68,
+          "alerts": 541,
+          "hits": 0
+        },
+        "2023_fire_ID4550411531520230724": {
+          "positives": 0,
+          "alerts": 74,
+          "hits": 0
+        },
+        "2023_fire_MT4619011381320230721": {
+          "positives": 0,
+          "alerts": 296,
+          "hits": 0
+        },
+        "2023_fire_MT4714211396720230724": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4735311366620230718": {
+          "positives": 0,
+          "alerts": 81,
+          "hits": 0
+        },
+        "2023_fire_MT4752211441520230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4782811459320230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4790411360420230730": {
+          "positives": 4,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4836711395520230730": {
+          "positives": 4,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4853011485520230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_NM3302810845420230722": {
+          "positives": 102,
+          "alerts": 3,
+          "hits": 0
+        },
+        "2023_fire_NM3339610844820230803": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_NM3369910755620230723": {
+          "positives": 4,
+          "alerts": 168,
+          "hits": 0
+        },
+        "2023_fire_NM3371010845920230715": {
+          "positives": 78,
+          "alerts": 325,
+          "hits": 2
+        },
+        "2023_fire_OR4251612403720230716": {
+          "positives": 5,
+          "alerts": 5,
+          "hits": 0
+        },
+        "2023_fire_OR4274612434420230825": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_OR4292712167320230923": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_OR4306012146920230520": {
+          "positives": 9,
+          "alerts": 1,
+          "hits": 0
+        },
+        "2023_fire_OR4337712360720230825": {
+          "positives": 6,
+          "alerts": 6,
+          "hits": 0
+        },
+        "2023_fire_OR4590811915320230613": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4583112045920230721": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4607911882620230619": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4624811961520230613": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4727811999320230710": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4772012350820230901": {
+          "positives": 9,
+          "alerts": 180,
+          "hits": 0
+        },
+        "2023_fire_WA4803411723020230818": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4872212113620230729": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        }
+      }
+    },
+    "bands_end": {
+      "near_ap": 0.003897164973161826,
+      "far_ap": 0.0007231780366329734,
+      "ap": 0.0025932181013473632,
+      "hits": 124,
+      "alerts": 29975,
+      "positives": 877,
+      "far_hits": 5,
+      "far_total": 389,
+      "far_alerts": 2710,
+      "individual": {
+        "45": {
+          "near_ap": 0.004461173137932514,
+          "far_ap": 0.0006770208215437906,
+          "ap": 0.0028828000612445715,
+          "hits": 133,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 2,
+          "far_total": 389,
+          "far_alerts": 2954
+        },
+        "46": {
+          "near_ap": 0.003532974829840066,
+          "far_ap": 0.0005960163507199976,
+          "ap": 0.0022398885560516325,
+          "hits": 108,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 4,
+          "far_total": 389,
+          "far_alerts": 2300
+        },
+        "47": {
+          "near_ap": 0.0035107054955185193,
+          "far_ap": 0.0006752223906430973,
+          "ap": 0.002192164940928716,
+          "hits": 96,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 9,
+          "far_total": 389,
+          "far_alerts": 6631
+        }
+      },
+      "events": {
+        "2023_fire_AZ3150111115820230701": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_AZ3370210944920231026": {
+          "positives": 6,
+          "alerts": 80,
+          "hits": 0
+        },
+        "2023_fire_CA3389011707120230714": {
+          "positives": 0,
+          "alerts": 509,
+          "hits": 0
+        },
+        "2023_fire_CA3559211985820230806": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_CA3806111999220230909": {
+          "positives": 8,
+          "alerts": 14,
+          "hits": 0
+        },
+        "2023_fire_CA4063812358720230816": {
+          "positives": 0,
+          "alerts": 32,
+          "hits": 0
+        },
+        "2023_fire_CA4093612292720230815": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_CA4177812304120230815": {
+          "positives": 74,
+          "alerts": 22,
+          "hits": 0
+        },
+        "2023_fire_CA4178812378820230818": {
+          "positives": 4,
+          "alerts": 104,
+          "hits": 0
+        },
+        "2023_fire_CA4185912384020230815": {
+          "positives": 8,
+          "alerts": 216,
+          "hits": 2
+        },
+        "2023_fire_ID4470311374220230719": {
+          "positives": 68,
+          "alerts": 601,
+          "hits": 0
+        },
+        "2023_fire_ID4550411531520230724": {
+          "positives": 0,
+          "alerts": 112,
+          "hits": 0
+        },
+        "2023_fire_MT4619011381320230721": {
+          "positives": 0,
+          "alerts": 272,
+          "hits": 0
+        },
+        "2023_fire_MT4714211396720230724": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4735311366620230718": {
+          "positives": 0,
+          "alerts": 71,
+          "hits": 0
+        },
+        "2023_fire_MT4752211441520230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4782811459320230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4790411360420230730": {
+          "positives": 4,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4836711395520230730": {
+          "positives": 4,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4853011485520230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_NM3302810845420230722": {
+          "positives": 102,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_NM3339610844820230803": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_NM3369910755620230723": {
+          "positives": 4,
+          "alerts": 239,
+          "hits": 0
+        },
+        "2023_fire_NM3371010845920230715": {
+          "positives": 78,
+          "alerts": 256,
+          "hits": 3
+        },
+        "2023_fire_OR4251612403720230716": {
+          "positives": 5,
+          "alerts": 7,
+          "hits": 0
+        },
+        "2023_fire_OR4274612434420230825": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_OR4292712167320230923": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_OR4306012146920230520": {
+          "positives": 9,
+          "alerts": 1,
+          "hits": 0
+        },
+        "2023_fire_OR4337712360720230825": {
+          "positives": 6,
+          "alerts": 3,
+          "hits": 0
+        },
+        "2023_fire_OR4590811915320230613": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4583112045920230721": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4607911882620230619": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4624811961520230613": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4727811999320230710": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4772012350820230901": {
+          "positives": 9,
+          "alerts": 171,
+          "hits": 0
+        },
+        "2023_fire_WA4803411723020230818": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4872212113620230729": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        }
+      }
+    },
+    "ssl": {
+      "near_ap": 0.0036502591925377517,
+      "far_ap": 0.001410257425847365,
+      "ap": 0.0027476813280777265,
+      "hits": 119,
+      "alerts": 29975,
+      "positives": 877,
+      "far_hits": 5,
+      "far_total": 389,
+      "far_alerts": 1844,
+      "individual": {
+        "45": {
+          "near_ap": 0.003462883189780736,
+          "far_ap": 0.0027195017100507517,
+          "ap": 0.0028896238166794437,
+          "hits": 103,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 12,
+          "far_total": 389,
+          "far_alerts": 1962
+        },
+        "46": {
+          "near_ap": 0.0037896387999687264,
+          "far_ap": 0.0008444876287560898,
+          "ap": 0.0025261949190212274,
+          "hits": 130,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 3,
+          "far_total": 389,
+          "far_alerts": 2324
+        },
+        "47": {
+          "near_ap": 0.0032066275897959027,
+          "far_ap": 0.0004400786703439395,
+          "ap": 0.001938609892036163,
+          "hits": 113,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 8,
+          "far_total": 389,
+          "far_alerts": 1904
+        }
+      },
+      "events": {
+        "2023_fire_AZ3150111115820230701": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_AZ3370210944920231026": {
+          "positives": 6,
+          "alerts": 112,
+          "hits": 0
+        },
+        "2023_fire_CA3389011707120230714": {
+          "positives": 0,
+          "alerts": 311,
+          "hits": 0
+        },
+        "2023_fire_CA3559211985820230806": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_CA3806111999220230909": {
+          "positives": 8,
+          "alerts": 10,
+          "hits": 0
+        },
+        "2023_fire_CA4063812358720230816": {
+          "positives": 0,
+          "alerts": 8,
+          "hits": 0
+        },
+        "2023_fire_CA4093612292720230815": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_CA4177812304120230815": {
+          "positives": 74,
+          "alerts": 6,
+          "hits": 0
+        },
+        "2023_fire_CA4178812378820230818": {
+          "positives": 4,
+          "alerts": 85,
+          "hits": 1
+        },
+        "2023_fire_CA4185912384020230815": {
+          "positives": 8,
+          "alerts": 71,
+          "hits": 3
+        },
+        "2023_fire_ID4470311374220230719": {
+          "positives": 68,
+          "alerts": 323,
+          "hits": 1
+        },
+        "2023_fire_ID4550411531520230724": {
+          "positives": 0,
+          "alerts": 58,
+          "hits": 0
+        },
+        "2023_fire_MT4619011381320230721": {
+          "positives": 0,
+          "alerts": 174,
+          "hits": 0
+        },
+        "2023_fire_MT4714211396720230724": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4735311366620230718": {
+          "positives": 0,
+          "alerts": 54,
+          "hits": 0
+        },
+        "2023_fire_MT4752211441520230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4782811459320230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4790411360420230730": {
+          "positives": 4,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4836711395520230730": {
+          "positives": 4,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4853011485520230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_NM3302810845420230722": {
+          "positives": 102,
+          "alerts": 9,
+          "hits": 0
+        },
+        "2023_fire_NM3339610844820230803": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_NM3369910755620230723": {
+          "positives": 4,
+          "alerts": 196,
+          "hits": 0
+        },
+        "2023_fire_NM3371010845920230715": {
+          "positives": 78,
+          "alerts": 186,
+          "hits": 0
+        },
+        "2023_fire_OR4251612403720230716": {
+          "positives": 5,
+          "alerts": 11,
+          "hits": 0
+        },
+        "2023_fire_OR4274612434420230825": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_OR4292712167320230923": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_OR4306012146920230520": {
+          "positives": 9,
+          "alerts": 8,
+          "hits": 0
+        },
+        "2023_fire_OR4337712360720230825": {
+          "positives": 6,
+          "alerts": 6,
+          "hits": 0
+        },
+        "2023_fire_OR4590811915320230613": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4583112045920230721": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4607911882620230619": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4624811961520230613": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4727811999320230710": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4772012350820230901": {
+          "positives": 9,
+          "alerts": 216,
+          "hits": 0
+        },
+        "2023_fire_WA4803411723020230818": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4872212113620230729": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        }
+      },
+      "ci_vs_bands": [
+        -0.00028739728907561734,
+        0.0006654261788451115
+      ],
+      "undefined": 0
+    },
+    "ssl_old": {
+      "near_ap": 0.0037920189762895968,
+      "far_ap": 0.0007910892383846217,
+      "ap": 0.0025137006257724384,
+      "hits": 129,
+      "alerts": 29975,
+      "positives": 877,
+      "far_hits": 12,
+      "far_total": 389,
+      "far_alerts": 3018,
+      "individual": {
+        "42": {
+          "near_ap": 0.0035865251526703773,
+          "far_ap": 0.0007036650034156109,
+          "ap": 0.00233512818386014,
+          "hits": 88,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 5,
+          "far_total": 389,
+          "far_alerts": 3481
+        },
+        "43": {
+          "near_ap": 0.0033803395049298466,
+          "far_ap": 0.0006123968455829696,
+          "ap": 0.0019313446596711478,
+          "hits": 99,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 13,
+          "far_total": 389,
+          "far_alerts": 6425
+        },
+        "44": {
+          "near_ap": 0.004123689365076097,
+          "far_ap": 0.0009079068761215914,
+          "ap": 0.0027481573937074644,
+          "hits": 151,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 14,
+          "far_total": 389,
+          "far_alerts": 3388
+        }
+      },
+      "events": {
+        "2023_fire_AZ3150111115820230701": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_AZ3370210944920231026": {
+          "positives": 6,
+          "alerts": 187,
+          "hits": 0
+        },
+        "2023_fire_CA3389011707120230714": {
+          "positives": 0,
+          "alerts": 515,
+          "hits": 0
+        },
+        "2023_fire_CA3559211985820230806": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_CA3806111999220230909": {
+          "positives": 8,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_CA4063812358720230816": {
+          "positives": 0,
+          "alerts": 28,
+          "hits": 0
+        },
+        "2023_fire_CA4093612292720230815": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_CA4177812304120230815": {
+          "positives": 74,
+          "alerts": 17,
+          "hits": 0
+        },
+        "2023_fire_CA4178812378820230818": {
+          "positives": 4,
+          "alerts": 139,
+          "hits": 1
+        },
+        "2023_fire_CA4185912384020230815": {
+          "positives": 8,
+          "alerts": 190,
+          "hits": 4
+        },
+        "2023_fire_ID4470311374220230719": {
+          "positives": 68,
+          "alerts": 723,
+          "hits": 3
+        },
+        "2023_fire_ID4550411531520230724": {
+          "positives": 0,
+          "alerts": 96,
+          "hits": 0
+        },
+        "2023_fire_MT4619011381320230721": {
+          "positives": 0,
+          "alerts": 404,
+          "hits": 0
+        },
+        "2023_fire_MT4714211396720230724": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4735311366620230718": {
+          "positives": 0,
+          "alerts": 11,
+          "hits": 0
+        },
+        "2023_fire_MT4752211441520230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4782811459320230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4790411360420230730": {
+          "positives": 4,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4836711395520230730": {
+          "positives": 4,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4853011485520230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_NM3302810845420230722": {
+          "positives": 102,
+          "alerts": 62,
+          "hits": 0
+        },
+        "2023_fire_NM3339610844820230803": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_NM3369910755620230723": {
+          "positives": 4,
+          "alerts": 293,
+          "hits": 0
+        },
+        "2023_fire_NM3371010845920230715": {
+          "positives": 78,
+          "alerts": 76,
+          "hits": 4
+        },
+        "2023_fire_OR4251612403720230716": {
+          "positives": 5,
+          "alerts": 17,
+          "hits": 0
+        },
+        "2023_fire_OR4274612434420230825": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_OR4292712167320230923": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_OR4306012146920230520": {
+          "positives": 9,
+          "alerts": 8,
+          "hits": 0
+        },
+        "2023_fire_OR4337712360720230825": {
+          "positives": 6,
+          "alerts": 12,
+          "hits": 0
+        },
+        "2023_fire_OR4590811915320230613": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4583112045920230721": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4607911882620230619": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4624811961520230613": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4727811999320230710": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4772012350820230901": {
+          "positives": 9,
+          "alerts": 240,
+          "hits": 0
+        },
+        "2023_fire_WA4803411723020230818": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4872212113620230729": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        }
+      }
+    },
+    "ssl_end": {
+      "near_ap": 0.003827193651712586,
+      "far_ap": 0.0015753770672209408,
+      "ap": 0.0029051195283321483,
+      "hits": 128,
+      "alerts": 29975,
+      "positives": 877,
+      "far_hits": 7,
+      "far_total": 389,
+      "far_alerts": 1746,
+      "individual": {
+        "45": {
+          "near_ap": 0.003755406910127465,
+          "far_ap": 0.003208368865865094,
+          "ap": 0.003117325000010063,
+          "hits": 122,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 19,
+          "far_total": 389,
+          "far_alerts": 1707
+        },
+        "46": {
+          "near_ap": 0.0037896387999687264,
+          "far_ap": 0.0008444876287560898,
+          "ap": 0.0025261949190212274,
+          "hits": 130,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 3,
+          "far_total": 389,
+          "far_alerts": 2324
+        },
+        "47": {
+          "near_ap": 0.0034820419664702653,
+          "far_ap": 0.000743918947800117,
+          "ap": 0.0023325287982827706,
+          "hits": 121,
+          "alerts": 29975,
+          "positives": 877,
+          "far_hits": 8,
+          "far_total": 389,
+          "far_alerts": 1945
+        }
+      },
+      "events": {
+        "2023_fire_AZ3150111115820230701": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_AZ3370210944920231026": {
+          "positives": 6,
+          "alerts": 81,
+          "hits": 0
+        },
+        "2023_fire_CA3389011707120230714": {
+          "positives": 0,
+          "alerts": 323,
+          "hits": 0
+        },
+        "2023_fire_CA3559211985820230806": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_CA3806111999220230909": {
+          "positives": 8,
+          "alerts": 11,
+          "hits": 0
+        },
+        "2023_fire_CA4063812358720230816": {
+          "positives": 0,
+          "alerts": 4,
+          "hits": 0
+        },
+        "2023_fire_CA4093612292720230815": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_CA4177812304120230815": {
+          "positives": 74,
+          "alerts": 8,
+          "hits": 0
+        },
+        "2023_fire_CA4178812378820230818": {
+          "positives": 4,
+          "alerts": 92,
+          "hits": 2
+        },
+        "2023_fire_CA4185912384020230815": {
+          "positives": 8,
+          "alerts": 70,
+          "hits": 3
+        },
+        "2023_fire_ID4470311374220230719": {
+          "positives": 68,
+          "alerts": 286,
+          "hits": 1
+        },
+        "2023_fire_ID4550411531520230724": {
+          "positives": 0,
+          "alerts": 86,
+          "hits": 0
+        },
+        "2023_fire_MT4619011381320230721": {
+          "positives": 0,
+          "alerts": 158,
+          "hits": 0
+        },
+        "2023_fire_MT4714211396720230724": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4735311366620230718": {
+          "positives": 0,
+          "alerts": 31,
+          "hits": 0
+        },
+        "2023_fire_MT4752211441520230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4782811459320230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4790411360420230730": {
+          "positives": 4,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4836711395520230730": {
+          "positives": 4,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_MT4853011485520230730": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_NM3302810845420230722": {
+          "positives": 102,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_NM3339610844820230803": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_NM3369910755620230723": {
+          "positives": 4,
+          "alerts": 182,
+          "hits": 0
+        },
+        "2023_fire_NM3371010845920230715": {
+          "positives": 78,
+          "alerts": 186,
+          "hits": 1
+        },
+        "2023_fire_OR4251612403720230716": {
+          "positives": 5,
+          "alerts": 12,
+          "hits": 0
+        },
+        "2023_fire_OR4274612434420230825": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_OR4292712167320230923": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_OR4306012146920230520": {
+          "positives": 9,
+          "alerts": 3,
+          "hits": 0
+        },
+        "2023_fire_OR4337712360720230825": {
+          "positives": 6,
+          "alerts": 8,
+          "hits": 0
+        },
+        "2023_fire_OR4590811915320230613": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4583112045920230721": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4607911882620230619": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4624811961520230613": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4727811999320230710": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4772012350820230901": {
+          "positives": 9,
+          "alerts": 205,
+          "hits": 0
+        },
+        "2023_fire_WA4803411723020230818": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        },
+        "2023_fire_WA4872212113620230729": {
+          "positives": 0,
+          "alerts": 0,
+          "hits": 0
+        }
+      }
+    }
+  },
+  "validation": {
+    "bands": {
+      "near_ap": 0.13021547984646473,
+      "far_ap": 0.002952844212479336,
+      "ap": 0.06757757146916445,
+      "hits": 303,
+      "alerts": 9987,
+      "positives": 833,
+      "far_hits": 16,
+      "far_total": 417,
+      "far_alerts": 815
+    },
+    "ssl": {
+      "near_ap": 0.13634220694209961,
+      "far_ap": 0.005093935655600163,
+      "ap": 0.07143302773368021,
+      "hits": 293,
+      "alerts": 9987,
+      "positives": 833,
+      "far_hits": 11,
+      "far_total": 417,
+      "far_alerts": 793
+    }
+  },
+  "2023_original": {
+    "bands": {
+      "near_ap": 0.029554122129252427,
+      "far_ap": 0.0028188230611354754,
+      "ap": 0.017977225721762653,
+      "hits": 280,
+      "alerts": 20184,
+      "positives": 1049,
+      "far_hits": 12,
+      "far_total": 452,
+      "far_alerts": 855
+    },
+    "ssl": {
+      "near_ap": 0.03215533377141006,
+      "far_ap": 0.0027976511146219902,
+      "ap": 0.019398591927211703,
+      "hits": 274,
+      "alerts": 20184,
+      "positives": 1049,
+      "far_hits": 7,
+      "far_total": 452,
+      "far_alerts": 511
+    }
+  },
+  "2022": {
+    "bands": {
+      "near_ap": 0.011560998229866922,
+      "far_ap": 0.002634337292013212,
+      "ap": 0.0039442104339008225,
+      "hits": 119,
+      "alerts": 13467,
+      "positives": 919,
+      "far_hits": 14,
+      "far_total": 688,
+      "far_alerts": 2423
+    },
+    "ssl": {
+      "near_ap": 0.011412274471528197,
+      "far_ap": 0.0018655357271368921,
+      "ap": 0.004244103693640781,
+      "hits": 126,
+      "alerts": 13467,
+      "positives": 919,
+      "far_hits": 14,
+      "far_total": 688,
+      "far_alerts": 1642
+    }
+  },
+  "2016": {
+    "bands": {
+      "near_ap": 0.028631208880452043,
+      "far_ap": 0.006772978957859302,
+      "ap": 0.017960086017046455,
+      "hits": 970,
+      "alerts": 24670,
+      "positives": 10426,
+      "far_hits": 15,
+      "far_total": 5572,
+      "far_alerts": 881
+    },
+    "ssl": {
+      "near_ap": 0.02790956702974697,
+      "far_ap": 0.007194141953524665,
+      "ap": 0.017935716242287614,
+      "hits": 902,
+      "alerts": 24670,
+      "positives": 10426,
+      "far_hits": 15,
+      "far_total": 5572,
+      "far_alerts": 422
+    }
+  }
+}

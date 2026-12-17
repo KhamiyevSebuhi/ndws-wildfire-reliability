@@ -1,0 +1,124 @@
+{
+  "windows": 191,
+  "eligible": 2997507,
+  "ap_only": {
+    "standard": {
+      "ap": 0.0018012638572569358,
+      "hits": 107,
+      "alerts": 29975,
+      "far_hits": 3,
+      "far_alerts": 1972,
+      "far_ap": 0.00031333250710459756,
+      "positives": 877
+    },
+    "pair": {
+      "ap": 0.0045388947902115645,
+      "hits": 201,
+      "alerts": 29975,
+      "far_hits": 34,
+      "far_alerts": 961,
+      "far_ap": 0.010393797011294467,
+      "positives": 877
+    },
+    "hybrid": {
+      "ap": 0.0034162601126370915,
+      "hits": 140,
+      "alerts": 29975,
+      "far_hits": 6,
+      "far_alerts": 325,
+      "far_ap": 0.003977575143285518,
+      "positives": 877
+    },
+    "smooth_ap": {
+      "ap": 0.004123445240907215,
+      "hits": 178,
+      "alerts": 29975,
+      "far_hits": 34,
+      "far_alerts": 938,
+      "far_ap": 0.011369440529973107,
+      "positives": 877
+    }
+  },
+  "edge_positives": 805,
+  "pooled": {
+    "archive": {
+      "ap": 0.0025932181013473637,
+      "hits": 124,
+      "alerts": 29975,
+      "far_hits": 5,
+      "far_alerts": 2710,
+      "far_ap": 0.0007231780366329736,
+      "positives": 877,
+      "edge_hits": 120,
+      "false_alarms": 29851
+    },
+    "standard": {
+      "ap": 0.002358218789967557,
+      "hits": 116,
+      "alerts": 29975,
+      "far_hits": 6,
+      "far_alerts": 2323,
+      "far_ap": 0.0007795455848921138,
+      "positives": 877,
+      "edge_hits": 113,
+      "false_alarms": 29859
+    },
+    "pair": {
+      "ap": 0.004737433778197826,
+      "hits": 208,
+      "alerts": 29975,
+      "far_hits": 36,
+      "far_alerts": 1056,
+      "far_ap": 0.010938724858224398,
+      "positives": 877,
+      "ci_archive": [
+        0.0009265789815102184,
+        0.005042527378507641
+      ],
+      "ci_standard": [
+        0.001103488541249452,
+        0.005326009776152681
+      ],
+      "edge_hits": 205,
+      "false_alarms": 29767
+    },
+    "hybrid": {
+      "ap": 0.003413148097365917,
+      "hits": 149,
+      "alerts": 29975,
+      "far_hits": 15,
+      "far_alerts": 977,
+      "far_ap": 0.0033493868438302207,
+      "positives": 877,
+      "ci_archive": [
+        0.0003320521149302344,
+        0.0013182855112176622
+      ],
+      "ci_standard": [
+        0.0005371923778903674,
+        0.0015994445919333437
+      ],
+      "edge_hits": 144,
+      "false_alarms": 29826
+    },
+    "smooth_ap": {
+      "ap": 0.004311314829928408,
+      "hits": 194,
+      "alerts": 29975,
+      "far_hits": 39,
+      "far_alerts": 1262,
+      "far_ap": 0.008642518535144264,
+      "positives": 877,
+      "ci_archive": [
+        0.0006464518022897208,
+        0.0030307495528811537
+      ],
+      "ci_standard": [
+        0.0008191535881841677,
+        0.0033370381921911164
+      ],
+      "edge_hits": 189,
+      "false_alarms": 29781
+    }
+  }
+}

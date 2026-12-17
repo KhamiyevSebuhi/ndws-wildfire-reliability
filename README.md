@@ -3,6 +3,8 @@
 Deep Learning final project (Track 2: Applied / domain research).
 Team: Səbuhi, Sənan, Yaqub, Fərid.
 
+**Sənan · NDWS v1** — [Fərdi tədqiqat hesabatı](docs/sanan_report.md) · [Sınaq kataloqu](docs/sanan_catalog.md) · [Model çəkiləri və yoxlama təlimatı](models/NDWS_Sanan_v1/README.md)
+
 **Research question:** how reliable are satellite-based wildfire spread models for real decisions, and under
 which conditions (wind, terrain, vegetation) do they fail?
 

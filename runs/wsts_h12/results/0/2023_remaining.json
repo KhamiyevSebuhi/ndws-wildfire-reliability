@@ -1,0 +1,108 @@
+{
+  "windows": 191,
+  "eligible": 2997507,
+  "ap_only": {
+    "standard": {
+      "ap": 0.002172508500816662,
+      "hits": 85,
+      "alerts": 29975,
+      "far_hits": 1,
+      "far_alerts": 1443,
+      "far_ap": 0.0004831476292365032,
+      "positives": 877
+    },
+    "hybrid": {
+      "ap": 0.0027293548067747146,
+      "hits": 139,
+      "alerts": 29975,
+      "far_hits": 4,
+      "far_alerts": 726,
+      "far_ap": 0.001270373000730577,
+      "positives": 877
+    },
+    "distance": {
+      "ap": 0.0032967890428475155,
+      "hits": 181,
+      "alerts": 29975,
+      "far_hits": 18,
+      "far_alerts": 3303,
+      "far_ap": 0.0015868382976596512,
+      "positives": 877
+    }
+  },
+  "edge_positives": 805,
+  "pooled": {
+    "archive": {
+      "ap": 0.002773564525934233,
+      "hits": 113,
+      "alerts": 29975,
+      "far_hits": 4,
+      "far_alerts": 2633,
+      "far_ap": 0.0010647586803642763,
+      "positives": 877,
+      "edge_hits": 111,
+      "false_alarms": 29862,
+      "fixed_far_hits": 4
+    },
+    "standard": {
+      "ap": 0.0024337659401553785,
+      "hits": 100,
+      "alerts": 29975,
+      "far_hits": 2,
+      "far_alerts": 2766,
+      "far_ap": 0.0007231098342720633,
+      "positives": 877,
+      "edge_hits": 99,
+      "false_alarms": 29875,
+      "fixed_far_hits": 2
+    },
+    "hybrid": {
+      "ap": 0.0032305632006276114,
+      "hits": 141,
+      "alerts": 29975,
+      "far_hits": 7,
+      "far_alerts": 1182,
+      "far_ap": 0.0022386470459531222,
+      "positives": 877,
+      "ci_archive": [
+        9.611655099195791e-05,
+        0.0008288706973394109
+      ],
+      "ci_standard": [
+        0.00025268742435758057,
+        0.0014852556872862706
+      ],
+      "ci_hybrid": [
+        0.0,
+        0.0
+      ],
+      "edge_hits": 137,
+      "false_alarms": 29834,
+      "fixed_far_hits": 14
+    },
+    "distance": {
+      "ap": 0.004071714743152152,
+      "hits": 222,
+      "alerts": 29975,
+      "far_hits": 37,
+      "far_alerts": 3466,
+      "far_ap": 0.0032317213182644967,
+      "positives": 877,
+      "ci_archive": [
+        0.0003050170819289813,
+        0.002224531883610674
+      ],
+      "ci_standard": [
+        0.0005953280805575078,
+        0.0027328358006723347
+      ],
+      "ci_hybrid": [
+        -6.789031137492231e-05,
+        0.0016450834492014966
+      ],
+      "edge_hits": 219,
+      "false_alarms": 29753,
+      "fixed_far_hits": 29
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "audit": {
+    "changed": 124,
+    "empty": 0,
+    "removed": 6599,
+    "sources": 26601
+  },
+  "windows": 133,
+  "pooled": {
+    "archive": {
+      "ap": 0.023863253830996713,
+      "hits": 306,
+      "alerts": 20184,
+      "far_hits": 28,
+      "far_alerts": 1043,
+      "far_ap": 0.00422008024578158,
+      "positives": 1049
+    },
+    "standard": {
+      "ap": 0.023506476190143306,
+      "hits": 319,
+      "alerts": 20184,
+      "far_hits": 38,
+      "far_alerts": 1488,
+      "far_ap": 0.0036758679558296366,
+      "positives": 1049
+    },
+    "random": {
+      "ap": 0.022697818348563808,
+      "hits": 288,
+      "alerts": 20184,
+      "far_hits": 21,
+      "far_alerts": 917,
+      "far_ap": 0.0032000714708966087,
+      "positives": 1049
+    },
+    "block": {
+      "ap": 0.015051116352899522,
+      "hits": 298,
+      "alerts": 20184,
+      "far_hits": 27,
+      "far_alerts": 2416,
+      "far_ap": 0.0026184228723913866,
+      "positives": 1049
+    },
+    "temporal": {
+      "ap": 0.022133359051088666,
+      "hits": 314,
+      "alerts": 20184,
+      "far_hits": 40,
+      "far_alerts": 1065,
+      "far_ap": 0.005377512129735517,
+      "positives": 1049
+    }
+  }
+}

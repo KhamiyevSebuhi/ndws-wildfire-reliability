@@ -1,0 +1,102 @@
+[
+  {
+    "event": "2022_fire_AZ3184911157420220611",
+    "positives": 101,
+    "delta_without_event": 0.00019066658711474997
+  },
+  {
+    "event": "2022_fire_CO3806410322020220412",
+    "positives": 0,
+    "delta_without_event": 0.0015747941202650384
+  },
+  {
+    "event": "2022_fire_KS3806309775720220305",
+    "positives": 0,
+    "delta_without_event": 0.0016002773500411157
+  },
+  {
+    "event": "2022_fire_KS3861309676720220215",
+    "positives": 36,
+    "delta_without_event": 0.00240885806820803
+  },
+  {
+    "event": "2022_fire_KS3886709637220220409",
+    "positives": 296,
+    "delta_without_event": 0.0027487765955270024
+  },
+  {
+    "event": "2022_fire_KS3989609834320220329",
+    "positives": 0,
+    "delta_without_event": 0.001605693277804382
+  },
+  {
+    "event": "2022_fire_MS3115708913820220130",
+    "positives": 33,
+    "delta_without_event": 0.0016743221155295952
+  },
+  {
+    "event": "2022_fire_NM3151410902420220529",
+    "positives": 0,
+    "delta_without_event": 0.0016032239752739874
+  },
+  {
+    "event": "2022_fire_NM3334510564420220412",
+    "positives": 156,
+    "delta_without_event": 0.002187784721630854
+  },
+  {
+    "event": "2022_fire_NM3385010753320220501",
+    "positives": 7,
+    "delta_without_event": 0.001572005255770453
+  },
+  {
+    "event": "2022_fire_OK3414909548320220215",
+    "positives": 95,
+    "delta_without_event": 0.0016411834932630693
+  },
+  {
+    "event": "2022_fire_OK3445009582020220302",
+    "positives": 92,
+    "delta_without_event": 0.0016742344195076302
+  },
+  {
+    "event": "2022_fire_OK3649009619220220328",
+    "positives": 286,
+    "delta_without_event": 0.0018751246343233323
+  },
+  {
+    "event": "2022_fire_OK3665209959120220624",
+    "positives": 0,
+    "delta_without_event": 0.0015916370010637722
+  },
+  {
+    "event": "2022_fire_TX2696009810120220330",
+    "positives": 0,
+    "delta_without_event": 0.0016216330866394941
+  },
+  {
+    "event": "2022_fire_TX2747309802020220330",
+    "positives": 0,
+    "delta_without_event": 0.0016184078023377627
+  },
+  {
+    "event": "2022_fire_TX2845309895920220330",
+    "positives": 4,
+    "delta_without_event": 0.0015947965764397274
+  },
+  {
+    "event": "2022_fire_TX2968709855320220409",
+    "positives": 19,
+    "delta_without_event": 0.0014437750122091456
+  },
+  {
+    "event": "2022_fire_TX3138809836220220314",
+    "positives": 0,
+    "delta_without_event": 0.001580725395515732
+  },
+  {
+    "event": "2022_fire_TX3520910132520220406",
+    "positives": 0,
+    "delta_without_event": 0.00156304355184875
+  }
+]

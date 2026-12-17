@@ -1,0 +1,18 @@
+{
+  "1": {
+    "windows": 29,
+    "positives": 85
+  },
+  "2": {
+    "windows": 17,
+    "positives": 86
+  },
+  "3": {
+    "windows": 11,
+    "positives": 31
+  },
+  "4": {
+    "windows": 134,
+    "positives": 675
+  }
+}

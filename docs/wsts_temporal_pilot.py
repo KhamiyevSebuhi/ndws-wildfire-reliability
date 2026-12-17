@@ -240,7 +240,8 @@ class TemporalAttentionUNet(nn.Module):
 
 
 def load_windows(years, expected_events, *, environment=None, data_dir=None, wind_dir=None, static_dir=None,
-                 vegetation_dir=None):
+                 vegetation_dir=None, full_distance=False, hour_dir=None, crop_rng=None, exterior=None,
+                 original_hhmm=False):
     if environment in VEGETATION_HISTORY_ENVIRONMENTS:
         from .wsts_archive import vegetation_daywise
 
@@ -259,6 +260,18 @@ def load_windows(years, expected_events, *, environment=None, data_dir=None, win
         with np.load(path) as event:
             fire = event["fire"]
             dates = event["dates"].astype("datetime64[D]")
+        if hour_dir is not None:
+            if wind_dir is None:
+                raise ValueError("H4 uses the reserved wind-alignment channel.")
+            with np.load(hour_dir / path.name) as record:
+                raw = record["hhmm"]
+                if not np.array_equal(record["dates"].astype("datetime64[D]"), dates):
+                    raise ValueError(f"Detection dates differ for {path}.")
+            if raw.shape != fire.shape or not np.array_equal(raw[4:-1] > 0, fire[4:-1]):
+                raise ValueError(f"Detection grid differs for {path}.")
+            hour = raw // 100 if original_hhmm or int(path.name[:4]) in (2018, 2019, 2021) else raw
+            if hour.min() < 0 or hour.max() > 23:
+                raise ValueError(f"Unexpected detection hour for {path}.")
         if static_dir is not None:
             with np.load(static_dir / path.name) as event:
                 terrain_static, cover = event["terrain"], event["cover"]
@@ -305,6 +318,19 @@ def load_windows(years, expected_events, *, environment=None, data_dir=None, win
                 continue
             r = int(np.clip(np.median(rows) - SIZE // 2, 0, fire.shape[1] - SIZE))
             c = int(np.clip(np.median(cols) - SIZE // 2, 0, fire.shape[2] - SIZE))
+            if crop_rng is not None:
+                # Only use today's observations. Preserve window identity and source count.
+                original = fire[today, r:r + SIZE, c:c + SIZE]
+                if not original.any():
+                    continue
+                dr, dc = crop_rng.integers(-4, 5, size=2)
+                rr = int(np.clip(r + dr, 0, fire.shape[1] - SIZE))
+                cc = int(np.clip(c + dc, 0, fire.shape[2] - SIZE))
+                active_r, active_c = np.nonzero(original)
+                if (fire[today, rr:rr + SIZE, cc:cc + SIZE].sum() == len(active_r)
+                        and np.all((active_r+r >= rr) & (active_r+r < rr+SIZE))
+                        and np.all((active_c+c >= cc) & (active_c+c < cc+SIZE))):
+                    r, c = rr, cc
             context = fire[today - 4:today + 2, r:r + SIZE, c:c + SIZE]
             current = context[-2]
             if not current.any():
@@ -313,12 +339,18 @@ def load_windows(years, expected_events, *, environment=None, data_dir=None, win
                 distance = distance_transform_edt(~current)
             else:
                 distance, nearest = distance_transform_edt(~current, return_indices=True)
-            features = (current[None], 1 / (1 + distance[None]), context[:4])
+            # H3 changes only the distance input. Keep wind alignment crop-relative.
+            feature_distance = distance
+            if full_distance:
+                feature_distance = distance_transform_edt(~fire[today])[r:r + SIZE, c:c + SIZE]
+            features = (current[None], 1 / (1 + feature_distance[None]), context[:4])
             if wind_dir is not None:
                 local_wind = wind[today, :, r:r + SIZE, c:c + SIZE]
                 row, col = np.indices(current.shape)
                 along = local_wind[0] * (row - nearest[0]) + local_wind[1] * (col - nearest[1])
                 alignment = np.divide(along, distance, out=np.zeros(current.shape, dtype=np.float32), where=distance > 0)
+                if hour_dir is not None:
+                    alignment = hour[today, r:r + SIZE, c:c + SIZE] / 24.0
                 features += (local_wind, alignment[None])
             if environment == "vegetation":
                 features += (daily_vegetation[today, :, r:r + SIZE, c:c + SIZE],)
@@ -335,6 +367,10 @@ def load_windows(years, expected_events, *, environment=None, data_dir=None, win
             if static_dir is not None:
                 features += (terrain_static[:, r:r + SIZE, c:c + SIZE],
                              classes == cover[r:r + SIZE, c:c + SIZE])
+            if exterior is not None:
+                if hour_dir is None or wind_dir is None:
+                    raise ValueError("Exterior graph requires wind and time observations")
+                features += (exterior(fire[today],wind[today],hour[today],r,c,SIZE)[None],)
             inputs.append(np.concatenate(features, axis=0))
             targets.append(np.where(current, -1, context[-1].astype(np.int8)))
             events.append(path.stem)

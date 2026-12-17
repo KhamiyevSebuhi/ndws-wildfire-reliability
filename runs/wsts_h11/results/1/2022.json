@@ -1,0 +1,126 @@
+{
+  "windows": 84,
+  "eligible": 1346741,
+  "ap_only": {
+    "standard": {
+      "ap": 0.004188468926780778,
+      "hits": 129,
+      "alerts": 13467,
+      "far_hits": 14,
+      "far_alerts": 1818,
+      "far_ap": 0.0015914609019102629,
+      "positives": 919
+    },
+    "0.05": {
+      "ap": 0.0035950013808500173,
+      "hits": 132,
+      "alerts": 13467,
+      "far_hits": 14,
+      "far_alerts": 901,
+      "far_ap": 0.001452320447541931,
+      "positives": 919
+    },
+    "0.10": {
+      "ap": 0.003021101654873582,
+      "hits": 122,
+      "alerts": 13467,
+      "far_hits": 12,
+      "far_alerts": 919,
+      "far_ap": 0.0019332220652203479,
+      "positives": 919
+    },
+    "0.25": {
+      "ap": 0.0031450781484251163,
+      "hits": 122,
+      "alerts": 13467,
+      "far_hits": 10,
+      "far_alerts": 471,
+      "far_ap": 0.0013041850979188987,
+      "positives": 919
+    },
+    "0.50": {
+      "ap": 0.0029584441292261625,
+      "hits": 129,
+      "alerts": 13467,
+      "far_hits": 10,
+      "far_alerts": 639,
+      "far_ap": 0.0009159087180045724,
+      "positives": 919
+    }
+  },
+  "edge_positives": 803,
+  "pooled": {
+    "archive": {
+      "ap": 0.003944210433900823,
+      "hits": 119,
+      "alerts": 13467,
+      "far_hits": 14,
+      "far_alerts": 2423,
+      "far_ap": 0.0026343372920132114,
+      "positives": 919,
+      "edge_hits": 100,
+      "false_alarms": 13348,
+      "fixed_far_hits": 14
+    },
+    "standard": {
+      "ap": 0.0037661186893831896,
+      "hits": 123,
+      "alerts": 13467,
+      "far_hits": 14,
+      "far_alerts": 2159,
+      "far_ap": 0.00217189385514105,
+      "positives": 919,
+      "edge_hits": 101,
+      "false_alarms": 13344,
+      "fixed_far_hits": 14
+    },
+    "0.05": {
+      "ap": 0.003904897682790321,
+      "hits": 131,
+      "alerts": 13467,
+      "far_hits": 14,
+      "far_alerts": 1271,
+      "far_ap": 0.0018815444126663674,
+      "positives": 919,
+      "edge_hits": 106,
+      "false_alarms": 13336,
+      "fixed_far_hits": 19
+    },
+    "0.10": {
+      "ap": 0.003927671514088866,
+      "hits": 129,
+      "alerts": 13467,
+      "far_hits": 12,
+      "far_alerts": 1156,
+      "far_ap": 0.0036212779102293017,
+      "positives": 919,
+      "edge_hits": 108,
+      "false_alarms": 13338,
+      "fixed_far_hits": 14
+    },
+    "0.25": {
+      "ap": 0.00398517843458565,
+      "hits": 132,
+      "alerts": 13467,
+      "far_hits": 14,
+      "far_alerts": 917,
+      "far_ap": 0.0021021644138345176,
+      "positives": 919,
+      "edge_hits": 110,
+      "false_alarms": 13335,
+      "fixed_far_hits": 17
+    },
+    "0.50": {
+      "ap": 0.0034565505075636067,
+      "hits": 144,
+      "alerts": 13467,
+      "far_hits": 14,
+      "far_alerts": 906,
+      "far_ap": 0.0012793928363022656,
+      "positives": 919,
+      "edge_hits": 116,
+      "false_alarms": 13323,
+      "fixed_far_hits": 21
+    }
+  }
+}

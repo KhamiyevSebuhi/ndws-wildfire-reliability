@@ -1,0 +1,26 @@
+{
+  "train": {
+    "total": 164777,
+    "changed": 118714,
+    "ages": [
+      48713,
+      42007,
+      37830,
+      36227
+    ],
+    "occupied": 508,
+    "windows_changed": 491
+  },
+  "additional": {
+    "total": 27458,
+    "changed": 19636,
+    "ages": [
+      8122,
+      6875,
+      6374,
+      6087
+    ],
+    "occupied": 159,
+    "windows_changed": 155
+  }
+}
