@@ -1,37 +1,41 @@
-# NDWS · Sənan v1 · Yaqub üçün yoxlama
+# NDWS Sanan v1 · Model verification
 
-ZIP-i ayrıca qovluğa aç. Mövcud repoda heç bir faylı əvəz etmək lazım deyil. Terminalı açılmış NDWS_Sanan_v1 qovluğunda işə sal. Aşağıdakı əmrlərdə data yolunu öz NDWS data/processed qovluğunun tam yolu ilə əvəz et. Python 3.10+ istifadə et.
+**English** · [Azərbaycanca](README.az.md)
 
-## 1. Saxlanmış proqnozları yoxla
+Run the commands from this directory. Replace the example path with the absolute path to the team's NDWS data/processed folder. Use Python 3.10 or later. The package includes the model code, three checkpoints and saved validation scores. The dataset is separate.
 
-Yalnız NumPy, val_x.npy və val_y.npy lazımdır. FireComp və WSTS istifadə olunmur.
+## 1. Verify the saved predictions
 
-```powershell
+The default check needs NumPy, val_x.npy and val_y.npy. It uses NDWS only and runs on a CPU.
+
+~~~powershell
 python -m pip install numpy
 python check.py --data "D:/ndws/data/processed"
-```
+~~~
 
-Reference check passed yazısı 625 nümunə üçün expected.json ilə uyğunluğu göstərir. Hər hansı uyğunsuzluq varsa məlumat fayllarının versiyasını, sırasını və SHA-256 dəyərlərini yoxla. manifest.json içində holdout_tiles sıfırdan başlayan indekslərdir. Tam validation üzrə ayrıca nəticə üçün aşağıdakı əmri işlət.
+**Reference check passed** confirms that the 625 comparison tiles match expected.json. If validation checksums differ, check the dataset version and tile ordering. The holdout_tiles list in manifest.json uses zero-based indices. To evaluate all 1,877 validation tiles, run the following command.
 
-```powershell
+~~~powershell
 python check.py --data "D:/ndws/data/processed" --mode validation
-```
+~~~
 
-## 2. Çəkilərdən yenidən proqnoz yarat
+## 2. Regenerate predictions from the weights
 
-PyTorch və train statistikalarından yaranmış stats.json lazımdır. GPU mühiti varsa onu aktivləşdir. CPU ilə də işləyir. CUDA-da dəstəklənəndə BF16, digər hallarda FP32 seçilir. GPU və PyTorch versiyası dəyişdikdə kiçik fərqlər mümkündür.
+Inference also requires PyTorch and the original training statistics in stats.json. Activate the GPU environment if available. The script uses BF16 on supported CUDA devices and FP32 otherwise. Results can vary slightly with hardware and PyTorch versions.
 
-```powershell
+~~~powershell
 python check.py --data "D:/ndws/data/processed" --infer --mode validation
-```
+~~~
 
-output qovluğunda JSON və NPY yaranır. val_pred.npy tam 1 877 validation nümunəsi üçün [1877,64,64] float32 skordur. Hazır skora ikinci dəfə sigmoid tətbiq etmə. Üç modelin ayrıca sigmoid nəticələri bərabər çəkilərlə ortalanıb. Skorlar kalibrasiya edilmiş ehtimal deyil. manifest.json-da qalib model, çəkilər, epoch-lar, iki hədd dəsti və ölçmə indeksləri var. Model xam 12 NDWS kanalından normallaşdırılmış giriş və bugünkü yanğına yaxınlıq 1/(1+d) kanalı alır. İtki funksiyası və modelin təlim kodu src/train.py içindədir. YAML faylları təkrar təlim üçündür. Yenidən təlim üçün təmiz qovluqda data/processed altında train və val faylları, stats.json və requirements.txt asılılıqları lazımdır. Məsələn, python -m src.train --config seed_43.yaml. Seçilən çəkilər selected_by_ap_new/best.pt faylıdır.
+The output directory receives a JSON metrics file and an NPY score array. The bundled val_pred.npy contains float32 scores of shape [1877,64,64]. Each score already averages three sigmoid outputs. Do not apply a second sigmoid. These scores are uncalibrated.
 
-## 3. Hesabatın şərhi
+The manifest identifies the model, weights, epochs, evaluation indices and frozen threshold sets. The model uses 12 normalized NDWS input channels plus proximity 1/(1+d) to today's nearest active fire. The YAML files specify repeat training runs. For training, install the dependencies in requirements.txt, place the train and validation files and stats.json under data/processed, then run python -m src.train --config seed_43.yaml for the first seed. Repeat with seeds 44 and 45. The selected weights for each run are in selected_by_ap_new/best.pt.
 
-- all bütün məlum sabah etiketlərini əhatə edir. -1 nəzərə alınmır.
-- new bu gün yanğın olmadığı məlum olan piksellərdir. far həmin piksellərdən bugünkü ən yaxın ocaqdan 5 pikseldən çox uzaqda olanları əhatə edir. Məsafə sonlu olmalıdır.
-- auc_pr addım üzrə average precision-dır. Hər sahədə top 1% ayrıca seçilir. Bərabər skorlarda seed 42 istifadə olunur.
-- F1, IoU, precision və recall üçün hər sahəyə ayrıca hədd tətbiq edilir. Bunlar eyni vaxtda bir xəritəyə tətbiq olunan üç hədd deyil. holdout və validation rejimləri 1 252 seçim nümunəsindən alınan sabit F1 hədlərini istifadə edir. 625 nümunə dəfələrlə inkişaf müqayisəsində istifadə olunub. Tam validation-a seçim nümunələri də daxildir.
-- Test bu paket hazırlanarkən işlədilməyib. Yalnız komanda yekun testə qərar verdikdə --mode test seçimi test_x.npy və test_y.npy ilə çəkilərdən proqnoz yaradır. Bu rejimdə komanda benchmarkına uyğun tam validation üzrə əvvəlcədən dondurulmuş F1 hədləri işləyir. Testdə hədd seçilmir.
-- comparison.md və comparison.json ilkin modelləri, Spatial Dropout sınaqlarını, seçim əsasını, hər seed üçün nəticələri və overfitting yoxlamasını saxlayır.
+## 3. Interpret the reports
+
+- **all** includes every known next-day target. The script excludes unknown labels marked −1.
+- **new** requires a pixel known to be inactive today. **far** further requires a finite distance greater than five pixels from the nearest current fire.
+- **auc_pr** is stepwise average precision. The script ranks the top 1% separately in each region and breaks ties reproducibly with seed 42.
+- Each region has its own threshold for F1, IoU, precision and recall. The holdout and validation modes use thresholds fitted on 1,252 selection tiles. The remaining 625 tiles have been used for development comparisons. Full validation includes the selection tiles.
+- The release process did not evaluate the test split. When the team is ready for final evaluation, --mode test runs inference on test_x.npy and test_y.npy using benchmark thresholds frozen on full validation. It never fits thresholds on test data.
+- [Model comparison](comparison.md) and [training histories](comparison.json) document the baseline, dropout experiments, selection rule, seed variation and overfitting checks.

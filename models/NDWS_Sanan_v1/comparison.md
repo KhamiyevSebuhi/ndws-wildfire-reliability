@@ -1,23 +1,25 @@
-# NDWS · H1.2
+# NDWS · H1.2 model comparison
 
-Seçilmiş model **Base**. 43, 44 və 45 seed-ləri üzrə sigmoid skorlarının bərabər çəkili ortası. D15 ən dərin skip bağlantısında və bottleneck çıxışında 15% Dropout2d deməkdir. H1 yanğın maskasını və məsafəni 11 mühit kanalından ayrı emal edir.
+**English** · [Azərbaycanca](comparison.az.md)
 
-Hər seed üçün ilk 10 epoch ərzində seçim AP-new maksimumu götürülüb. 1 252 seçim nümunəsində AP-new baza ansamblından aşağı düşməmək şərti ilə ən böyük uzaq AP-new seçilib. 625 nümunə əvvəlki işlərdə də müqayisə üçün istifadə olunub. Nəticələr müstəqil test sayılmır.
+**Selected model: Base**. I averaged sigmoid scores with equal weight across seeds 43, 44 and 45. D15 denotes 15% spatial dropout on the deepest skip connection and the bottleneck output. H1 encodes fire and proximity separately from the 11 environmental channels.
 
-| Model | Seçim AP-new | Seçim uzaq | 625 AP | 625 AP-new | 625 uzaq | Uzaq fərq, bazaya görə 95% interval |
+For each seed I selected the highest AP-new in the first 10 epochs. On 1,252 selection tiles, models had to match or exceed the baseline ensemble's AP-new. Among eligible models I prioritized distant AP-new. The separate 625 comparison tiles had been used in previous development experiments. These results do not represent an independent test.
+
+| Model | Selection AP-new | Selection distant AP-new | AP on 625 | AP-new on 625 | Distant AP-new on 625 | Distant difference from baseline and 95% interval |
 |---|---:|---:|---:|---:|---:|---|
 | Base | 0.28552 | 0.23016 | 0.30840 | 0.26402 | 0.20585 | +0.00000 [+0.00000, +0.00000] |
 | H1 | 0.28505 | 0.21765 | 0.31499 | 0.26884 | 0.20459 | -0.00126 [-0.01202, +0.01048] |
 | Base_D15 | 0.28494 | 0.22703 | 0.30818 | 0.26108 | 0.20261 | -0.00323 [-0.01141, +0.00481] |
 | H1_D15 | 0.28095 | 0.21677 | 0.29935 | 0.25579 | 0.19425 | -0.01159 [-0.02167, -0.00134] |
 
-2 000 cüt bootstrap təkrarı nümunə üzrə hesablanıb. Hadisədaxili asılılıq və seed dəyişkənliyi intervalda nəzərə alınmır.
+I computed intervals using 2,000 paired bootstrap resamples of tiles. The intervals do not account for dependence between tiles from the same event or for variation across training seeds.
 
-## Overfitting və seed dəyişkənliyi
+## Overfitting and seed variation
 
-Oxlar seçilmiş epoch-dan 10-cu epoch-a dəyişikliyi göstərir. Train loss əlavə say itkisini də ehtiva edir. Validation loss bütün 1 877 nümunədə hesablanır və seçim üçün istifadə edilmir.
+Arrows show the change from the selected epoch to epoch 10. Training loss includes the auxiliary count term. Validation loss covers segmentation across all 1,877 tiles and does not determine checkpoint selection.
 
-| Model | Seed | Epoch | 625 uzaq | Train loss | Val loss | Seçim AP-new |
+| Model | Seed | Selected epoch | Distant AP-new on 625 | Training loss | Validation loss | Selection AP-new |
 |---|---:|---:|---:|---|---|---|
 | Base | 43 | 5 | 0.18040 | 0.01181 → 0.01057 | 0.01881 → 0.01977 | 0.27290 → 0.27050 |
 | Base | 44 | 7 | 0.20701 | 0.01132 → 0.01063 | 0.01745 → 0.01875 | 0.27559 → 0.25819 |
