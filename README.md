@@ -78,6 +78,17 @@ results/        tables (markdown + csv)
 report/         IEEE report: sections/, figures/, generated/ (numbers written by code)
 ```
 
+## Validation reliability
+
+Run `python -m analysis.comparison` to check the recorded validation counts,
+calibration bins and alert budgets for the two frozen ensembles. This check
+uses the committed summaries. The [analysis guide](analysis/README.md)
+describes how to reproduce the pixel-level results from the original predictions.
+
+See the [IEEE report](report/report.pdf) for the 625-tile assessment and
+the [calibration bounds](results/reliability/archived/bounds.png) for the earlier
+runs. Rebuild the bounds with `python -m analysis.archived`.
+
 ## Baselines
 
 * **Persistence:** tomorrow's fire = today's fire.
@@ -91,12 +102,6 @@ The decision threshold is picked on validation (max F1) and reused on test. Resu
 | persistence | 0.261 | 0.187 | 0.218 | 0.122 | (binary, not comparable) |
 | logreg | 0.292 | 0.179 | 0.222 | 0.125 | 0.091 |
 | logreg_nbr | 0.251 | 0.248 | 0.250 | 0.143 | 0.103 |
-
-## Validation reliability
-
-Run `python -m analysis.archived` to reproduce the [calibration bounds](results/reliability/archived/bounds.png)
-from the committed validation histograms. [Yaqub's analysis guide](analysis/README.md) covers the
-FP32 baseline replay, threshold selection on separate tiles, new-fire metrics and prediction handoff.
 
 ## Rules
 
