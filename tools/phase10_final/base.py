@@ -23,4 +23,3 @@ def storepred(name,p):atomic(U/(name+'.npy'),lambda f:np.save(f,p))
 def summary(plan):
  ids=plan[plan>=14979];cnt=Counter(ids.tolist())
  return dict(order=mat(plan),updates=len(plan),ndws=int((plan<14979).sum()),supplemental=len(ids),unique=len(cnt),exposures=dict(Counter(cnt.values())))
-
