@@ -1,0 +1,14 @@
+{
+ "original": 481,
+ "phase7": 428,
+ "phase7_checkpoints": 88,
+ "phase8_snapshot": 540,
+ "phase8_checkpoints": 118,
+ "phase8_endpoints": 59,
+ "phase8_max_error": 0,
+ "phase8_trainings": 51,
+ "tests": 91,
+ "protected_mismatches": 0,
+ "official_test_access": false,
+ "remote_writes": false
+}
