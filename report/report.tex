@@ -6,8 +6,11 @@
 \usepackage{fontspec}
 \usepackage[hidelinks]{hyperref}
 \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{DejaVu Serif}}
-\author{\IEEEauthorblockN{Səbuhi Xamiyev\qquad Fərid Səmədov\qquad Yaqub Xəlilli\qquad Sənan Hacıyev}}
-\hypersetup{pdfauthor={Səbuhi Xamiyev and Fərid Səmədov and Yaqub Xəlilli and Sənan Hacıyev},pdftitle={Reliability of Next-Day Wildfire Predictions under Spatial Overlap and Limited Alert Budgets}}
+\author{\IEEEauthorblockN{Hacıyev, Sənan\qquad Səmədov, Fərid\qquad Xamiyev, Səbuhi\qquad Xəlilli, Yaqub}}
+\hypersetup{
+  pdfauthor={Hacıyev, Sənan and Səmədov, Fərid and Xamiyev, Səbuhi and Xəlilli, Yaqub},
+  pdftitle={Reliability of Next-Day Wildfire Predictions under Spatial Overlap and Limited Alert Budgets}
+}
 \XeTeXgenerateactualtext=1
 \begin{document}
 \maketitle
@@ -15,22 +18,24 @@
 \thispagestyle{plain}
 
 \begin{abstract}
-How well do next-day wildfire models detect fire in locations
-that appear inactive today? We study three baselines, an initial
-25-run benchmark and two frozen ensembles on Next Day Wildfire
-Spread. We exclude overlapping scenes from threshold and calibration
-fitting and compare both ensembles on the same 625 validation tiles.
-A four-model average achieved higher average precision on distant
-new detections than a proximity U-Net ensemble (0.22459 versus
-0.20585). At individually fitted decision thresholds, the proximity
-ensemble recovered more of those detections (19.76\% versus 17.11\%).
-Calibration reduced both models' probability errors. With alerts
-limited to 2\% of observed pixels, the four-model ensemble reached only
-four of 4,725 distant outer positives. Reserving capacity for this group
-increased that count to 243 at the cost of 712 fewer correct alerts
-overall. This internal validation study quantifies a spatial coverage
-trade-off for satellite monitoring. The project repository is available at
-\url{https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability}.
+How well do next-day wildfire models detect fire at locations
+that appear clear today? We compare three baselines, 25 training
+runs and two frozen ensembles on the Next Day Wildfire Spread
+dataset. We fit decision thresholds and calibration curves on 789
+validation tiles after removing spatial overlaps with the 625
+assessment tiles. For new detections more than five pixels from
+observed fire, the four-model ensemble achieved higher average
+precision than the proximity U-Net ensemble (0.22459 versus 0.20585).
+At thresholds chosen to maximize overall $F_1$, the proximity
+ensemble achieved higher recall on these distant positives
+(19.76\% versus 17.11\%). Calibration reduced the Brier score
+for both ensembles. With alerts limited to 2\% of observed pixels,
+the four-model ensemble detected only four of 4,725 distant positives
+outside the central $32\times32$ pixels of each tile. Reserving 10\%
+of the alert budget for distant candidates in this outer region
+raised that count to 243 at the cost of 712 fewer correct alerts overall.
+\href{https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability}{Project code and experiment records} are available at
+{\urlstyle{same}\url{https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/v1.0-final}}.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -727,6 +732,13 @@ distant new positives at its screened threshold. Calibration reduced
 the error of both ensembles. These results support reporting detection
 coverage by location together with ranking and probability error.
 
+For a monitoring team, the choice depends on which missed
+detections matter most. With a fixed number of alerts, the reserve
+gave the four-model ensemble 239 additional detections in distant
+outer areas and 712 fewer overall (Table~\ref{tab:reserve}).
+These counts describe pixels. They cannot tell us how many separate
+incidents a team would have found.
+
 The overlap screen cannot identify all shared incidents. Prior use of
 the official test split and validation-based checkpoint selection limit
 generalization claims. The next study should fix its alert budget before
@@ -734,10 +746,21 @@ evaluation, compare overlapping views of each location, and reserve
 incidents from unseen regions and dates for a prospective assessment.
 
 
-\subsection*{Reproducibility}
-The command \texttt{python -m analysis.comparison} checks the tracked counts, binned calibration errors and alert allocations. The pixel-level replay additionally requires the original NDWS validation data, training inputs for environmental cut points and the archived four-model probabilities. The analysis guide lists the data fingerprints and source revisions.
-
 \newpage
+\subsection*{Reproducibility}
+Run \texttt{python -m analysis.comparison} from the repository root
+to check the saved counts, calibration bins and alert allocations.
+Pixel-level replication requires the original NDWS validation data,
+training inputs for the environmental cut points and the archived
+four-model probabilities. The analysis guide lists the input checksums
+and source revisions.
+
+\section*{Tools \& Acknowledgements}
+We used generative AI to help write and debug the analysis code
+and tests, interpret model comparisons, and draft and edit this paper.
+We checked all 281 numerical entries in the 14 tables against the
+recorded experiment results with \texttt{analysis.verify\_integration}.
+
 \bibliographystyle{IEEEtran}
 \bibliography{references,ferid_references,reliability/reliability}
 \end{document}

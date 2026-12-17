@@ -21,6 +21,11 @@ from statistics import fmean, stdev
 BASE = "c6fa044d4660092b56239b1f1305e8533cc1ec9c"
 STUDY = "42f1323e2a210f91edc0d49d964bf5902ea8df45"
 RELEASE = "f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5"
+# The submission updates the paper without changing the frozen experiments.
+SUBMISSION_PAPER = {
+    "report/report.tex": "100644 blob 5231b803fc8b29c4ac2c70d450db2dd8e9f9a6a7",
+    "report/report.pdf": "100644 blob 36f4dac48850f1a3c1c6e8311e1a64df17ff6cbf",
+}
 PACKAGE = "models/NDWS_Sanan_v1/"
 RESULT = "results/reliability/"
 PHASE10 = "results/phase10_final/"
@@ -93,6 +98,13 @@ class Revision:
 def snapshot(rev, tree, *, study_only=False):
     """Compare file modes and object IDs. Keep the verifier outside its own baseline."""
     supplied = rev.tree(STUDY)
+    # Accept only a complete, matching source/PDF pair from either edition.
+    if any(tree.get(p) != supplied[p] for p in SUBMISSION_PAPER):
+        require(
+            all(tree.get(p) == entry for p, entry in SUBMISSION_PAPER.items()),
+            "Unrecognized paper pair. Check report/report.tex and report/report.pdf together.",
+        )
+        supplied.update(SUBMISSION_PAPER)
     base = rev.tree(BASE)
     delta = rev.git("diff", "--name-only", "--no-renames", "-z", BASE + "..." + STUDY)
     paths = set(delta.decode().split("\0")) - {"", "README.md"}

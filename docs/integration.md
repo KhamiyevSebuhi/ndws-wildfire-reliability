@@ -23,7 +23,10 @@ This checks committed `HEAD`. It compares 58 frozen study files, checks
 the analysis links in the README, verifies 25 release checksums and
 recomputes 281 printed values across 14 LaTeX tables. It also checks the
 three treatment means for each of five metrics against 18 matched training
-runs. The verifier and this guide were added after the study was frozen.
+runs. The paper must match either the original study or the submission
+edition. The verifier checks the source and PDF as a pair using their Git
+object IDs. A mix of editions or a newly generated PDF fails this check.
+Both editions use the same results and table checks.
 
 ### Check a combined revision
 
