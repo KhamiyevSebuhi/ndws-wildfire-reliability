@@ -111,6 +111,8 @@ Then pass `data_dir="data/processed_fake"`. The fake values are random, so **nev
 
 See [model APIs, environment setup and validation](docs/models.md).
 
+See [advanced wildfire research, validation evidence and offline checks](docs/ferid_research_overview.md).
+
 ## License / citation
 
 Check the dataset license on the Kaggle page and cite: F. Huot et al., "Next Day Wildfire Spread: A Machine Learning
