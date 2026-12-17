@@ -409,6 +409,10 @@ exactly, and evaluates a three-member control. The CSV therefore has
 
 ### What changes between comparisons?
 
+- The archived FP32 full-validation comparison uses the Phase 7 ranking
+  rule for recall at 1%. It floors the alert count to 75,003 for 7,500,385
+  observed targets and divides any remaining slots equally among pixels
+  tied at the cutoff. This makes recall independent of file order.
 - The release check reconstructs all six sets of metrics with the original
   three region-specific thresholds. Its top 1% ranks each region separately
   with seeded tie handling. Full-validation scores include the fitting set.

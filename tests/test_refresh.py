@@ -25,7 +25,7 @@ class TestRefresh(unittest.TestCase):
             labels[0] = True
             self.assertAlmostEqual(ap(scores, labels), average_precision(scores, labels))
 
-    def test_full_budget_uses_valid_pixels_and_stable_ties(self):
+    def test_full_budget_excludes_unknowns_and_shares_ties(self):
         y = np.zeros(201, dtype=int)
         y[:3] = [-1, 1, 0]
         y[-1] = 1
@@ -34,9 +34,24 @@ class TestRefresh(unittest.TestCase):
         prev = np.zeros_like(y)
         prev[-1] = -1
         stats = full_metrics(p, y, prev)
-        self.assertEqual(stats["recall_0.01"], .5)
+        self.assertAlmostEqual(stats["recall_0.01"], .01)
         self.assertAlmostEqual(stats["new_ap"], 1 / 199)
         self.assertAlmostEqual(stats["ap"], .01)
+
+    def test_full_budget_partial_tie_is_order_invariant(self):
+        # 299 valid pixels allow two alerts. One goes to the highest score,
+        # and the other is shared by three pixels including one fire.
+        p = np.zeros(300, dtype=np.float32)
+        y = np.zeros(300, dtype=int)
+        p[:5] = [1., .9, .8, .8, .8]
+        y[:5] = [-1, 1, 1, 0, 0]
+        for step in (1, -1):
+            stats = full_metrics(p[::step], y[::step], np.zeros_like(y))
+            self.assertAlmostEqual(stats["recall_0.01"], (1 + 1/3) / 2)
+
+    def test_full_budget_below_one_alert(self):
+        stats = full_metrics(self.p, self.y, self.prev)
+        self.assertEqual(stats["recall_0.01"], 0.)
 
     @patch("analysis.fp32.digest", return_value="changed")
     def test_reject_foreign_archive_before_parsing(self, _):

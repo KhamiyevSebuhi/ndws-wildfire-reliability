@@ -83,14 +83,18 @@ def full_metrics(p, y, prev):
     sel = scores >= .5
     tp = int((sel & fire).sum())
     stats = scores_from_counts(tp, int(sel.sum()) - tp, int(fire.sum()) - tp)
+    # Match Phase 7 rank(): floor the budget, then share any boundary tie.
     n = len(scores) // 100
-    cut = np.partition(scores, -n)[-n]
-    chosen = scores > cut
-    chosen[np.flatnonzero(scores == cut)[:n - chosen.sum()]] = True
+    hits = 0.0
+    if n:
+        cut = np.partition(scores, -n)[-n]
+        above, tied = scores > cut, scores == cut
+        share = (n - int(above.sum())) / int(tied.sum())
+        hits = int((above & fire).sum()) + share * int((tied & fire).sum())
     new = valid & (prev == 0)
     stats.update(ap=ap(scores, fire), new_ap=ap(p[new], y[new] == 1),
                  brier=float(np.mean((scores.astype(float) - fire) ** 2)))
-    stats["recall_0.01"] = float(fire[chosen].mean() * n / fire.sum())
+    stats["recall_0.01"] = float(hits / fire.sum())
     return stats
 
 
