@@ -1,0 +1,7 @@
+{
+ "total_seconds": 43200,
+ "previous_seconds": 8638.560361700016,
+ "remaining_at_start": 34561.439638299984,
+ "phase8_guard": 21000,
+ "code_freeze_guard": "2026-12-17T23:00:00+04:00"
+}

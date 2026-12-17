@@ -1,0 +1,33 @@
+﻿\subsection{Matched validation results}
+The neighborhood projection produced a mean AP difference of $+0.0080$
+on the original distribution and $+0.0065$ after removing exact duplicate
+pairs. The sign varied by seed under both conditions. The largest original
+difference occurred for seed 43, whose baseline AP fell from 0.2958 to
+0.2517 in the final block. A separate cosine-decay follow-up reduced the
+mean difference to $+0.0039$. Direct concatenation outperformed the
+projection across all three original-distribution seeds. On P2 the direct control averaged 0.2991 AP, below the projection on all three seeds in a subsequent exploratory comparison. Consequently the
+evidence does not establish a benefit of the projection itself.
+
+\begin{table}[t]
+\centering
+\caption{Terminal validation means over three paired seeds. P2 retains
+the original preprocessing statistics. Recall uses a one-percent budget.}
+\label{tab:astra-paired}
+\begin{tabular}{llrrr}
+\hline
+Protocol & Model & AP & New AP & Recall \\
+\hline
+P1 & U-Net & .2883 & .2374 & .2791 \\
+P1 & Projection & .2963 & .2429 & .2820 \\
+P1 & Direct & .3066 & .2580 & .2875 \\
+P2 & U-Net & .3056 & .2581 & .2851 \\
+P2 & Direct (exploratory) & .2991 & .2512 & .2809 \\
+P2 & Projection & .3120 & .2642 & .2921 \\
+\hline
+\end{tabular}
+\end{table}
+
+The historical U-Net reached mean AP 0.3123 with focal loss and
+validation-selected checkpoints. This comparison is descriptive because
+the loss, order, stopping rule and sample exposure differ. The reused
+validation split cannot establish incident-independent generalization.

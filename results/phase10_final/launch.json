@@ -1,0 +1,17 @@
+{
+ "command": [
+  "powershell",
+  "-NoProfile",
+  "-ExecutionPolicy",
+  "Bypass",
+  "-File",
+  "C:\\Users\\ADMIN\\ndws-astra-phase8\\run_32952.ps1",
+  "-Model",
+  "Ferid",
+  "-Python",
+  "C:\\Users\\ADMIN\\ndws-wildfire-reliability\\.venv-gpu\\Scripts\\python.exe"
+ ],
+ "path": "runs/segformer_ndws_firecomp_32952_20261217_190421_816",
+ "config": "88f0a3778931aa56e47d1ec0b3c1351f438f6e0400ec45c6e2c75c9a9e2ec274",
+ "base": "a10f1b14113b1d8f71c7a1b82e4fd866bfa510fc"
+}

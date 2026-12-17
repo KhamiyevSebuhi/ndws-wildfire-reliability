@@ -1,0 +1,30 @@
+phase,id,group,protocol,policy,seed,scope,kind,updates,ap,new_ap,recall_0.01,f1
+7,ablate_P1_direct_bce3_constant_42,direct ablate bce3 constant,P1,retrospective AP selection,42,validation,fresh start,6552,0.31332767853744864,0.2639831179774821,0.2961869115152933,0.3487563839681495
+7,ablate_P1_direct_bce3_constant_43,direct ablate bce3 constant,P1,retrospective AP selection,43,validation,fresh start,6552,0.31865592324738196,0.27037640208556785,0.29258046279509525,0.34235560340092713
+7,ablate_P1_direct_bce3_constant_44,direct ablate bce3 constant,P1,retrospective AP selection,44,validation,fresh start,6552,0.31122263749693435,0.26344226514234215,0.2892664288359943,0.3394002012017728
+7,confirm_P1_density_bce3_constant_42,density confirm bce3 constant,P1,retrospective AP selection,42,validation,fresh start,6552,0.3106272528918802,0.2612726217959678,0.2906407782131509,0.33760075865339023
+7,confirm_P1_density_bce3_constant_43,density confirm bce3 constant,P1,retrospective AP selection,43,validation,fresh start,6552,0.3161808452567101,0.2655141147715525,0.29245374973195315,0.33526182889779355
+7,confirm_P1_density_bce3_constant_44,density confirm bce3 constant,P1,retrospective AP selection,44,validation,fresh start,6552,0.31369713774072916,0.26741110942654034,0.2901339259605825,0.357335458074421
+7,confirm_P1_unet_bce3_constant_42,unet confirm bce3 constant,P1,retrospective AP selection,42,validation,fresh start,6552,0.3123872720189811,0.26430610243963,0.2894711191687623,0.35270804486986534
+7,confirm_P1_unet_bce3_constant_43,unet confirm bce3 constant,P1,retrospective AP selection,43,validation,fresh start,6552,0.30229275786845666,0.2558487019373125,0.28336939782053533,0.3430289419350165
+7,confirm_P1_unet_bce3_constant_44,unet confirm bce3 constant,P1,retrospective AP selection,44,validation,fresh start,6552,0.314974787113686,0.2667999443260855,0.2933407411739478,0.30341349784336563
+7,confirm_P2_density_bce3_constant_42,density confirm bce3 constant,P2,retrospective AP selection,42,validation,fresh start,6552,0.3193842694402847,0.2727825862384165,0.30056338577304714,0.36077299665034784
+7,confirm_P2_density_bce3_constant_43,density confirm bce3 constant,P2,retrospective AP selection,43,validation,fresh start,6552,0.3115699602422999,0.26246891389318483,0.29177144862272647,0.3547932711795703
+7,confirm_P2_density_bce3_constant_44,density confirm bce3 constant,P2,retrospective AP selection,44,validation,fresh start,6552,0.3233070792589902,0.27453511508064,0.2959773476031737,0.3443380193793914
+7,confirm_P2_unet_bce3_constant_42,unet confirm bce3 constant,P2,retrospective AP selection,42,validation,fresh start,6552,0.3221513010402232,0.2733993536674361,0.2995984170614266,0.36143291813747597
+7,confirm_P2_unet_bce3_constant_43,unet confirm bce3 constant,P2,retrospective AP selection,43,validation,fresh start,6552,0.32032538165871816,0.274292094802131,0.29848724096925744,0.3658883329758419
+7,confirm_P2_unet_bce3_constant_44,unet confirm bce3 constant,P2,retrospective AP selection,44,validation,fresh start,6552,0.3265585306635083,0.2806742491862052,0.2997251301245687,0.35281842833154914
+7,native_P2native_density_bce3_constant_42,density native bce3 constant,P2native,retrospective AP selection,42,validation,fresh start,6552,0.3220981292769488,0.27556166332399945,0.2977562040665146,0.35574525275752183
+7,native_P2native_unet_bce3_constant_42,unet native bce3 constant,P2native,retrospective AP selection,42,validation,fresh start,6552,0.3198713564039842,0.27336835117338587,0.2983507807474121,0.3596979539828924
+7,schedule_P1_density_bce3_cosine_42,density schedule bce3 cosine,P1,retrospective AP selection,42,validation,fresh start,6552,0.31726451163057634,0.26963623824038846,0.2928436360800827,0.3507975054679346
+7,schedule_P1_density_bce3_cosine_43,density schedule bce3 cosine,P1,retrospective AP selection,43,validation,fresh start,6552,0.3143019576490939,0.26614736833870645,0.28888628964656804,0.3554759382825122
+7,schedule_P1_density_bce3_cosine_44,density schedule bce3 cosine,P1,retrospective AP selection,44,validation,fresh start,6552,0.31361702624754123,0.26625613169726486,0.29291186619100534,0.3540293604352736
+7,schedule_P1_unet_bce3_cosine_42,unet schedule bce3 cosine,P1,retrospective AP selection,42,validation,fresh start,6552,0.3104516490956795,0.2605394528477142,0.2905433066261185,0.3443876319192201
+7,schedule_P1_unet_bce3_cosine_43,unet schedule bce3 cosine,P1,retrospective AP selection,43,validation,fresh start,6552,0.3143095289866704,0.2657847577801404,0.29440318147260075,0.3572329941511097
+7,schedule_P1_unet_bce3_cosine_44,unet schedule bce3 cosine,P1,retrospective AP selection,44,validation,fresh start,6552,0.32556029412691456,0.2799246941750933,0.29979336023549136,0.3562196536076797
+7,followup_P2_direct_bce3_constant_42,direct followup bce3 constant,P2,retrospective AP selection,42,validation,fresh start,6552,0.3222873328427538,0.2739998507187829,0.2966450279743455,0.356167385938454
+7,followup_P2_direct_bce3_constant_43,direct followup bce3 constant,P2,retrospective AP selection,43,validation,fresh start,6552,0.3102137643774452,0.26725554819492664,0.28828196580696724,0.3581801405351693
+7,followup_P2_direct_bce3_constant_44,direct followup bce3 constant,P2,retrospective AP selection,44,validation,fresh start,6552,0.3206043345541377,0.27462588273752986,0.2933114996978381,0.3391222189728477
+0-6,phase5f_a1_shared_lr_seed42,SegFormer-B0 ImageNet shared LR,P1 historical,Phase 9 terminal replay,42,validation,fresh start,14040,0.22815518540407714,0.18074654198926748,0.25515137337466126,0.14423410416280177
+0-6,phase5g_a1_shared_lr_seed43,SegFormer-B0 ImageNet shared LR,P1 historical,Phase 9 terminal replay,43,validation,fresh start,14040,0.22098463324342377,0.17752805993084625,0.2413591438095795,0.11590341661220865
+0-6,phase5g_a1_shared_lr_seed44,SegFormer-B0 ImageNet shared LR,P1 historical,Phase 9 terminal replay,44,validation,fresh start,14040,0.2176634504911668,0.1653813558777936,0.23985808136928086,0.12817892731895136

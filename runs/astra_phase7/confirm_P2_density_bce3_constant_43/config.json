@@ -1,0 +1,31 @@
+{
+ "id": "confirm_P2_density_bce3_constant_43",
+ "stage": "confirm",
+ "model": "density",
+ "control": "unet",
+ "protocol": "P2",
+ "seed": 43,
+ "loss": "bce3",
+ "scheduler": "constant",
+ "blocks": 14,
+ "updates_per_block": 468,
+ "batch_size": 32,
+ "optimizer": "AdamW",
+ "lr": 0.001,
+ "weight_decay": 0.0001,
+ "initialization": "torch manual seed, scratch",
+ "inputs": "12 normalized NDWS, observed fire pooling inside density and propagate",
+ "changed_variables": "confirm density bce3 constant P2",
+ "hypothesis": "H2 H3 H4 H5",
+ "primary": "terminal pooled AP",
+ "secondary": [
+  "new AP",
+  "recall at 1%",
+  "F1"
+ ],
+ "selection": "terminal for comparisons, save first strict max for reference",
+ "expected_mib": 4800,
+ "promotion": "development rank under preregistration margins",
+ "rejection": "report all including failed margin",
+ "precision": "fp32"
+}

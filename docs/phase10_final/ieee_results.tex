@@ -1,0 +1,4 @@
+﻿\subsection{Validation outcomes}
+At seed 42, selected SegFormer-B0 AP was 0.26939 on original training data, 0.26170 on the earlier mixture and 0.26466 on the expanded mixture. Expanded pretraining followed by NDWS fine-tuning raised terminal U-Net AP from 0.29660 to 0.31070 across seeds 42--44. The paired mean gain was $0.01410 \pm 0.00352$ (sample standard deviation). New-fire AP rose from 0.24648 to 0.26324. Recall at 1\% rose from 28.53\% to 29.01\%. Three additional paired seeds yielded a smaller AP gain of $0.00750 \pm 0.00630$. Across all six seeds the expanded pool added 0.00370 AP over earlier transfer.
+
+An exploratory equal-probability average of the focal U-Net, density projection, direct features and expanded mixed SegFormer achieved 0.33290 AP, 0.28835 new-fire AP and 30.43\% recall at 1\%. Adding SegFormer to the trio increased median batch-one GPU latency from 12.49 to 24.81 ms.

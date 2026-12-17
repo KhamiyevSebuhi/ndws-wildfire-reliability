@@ -1,0 +1,9 @@
+{
+ "C:\\Users\\ADMIN\\ndws-wildfire-reliability\\data\\processed\\train_x.npy": "fcd15b5b442043861cfdd712b64e81f983dccd54fcbf269d0ec8c7536bef1c4a",
+ "C:\\Users\\ADMIN\\ndws-wildfire-reliability\\data\\processed\\train_y.npy": "8fc732c16c7dfac5b6a43b5016c105b5762831835b84c4f13a15d70e954a5202",
+ "C:\\Users\\ADMIN\\ndws-wildfire-reliability\\data\\processed\\val_x.npy": "1974163946b7d0b43bda686623a7764ce6666e1dc6344c3dada2f228f6b58a25",
+ "C:\\Users\\ADMIN\\ndws-wildfire-reliability\\data\\processed\\val_y.npy": "eae78e1ffba45f0d0d76d5267f8738777f4a22291e45b8ab20d62cc0a5d68511",
+ "C:\\Users\\ADMIN\\ndws-wildfire-reliability\\data\\processed\\stats.json": "db8a654e080ab6daaaeb3fd22d0cbde6cfde66f33300cc86df84c19ffd98d6d7",
+ "C:\\Users\\ADMIN\\ndws-astra\\results\\astra_phase7\\internal\\stats.json": "9ec251e5d1c8c145b85d0cf782cef70a99a89e94f54337398fdbd603a939dd10",
+ "C:\\Users\\ADMIN\\ndws-astra\\results\\astra_phase7\\deduplication_manifest.json": "b625f067526d8d37a490600df2c29553f446c9dc2f4281ba589dd1715655770c"
+}

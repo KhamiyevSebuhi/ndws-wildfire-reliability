@@ -1,0 +1,7 @@
+﻿# Compute and historical protocol
+
+Start from Astra 961b796. Use a single GPU process, 12 training GPU-hours maximum and stop before December 18 local time. Original GPU measurements for the five priority runs total about 52 minutes. Reserve up to 40 minutes per historical run with an epoch safety margin, then 6 hours for new matched runs and screening, leaving over two hours of contingency. Historic model training peaks are well below 8 GB. Stop enrolling new work if estimated peak exceeds 6 GiB. Plan below 25 GB of new files given about 167 GB free. Use separate run roots with exclusive enrollment. Never redirect historical writes into source paths.
+
+The historical queue retains every resolved configuration. Run priority indices 0 through 4 only, starting with first three. Historical data order, random seeds, batch size, no AMP, early stopping and strict AP selection follow src.train. Reproduction uses the current protected trainer version and local pinned source artifacts. It does not assert bitwise training determinism. Record differences even when unfavorable. No validation fitting of thresholds. Internal screening and matched P1/P2 experiments are a different protocol.
+
+Source cache pins are documented in results/phase4_seed42_initialization.json and docs/phase5f_preregistration.md. MiT-B0 is subject to [NVIDIA terms](https://github.com/NVlabs/SegFormer/blob/master/LICENSE). Restrict to internal noncommercial research with no external transfer. No SSL4EO enrollment.

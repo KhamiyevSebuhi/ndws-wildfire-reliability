@@ -1,0 +1,76 @@
+[
+ {
+  "name": "F0_42",
+  "state": "65cdc47a813b0d99455e999bee5112ea357cbf0995593cfdfc29ed4e316cb0a2",
+  "decoder": "74ec55c99821d2c607a855aa22a752e5c046e32f1cfc43003b612a6d80cce41d",
+  "order": "34462953356611d9e1d89e9c209dd6efc868e6c176866e0106e6d9a47104ccdc",
+  "ndws": 449280,
+  "firecomp": 0,
+  "data": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+  "path": "C:/Users/ADMIN/ndws-wildfire-reliability/runs/phase5f/phase5f_a1_shared_lr_seed42",
+  "files": {
+   "best.pt": "14351d1923607526d038f825b480a502de6b56935879466b152815c8edfb673a",
+   "config.yaml": "91c7e843a483f9b6a1051d05f42c37d3f9a46f48ed9cec819a8f4044628134d4",
+   "epoch_telemetry.jsonl": "a3e22f2bce4352527595b25602ed0ae232d9a08ee3be97cb41c733175e337b11",
+   "last.pt": "27cab919bcdde87adaa51db2e0a2fe6593a638e56b1095a3882f9b9286451b67",
+   "metrics.json": "4a46eb11b045a1ce2e7e1ab7ffc2de5623ebbc117c04e238c87db27b080e55ed",
+   "provenance.json": "62758f8426f63021d6753595bbdd9872d4954171449b4ba8a22f729a8cf80fc1",
+   "val_pred.npy": "118d0a3c3eb854922b2116ec549e3c5f6d4583aa050af2127c644fe8587e6420"
+  }
+ },
+ {
+  "name": "F1_42",
+  "state": "65cdc47a813b0d99455e999bee5112ea357cbf0995593cfdfc29ed4e316cb0a2",
+  "decoder": "74ec55c99821d2c607a855aa22a752e5c046e32f1cfc43003b612a6d80cce41d",
+  "order": "d0f17e925d16dc4800fbf73b09ee2b539bd35883fb677d28d725c1ae22c105fa",
+  "ndws": 449081,
+  "firecomp": 225799,
+  "data": "74614befea804110dbf871893fd57cffcbe32ca18da62ac8e061e0782edc11e7",
+  "path": "runs/segformer_ndws_firecomp_20261217_155852_074",
+  "files": {
+   "best.pt": "28fb40f88fa99ebb08701dac8e2e891afae1953c78d1a9cc70904c79b94cd021",
+   "config.yaml": "cdd84d6ecd080e6f28419b0a0f7811961153b57733a2cc8722ee704838d41c98",
+   "last.pt": "0d0a023d4340b47ea476ebd42617fe7ac57e60e75f1e0f1bd11e7242a8ec943f",
+   "metrics.json": "d8296fbf14d522e8e7a1d7d33a2084f2aec1d646ed7a275a093d645f9d6a1187",
+   "val_pred.npy": "7521de7c7f55a0bd1307b97a625f0ab79ee4521713718a6b127d63f6b976496e"
+  }
+ },
+ {
+  "name": "F0_43",
+  "state": "e75f177871d0d8e2c7f67f907d8040c0cb1ea65af8f7e3d5e264c3cd2b8a7294",
+  "decoder": "7b9c4b55519b21e4d8c2b3c3275d25f123eafebdbffadb7340c101ff85f2de6a",
+  "order": "b73e5fc53832bac05ddcde16bff913d2a5f9d52809295089a1abac0927ce8030",
+  "ndws": 449280,
+  "firecomp": 0,
+  "data": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+  "path": "C:/Users/ADMIN/ndws-wildfire-reliability/runs/phase5g/phase5g_a1_shared_lr_seed43",
+  "files": {
+   "best.pt": "93bebffcad36a9ab386d7655668d73b06778270585ea343221e5250ec10c8c20",
+   "config.yaml": "da13bec3dddf5ad71f1eb0ae070258edcb4de31dc44a719dc0183ec295380c80",
+   "epoch_telemetry.jsonl": "298441ce5696097b163faf76dd94ce8983b19e5780c9939d491fc2d1e2f46812",
+   "last.pt": "178e8e20b79b60c07b1b12dbab772aa781733f0d7e78990c0be33059631ca113",
+   "metrics.json": "34625b7490f86fd4d419dfdec4c20ee8a7a8da2f4fe9796589fa05f79c878bfd",
+   "provenance.json": "d61857cb7bf2ccd547d910c89bc59687fe9f1e8b82a0de8102c091b219efb16c",
+   "val_pred.npy": "070496801c17911c362fb5bd0718f116af0eda421adb24e07858fbc31b24dc4e"
+  }
+ },
+ {
+  "name": "F0_44",
+  "state": "bc317c4c491909c16d2d947fe3564ee6f622d49ee2cd4b958a0d19fd7b7a4a4d",
+  "decoder": "7f349015f2cf0f650bd8f6e1fe932865eda8e439f01d3af8fa084e888341f8b3",
+  "order": "b9ef3f4c4e2788a4658e16cdb0ee6ae40f55b02982a02f1c44e4ba82c204da2a",
+  "ndws": 449280,
+  "firecomp": 0,
+  "data": "22579572b1e1d013130e043df4fd092a015955307b317da7f580a6345b64bc9d",
+  "path": "C:/Users/ADMIN/ndws-wildfire-reliability/runs/phase5g/phase5g_a1_shared_lr_seed44",
+  "files": {
+   "best.pt": "8f9e3d76b3d5203cfd4a0988a04ac03c9247f0d07a2584e1598b18cb84e647e6",
+   "config.yaml": "9314d8b3b87097f7e08821e141ea54473454436a63fb339f92e3cf34af5dfa02",
+   "epoch_telemetry.jsonl": "88d375a9f0a8b9a8a7db77fc99fbd980a5a198192ae41ec45466cfa78cac88aa",
+   "last.pt": "992c922e35ce6a1f6d731abe87c8cae69ac871b3fe702d8bea1d0034cade1daa",
+   "metrics.json": "150d66ee24849988c902c012fe28c4952c6d6c24a3875ac49515129cc4852168",
+   "provenance.json": "982382cc359ca6a361fc89844230fd8e0c6b332180d4f1b7c1ee926110daf50f",
+   "val_pred.npy": "8c5b88cf2d932982bac8eeb04283329c641aaf158b616b7bd60f28186dbdb7b1"
+  }
+ }
+]

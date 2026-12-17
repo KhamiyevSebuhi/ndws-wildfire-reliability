@@ -1,0 +1,24 @@
+﻿\subsection{Duplicate sensitivity and architectural controls}
+We identified exact training pairs using separate SHA-256 digests of the
+twelve-channel input and signed target arrays, retaining unknown pixels.
+Of 14,979 observations, 14,555 were distinct. The 424 excess observations
+contributed 73,405 of 658,270 positive pixels. We retained all observations
+in P1 and selected the first index per pair in P2. Both conditions used the
+original training statistics for the primary comparison. An additional
+single-seed control estimated preprocessing statistics from P2.
+
+We screened architectures on a training-derived partition grouped by
+identical elevation arrays. Equal arrays provide a proxy for dependence
+without establishing location or chronology. We selected a U-Net variant
+with two local means of observed fire at window sizes three and nine.
+A zero-initialized pointwise projection adds these features to the twelve
+input channels. An additional control concatenates both maps directly,
+initializing the two new input kernels to zero.
+
+Each matched run used 6,552 AdamW updates at batch size 32, a learning rate
+of $10^{-3}$, weight decay $10^{-4}$, and binary cross-entropy with a
+positive multiplier of three. Unknown targets were excluded. We paired
+seeds 42, 43 and 44 and evaluated the terminal checkpoint. New-fire
+eligibility required an observed zero in the previous mask. Alert budgets
+fixed the number of eligible pixels flagged, with fractional credit for
+ties. All results are development evidence on reused validation data.

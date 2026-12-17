@@ -1,0 +1,152 @@
+[
+ {
+  "name": "Ubase_101",
+  "files": {
+   "config.json": "95b978092646ee308146f8033df4f91bc4e31d3ab83215c0b644edc020a74857",
+   "last.pt": "004a2a19945b43fd4e987db63d529aa1f8bf7386fa7f034c70220077a68f301c",
+   "metrics.json": "b3782c2e054165c8ea9bcfd70ff4eb10149971b1bfaae1d426dab80b7a14f864",
+   "terminal.pt": "a285776cffe00763b87a8c8d9224873d630a4450b9a97595a58f9cf0914fe503",
+   "val_pred.npy": "1672c764accc6828cb9acd1ddf8f31d3a141e8968dac3084fff77882b8f6d54a"
+  }
+ },
+ {
+  "name": "Ubase_202",
+  "files": {
+   "config.json": "dbcd63107eefd17dd5a86acd50e3ec921e05538ebba259ed12b050fe77a5dd8b",
+   "last.pt": "b8dffc21d65d798134345367de4d51e856ca6b613bf63f36f6876da025b63a59",
+   "metrics.json": "16f695cbbd5d889b6e09fb4decd02879fffe353859741313802ee98a5f183799",
+   "terminal.pt": "ecc69ea56b1898535637f4ca1ff7b94e3c835fac4c036de31944f37a9c3e1da9",
+   "val_pred.npy": "11c6e962cdaedf7af42973f85c6fda8273cc79b7f69de0cb7237afd09b9d6a8e"
+  }
+ },
+ {
+  "name": "Ubase_303",
+  "files": {
+   "config.json": "67586ee32929694b69ad1948d29a91e087e5f5241a0577bd25da41a3226ac473",
+   "last.pt": "2d81f1ef3d62e67e06b3d9ef79290ece8f8bf70d1b84462d95cf070a2a043504",
+   "metrics.json": "ae3c07b3d63872dd4815315f797c31fb7c97ec6f15b3cab58adb3039713980dd",
+   "terminal.pt": "4571feca24448b6e41c62fc9d16d59e0b0003b0fdf950afd3fb1aabdd2c985ad",
+   "val_pred.npy": "15be1833bdc55c91861128bcc6a9e4fb7d8d2eb04ad33c79739b2400af119f52"
+  }
+ },
+ {
+  "name": "Uhidden_42",
+  "files": {
+   "config.json": "ab889c4bb3a69f3de39830033daeee7a727ca87f29f5004198326d19397b615e",
+   "last.pt": "5db72374c06ce8535f926d5cc4192d1c8c93ac5af463582709178073812bb238",
+   "metrics.json": "9026f1fe41e780ed7a093fe4fe024025ee8e9479bb9e3568eee925d3f506c4d7",
+   "terminal.pt": "3524a96fb3e27af3b8cdbd0d98099d85af72b01f8c63283bcbd9b3af87b4112a",
+   "val_pred.npy": "f59f73e2fdc90f597d7075d620e10d53c53a3f026b518f8c8f77ed0805709969"
+  }
+ },
+ {
+  "name": "Uhidden_43",
+  "files": {
+   "config.json": "cca04db6a9ad9e9e88a33d4c840b50256489a638af8783db31ec81c978eed77a",
+   "last.pt": "84999600b57601306d6b0486a90f69cb1a3026a1cca2f7e06fb32da9f20d6ada",
+   "metrics.json": "3fc42cf5d1876846662b328bbc5d29c078d8ed35cfbf1732b16a99aca4a95991",
+   "terminal.pt": "00dbd6fef9a8bb64fe774b0096523f5d6a97c9ba761862c5b4ef63ac0133c81d",
+   "val_pred.npy": "f56c9b528e776b33e2ed8ed1880b27c632f171db50a88fca6f0e29819e29cfd9"
+  }
+ },
+ {
+  "name": "Uhidden_44",
+  "files": {
+   "config.json": "da185c72fb1a52052347aced6453e51d23a70906574cd7969562b577cff66afb",
+   "last.pt": "35075cd3b4a00d816ad77fc4c4380dab76df6ab306a1c99ccede21cdd8a4fcb1",
+   "metrics.json": "45c3ff5f29e743f4d548899159b042c9a490fa4cb10156ac171cfdcafd8630b1",
+   "terminal.pt": "1c5059b9a2b9d5c57e95629a98ecb3ccbb053b19482376ebb35b2a0963d882cf",
+   "val_pred.npy": "3b1013db7c480a09d2704093a37cb692ef21a935f26a2d535eedcfefbe84fe58"
+  }
+ },
+ {
+  "name": "Uinterleave_42",
+  "files": {
+   "config.json": "0a5db01705a2968cf40ce5ab6618ac16ac36a760fdb42dff7c0f711002b7da29",
+   "last.pt": "73d2fd527ab9bfa81097100e49c470c1079bc2cc6a84c582b109fb550942a650",
+   "metrics.json": "baefe4366fb339ad8805d1737a222e986eb0a58eeea3016dc69f1bdda954cbcd",
+   "terminal.pt": "464f5b4c5488d1fceee811ede51d433cde1278a46029d2cf974ec2b4dd379d21",
+   "val_pred.npy": "910ae1fce6bdd14208fdd1bb28d48c23dda1529e08d09d52ededa1a165905da2"
+  }
+ },
+ {
+  "name": "Uinterleave_43",
+  "files": {
+   "config.json": "e798c22c7d7f31ea2d45ca2d46478457a80e899a015c7c4dc75e5445ab50a6a9",
+   "last.pt": "28c13a899196465fb8ea907867a070b3200ee8e4b35982f8e59049d1ead6570f",
+   "metrics.json": "f59debda1ab254a60ee1b0dfb3a9df3f3cd7dac634ffd55ae1233b8cac62d7ab",
+   "terminal.pt": "7cafb490def93a8c9230d0ccb25d4b56e0664fa84d92e1c8206a0fa424ae67f5",
+   "val_pred.npy": "d28152d3773aead031d0c611d9a435c93bd99035be3f3a1ebcaf5abd74ba7bf4"
+  }
+ },
+ {
+  "name": "Uinterleave_44",
+  "files": {
+   "config.json": "bb37198265b1c5db35e80edddb8a219019805b0771ada3e2a2f4454a5ce74913",
+   "last.pt": "0790ddc6fa5171f8f8bd67599ecd199c06e3c46b54d6994168eb330fac8a44e5",
+   "metrics.json": "2f5be9551cbb033afd4192544e7f866c28dc555c808a2a7e5c6f4fef031c3d5f",
+   "terminal.pt": "7f45795f73c29f13afbf712f640096a81cad39c6f6237395b3e12c9921465853",
+   "val_pred.npy": "8377f64f67ba55820a04b567ebad3c8a26a51769e40d9f01150e276f90370356"
+  }
+ },
+ {
+  "name": "Ushort_42",
+  "files": {
+   "config.json": "f9c464cfd919668f76b58859c0203683691c42008eff35b3f54e984b77c84463",
+   "last.pt": "a0f957afc40a75821df9624ab5cd36af2233053c9aa769bb6027bcf71f9d9d9f",
+   "metrics.json": "521cad442bce603126815233957e38f94683311bb9ca43b30bb2fb54855d4df8",
+   "terminal.pt": "4fa42160d80faffe78a91e0b0dba956a8023c12a0fc42a75ea6684a3b356a84d",
+   "val_pred.npy": "9173a58ca544184942aace28c11d1697f7a248254313bd5c89431436d5b4f6f7"
+  }
+ },
+ {
+  "name": "Ushort_43",
+  "files": {
+   "config.json": "83b5e2acbc32a970b68529a261d28b074450efb794e775140551e063dd8edc6c",
+   "last.pt": "2216815f9d43a87eb79371e0c3bdb018295f7c879651ca3a9fbbff0dbff80896",
+   "metrics.json": "c8525e3e55ef953ee1eac9fa26fc2925b693e076c972299f048691e3ac9ba176",
+   "terminal.pt": "22bb3983ae296f0b561b9ab99876eae6f18af1f54ca739098a40aadb336e7872",
+   "val_pred.npy": "78f1de7b4edd00cd94eade2380d1f446192bfd17d2a27efcb119b1c3d32dc176"
+  }
+ },
+ {
+  "name": "Ushort_44",
+  "files": {
+   "config.json": "3f8591dfe70f5aff82c0fd56ce4087862f781fc08e2c359e5e7c431a4595a3bd",
+   "last.pt": "82c0683007bce2f0aac9e055e57248ed94343820c0852213bf7225cf5ff89c9b",
+   "metrics.json": "6f0f8392d6d69fe471d78021621528c37b24baf976d40b5b7a9d3f37dabac2f3",
+   "terminal.pt": "0df45d571296c5eef2ac34f8fe392d01ec45e36c617b794f911b12d90f711db8",
+   "val_pred.npy": "811b48bc497b704e3fb492194c297138b53ee7c774c4c8a6995c9bad0df94b8d"
+  }
+ },
+ {
+  "name": "Utransfer_101",
+  "files": {
+   "config.json": "44a4385854b513f90917ec7a35752b4446d3fd9761d3d2af1f3e4ca7a15d80b9",
+   "last.pt": "5fe8d79efac06a87f0158a77e11bc7bb3cd357d02da21a23c735ebdb8efa1564",
+   "metrics.json": "9ada24249cc5c6d4bb21727d954599af8ebbda98cf48c4852d202d6439dceebb",
+   "terminal.pt": "12f129a8b9606a483f7ac3a373fa97fa1fd44020ac571c2f2dadf912f503cd19",
+   "val_pred.npy": "5945552532da2f98342b79d1d2d378257b5b960a166dfc4d1d20fe86835b9876"
+  }
+ },
+ {
+  "name": "Utransfer_202",
+  "files": {
+   "config.json": "9d8f20a3261169792d636e8fbd3523675f902f2bc1ac7f862be956a9fd8c9596",
+   "last.pt": "466f7924b4d82180165ddd583f7660a82819240d74824d9d69464d9ffa98421e",
+   "metrics.json": "8d2de2575d35d19142360005e3160ee078003d36ac25242284509c4dac34986c",
+   "terminal.pt": "5b59c12cb8d80ff518b378f5ec715488ff8490bd9b13f09597e05605e6e351c6",
+   "val_pred.npy": "27878a1aa0c405fe34746fdc537970d5c5784a744d30cad48c12def9cba95eb6"
+  }
+ },
+ {
+  "name": "Utransfer_303",
+  "files": {
+   "config.json": "fab423fff7210b0171d8763ef975fe74288809c4d1c956017581921c02bdd3bd",
+   "last.pt": "1d4cd619f7c4be69db5111c90d7bb48e446d37e25e0bdaf6107d346c4d01f119",
+   "metrics.json": "1c2229b38c1faab715ccb31b80aa20d08edd6a52bc9946e8f31cd3cef60f4c80",
+   "terminal.pt": "7e7e0541d1264f0429af350c2d472e585a7a2efaabc57edc51d00f0843ac66a0",
+   "val_pred.npy": "eafe4776a933af5330413ab995d7589af34363620b3f2a00b6581bdb18653fc6"
+  }
+ }
+]

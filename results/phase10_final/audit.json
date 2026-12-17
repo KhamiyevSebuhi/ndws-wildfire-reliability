@@ -1,0 +1,85 @@
+{
+ "package": "b1ab8d5705ff69fd4230fbbde84996fb2da4dceef1d94c5f52015c75be266199",
+ "members": {
+  "mixed_ndws_32952.py": "3efa33773d6dd3ed50a8f57cf235a3d911a4afad1711f3d08dfcad918474875a",
+  "firecomp_ndws_masks_32952.npz": "e0eb4b5318407dc0ac909b2bea852ab4c2709b60dcf813c258777c78e47df085",
+  "run_32952.ps1": "8a8451bd82bbbf78cb2421b38052d50a2d36c0c7bc3ae926b28123a966792c5a",
+  "NDWS_FIRECOMP_32952.md": "c730e048594a6ba2c4712b60c3e33c4a5bade588a7e026d8c0004b85a1c69922"
+ },
+ "domain": {
+  "transitions": [
+   [
+    3351632,
+    0,
+    25510
+   ],
+   [
+    3370995,
+    65191842,
+    691223
+   ],
+   [
+    60333,
+    689104,
+    236769
+   ]
+  ],
+  "current": 986206,
+  "positive": 953502,
+  "negative": 65880946,
+  "unknown": 6782960,
+  "invalid": 0,
+  "empty": 170,
+  "empty_current": 125,
+  "size": [
+   0.0,
+   14.0,
+   35.0,
+   72.0,
+   121.0,
+   270.0,
+   1137.0
+  ],
+  "top_decile_share": 0.34995102265123723,
+  "new_distance": [
+   1.0,
+   2.8284271247461903,
+   5.385164807134504,
+   14.142135623730951
+  ],
+  "no_source": 601,
+  "small": 5783,
+  "large_over100": 2623,
+  "repeated_ids": 2529,
+  "max_id_count": 107,
+  "exact_previous_prefix": true,
+  "unique_pairs": 17931,
+  "unique_ids": 10560,
+  "unique_dates": 661,
+  "unique_keys": 17597,
+  "range": [
+   "2021-01-06",
+   "2023-03-11"
+  ]
+ },
+ "arrays": {
+  "meta.json": "879dd3695c63a9e021a2e372a8cfbb803ed09339b8d86ff313b01991ed451838",
+  "stats.json": "db8a654e080ab6daaaeb3fd22d0cbde6cfde66f33300cc86df84c19ffd98d6d7",
+  "train_x.npy": "a5848f5bee1d7519629c83996474c519d44e6d1868b69ce26f02e51cc33c7653",
+  "train_y.npy": "e029dbe2534937225ec4d80c3fb39d234dd4a2135df5be3bfd2b9f6e3cf3db0c",
+  "val_x.npy": "1974163946b7d0b43bda686623a7764ce6666e1dc6344c3dada2f228f6b58a25",
+  "val_y.npy": "eae78e1ffba45f0d0d76d5267f8738777f4a22291e45b8ab20d62cc0a5d68511"
+ },
+ "smoke": [
+  0.17904147505760193,
+  0.18143759667873383,
+  0.1439267098903656
+ ],
+ "initial": {
+  "state": "65cdc47a813b0d99455e999bee5112ea357cbf0995593cfdfc29ed4e316cb0a2",
+  "decoder": "74ec55c99821d2c607a855aa22a752e5c046e32f1cfc43003b612a6d80cce41d"
+ },
+ "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8"
+}

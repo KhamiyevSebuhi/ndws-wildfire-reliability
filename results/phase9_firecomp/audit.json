@@ -1,0 +1,111 @@
+{
+ "ndws": {
+  "transitions": [
+   [
+    127219,
+    540789,
+    2605
+   ],
+   [
+    1309466,
+    58387532,
+    482818
+   ],
+   [
+    4226,
+    326482,
+    172847
+   ]
+  ],
+  "current": 503555,
+  "positive": 658270,
+  "negative": 59254803,
+  "unknown": 1440911,
+  "invalid": 35,
+  "empty": 1706,
+  "empty_current": 0,
+  "size": [
+   0.0,
+   6.0,
+   17.0,
+   50.0,
+   117.0,
+   377.0,
+   952.0
+  ],
+  "top_decile_share": 0.49627964209215064,
+  "new_distance": [
+   1.4142135623730951,
+   3.0,
+   7.280109889280518,
+   26.248809496813376
+  ],
+  "no_source": 0
+ },
+ "firecomp": {
+  "transitions": [
+   [
+    1587251,
+    0,
+    13308
+   ],
+   [
+    1454684,
+    27042118,
+    330835
+   ],
+   [
+    27183,
+    329708,
+    65985
+   ]
+  ],
+  "current": 422876,
+  "positive": 410128,
+  "negative": 27371826,
+  "unknown": 3069118,
+  "invalid": 0,
+  "empty": 48,
+  "empty_current": 34,
+  "size": [
+   0.0,
+   17.0,
+   40.0,
+   75.0,
+   121.0,
+   236.0,
+   454.0
+  ],
+  "top_decile_share": 0.31328024421643974,
+  "new_distance": [
+   1.4142135623730951,
+   3.0,
+   6.0,
+   14.142135623730951
+  ],
+  "no_source": 246
+ },
+ "identity": [
+  4842,
+  357,
+  "2021-11-13",
+  "2023-03-11",
+  7483,
+  7532
+ ],
+ "package": "64906f7def8655f132559f027d0ae0b5f922e0b34f88b0edc0d671117d8a47a3",
+ "members": {
+  "run.ps1": "91e9b7e90c7a41e58143133ec41c10614e142be73f710a4c89ad2df02d3bd44a",
+  "mixed_ndws.py": "bbbc96a2bb5cafc2e848a5adf06dcaddf0747ca8aca86c78e0541dadbac38cb3",
+  "MIXED_NDWS.md": "0db4a900541b6b81796cdbe15255775525b02ae88fe3a0eab87f0a8aec963784",
+  "firecomp_ndws_masks.npz": "cd4145b7daceef74e61e36e1f1c54ebde8acc2d6c4ca6c8190659fad57385eea"
+ },
+ "files": {
+  "meta.json": "87028f2554d15505af44f1a798bc746fddac831a96e8b857bf38664d3356a0c8",
+  "stats.json": "db8a654e080ab6daaaeb3fd22d0cbde6cfde66f33300cc86df84c19ffd98d6d7",
+  "train_x.npy": "7ae803dd27cbe999a22b28673a233c86a1fa4ae12db18e7289102e95f8ce0ed6",
+  "train_y.npy": "598357e783cbe6c9239a04aebe953b597f1ad3522910838d1b4b6822f65db6ea",
+  "val_x.npy": "1974163946b7d0b43bda686623a7764ce6666e1dc6344c3dada2f228f6b58a25",
+  "val_y.npy": "eae78e1ffba45f0d0d76d5267f8738777f4a22291e45b8ab20d62cc0a5d68511"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "schedule_P1_unet_bce3_cosine_44",
+ "stage": "schedule",
+ "model": "unet",
+ "control": "P1 constant unet",
+ "protocol": "P1",
+ "seed": 44,
+ "loss": "bce3",
+ "scheduler": "cosine",
+ "blocks": 14,
+ "updates_per_block": 468,
+ "batch_size": 32,
+ "optimizer": "AdamW",
+ "lr": 0.001,
+ "weight_decay": 0.0001,
+ "initialization": "torch manual seed, scratch",
+ "inputs": "12 normalized NDWS, observed fire pooling inside density and propagate",
+ "changed_variables": "confirm unet bce3 cosine P1",
+ "hypothesis": "Does cosine reduce endpoint instability and change the architecture contrast?",
+ "primary": "terminal pooled AP",
+ "secondary": [
+  "new AP",
+  "recall at 1%",
+  "F1"
+ ],
+ "selection": "terminal for comparisons, save first strict max for reference",
+ "expected_mib": 4800,
+ "promotion": "exploratory only",
+ "rejection": "keep all",
+ "precision": "fp32"
+}

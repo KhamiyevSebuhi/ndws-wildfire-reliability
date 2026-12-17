@@ -1,0 +1,2 @@
+﻿\subsection{Supplemental mask transfer}
+We appended 7,532 aggregated FireComp training pairs to 14,979 NDWS tiles. Only the previous-fire channel contained measured supplemental information. We retained training-only NDWS normalization, neutralized the other inputs, and excluded unknown targets. We compared 30-epoch SegFormer-B0 fits, matched terminal update counts, and scratch U-Net transfer with 2,184 supplemental and 4,368 NDWS updates. The evaluation reused 1,877 NDWS validation tiles. We report average precision (AP) and recall at a pooled 1\% alert budget.

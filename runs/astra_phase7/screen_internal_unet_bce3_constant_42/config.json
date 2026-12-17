@@ -1,0 +1,31 @@
+{
+ "id": "screen_internal_unet_bce3_constant_42",
+ "stage": "screen",
+ "model": "unet",
+ "control": "self",
+ "protocol": "internal",
+ "seed": 42,
+ "loss": "bce3",
+ "scheduler": "constant",
+ "blocks": 5,
+ "updates_per_block": 381,
+ "batch_size": 32,
+ "optimizer": "AdamW",
+ "lr": 0.001,
+ "weight_decay": 0.0001,
+ "initialization": "torch manual seed, scratch",
+ "inputs": "12 normalized NDWS, observed fire pooling inside density and propagate",
+ "changed_variables": "screen unet bce3 constant internal",
+ "hypothesis": "H5 H6 and sampling ablations",
+ "primary": "terminal pooled AP",
+ "secondary": [
+  "new AP",
+  "recall at 1%",
+  "F1"
+ ],
+ "selection": "terminal for comparisons, save first strict max for reference",
+ "expected_mib": 4800,
+ "promotion": "development rank under preregistration margins",
+ "rejection": "report all including failed margin",
+ "precision": "fp32"
+}
