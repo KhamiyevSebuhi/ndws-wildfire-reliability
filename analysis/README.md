@@ -314,3 +314,127 @@ new-fire populations. We check their confusion counts, derived metrics
 and seed means. The archived test scores do not evaluate the new
 calibration or reserve policies. An optional original seed-42 auxiliary
 FP32 map can be checked via the replay command in section 3.
+
+## 6. Refresh a validation comparison after a new training run
+
+Run `python -m analysis.refresh` in a normal Git clone containing the
+[Phase 10 revision](https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/c6fa044d4660092b56239b1f1305e8533cc1ec9c).
+This reproduces the [archive comparison](../results/reliability/phase10.json)
+from the published CSVs in that commit. An older clone may need
+`git fetch origin main` first. The command needs no private predictions.
+The revision is pinned so new results cannot change this study silently.
+
+For 1,877 NDWS validation tiles, compare six matched U-Net seeds after
+6,552 updates. T0 trained on NDWS alone. T1 and T2 used the earlier and
+expanded FireComp pretraining sets before NDWS fine-tuning, respectively.
+
+| Validation metric | T0 | T1 | T2 | T2 better than T0 |
+|---|---:|---:|---:|---:|
+| Overall AP | .29866 | .30576 | .30946 | 6/6 |
+| New-fire AP | .24856 | .25721 | .26074 | 6/6 |
+| Recall at 1% | .28623 | .28785 | .29022 | 5/6 |
+| F1 at 0.5 | .34561 | .34723 | .34915 | 4/6 |
+| Brier (lower is better) | .012964 | .012907 | .012878 | 4/6 |
+
+The AP gain was more consistent than the reduction in probability error.
+A separate, exploratory comparison adds expanded SegFormer to the same
+three-member ensemble. AP increased from .32934 to .33290 while raw
+Brier worsened from .012458 to .013029 and F1 at 0.5 fell from .34234
+to .32325. Neither ranking nor Brier alone establishes calibration.
+The archived spatial slice covered three T2 seeds. Section 7 checks
+the new FP32 maps separately, including the four-model ensemble. All these comparisons reuse validation data.
+
+### Original FP32 maps
+
+Keep the ordered probabilities outside Git. Confirm the producer's run ID,
+checkpoint and row order against the NDWS validation arrays. With the data
+from sections 2–4, run for example:
+
+```bash
+python -m analysis.refresh --run trio_A1 --prediction handoff/trio_A1.npy --out handoff/review/trio_A1
+```
+
+Use the exact name from Phase 10 `transfer.csv` or group from `ensembles.csv`.
+For a new model add `--reference handoff/reference.json`. Provide JSON keys
+`run_id`, `threshold` (0.5), `tp`, `fp`, `ap` and optionally `new_ap` from the
+producer's full validation evaluation at full precision. Supply an unused
+output directory for each revision. Expected shape is (1877, 64, 64) with
+an optional singleton channel after the first axis. Check these are original
+probabilities before thresholding. Counts and AP are consistency checks,
+not proof of sample order.
+
+The command verifies the archived split fingerprints, fits a threshold
+and calibration on the same 789 tiles, and computes overall and new-fire
+metrics, calibration bins, spatial and environmental slices, and 1% and 2%
+alert budgets on 625 separate tiles. It writes `validation.json` and
+`diagnostics.png`. Review the comparison before revising the paper. If
+validation inputs, labels or ordering change, establish a new shared
+protocol and repeat the comparison for every included model.
+
+## 7. Compare the two released ensembles
+
+[Validation evidence](../results/reliability/comparison.json) ·
+[Calibration figure](../results/reliability/comparison.png) ·
+[FP32 comparisons](../results/reliability/fp32.csv)
+
+For a clean checkout with NumPy, use `python -m analysis.comparison`.
+It checks confusion counts, calibration bins, alert totals and paired Brier
+differences and prints the recorded AP and threshold results. To regenerate
+the figure add `--plot results/reliability/comparison.png` with Matplotlib
+installed. This path audits aggregates. Recomputing the rankings from pixels
+requires the original score arrays.
+
+The comparison pins the [NDWS v1 package](https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/models/NDWS_Sanan_v1)
+and the four-model probability mean from section 6. Ensure the clone contains
+the pinned commits. The narrow fetch for the proximity ensemble is
+`git fetch origin feat/sanan-unet`. The reader checks the package hashes
+and reads only data blobs. It never imports the remote training code.
+
+For a pixel replay, prepare the NDWS data as in section 2 and put the original
+four-model FP32 mean in `handoff/trio_A1.npy` (SHA-256
+`1f7359cd5681ae0fee4559209fdf18786931940d074e2099fe551ce8bd11610e`).
+From the repository root with the analysis dependencies installed, run
+
+```bash
+python -m analysis.comparison --ensemble handoff/trio_A1.npy --plot results/reliability/comparison.png
+```
+
+The comparison reads the tracked four-model receipt and FP32 table for
+consistency checks. To regenerate that table from the original 17-map ZIP,
+run `python -m analysis.fp32 handoff/validation.zip` after placing the
+complete package at that path. Its SHA-256 is pinned in the reader.
+The process reads arrays in memory, reconstructs the four-member mean
+exactly, and evaluates a three-member control. The CSV therefore has
+18 rows. Private data and weights stay outside Git.
+
+### What changes between comparisons?
+
+- The release check reconstructs all six sets of metrics with the original
+  three region-specific thresholds. Its top 1% ranks each region separately
+  with seeded tie handling. Full-validation scores include the fitting set.
+- For common assessment, we fit one cutoff and one increasing calibration
+  function per ensemble on 789 screened tiles. All area-specific decisions
+  reuse the same raw cutoff within a model. Budgets rank all observed pixels
+  together and share boundary ties. Each calibrated Brier interval resamples
+  472 connected groups in pairs, holding the fitted parameters fixed.
+- The two model releases used validation during development. The 625 tiles
+  are an internal assessment, never an independent test. Pixel counts
+  describe satellite detections and can share the same underlying fire.
+
+| Same 625 tiles | Proximity U-Net ensemble | Four-model ensemble |
+|---|---:|---:|
+| AP overall | .30840 | .32364 |
+| AP on new detections | .26402 | .27689 |
+| AP beyond five pixels | .20585 | .22459 |
+| Recall beyond five pixels at the screened cut | 19.76% | 17.11% |
+| Screened F1 | .35500 | .36508 |
+| Brier before scaling | .021511 | .014038 |
+| Brier after scaling | .011871 | .011760 |
+
+The four-model ensemble ranked distant candidates better. The proximity
+ensemble reached more distant positives at its screened cutoff. The
+paired calibrated Brier difference was −.000111 (95% interval −.000252
+to +.000030). The small point difference is uncertain.
+
+Run `python -m unittest discover -s tests -p test_refresh.py` for the
+lightweight checks. From `report/`, `tectonic report.tex` builds the paper.
