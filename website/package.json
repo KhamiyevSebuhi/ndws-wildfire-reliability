@@ -1,5 +1,5 @@
 {
-  "name": "ndws-validation-explorer",
+  "name": "ndws-test-explorer",
   "private": true,
   "description": "Browser tests for the static Next Day Wildfire Spread study",
   "scripts": {

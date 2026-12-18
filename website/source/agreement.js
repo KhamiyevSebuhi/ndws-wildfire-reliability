@@ -15,15 +15,15 @@ const agreement = (() => {
   const bins = Uint16Array.from(a, (value, i) => bin(value) + N * bin(b[i]));
   const group = [0, 1, 2].map((level) => {
     const indices = [],
-      cells = new Uint16Array(N * N);
+      cells = new Uint32Array(N * N);
     for (let i = 0; i < pop.length; i++)
       if (pop[i] >= level) {
         indices.push(i);
         cells[bins[i]]++;
       }
-    const expected = buffer(JOINT.checks[level].grid, Uint16Array);
+    const expected = buffer(JOINT.checks[level].grid, Uint32Array);
     if (cells.some((n, i) => n !== expected[i])) throw Error('Joint histogram differs from the reference');
-    return { indices, cells, max: Math.max(...cells), highlighted: new Uint16Array(N * N) };
+    return { indices, cells, max: Math.max(...cells), highlighted: new Uint32Array(N * N) };
   });
   const state = { cut: defaults.slice(), focus: -1, selected: -1 };
   function bin(n) {
@@ -72,7 +72,7 @@ const agreement = (() => {
         icon('reset') +
         ' Fitted cutoffs</button></div>' +
         '<p class="pair-note">Higher peaks mean more fire pixels. Select a group to highlight it or a bin for its count.</p>',
-      'Each fire pixel contributes one raw score from each ensemble. The two horizontal axes show those scores. Height uses the square root of the pixel count in each 0.025 × 0.025 bin. The smooth surface connects bin centres for display. Choose 2D to see the individual bins.</p><p>New fires were clear the previous day. Distant fires were also more than five pixels from a known fire on that tile. All three groups come from the same 625 assessment tiles. Counts are per pixel, not per incident.</p><p>The two cutoffs are applied directly to the original scores, including values equal to the cutoff. A coloured line marks each cutoff. These sliders explore fire detections only and do not count false alarms. The fitted settings restore the published thresholds.',
+      'Each fire pixel contributes one raw score from each ensemble. The two horizontal axes show those scores. Height uses the square root of the pixel count in each 0.025 × 0.025 bin. The smooth surface connects bin centres for display. Choose 2D to see the individual bins.</p><p>New fires were clear the previous day. Distant fires were also more than five pixels from a known fire on that tile. All three groups come from the same 1,689 official test tiles. Counts are per pixel, not per incident.</p><p>The two cutoffs are applied directly to the original scores, including values equal to the cutoff. A coloured line marks each cutoff. These sliders explore fire detections only and do not count false alarms. The fitted settings restore the published thresholds.',
     );
     plot.change = (key, n) => {
       if (key === 'restoreCuts') {

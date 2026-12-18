@@ -47,16 +47,16 @@ async function validate({ page: p, sz, snap, scroll, errors }) {
   await p.mouse.up();
   assert(await get('explorer.yaw>0.4 && explorer.pitch>.78'));
   await click('#terrain [data-tool=reset]');
-  await select('model', 2);
-  assert.deepEqual(await get('tileStats()'), { tp: 34, fp: 11, fn: 5, tn: 4046 });
+  await select('model', 0);
+  assert.deepEqual(await get('tileStats()'), { tp: 62, fp: 35, fn: 28, tn: 3971 });
   await input('tileCut', 1);
   assert.equal(await get('tileStats().tp'), 0);
   await input('tileCut', 0);
-  assert.equal(await get('tileStats().fp'), 4057);
+  assert.equal(await get('tileStats().fp'), 4006);
   await click('#terrain [data-action=default]');
-  assert.equal(await get('tileStats().tp'), 34);
+  assert.equal(await get('tileStats().tp'), 62);
   await click('#terrain [data-tool=right]');
-  assert.equal(await get('terrainData.id'), 1415);
+  assert.equal(await get('terrainData.id'), 620);
   await click('#terrain [data-tool=left]');
   await click('#terrain [data-action=challenge]');
   await can.click();
@@ -78,6 +78,11 @@ async function validate({ page: p, sz, snap, scroll, errors }) {
   await wait(120);
   assert(await get('explorer.tip.textContent.includes("Calibrated")'));
   await tab('terrain', 3);
+  await select('model', 1);
+  await select('model', 0);
+  await select('tile', 1);
+  assert.deepEqual(await get('tileStats()'), { tp: 11, fp: 18, fn: 77, tn: 3990 });
+  assert.deepEqual(await get("['Hit','Miss','False alarm'].map(k=>errors[k])"), ['#66cfff', '#ff662a', '#ffd478']);
   await select('model', 1);
   await select('tile', 9);
   await wait(250);
@@ -124,31 +129,47 @@ async function validate({ page: p, sz, snap, scroll, errors }) {
   await tab('network', 0);
   await select('layer', 5);
   assert.equal(await get('ns.layer'), 5);
+  await click('#attentionHelp');
+  assert(await get("document.querySelector('#dialog').open"));
+  for (const [g, fire, env] of [[0.5, '1.00×', '1.00×'], [0.75, '1.50×', '0.50×'], [0, '0.00×', '2.00×'], [1, '2.00×', '0.00×']]) {
+    await input('h1g', g);
+    assert.equal(await where('#h1Fire').textContent(), fire);
+    assert.equal(await where('#h1Env').textContent(), env);
+  }
+  await snap('attention');
+  await p.keyboard.press('Escape');
+  await where('#dialog').waitFor({ state: 'hidden' });
+  assert.equal(await get('ns.layer'), 5);
   await tab('network', 1);
   await select('metric', 3);
-  await select('family', 8);
-  assert(await get('network.panel.textContent.includes("Seed 44")'));
+  await select('family', 5);
+  await snap('performance');
+  assert(await get('network.panel.textContent.includes("Seed 303")'));
   await tab('network', 2);
   await select('metric', 0);
-  assert(await get('network.panel.textContent.includes("6 / 6")'));
+  assert(await get('network.panel.textContent.includes("5 / 6")'));
+  await snap('transfer');
   await tab('network', 3);
   await select('cost', 6);
+  await snap('speed');
   assert(await get('network.panel.textContent.includes("24.81")'));
   await scroll('analysis');
+  await tab('analysis', 0);
+  assert.deepEqual(await get("Array.from(document.querySelectorAll('#analysis .legend span')).slice(0,2).map(e=>e.style.getPropertyValue('--c').trim())"), await get('[hot,blue]'));
   await tab('analysis', 1);
   for (let model = 0; model < 2; model++) {
     await select('rm', model);
     await input('populationCut', 0);
-    assert.equal(await get('countAt(models[rs.rm],rs.cut).tp'), 36542);
+    assert.equal(await get('countAt(models[rs.rm],rs.cut).tp'), 84331);
     await input('populationCut', 1);
     assert.equal(await get('countAt(models[rs.rm],rs.cut).tp'), 0);
     await click('[data-action=fit]');
-    assert.equal(await get('countAt(models[rs.rm],rs.cut).tp'), [13291, 13287][model]);
+    assert.equal(await get('countAt(models[rs.rm],rs.cut).tp'), [42179, 42241][model]);
   }
   await click('[data-set=curves][data-value="1"]');
   await tab('analysis', 2);
   await select('stratum', 3);
-  assert(await get("reliability.panel.textContent.includes('17.11%')"));
+  assert(await get("reliability.panel.textContent.includes('17.34%')"));
   await tab('analysis', 3);
   await input('place', 100);
   await wait(100);
@@ -156,20 +177,20 @@ async function validate({ page: p, sz, snap, scroll, errors }) {
   await scroll('allocate');
   await tab('allocate', 0);
   await input('reserve', 0);
-  assert.equal(await get('allocations().chosen.far'), 4);
+  assert.equal(await get('allocations().chosen.far'), 6);
   await input('reserve', 4);
-  assert.equal(await get('allocations().chosen.far'), 243);
-  assert(await get('budget.panel.innerText.includes("−712")'));
+  assert.equal(await get('allocations().chosen.far'), 587);
+  assert(await get('budget.panel.innerText.includes("−1,793.98")'));
   await click('[data-set=budget][data-value="0"]');
-  assert.equal(await get('allocations().chosen.far'), 121);
+  assert.equal(await get('allocations().chosen.far'), 402.699);
   await select('bm', 0);
-  assert.equal(await get('allocations().chosen.far'), 91);
+  assert.equal(await get('allocations().chosen.far'), 239);
   console.log('Architecture, transfer estimates, fitted cutoffs and 2 × 2 budget matching passed');
   await scroll('joint');
   const expectedPairs = [
-    [21479, 1776, 1772, 11515],
-    [20489, 1131, 1505, 6379],
-    [11290, 655, 273, 2193],
+    [38132, 3958, 4020, 38221],
+    [36952, 2666, 3338, 17802],
+    [19384, 1551, 129, 4264],
   ];
   for (const [level, counts] of expectedPairs.entries()) {
     await tab('joint', level);
@@ -188,8 +209,8 @@ async function validate({ page: p, sz, snap, scroll, errors }) {
   assert(await get('agreement.scoreState.selected>=0'));
   await click('#joint [data-set="highlight"][data-value="1"]');
   assert.equal(await get('agreement.scoreState.focus'), 1);
-  assert.equal(await where('#joint .readout strong').textContent(), '1,776');
-  assert.equal(await get('agreement.scoreData.highlighted.reduce((sum,n)=>sum+n,0)'), 1776);
+  assert.equal(await where('#joint .readout strong').textContent(), '3,958');
+  assert.equal(await get('agreement.scoreData.highlighted.reduce((sum,n)=>sum+n,0)'), 3958);
   assert(await get('agreement.scoreData.highlighted.some((n,i)=>n>0 && n<agreement.scoreData.cells[i])'));
   await mesh.hover();
   await wait(120);
@@ -202,14 +223,14 @@ async function validate({ page: p, sz, snap, scroll, errors }) {
   assert((await get('agreement.yaw')) !== startYaw);
   await input('aCut', 0.35);
   await input('bCut', 0.52);
-  assert.deepEqual(await get('agreement.counts'), [17757, 11034, 22, 7729]);
-  assert.equal(await get('agreement.scoreData.highlighted.reduce((sum,n)=>sum+n,0)'), 11034);
+  assert.deepEqual(await get('agreement.counts'), [31223, 26077, 25, 27006]);
+  assert.equal(await get('agreement.scoreData.highlighted.reduce((sum,n)=>sum+n,0)'), 26077);
   await input('aCut', 0);
   await input('bCut', 1);
-  assert.deepEqual(await get('agreement.counts'), [0, 36542, 0, 0]);
+  assert.deepEqual(await get('agreement.counts'), [0, 84331, 0, 0]);
   await input('aCut', 1);
   await input('bCut', 0);
-  assert.deepEqual(await get('agreement.counts'), [0, 0, 36542, 0]);
+  assert.deepEqual(await get('agreement.counts'), [0, 0, 84331, 0]);
   await click('#joint [data-action="restoreCuts"]');
   assert.deepEqual(await get('agreement.counts'), expectedPairs[0]);
   assert.equal(await get('agreement.scoreState.focus'), -1);
@@ -219,6 +240,8 @@ async function validate({ page: p, sz, snap, scroll, errors }) {
   assert(await get('agreement.tip.textContent.includes("Proximity U-Net")'));
   await click('#joint [data-tool=reset]');
   console.log('Paired FP32 counts, 3 subsets, bin picking, highlighting and custom cutoffs passed');
+  await scroll('scoreTable');
+  await snap('findings');
   await scroll('overview');
   await click('#present');
   await wait(100);

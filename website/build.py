@@ -1,4 +1,4 @@
-"""Build a static, offline copy of the interactive validation study."""
+"""Build a static, offline copy of the interactive official test study."""
 
 import argparse
 import json
