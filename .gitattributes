@@ -1,0 +1,10 @@
+# Keep the final PDFs byte-identical across Windows and Linux checkouts.
+/contribution_report.pdf binary
+/presentation/presentation.pdf binary
+/report/report.pdf binary
+/report/figures/proximity_unet.pdf binary
+/report/figures/four_model_ensemble.pdf binary
+/report/figures/test_diagnostics.pdf binary
+/results/reliability/model_comparison.pdf binary
+/results/reliability/calibration_study.pdf binary
+/results/reliability/spatial_study.pdf binary
