@@ -23,15 +23,15 @@ const groupLabel = (k) =>
 function countAt(m, cut) {
   const [tp, fp] =
     cut === m.assessment.threshold ? [m.strata.all.tp, m.strata.all.fp] : m.curve[Math.round(cut * 1000)];
-  const fn = 36542 - tp,
-    tn = 2504914 - 36542 - fp;
+  const fn = STUDY.test.fires - tp,
+    tn = STUDY.test.known - STUDY.test.fires - fp;
   return {
     tp,
     fp,
     fn,
     tn,
     precision: tp / (tp + fp || 1),
-    recall: tp / 36542,
+    recall: tp / STUDY.test.fires,
     f1: (2 * tp) / (2 * tp + fp + fn || 1),
   };
 }
@@ -91,13 +91,13 @@ function reliabilityPanel(v) {
     v.setPanel(
       'Calibration · ' + tagModel(s.rm),
       [
-        ['Raw', blue],
-        ['Calibrated', hot],
+        ['Raw', hot],
+        ['Calibrated', blue],
         ['Ideal', off],
       ],
       sel +
         seg('Show curves', 'bins', ['Both', 'Raw', 'Calibrated'], s.bins) +
-        '<div><span class="key">Drop in Brier score</span><div class="big orange">' +
+        '<div><span class="key">Drop in Brier score</span><div class="big blue">' +
         pct(diff) +
         '</div><p>Lower scores mean smaller probability errors.</p></div>' +
         rows([
@@ -136,8 +136,8 @@ function reliabilityPanel(v) {
         ) +
         '<div id="population">' +
         countsHtml(m) +
-        '</div><small class="footnote">2,504,914 observed pixels across 625 tiles. Move the slider to see which detections change. The report uses the fitted cutoff.</small>',
-      'We selected the cutoff on the 789 fitting tiles for overall F1. The slider samples 1,001 raw-score cutoffs on the assessment tiles. Fitted restores the exact recorded value. Precision is undefined if there are no alerts. The sampled precision–recall curve is for exploration. AP in the paper uses all score ranks.',
+        '</div><small class="footnote">6,727,699 observed pixels across 1,689 test tiles. Move the slider to see which detections change. The report uses the fitted cutoff.</small>',
+      'We selected the cutoff on the 789 fitting tiles for overall F1. The slider samples 1,001 raw-score cutoffs on the test tiles. Fitted restores the exact recorded value. Precision is undefined if there are no alerts. The sampled precision–recall curve is for exploration. AP in the paper uses all score ranks.',
     );
   } else if (v.tab === 2) {
     const key = strataKeys[s.stratum],
@@ -159,7 +159,7 @@ function reliabilityPanel(v) {
     v.setPanel(
       'Spatial errors · ' + tagModel(s.rm),
       [
-        ['Estimate', hot],
+        ['Estimate', s.rm ? hot : blue],
         ['95% interval', off],
       ],
       sel +
@@ -169,7 +169,7 @@ function reliabilityPanel(v) {
         '<p class="footnote">' +
         note +
         '</p>',
-      'The intervals come from 1,000 resamples of linked tile groups. Wind, elevation and vegetation groups use tile summaries and training-set cut points. Inspect each bar for its pixel count and uncertainty. The threshold was fitted for all pixels together.',
+      'The intervals come from 10,000 resamples of linked tile groups. Wind, elevation and vegetation groups use tile summaries and training-set cut points. Inspect each bar for its pixel count and uncertainty. The threshold was fitted for all pixels together.',
     );
   } else {
     v.setPanel(
@@ -188,7 +188,7 @@ function reliabilityPanel(v) {
           ['Centre recall', pct(a.matched_center_recall), 'blue'],
           ['Outer recall', pct(a.matched_outside_recall), 'orange'],
         ]) +
-        '<p class="footnote">These rates cover 2,106 matched fire pixels from 88 tile pairs. Tiles #' +
+        '<p class="footnote">Of 292 test pairs, 98 contributed the 2,691 matched new-fire pixels used here. Tiles #' +
         pair.a[0] +
         ' and #' +
         pair.b[0] +
@@ -214,8 +214,8 @@ function drawReliability(v) {
       yLabel: (x) => pct(x, 0),
     });
     for (const [bins, color, z, name] of [
-      [m.raw_bins, blue, -0.67, 'Raw'],
-      [m.scaled_bins, hot, 0.67, 'Calibrated'],
+      [m.raw_bins, hot, -0.67, 'Raw'],
+      [m.scaled_bins, blue, 0.67, 'Calibrated'],
     ]) {
       if ((s.bins === 1 && z > 0) || (s.bins === 2 && z < 0)) continue;
       const depth = s.bins ? 0 : z,
@@ -343,7 +343,7 @@ function drawReliability(v) {
     for (const { a, i, pt } of order) {
       const x = i + 0.5,
         h = (a[metric] / top) * height;
-      v.box(P, (x / group.length - 0.5) * width, -height / 2 + h / 2, 0, 0.205, h, v.flat ? 0.001 : 0.19, hot);
+      v.box(P, (x / group.length - 0.5) * width, -height / 2 + h / 2, 0, 0.205, h, v.flat ? 0.001 : 0.19, s.rm ? hot : blue);
       const lo = a[metric + '_lo'],
         hi = a[metric + '_hi'];
       for (const bound of [lo, hi]) v.path([p(x - 0.064, bound, 0.5), p(x + 0.064, bound, 0.5)], off, 1.7);
@@ -466,7 +466,7 @@ function reserveStats() {
     num(b.far) +
     ' <span class="orange">→ ' +
     num(a.far) +
-    '</span></div><p>out of 4,725 distant fire pixels near tile edges.</p></div>' +
+    '</span></div><p>out of 7,324 distant fire pixels near tile edges.</p></div>' +
     rows([
       ['Additional distant hits', '+' + num(gain)],
       ['Correct alerts overall', num(a.overall)],
@@ -501,7 +501,7 @@ function makeBudget(v) {
       '<div id="budgetOut">' +
       reserveStats() +
       '</div>',
-    'We pool 2,504,914 observed assessment pixels and rank them by model score. The reserve guarantees a minimum share for previously clear pixels outside the central 32 × 32 area and more than five pixels from current fire. The map adds true positives at each row and column across all 625 tiles. Height shows the count at that position. The 0% and 10% settings match the paper. Other positions are fresh calculations on the same frozen predictions.',
+    'We pool 6,727,699 observed test pixels and rank them by model score. The reserve guarantees a minimum share for previously clear pixels outside the central 32 × 32 area and more than five pixels from current fire. The map adds true positives at each row and column across all 1,689 test tiles. Height shows the count at that position. The 0% and 10% settings match the paper. Other positions are fresh calculations on the same frozen predictions.',
   );
   v.change = (key, n) => {
     if (key === 'clear') bs.res = 0;
@@ -587,7 +587,7 @@ function drawBudget(v) {
   }
   v.label(P(0, 0, 0), '32 × 32', dim, 12, 'center', 0, true);
   if (!a.far) v.label([v.w / 2, v.h - 65], 'No correct alerts in this group', off, 12);
-  else if (!v.narrow) v.label([v.w - 20, 28], num(a.far) + ' hits across 625 tiles', dim, 11, 'right');
+  else if (!v.narrow) v.label([v.w - 20, 28], num(a.far) + ' hits across 1,689 test tiles', dim, 11, 'right');
 }
 const budget = new Plot('allocate', ['Coverage map', 'Trade-off'], makeBudget, drawBudget);
 budget.render(true);
@@ -601,7 +601,7 @@ const finalRows = [
   ['Calibrated Brier', 'scaled_brier'],
 ];
 $('#scoreTable').innerHTML =
-  '<table><thead><tr><th>625 tiles</th><th>Proximity U-Net</th><th>Four-model ensemble</th></tr></thead><tbody>' +
+  '<table><thead><tr><th>1,689 test tiles</th><th>Proximity U-Net</th><th>Four-model ensemble</th></tr></thead><tbody>' +
   finalRows
     .map(([name, k]) => {
       const values = models.map((m) =>
@@ -615,7 +615,7 @@ $('#scoreTable').innerHTML =
           .map(
             (n, i) =>
               '<td class="' +
-              (k !== 'scaled_brier' && (k === 'fp' ? n < values[1 - i] : n > values[1 - i]) ? 'best' : '') +
+              (!['scaled_brier', 'selected_f1'].includes(k) && (k === 'fp' ? n < values[1 - i] : n > values[1 - i]) ? 'best' : '') +
               '">' +
               (k === 'dist' ? pct(n) : k === 'fp' ? num(n) : fixed(n, k === 'scaled_brier' ? 6 : 5)) +
               '</td>',
@@ -625,5 +625,5 @@ $('#scoreTable').innerHTML =
       );
     })
     .join('') +
-  '</tbody></table><p class="notes" style="margin-top:14px">The 95% interval for the calibrated Brier difference spans zero (−0.000252 to +0.000030). Neither model has a clear advantage after calibration.</p>';
+  '</tbody></table><p class="notes" style="margin-top:14px">Paired 95% intervals (four-model minus Proximity) include zero for calibrated Brier (−0.000295 to +0.000005) and F1 (−0.00389 to +0.01446). These two differences remain uncertain.</p>';
 document.fonts.ready.then(() => [explorer, network, reliability, budget].forEach((v) => v.paint()));

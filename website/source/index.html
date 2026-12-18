@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#100e0d" />
-    <meta name="description" content="Explore next-day wildfire predictions, model agreement and missed fires on NDWS validation maps." />
+    <meta name="description" content="Explore next-day wildfire predictions, model agreement and missed fires on official NDWS test maps." />
     <title>Wildfire • Next-day fire spread | AI Academy</title>
     <link rel="icon" href="assets/flame.png" />
     <link rel="preload" as="image" href="assets/poster.jpg" />
@@ -86,10 +86,10 @@
           <h1>WILDFIRE</h1>
           <p class="subtitle">Predicting next-day fire spread</p>
           <div class="names">
-            <span>Səbuhi Xamiyev</span>
-            <span>Fərid Səmədov</span>
-            <span>Yaqub Xəlilli</span>
-            <span>Sənan Hacıyev</span>
+            <span>Sabuhi Khamiyev</span>
+            <span>Farid Samadov</span>
+            <span>Yagub Khalilli</span>
+            <span>Sanan Hajiyev</span>
           </div>
           <div class="heroActions">
             <a class="button primary" href="#explorer">
@@ -122,7 +122,7 @@
               <h2>Where will fire spread?</h2>
             </div>
             <p>
-              Inspect a 64 × 64 km landscape. Compare today’s fire, the model’s prediction and tomorrow’s
+              Explore a 64 × 64 km test tile. Compare today’s fire, the model’s prediction and tomorrow’s
               observations at the same location.
             </p>
           </div>
@@ -167,8 +167,8 @@
               <h2>Can we trust the scores?</h2>
             </div>
             <p>
-              We removed 463 overlapping tiles. We used 789 tiles to fit thresholds and calibrate the scores,
-              then checked both models on the same 625 other tiles.
+              We fitted thresholds and calibration on 789 validation tiles. We then applied them unchanged
+              to all 1,689 official test tiles.
             </p>
           </div>
           <div class="lab" id="analysis"></div>
@@ -203,8 +203,8 @@
               <h2>Do they flag the same fire pixels?</h2>
             </div>
             <p>
-              At the fitted cutoffs, the models’ totals differ by just four detections.
-              Yet they disagree on 3,548 fire pixels. Move the cutoffs to compare.
+              At the fitted cutoffs, the models’ totals differ by 62 detections.
+              Yet they disagree on 7,978 fire pixels. Move the cutoffs to compare.
             </p>
           </div>
           <div class="lab" id="joint"></div>
@@ -221,7 +221,7 @@
               <h2>Two models, two strengths</h2>
             </div>
             <p>
-              The four-model ensemble ranked fire pixels better. At the thresholds we chose for overall F1,
+              The four-model ensemble ranked fire pixels better overall. At the thresholds we chose for overall F1,
               Proximity U-Net detected more distant fire pixels.
             </p>
           </div>
@@ -229,19 +229,19 @@
             <div id="scoreTable"></div>
             <div class="takeaways">
               <article>
-                <strong>2,086</strong>
-                <p>fewer false alarms with the four-model ensemble, with four fewer true positives overall.</p>
+                <strong>2,397</strong>
+                <p>fewer false alarms with the four-model ensemble, which detected 62 more fire pixels overall.</p>
               </article>
               <article>
-                <strong>382</strong>
-                <p>more distant fire pixels detected by Proximity U-Net, out of 14,411 distant positives.</p>
+                <strong>1,422</strong>
+                <p>more distant fire pixels detected by Proximity U-Net, out of 25,328 distant positives.</p>
               </article>
             </div>
           </div>
           <div class="scope">
             <i data-ic="info"></i>
             <p>
-              These are internal validation results. A pixel may appear in more than one tile. Counts describe
+              These results cover the official NDWS test set. A pixel may appear in more than one tile. Counts describe
               pixels, not individual wildfires. A separate study on unseen incidents would be needed to assess
               field performance.
             </p>
@@ -257,19 +257,19 @@
         </div>
         <div id="members">
           <div>
-            Səbuhi Xamiyev
+            Sabuhi Khamiyev
             <small>Data and evaluation</small>
           </div>
           <div>
-            Fərid Səmədov
+            Farid Samadov
             <small>Models and transfer learning</small>
           </div>
           <div>
-            Yaqub Xəlilli
+            Yagub Khalilli
             <small>Reliability and error analysis</small>
           </div>
           <div>
-            Sənan Hacıyev
+            Sanan Hajiyev
             <small>U-Net and fire spread</small>
           </div>
         </div>

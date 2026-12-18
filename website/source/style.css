@@ -773,6 +773,9 @@ input[type='range'] {
 .orange {
   color: #ff894f !important;
 }
+.gold {
+  color: #ffd478 !important;
+}
 .blue {
   color: var(--blue) !important;
 }
@@ -1562,4 +1565,43 @@ dialog::backdrop {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* NDWS H1, separate from the released Proximity U-Net. */
+#attentionHelp {
+  color: #ffb78e;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 12px;
+  border: 1px solid #ff975766;
+  border-radius: 7px;
+  background: #ff905010;
+  cursor: pointer;
+}
+#attentionHelp:hover, #attentionHelp:focus-visible { background: #ff905025; }
+.panel #attentionHelp { margin-top: 12px; }
+dialog:has(.h1gate) { width: min(590px, 94vw); max-width: 94vw; max-height: 92dvh; overflow: auto; }
+.h1gate { font: 14px/1.48 "Segoe UI", sans-serif; color: #ced7e3; font-variant-numeric: tabular-nums; }
+.h1gate p { font: inherit; margin-top: 14px; }
+.h1gate small { display: block; font: 13px/1.45 "Segoe UI", sans-serif; color: #b9c7d6; }
+.h1streams { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 12px; }
+.h1streams div { border-top: 2px solid; color: #ffae82; background: #ff905010; padding: 10px; font-weight: 600; }
+.h1streams div + div { color: #86d4ff; background: #68bfff10; }
+.h1streams output { display: block; font-size: 25px; line-height: 1.25; margin-top: 5px; }
+.h1gate label { display: flex; justify-content: space-between; color: #f5f6fa; }
+.h1gate #h1g { display: block; width: 100%; height: 22px; margin: 3px 0 6px; accent-color: #ff9757; cursor: ew-resize; }
+.h1gate table { border-collapse: collapse; font-size: 14px; width: 100%; text-align: right; }
+.h1gate caption { color: #fff; text-align: left; font-weight: 600; padding: 16px 0 5px; }
+.h1gate th, .h1gate td { border-bottom: 1px solid #ffffff26; padding: 6px 0 6px 5px; }
+.h1gate thead th { font-weight: 400; font-size: 13px; color: #b9c7d6; }
+.h1gate th:first-child { text-align: left; padding-left: 0; }
+.h1gate tbody tr:first-child { color: #ace1ff; }
+.h1gate summary { cursor: pointer; color: #ffb78e; margin-top: 13px; }
+.h1gate details small { margin-top: 8px; }
+@media (max-width: 460px) {
+  dialog:has(.h1gate) { padding: 17px; }
+  .h1gate table { font-size: 13px; }
+  .h1streams { gap: 6px; }
+  .h1streams div { padding: 8px; font-size: 13px; }
 }

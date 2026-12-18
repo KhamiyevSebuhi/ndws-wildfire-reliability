@@ -1,15 +1,23 @@
 # How reliable are next-day fire probabilities?
 
 [Integrated IEEE report](../report/report.pdf) ·
-[Interactive results in Azerbaijani](../report/reliability/overview.html) ·
-[Validation study](#4-spatial-overlap-and-reliability)
+[Official test explorer](https://ndws-wildfire.pages.dev/) ·
+[19-slide presentation](../presentation/presentation.pdf) ·
+[Earlier validation results in Azerbaijani](../report/reliability/overview.html) ·
+[Validation study](#4-spatial-overlap-and-reliability) ·
+[Official test](#8-official-test-results) ·
+[Model comparison](#9-model-comparison-and-firecomp-transfer) ·
+[Calibration and alerts](#10-calibration-and-alert-thresholds) ·
+[Spatial coverage](#11-spatial-coverage-on-the-official-test) ·
+[Reproduce the paper](#12-reproduce-the-official-test-paper)
 
-All new measurements use NDWS validation labels. Training inputs define the
+Sections 1–7 use NDWS validation labels for new measurements. Training inputs define the
 environmental groups. The histogram and pixel-level analyses use different
 bins and tile sets. Section 5 also audits previously published aggregate
-benchmark scores. None of these commands opens test arrays or runs test inference.
+benchmark scores. Only the optional replays in sections 8, 10, 11 and 12 open saved test arrays.
 
-To reproduce the main comparison on CPU, start with
+For the current paper, start with [section 12](#12-reproduce-the-official-test-paper).
+For the earlier validation comparison, see
 [section 7](#7-compare-the-two-released-ensembles). Sections 1–6 cover supporting experiments.
 
 ## 1. What can we tell from the committed results?
@@ -506,3 +514,427 @@ to +.000030). The small point difference is uncertain.
 
 Run `python -m unittest discover -s tests -p test_refresh.py` for the
 lightweight checks. From `report/`, `tectonic report.tex` builds the paper.
+
+## 8. Official test results
+
+The [aggregate record](../results/reliability/official_test.json) covers 1,689 NDWS
+test tiles. It combines the [16 checkpoints and four-model mean in PR #8](https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/be5aeaa6bb5d00242356369a28288e465537c5c8/results/ferid_official_test)
+with the [frozen proximity ensemble](https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/models/NDWS_Sanan_v1).
+The team evaluated `trio_A1` first, then the 16 fixed checkpoints, then
+`NDWS_v1`. Earlier benchmarks also used these test tiles. Treat subsequent
+comparisons as descriptive. The analysis performs no fitting, threshold search
+or model selection on test labels.
+
+### Verify the published results
+
+Run these commands from the repository root with Python 3.11+ and NumPy.
+The regression tests also use SciPy and pytest.
+
+```bash
+python -m analysis.official_test
+python -m pytest -q tests/test_official_test.py
+```
+
+The first command reads only aggregates. It checks the snapshot fingerprint,
+population counts, nested regions, predictor identities and validation fits.
+If `results/ferid_official_test/` exists, it also checks all four CSV tables
+and `models.json`. Use `--public PATH` to require that check against a separate
+copy of the PR #8 directory. The four CSVs contain 17 summaries, 68 model and
+region combinations, 60 paired measurements and 10 transfer summaries.
+Seed differences use unrounded values. The sample SD describes variation
+across seeds evaluated on the same scenes.
+
+### Read the 72 rows
+
+```python
+from analysis.official_test import load, metrics, summaries
+
+record = load()
+rows = metrics(record)
+print(rows["NDWS_v1", "overall"]["screened_f1"])
+print(summaries(rows)["trio_A1"]["recall_1pct"])
+```
+
+The record stores each population's support as [observed pixels, fire pixels].
+The reader derives FN, TN, precision, recall, F1 and IoU from support, TP and FP.
+Unknown next-day labels are excluded. The groups nest as follows.
+
+| Group | Observed | Fire | Eligibility |
+|---|---:|---:|---|
+| overall | 6,727,699 | 84,331 | Known next-day label |
+| new_fire | 6,589,342 | 60,758 | Also clear today |
+| distant_new | 6,124,492 | 25,328 | Also more than five pixels from a visible fire in this tile |
+| outer_distant_new | 4,748,336 | 7,324 | Also outside the central 32 × 32 pixels |
+
+- `fixed` uses raw scores ≥ 0.5. `screened` uses each model's overall F1 cutoff
+  from 789 validation tiles for all four groups. The validation coefficients
+  come from [fp32.csv](../results/reliability/fp32.csv) and
+  [comparison.json](../results/reliability/comparison.json).
+- Brier and 15-bin ECE use raw probabilities and the frozen sigmoid transform.
+  It clips scores to [0.000001, 0.999999] before applying the logit.
+- AP groups tied raw scores. Overall Recall@1% allocates 67,276 alerts across
+  observed pixels and shares ties uniformly. Subgroup cells are intentionally
+  empty. The fractional reserve experiment in section 7 uses a different budget.
+- `unet_release` preserves the original CPU FP32 result from seeds 43, 44 and 45.
+  It uses region-specific benchmark cutoffs and ranks the top 1% within each
+  region with seeded tie breaking. Use the shared rows for model comparisons.
+
+### Optional replay with private data
+
+Keep all original inputs under the ignored `handoff/` directory. The replay
+verifies SHA-256 before reading the archives. It reads arrays in memory and
+never runs archived code or model inference.
+
+```text
+handoff/
+  official_test/
+    metrics.zip          # 16 individual predictors and trio_A1
+    trio_A1.zip          # original test_x.npy, test_y.npy and trio_A1.npy
+  NDWS_Sanan_v1/
+    manifest.json
+    SHA256SUMS
+    output/
+      test_infer.npy
+      test_infer.json
+```
+
+```bash
+python -m analysis.official_test --replay
+```
+
+This recomputes both ensembles from the two saved FP32 probability maps,
+checks the original proximity release metrics, then verifies the four source
+tables and the published record. The 16 individual models have aggregate
+evidence only. Their confusion counts and paired statistics can be checked,
+but their pixel-level scores cannot be reconstructed from these tables.
+Use `--handoff PATH` for another input root. To inspect a regenerated JSON,
+add `--export PATH` with a new filename. The command refuses to overwrite files.
+
+## 9. Model comparison and FireComp transfer
+
+[Five vector figures](../results/reliability/model_comparison.pdf) ·
+[Full-precision measurements](../results/reliability/model_comparison.json)
+
+Run from the repository root. The comparison uses only frozen aggregate
+records. It never loads test pixels or chooses a checkpoint.
+
+```bash
+python -m analysis.model_comparison
+python -m analysis.model_comparison --check-pdf
+python -m pytest -q tests/test_model_comparison.py
+```
+
+The first command verifies the inputs and reproduces the numbers. For the PDF
+use the plotting dependencies in `analysis/requirements.txt`. The renderer
+embeds subsets of Space Grotesk, Inter and IBM Plex Mono from `website/assets`.
+To regenerate both files in a separate directory, run
+`python -m analysis.model_comparison --write handoff/figures`.
+If Poppler is installed, export the five pages to PNG with
+`pdftoppm -png -scale-to 3840 handoff/figures/model_comparison.pdf handoff/figures/figure`.
+
+### Reading the figures
+
+1. **Final ensembles.** Compare AP within each of two tile sets. Positive
+   gaps favor the four-model mean. Distant new-fire AP favored that model
+   by 0.01875 on the 625 assessment tiles. Proximity U-Net led by 0.01106
+   on the 1,689 test tiles. The direction changed across these samples.
+2. **18 predictors.** Full validation includes all 1,877 tiles, including
+   those used for selection. Each line connects the same predictor across
+   splits. The four individual components follow the ensemble rows. The
+   remaining 12 rows form six pairs. The three-member validation control
+   has no official test result and is excluded.
+3. **Test scatter.** Every point uses the same 6,727,699 observed pixels
+   for overall AP and 6,589,342 previously clear pixels for new-fire AP.
+   The zoom excludes only SegFormer-B0. It keeps all point positions exact.
+4. **Matched FireComp runs.** T0 trains on NDWS alone. T2 first trains
+   on FireComp, then fine-tunes on NDWS. Each pair shares a seed and a
+   budget of 6,552 updates per run. Changes use unrounded T2 minus T0
+   scores. Both panels span 0.03 AP units with different starting values.
+5. **Seed sensitivity.** Each small circle represents one paired change.
+   The diamond and line give the mean and one sample standard deviation on
+   either side. Removing one pair at a time leaves a mean test AP gain between
+   0.00413 and 0.00632. This checks dependence on any individual seed.
+   These ranges and standard deviations do not give confidence intervals for
+   future incidents. Test scenes were reused, so all comparisons are descriptive.
+
+| Mean paired change | Full validation | Official test | Test increases |
+|---|---:|---:|---:|
+| Overall AP | +0.01080 | +0.00512 | 5/6 |
+| New-fire AP | +0.01218 | +0.00729 | 5/6 |
+| Recall at 1%, percentage points | +0.399 | +0.583 | 6/6 |
+
+Test seed 202 is the exception for both AP measures. The means describe
+the six individual runs under each training strategy. They do not measure
+a new ensemble. The JSON retains recall as a fraction. Each list of
+paired differences and leave-one-out means follows the recorded seed order.
+
+## 10. Calibration and alert thresholds
+
+[Seven vector figures](../results/reliability/calibration_study.pdf) ·
+[Aggregate test diagnostics](../results/reliability/calibration_study.json)
+
+A fire score serves two purposes. Calibration asks whether a score matches
+the observed fire rate. A threshold decides which pixels trigger an alert.
+The following checks keep these questions separate. The two ensembles use
+the same 1,689 official test tiles. These are supplementary diagnostics on
+a previously used split. We kept both predictors and every fitted parameter
+fixed. No test labels were used to select an operating point.
+
+### Reproduce and verify
+
+From the repository root, use the packages in `analysis/requirements.txt`.
+
+```bash
+python -m analysis.calibration_study
+python -m analysis.calibration_study --check-pdf
+python -m pytest -q tests/test_calibration_study.py
+```
+
+These commands use the published aggregates. They check the two populations,
+counts, model-specific cuts, AP, Brier, ECE, confidence intervals and chart
+data. The PDF uses the same typefaces and rendering code as section 9.
+To regenerate copies of the JSON and PDF, use
+`python -m analysis.calibration_study --write handoff/figures`.
+For separate high-resolution charts, Poppler can render all seven pages.
+
+```bash
+pdftoppm -png -scale-to 3840 results/reliability/calibration_study.pdf handoff/figures/calibration
+```
+
+For a full numerical replay from the original private score maps, run
+`python -m analysis.calibration_study --replay`. It reads the verified
+`official_test/trio_A1.zip` and `NDWS_Sanan_v1/output/test_infer.npy`
+from the handoff directory in section 8. The ZIP supplies the matching
+input maps, targets and four-model predictions. No retraining, model
+inference or calibration fitting occurs. Use `--handoff PATH` to change
+the private input directory. No prediction maps are written to the output.
+
+### Probability calibration
+
+We apply the increasing map `sigmoid(a * logit(p) + b)` after clipping
+the original probability to [0.000001, 0.999999]. The slope, intercept
+and overall F1 threshold for each model come from the same 789 screened
+validation tiles. We retain full precision in the calculations.
+
+| Model | Raw cutoff | Equivalent calibrated cutoff | Raw Brier | Calibrated Brier |
+|---|---:|---:|---:|---:|
+| Proximity U-Net | 0.40120 | 0.16792 | 0.019772 | 0.009587 |
+| Four-model ensemble | 0.41156 | 0.18511 | 0.012267 | 0.009445 |
+
+For each model, the replay checks that transforming the cutoff together
+with the scores leaves every alert unchanged. A threshold of 0.50 on
+calibrated scores would define a different policy.
+
+Brier is mean squared probability error. ECE is the count-weighted mean
+absolute difference between the average forecast and the observed rate
+in each of 15 equal-width bins. Bins include the lower edge. The final
+bin also includes 1. Empty bins have no estimated rate. More than 96% of
+each model's calibrated scores fall in the first bin. Inspect the support
+and the gaps in higher bins alongside ECE.
+
+Figure 2 bins each score scale separately. Figure 3 instead holds the
+pixels fixed within a raw-score band. For example, on 148,733 pixels
+in the proximity model's [4/15, 5/15) band, the mean raw score was 29.74%,
+the mean calibrated score was 5.34% and the measured fire rate was 6.83%.
+The adjustment reduced the error in this band, with some underprediction remaining.
+
+### From ranking to alerts
+
+There are 6,727,699 observed targets and 84,331 fire pixels. The new-fire
+subset requires an observed clear prior. It has 6,589,342 targets and
+60,758 positives. We exclude unknown next-day labels in both populations.
+
+- AP uses all distinct positive score levels and counts ties together.
+  The precision-recall display uses the first attainable recall at or above
+  each of 501 grid values. Each `pr` row gives [true positives, false positives].
+- Each `sweep` row contains [raw cutoff, true positives, false positives].
+  The full diagnostic grid runs from 0 to 1 in steps of 0.0025 and includes
+  both validation cutoffs in their respective model records. The figure
+  displays the 0.10 to 0.70 range. No test optimum is reported.
+- Decisions use raw score ≥ cutoff. Both groups share the same overall
+  cutoff within each model. At the validation cut, the four-model ensemble
+  detected 12,005 more positive pixels and issued 36,187 more false alerts
+  than at 0.50. Proximity U-Net gained 31,744 detections and 67,642 false
+  alerts. These are pixel counts. An incident may appear in multiple tiles.
+
+### Paired uncertainty
+
+The input-only overlap screen connected 1,204 pairs with an exact translated
+match across all 12 channels covering at least half a tile. This gave 1,090
+connected components, including 773 isolated tiles. We drew 1,090 components
+with replacement 10,000 times (seed 2026), applying the same draws to both
+models and both policies. Each draw recomputes pooled ratios from summed
+counts. The intervals use the 2.5th and 97.5th percentiles.
+
+Both within-model Brier changes are below zero and both F1 changes above
+zero throughout their overall intervals. The four-model minus proximity
+intervals for calibrated Brier and thresholded F1 both include zero.
+The data do not establish a clear winner on these measures. Intervals are
+conditional on fixed models and the detected overlap. Other dependencies
+between tiles and variation from retraining remain outside this calculation.
+
+## 11. Spatial coverage on the official test
+
+[Seven vector figures](../results/reliability/spatial_study.pdf) ·
+[Aggregate counts and intervals](../results/reliability/spatial_study.json)
+
+Where do alerts miss new fire pixels? We reuse the two prediction maps and
+the raw cutoffs in section 10. Only pixels with a clear previous mask and
+a known next-day label qualify. There are 60,758 positives among 6,589,342
+eligible pixels. A new fire pixel can belong to a spreading fire. Counts
+are pixel observations and can include repeated views of the same event.
+
+### Reproduce and inspect
+
+From the repository root, the first command needs only NumPy. It verifies
+the spatial record against sections 8 and 10, including counts for the
+nested distant groups, partitions, pooled alert mass and training cuts.
+
+```bash
+python -m analysis.spatial_study
+python -m pytest -q tests/test_spatial_study.py
+python -m analysis.spatial_study --check-pdf
+python -m analysis.spatial_study --replay --check-pdf
+```
+
+Use the section 2 environment for the tests, PDF and full replay. Only
+`--replay` reads private test inputs. It uses the same hash-checked files
+as section 10 and the training medians in the verified validation bundle.
+Use `--handoff PATH` for another input directory or `--write DIR` to export
+the aggregate JSON and PDF. All models, thresholds, distance bands and
+reserve fractions stay fixed. This is descriptive follow-up on a test
+split already used by the project.
+
+### Position and distance
+
+| New fire pixels on test | Positives | Proximity hits | Recall | Four-model hits | Recall |
+|---|---:|---:|---:|---:|---:|
+| All | 60,758 | 20,468 | 33.69% | 21,140 | 34.79% |
+| Central 32 × 32 square | 43,706 | 18,657 | 42.69% | 18,638 | 42.64% |
+| Outside the square | 17,052 | 1,811 | 10.62% | 2,502 | 14.67% |
+| Adjacent to observed fire | 16,876 | 9,916 | 58.76% | 11,098 | 65.76% |
+| Beyond adjacent to 5 pixels | 18,554 | 4,737 | 25.53% | 5,649 | 30.45% |
+| Beyond 5 pixels | 25,328 | 5,815 | 22.96% | 4,393 | 17.34% |
+| Outside and beyond 5 pixels | 7,324 | 0 | 0.00% | 0 | 0.00% |
+
+Position and distance partition the same population separately. The last
+row intersects the two partitions. All distant hits were inside the square.
+The outer distant region received zero proximity alerts and 67 four-model
+alerts, all false. A zero count describes these observations at these cuts.
+Even a bootstrap interval of [0, 0] cannot establish zero future recall.
+
+- Figure 1 pools hits and positives before division in each 8 × 8 block of
+  the 64 × 64 input. Rows and columns follow the stored array. The maps
+  show relative tile positions. Figure 2 measures depth in two-pixel bands
+  from the closest border, including the outer rim at depth zero.
+- Figure 3 uses Euclidean distance to the closest observed fire within each
+  tile. Diagonal neighbors count as adjacent. Pixels without an observed
+  fire in the tile have their own group with no support in this test set.
+- Figure 6 uses the same three training-defined groups as section 4. We
+  take tile medians before grouping and keep ties in the lower group.
+  Weather medians exclude missing observations. Each factor partitions the
+  same positives. Environmental contrasts cannot identify causal effects.
+
+For each supported group, `coverage` stores TP and FP. The function
+`rates(row, model)` derives FN, TN, recall, precision and F1. It leaves
+precision undefined for zero alerts and recall undefined for zero positives.
+The 95% percentile intervals resample all 1,090 linked tile groups 10,000
+times with seed 2026. Each draw uses the same groups for both models and
+recomputes pooled metrics. `recall_gap_ci` uses four-model minus proximity
+recall. Intervals describe individual comparisons without simultaneous
+coverage or retraining uncertainty.
+
+### Same locations in two views
+
+Figures 4 and 5 apply the paired-window method in section 5. Input matching
+requires exact equality across all 12 channels over at least half a tile.
+Among 1,204 overlapping tile pairs we select at most one per linked group,
+using the largest number of central-to-outer switches before reading labels.
+We exclude the one-pixel rim in each view and check aligned labels.
+The 292 selected pairs contain 151,424 eligible positions. Of these,
+2,691 were positive across 98 pairs. Each positive contributes once in
+each view. The paired subset has a different denominator from Figure 1.
+
+| Ensemble | Both | Center only | Outer only | Neither | Center recall | Outer recall | Gap in points (95% interval) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Proximity U-Net | 319 | 869 | 11 | 1,492 | 44.15% | 12.26% | 31.88 [25.47, 39.46] |
+| Four-model | 466 | 737 | 24 | 1,464 | 44.70% | 18.21% | 26.50 [20.08, 34.18] |
+
+We compute center minus outer recall from unrounded counts. The paired
+gap was 28.63 and 22.98 points on the 88 internal validation pairs,
+respectively. The direction is the same on the official test. The
+test gap for the four-model ensemble was 5.39 points smaller than for
+proximity U-Net (four-model minus proximity, 95% interval −7.72 to −3.16
+points). We resample 292 whole pairs 10,000 times, keeping both models
+and both views together. The surrounding scene changes with position.
+Neither the source of the gap nor independence across events is guaranteed.
+
+### Equal alert capacity
+
+Figure 7 replays the exploratory rule in section 5 on all 6,727,699 known
+targets. A 1% or 2% allowance gives expected totals of 67,276.99 and
+134,553.98 alerts. Boundary ties split the remaining allowance equally.
+Section 8 uses 67,276 whole slots for the benchmark at 1%. Keep these
+conventions distinct. The reserve assigns at least 10% of the same
+allowance to the distant outer group without using next-day outcomes
+for ranking. The same candidate mask applies to both models.
+
+At 2%, the proximity ensemble gained 395 distant outer detections while
+overall F1 fell from 0.41504 to 0.39711. The four-model ensemble went
+from 6 to 587 distant outer detections and overall F1 fell from 0.41922
+to 0.40282. Both also lost new-fire recall. The pooled rule remains the
+reference. The test results do not set an operational alert policy.
+
+## 12. Reproduce the official test paper
+
+[IEEE paper](../report/report.pdf) · [TeX source](../report/report.tex) ·
+[Generated rows](../report/reliability/test_results.tex) ·
+[Result plots](../report/figures/test_diagnostics.pdf)
+
+From the repository root, run `python -m analysis.paper` for the offline
+calculation. It checks the records in sections 8–11, derives the main
+results, rebuilds all 12 table bodies in memory and compares the rows
+to the TeX source. It also checks the two architecture drawings by hash.
+This is an aggregate check with NumPy. The historical integration checker
+in section 5 belongs to the earlier validation manuscript.
+
+For full verification install the pinned analysis dependencies first.
+The replay also needs the private files in section 10.
+
+```bash
+python -m analysis.paper --check-figures
+python -m pytest -q tests/test_paper.py
+python -m analysis.paper --replay --check-figures
+```
+
+The replay checks the two original official-test maps and the persistence
+rule against their archived results. For the sixteen individual predictors
+only aggregate test evidence is available. The replay does not train a
+model or choose parameters. Use `--handoff PATH` to change the input root.
+For a separate export of table rows and result plots, use
+`python -m analysis.paper --write handoff/paper`. The three plot panels
+are pages 1–3 in the figure PDF. The separate model diagrams use validation
+tile 1370 only to illustrate the network and the averaging operation.
+
+### Source and interpretation
+
+- Tables I–II use the internal validation assessment. The old 25 runs and
+  auxiliary ablation remain validation results.
+- Tables III–V and Figure 3 compare the frozen predictors and matched
+  seeds. The test persistence control is computed directly from the
+  official masks. It predicts fire exactly when today's fire mask equals
+  one, then drops unknown next-day labels as in the team baseline.
+  The confusion counts in TN, FP, FN, TP order are 6,601,972, 41,396,
+  61,328 and 23,003. For this binary score, AP equals precision times
+  recall plus the positive fraction times one minus recall. New-fire AP
+  equals the positive fraction because all eligible scores are zero.
+- Tables VI–VIII and Figure 4 use the calibration and cutoff definitions in
+  section 10. The paired differences keep both models in every draw.
+- Tables IX–XII and Figure 5 use section 11. The paired sample contains
+  2,691 positive locations, a subset of 60,758 new positives. The whole-slot
+  ranking benchmark and fractional budget experiment have separate rules.
+
+For the manuscript, run `tectonic report.tex` in `report/` with IEEEtran
+available. The standalone typesetting step uses the saved rows and plots.
+Times New Roman was used for the checked PDF. Font substitutions can
+change the pagination.

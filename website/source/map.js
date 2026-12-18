@@ -38,7 +38,7 @@ const mapState = {
   picked: -1,
   threshold: models[0].assessment.threshold,
 };
-const fitted = (m) => (m === 2 ? STUDY.galleryThreshold : models[m].assessment.threshold);
+const fitted = (m) => models[m].assessment.threshold;
 function calibratedScore(score, m) {
   const p = clamp(score, 1e-6, 1 - 1e-6),
     a = models[m].assessment;
@@ -66,7 +66,7 @@ function scoreColour(score) {
       .join('')
   );
 }
-const mapModels = [...modelNames, 'U-Net · seed 42'];
+const mapModels = modelNames;
 const mapModes = ['Today', 'Forecast', 'Tomorrow'];
 function loadTerrain() {
   const i = mapState.tile,
@@ -121,7 +121,7 @@ function tileStats() {
   }
   return { tp, fp, fn, tn };
 }
-const errors = { Hit: hot, Miss: red, 'False alarm': blue, Unknown: '#9894ab' };
+const errors = { Hit: '#66cfff', Miss: '#ff662a', 'False alarm': '#ffd478', Unknown: '#9894ab' };
 function terrainStats() {
   const { tp, fp, fn, tn } = tileStats(),
     s = mapState;
@@ -147,9 +147,9 @@ function terrainStats() {
     );
   }
   return figs([
-    ['Hits', num(tp), 'orange'],
-    ['Missed fires', num(fn)],
-    ['False alarms', num(fp), 'blue'],
+    ['Hits', num(tp), 'blue'],
+    ['Missed fires', num(fn), 'orange'],
+    ['False alarms', num(fp), 'gold'],
     ['F1', fixed((2 * tp) / (2 * tp + fp + fn || 1), 3)],
   ]);
 }
@@ -189,9 +189,9 @@ function makeMap(v) {
   v.start = [-0.51, 0.73];
   v.version = (v.version || 0) + 1;
   const tile =
-    '<div><div class="key">Validation tile · 64 × 64</div><div class="inline">' +
+    '<div><div class="key">Test tile · 64 × 64</div><div class="inline">' +
     btn('left', 'Previous tile') +
-    '<select aria-label="Validation tile" data-change="tile">' +
+    '<select aria-label="Test tile" data-change="tile">' +
     TILES.map(
       (a, i) =>
         '<option value="' +
@@ -201,8 +201,8 @@ function makeMap(v) {
         '>#' +
         a.id +
         ' · ' +
-        (i < 6 ? 'High' : 'Low') +
-        ' F1</option>',
+        (i < 2 ? 'Slide 14' : i < 4 ? 'Overlap pair' : 'Test example') +
+        '</option>',
     ).join('') +
     '</select>' +
     btn('right', 'Next tile') +
@@ -226,13 +226,13 @@ function makeMap(v) {
       ? 'The surface shows NDWS measurements.'
       : v.tab === 2
         ? 'Both maps use the same tile.'
-        : 'Tile counts only. U-Net seed 42 sets the gallery ranks.') +
+        : 'Counts refer to this tile only.') +
     '</small>';
   let panel = tile,
     lab = [],
     title = 'Tile ' + t.id + '  /  ';
   const help =
-    'These 12 tiles are the six highest and six lowest F1 examples among 431 eligible tiles with at least ten fire pixels, selected using U-Net seed 42. The two final ensembles can perform differently. The terrain uses measured elevation with vertical exaggeration. Thresholds apply to raw scores. Unknown next-day labels are excluded from the metrics. The split view moves across the same location in both maps.';
+    'These 12 examples illustrate the official test set. Tiles #291 and #620 appear in the presentation. Tiles #327 and #315 show overlapping views. The full study uses all 1,689 test tiles. The terrain uses measured elevation with vertical exaggeration. Thresholds apply to raw scores. Unknown next-day labels are excluded from the metrics. The split view moves across the same location in both maps.';
   $('.compareHandle', v.stage)?.remove();
   $('.sideInfo', v.stage)?.remove();
   if (v.tab === 1) {
@@ -247,10 +247,6 @@ function makeMap(v) {
       ]);
   } else if (v.tab === 2) {
     const prob = s.versus === 2;
-    if (prob && s.model === 2) {
-      s.model = 0;
-      s.threshold = fitted(0);
-    }
     title += prob ? 'Probability' : 'Swipe to compare';
     lab = prob
       ? [[mapModels[s.model], hot]]
@@ -273,7 +269,7 @@ function makeMap(v) {
           'Slide the divider to compare raw scores with calibrated probabilities. Inspect any point to see both values.',
         ) +
         rows([
-          ['Raw Brier · 625 tiles', fixed(a.raw_brier, 6)],
+          ['Raw Brier · test set', fixed(a.raw_brier, 6)],
           ['After calibration', fixed(a.scaled_brier, 6)],
         ]);
     } else
@@ -318,9 +314,9 @@ function makeMap(v) {
   } else if (v.tab === 3) {
     title += 'Errors';
     lab = [
-      ['Hit', hot],
-      ['Miss', red],
-      ['False alarm', blue],
+      ['Hit', errors.Hit],
+      ['Miss', errors.Miss],
+      ['False alarm', errors['False alarm']],
       ['Unknown', dim],
     ];
     panel += sel + controls + '<div id="tileMetrics">' + terrainStats() + '</div>';

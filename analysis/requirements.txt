@@ -1,7 +1,12 @@
-# Minimal environment for validation analysis, tested with Python 3.11.9 on CPU.
+# Environment for validation and test analysis, tested with Python 3.11.9 on CPU.
 numpy==2.4.6
 scipy==1.17.1
 matplotlib==3.11.2
 PyYAML==6.0.4
 torch==2.15.0
 pytest==9.2.0
+
+# Vector plots with the bundled WOFF2 fonts.
+reportlab==4.4.9
+fonttools==4.60.1
+Brotli==1.1.0
