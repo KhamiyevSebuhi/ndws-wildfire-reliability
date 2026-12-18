@@ -34,6 +34,7 @@ results/*log*.txt
 
 # Local-only notes and editor / AI-assistant settings (only README.md is published)
 *.md
+!/README.az.md
 !README.md
 !docs/sebuhi_firecomp_data.md
 !docs/models.md
