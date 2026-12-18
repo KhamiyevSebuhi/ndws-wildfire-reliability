@@ -6,18 +6,19 @@
 \usepackage{fontspec}
 \usepackage[hidelinks]{hyperref}
 \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{DejaVu Serif}}
-\author{\IEEEauthorblockN{Hacıyev, Sənan\qquad Səmədov, Fərid\qquad Xamiyev, Səbuhi\qquad Xəlilli, Yaqub}}
+\author{\IEEEauthorblockN{Sabuhi Khamiyev\qquad Farid Samadov\qquad Yagub Khalilli\qquad Sanan Hajiyev}}
 \hypersetup{
-  pdfauthor={Hacıyev, Sənan and Səmədov, Fərid and Xamiyev, Səbuhi and Xəlilli, Yaqub},
+  pdfauthor={Sabuhi Khamiyev and Farid Samadov and Yagub Khalilli and Sanan Hajiyev},
   pdftitle={Reliability of Next-Day Wildfire Predictions under Spatial Overlap and Limited Alert Budgets}
 }
-\XeTeXgenerateactualtext=1
+\XeTeXgenerateactualtext=0
 \begin{document}
 \maketitle
 \pagestyle{plain}
 \thispagestyle{plain}
 
-\begin{abstract}
+\par\noindent\normalfont\normalsize
+\textbf{\textit{Abstract}}\textemdash\ignorespaces
 How well do next-day wildfire models detect fire at locations
 that appear clear today? We compare three baselines, 25 training
 runs and two frozen ensembles on the Next Day Wildfire Spread
@@ -36,8 +37,9 @@ of the alert budget for distant candidates in this outer region
 raised that count to 243 at the cost of 712 fewer correct alerts overall.
 \href{https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability}{Project code and experiment records} are available at
 {\urlstyle{same}\url{https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/v1.0-final}}.
-\end{abstract}
+\par
 
+\vspace{0.6em}
 \begin{IEEEkeywords}
 wildfire spread, semantic segmentation, calibration, spatial dependence,
 average precision
