@@ -1,0 +1,7 @@
+/dist/
+/Wildfire-Cloudflare.zip
+/node_modules/
+/snapshots/
+/test-results/
+.env
+.env.*

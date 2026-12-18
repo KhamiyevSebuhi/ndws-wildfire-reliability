@@ -98,6 +98,9 @@ report/         IEEE report: sections/, figures/, generated/ (numbers written by
 
 ## Validation reliability
 
+[Explore the five interactive views](https://ndws-wildfire.pages.dev/) or
+[build the site offline](website/README.md) from the frozen validation results.
+
 Run `python -m analysis.comparison` to check the recorded validation counts,
 calibration bins and alert budgets for the two frozen ensembles. This check
 uses the committed summaries. The [analysis guide](analysis/README.md)

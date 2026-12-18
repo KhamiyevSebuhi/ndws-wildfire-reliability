@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.woff2 binary
+*.mp4 binary
+*.npz binary
+assets/three.min.js linguist-vendored
+# Preserve the original wording and whitespace of the upstream font licenses.
+assets/*-OFL.txt linguist-vendored whitespace=-blank-at-eol
+assets/three-LICENSE.txt linguist-vendored
