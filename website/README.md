@@ -1,4 +1,4 @@
-# Next-day wildfire spread · Interactive validation study
+# Next-day wildfire spread · Official test explorer
 
 [Open the live study](https://ndws-wildfire.pages.dev/) ·
 [Read the paper](../report/report.pdf) ·
@@ -7,15 +7,14 @@
 
 Explore where the models agree, how their scores compare with observed fire rates
 and what happens when the number of alerts is limited. The maps show historical
-NDWS validation examples at 1 km resolution. They do not describe current fire conditions.
+NDWS test examples at 1 km resolution. They do not describe current fire conditions.
 
 ## Run locally
 
-Use the repository root for the commands below. Python 3.11 with NumPy and SciPy
-is enough for the build. Install these dependencies once in a virtual environment.
+Use the repository root for the commands below. Use the same Python environment as the project analysis.
+The public build reads the committed analysis tables and chart subset.
 
 ```sh
-python -m pip install numpy==2.4.6 scipy==1.17.1
 python -m website.build
 ```
 
@@ -32,16 +31,16 @@ The opening video has a pause button and respects reduced motion.
 | View | Interpretation |
 | --- | --- |
 | [Explorer](https://ndws-wildfire.pages.dev/#explorer) | Inspect 12 selected 64 × 64 tiles. Compare terrain, previous fire, model outputs and next-day labels. The gallery illustrates individual cases. |
-| [Models](https://ndws-wildfire.pages.dev/#models) | Compare model families on 625 tiles. The FireComp and speed tabs use the original full-validation measurements on 1,877 tiles. |
-| [Reliability](https://ndws-wildfire.pages.dev/#reliability) | Compare predicted probabilities with observed rates, move the decision threshold and inspect overlapping views. |
-| [Alert budget](https://ndws-wildfire.pages.dev/#budget) | Hold the total alert capacity at 1% or 2% of observed pixels and vary the share reserved for distant outer areas. Ties receive fractional weight. |
-| [Agreement](https://ndws-wildfire.pages.dev/#agreement) | Count which of 36,542 observed fire pixels either model detects. The 40 × 40 grid is for display. Cutoff changes use the original paired FP32 scores. |
+| [Models](https://ndws-wildfire.pages.dev/#models) | Compare persistence, 16 supplementary runs (two six-seed means and four individuals) and two ensembles. Performance uses validation-fitted thresholds for score maps. FireComp compares matched seeds at 0.5. AP always uses the full ranking. Speed is a separate hardware benchmark of seven ensembles. |
+| [Reliability](https://ndws-wildfire.pages.dev/#reliability) | Compare 15 calibration bins, explore 1,001 cutoffs, inspect spatial strata and align tiles #327 and #315. The fitted option uses the exact validation threshold. Recall in the overlap view pools 2,691 positive positions from 292 pairs, including 98 pairs with positives. |
+| [Alert budget](https://ndws-wildfire.pages.dev/#budget) | Split a fixed number of alerts between the full population and distant outer locations. Fractional counts reflect tied scores. The 0% and 10% reserves reproduce the paper. Other reserves are exploratory. |
+| [Agreement](https://ndws-wildfire.pages.dev/#agreement) | Inspect 84,331 observed fire pixels. Counts use FP32 score pairs, independent of the 40 × 40 histogram used for display. This view excludes negatives. |
 
-The two ensembles use 789 fitting tiles and 625 assessment tiles after the
-overlap check. The assessment includes 2,504,914 pixels with known labels.
-The agreement chart conditions on fire, so it cannot estimate false positives.
-FireComp compares six paired seeds after 6,552 updates per run. See the
-[analysis protocol](../analysis/README.md) for the splits and metrics.
+The study uses 6,727,699 observed pixels on 1,689 official test tiles.
+Thresholds and calibration were fixed using 789 validation tiles.
+Individual results were checked after the ensemble evaluation.
+The overlap analysis counts positions, not unique fire incidents.
+See the [analysis protocol](../analysis/README.md) and [paper](../report/report.pdf).
 
 ## Reproduce and verify
 
@@ -73,20 +72,18 @@ or `SNAPSHOTS=./snapshots` to keep screenshots in the test working directory.
 - [source/](source/) contains the HTML template, styles, plotting code and controls.
   Edit the template here. Its relative paths are resolved after the build.
 - [assets/](assets/) holds local media, fonts, graphics and license files.
-- [export.py](export.py) rebuilds the chart data using the [frozen bundle](../analysis/validation.npz)
-  and [published summaries](../results/reliability/). It checks input hashes, tile membership,
-  decision counts, Brier scores and alert budgets. No training, test labels or GPU are required.
-- [data/](data/) adds the selected input layers, seed-42 U-Net gallery scores, two elevation
-  maps and a small extract of the archived transfer and efficiency tables. The main build
-  works from a source checkout without Git history or private experiment folders.
-- [build.py](build.py) assembles only the public files and copies the three PDFs from the
-  repository paths linked above. Rebuild whenever a document changes.
+- [export.py](export.py) checks the [official analysis](../analysis/official_test.py),
+  decision counts, budget totals, gallery and fire-pixel agreement. The standard build
+  needs neither GPU access nor the complete test arrays.
+- [data/](data/) holds the 12 examples, overlap mask, fire-pixel score pairs, threshold
+  counts, allocation summaries and archived hardware measurements.
+- [build.py](build.py) assembles only the public files and copies the three PDFs from
+  the repository paths linked above. Rebuild whenever a document changes.
 
-To audit the two small inputs against the original experiment files, run
-`python -m website.prepare` in the research checkout. This optional step needs
-`data/processed/val_x.npy`, the seed-42 prediction in `handoff/validation_v2/runs/`
-and Git revision `c6fa044`. Use `--repo PATH` for a separate checkout or `--out PATH`
-to reconstruct the inputs in a new directory for comparison.
+For an independent check, run `python -m website.prepare` in the research checkout.
+This reads the private test handoff and Git revision `c6fa044` for timings.
+Use `--repo PATH` for a separate checkout or `--out PATH` to recreate the two chart
+inputs in a new directory. Keep the private arrays out of the release.
 
 Run `python -m website.build --zip` to produce a verified local
 `website/Wildfire-Cloudflare.zip` for Cloudflare Pages. The ZIP has `index.html` and

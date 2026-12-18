@@ -10,7 +10,8 @@ from pathlib import Path
 import numpy as np
 
 from website import build
-from website.export import allocate, curve
+from website.export import datasets
+from website.prepare import allocate, curve
 
 
 class Decisions(unittest.TestCase):
@@ -38,11 +39,33 @@ class Release(unittest.TestCase):
     def test_published_chart_payloads(self):
         # Exact release bytes, including the original order of runs and FP32 score pairs.
         for key, digest in {
-            "study": "e5b45c83d2af7a7b3b7ff7cc2118248ae07ad0bb33ed3cfce30bc11ed010b3b0",
-            "tiles": "879aca5a2f82808363672e594e5bc4b47e949357a40f7c0b59368b4cbc588e8d",
-            "joint": "c61470db1e0d945d12e6c2a5e305659b061f1893a12261cfc6a75325a26c2a02",
+            "study": "93c6ac64444d6ef3263b3654395ed790c027a073140fdf590390917a67266e32",
+            "tiles": "bfae71b6e950ada01ecd0ea5d85a62636ca38b2644a705093b19d07256148045",
+            "joint": "5576d80cac84f73dc31189e537dc4bdec1b834cdc6232d00282c49b5b582bb53",
         }.items():
             self.assertEqual(hashlib.sha256(self.files[f"assets/{key}.js"]).hexdigest(), digest, key)
+
+    def test_official_test_claims(self):
+        payload = datasets()
+        study = payload["study"]
+        self.assertEqual(study["test"], dict(tiles=1689, known=6727699, fires=84331,
+                                             distant=25328, outer=7324))
+        u, f = study["models"]
+        self.assertEqual(study["seeds"], [42, 43, 44, 101, 202, 303])
+        self.assertEqual([len(r["ap"]) for r in study["results"]], [1, 1, 1, 1, 1, 6, 6, 1, 1])
+        self.assertEqual([round(m["assessment"]["ap"], 5) for m in (u, f)], [.37176, .38207])
+        self.assertEqual([r["counts"] for r in payload["joint"]["checks"]],
+                         [[38132, 3958, 4020, 38221], [36952, 2666, 3338, 17802],
+                          [19384, 1551, 129, 4264]])
+        html = self.files["index.html"].decode()
+        for n in (u["strata"]["all"]["fp"] - f["strata"]["all"]["fp"],
+                  f["strata"]["all"]["tp"] - u["strata"]["all"]["tp"],
+                  u["strata"]["distance/over_5px"]["tp"] - f["strata"]["distance/over_5px"]["tp"],
+                  sum(payload["joint"]["checks"][0]["counts"][1:3])):
+            self.assertIn(f"{n:,}", html)
+        for interval in study["intervals"].values():
+            self.assertLess(interval["lo"], 0)
+            self.assertGreater(interval["hi"], 0)
 
     def test_offline_assets_and_documents(self):
         html = self.files["index.html"].decode()

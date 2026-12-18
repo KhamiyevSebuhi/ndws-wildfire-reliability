@@ -1,35 +1,22 @@
-"""Derive static charts from the same validation pixels used by the paper."""
+"""Package the official NDWS test figures for a static, offline browser."""
 
 import base64
-import csv
-import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import distance_transform_edt
-from scipy.special import expit, logit
 
-from analysis.budget import boundary
-from analysis.comparison import audit
-from analysis.overlap import separate_pairs, windows_from_pairs
+from analysis import official_test as src, paper
 from analysis.refresh import OUT
-from analysis.reliability import partition
-from analysis.reproduce import BUNDLE, load_bundle
 
 DATA = Path(__file__).resolve().parent / "data"
 METRICS = ("ap", "precision", "recall", "f1", "iou")
-MODELS = ("NDWS_v1", "trio_A1")
+MODELS = (src.UNET, src.TRIO)
 RESERVES = (0, .025, .05, .075, .1, .15, .2)
 
 
 def read(name):
     return json.loads((OUT / name).read_text(encoding="utf-8"))
-
-
-def records(name):
-    with (OUT / name).open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
 
 
 def require(condition, message):
@@ -41,54 +28,12 @@ def raw(array, dtype="<f4"):
     return base64.b64encode(np.ascontiguousarray(array, dtype=dtype).tobytes()).decode("ascii")
 
 
-def gallery(extra, previous, target, scores, held):
-    rows = records("study/gallery.csv")
-    ids = [int(r["tile_index"]) for r in rows]
-    require(len(set(ids)) == 12 and set(ids) <= set(held), "Invalid gallery selection")
-    require(extra["ids"].tolist() == ids, "Gallery order changed")
-    require(np.array_equal(extra["layers"][:, 11], previous[ids]), "Wrong previous fire masks")
-    tiles = []
-    threshold = float(rows[0]["threshold"])
-    for row, i, x, single in zip(rows, ids, extra["layers"], extra["single"], strict=True):
-        event = target[i]
-        require(float(row["threshold"]) == threshold, "Mixed gallery thresholds")
-        positive = single.astype(float) >= threshold
-        counts = [int(((event == y) & (positive == hit)).sum())
-                  for y, hit in ((1, True), (0, True), (1, False), (0, False))]
-        require(counts == [int(row[k]) for k in ("tp", "fp", "fn", "tn")], f"Tile {i} changed")
-        tiles.append(dict(id=i, rank=row["group"], x=raw(x), y=raw(event, "i1"),
-                          q=[raw(s[i]) for s in scores] + [raw(single)]))
-    return tiles, threshold
-
-
-def matched_view(extra, previous, target, scores, held, components, edges):
-    cases = windows_from_pairs(64, held, components, edges)
-    require(len(cases) == 88, "Unexpected matched sample")
-
-    def support(case):
-        left, right, changed, _ = case
-        keep = changed & (previous[left] == 0) & (previous[right] == 0)
-        return int((keep & (target[left] == 1) & (target[right] == 1)).sum())
-
-    a, b, changed, _ = max(cases, key=support)
-    require(extra["pair"].tolist() == [a[0], b[0]], "Different paired views")
-    require(np.array_equal(target[a], target[b]), "Misaligned matched targets")
-
-    def view(window, elevation):
-        i, sy, sx = window
-        return [int(i), sy.indices(64)[0], sx.indices(64)[0], raw(elevation),
-                raw(target[i], "i1"), *[raw(s[i]) for s in scores]]
-
-    return dict(a=view(a, extra["elevation"][0]), b=view(b, extra["elevation"][1]),
-                shape=list(changed.shape), mask=raw(changed, "u1"))
-
-
 def agreement(paired, models, category):
     """Keep unrounded FP32 pairs. Only the displayed density grid has 40 bins."""
     checks = []
     for level, group in enumerate(("all", "new", "distance/over_5px")):
         mask = category >= level
-        require(int(mask.sum()) == (36542, 29504, 14411)[level], "Different fire population")
+        require(int(mask.sum()) == src.SUPPORT[("overall", "new_fire", "distant_new")[level]][1], "Different fire population")
         hits = []
         for model, vector in zip(models, paired, strict=True):
             flags = vector[mask].astype(float) >= model["assessment"]["threshold"]
@@ -98,135 +43,111 @@ def agreement(paired, models, category):
         grid = np.histogram2d(paired[0][mask].astype(float), paired[1][mask].astype(float),
                               bins=40, range=((0, 1), (0, 1)))[0]
         require(counts.sum() == grid.sum() == mask.sum(), "Agreement totals differ")
-        checks.append(dict(counts=counts.tolist(), grid=raw(grid.T, "<u2")))
+        checks.append(dict(counts=counts.tolist(), grid=raw(grid.T, "<u4")))
     return dict(scores=[raw(p) for p in paired], population=raw(category, "u1"), checks=checks)
 
 
-def curve(scores, fire):
-    """True and false positive counts at each of 1,001 decision cutoffs."""
-    thresholds = np.linspace(0., 1., 1001)
-    groups = [np.sort(scores[f]) for f in (fire, ~fire)]
-    return np.stack([g.size - np.searchsorted(g, thresholds) for g in groups], axis=1).tolist()
+def chart_series(evidence):
+    rows = evidence["models"]
+    seeds = evidence["comparison"]["seeds"]
+
+    def pack(names, mode="screened"):
+        group = [rows[name, "overall"] for name in names]
+        return {key: [r[key if key == "ap" else f"{mode}_{key}"] for r in group] for key in METRICS}
+
+    control = paper.control()
+    results = [dict(name="Persistence", **{k: [control[k]] for k in METRICS})]
+    for k, label in (("hist42", "Focal U-Net"), ("density", "Density U-Net"),
+                     ("direct", "Direct U-Net"), ("expanded_best", "SegFormer-B0")):
+        results.append(dict(name=label, **pack([k])))
+    transfer = []
+    for arm, label in (("T0", "NDWS only"), ("T2", "FireComp first")):
+        keys = [f"{arm}_seed{seed}" for seed in seeds]
+        results.append(dict(name=label, **pack(keys)))
+        # The paired transfer experiment reports decisions at 0.5.
+        transfer.append(pack(keys, "fixed"))
+    for k, label in zip(MODELS, ("Proximity U-Net", "Four-model ensemble"), strict=True):
+        results.append(dict(name=label, **pack([k])))
+    archive = json.loads((DATA / "benchmarks.json").read_bytes())
+    require(archive["revision"] == read("phase10.json")["source_commit"], "Wrong speed study")
+    return results, transfer, seeds, archive["cost"]
 
 
-def allocate(scores, mask, mass):
-    """Share ties at the boundary so expected alerts match the requested budget."""
-    require(0 < mass <= mask.sum(), "Insufficient candidates for alert allocation")
-    cutoff, _, share = boundary(scores[mask], mass / mask.sum())
-    return np.where(mask, np.where(scores > cutoff, 1., np.where(scores == cutoff, share, 0.)), 0.)
-
-
-def budgets(scores, valid, fire, edge, published):
-    output = []
-    for portion in (.01, .02):
-        total = valid.sum() * portion
-        pooled = allocate(scores, valid, total)
-        available = pooled[edge].sum()
-        for reserve in RESERVES:
-            mass = total * reserve
-            alerts = pooled
-            if available < mass:
-                alerts = allocate(scores, edge, mass) + allocate(scores, valid & ~edge, total - mass)
-            hits = alerts * fire
-            outer = (hits * edge).sum(axis=0)
-            require(abs(alerts.sum() - total) < 1e-6, "Alert capacity changed")
-            output.append(dict(budget=portion, reserve=reserve, overall=round(hits.sum(), 6),
-                               far=round(outer.sum(), 6),
-                               locations=[[int(k), round(outer.flat[k], 6)] for k in np.flatnonzero(outer)]))
-    for row in published:
-        if row["group"] not in ("overall", "location/outside/over_5px"):
+def regions(study, key):
+    output = {}
+    for group, record in study["coverage"].items():
+        if not record["positives"]:
             continue
-        result = next(r for r in output if (r["budget"], r["reserve"]) == (row["budget"], row["reserve"]))
-        key = "overall" if row["group"] == "overall" else "far"
-        require(abs(row["tp"] - result[key]) < 1e-5, "Published budget mismatch")
+        m = record["models"][key]
+        tp, fp = m["tp"], m["fp"]
+        fn = record["positives"] - tp
+        stats = dict(pixels=record["pixels"], tp=tp, fp=fp, fn=fn,
+                     recall=tp / record["positives"], f1=2*tp / (2*tp + fp + fn))
+        for metric in ("recall", "f1"):
+            stats[metric + "_lo"], stats[metric + "_hi"] = m[metric + "_ci"]
+        output[group] = stats
     return output
 
 
-def chart_series(models, transfer):
-    def pack(rows):
-        return {k: [float(r[k]) for r in rows] for k in METRICS}
-
-    summary = [r for r in records("study/summary.csv") if r["population"] == "overall"]
-    families = []
-    for pattern, label in (
-        ("persistence", "Persistence"), ("logreg", "Logistic regression"),
-        ("logreg_nbr", "Logistic + neighbours"), ("phase4_resnet18_unet_frozen", "ResNet18 · frozen"),
-        ("phase4_resnet18_unet_pretrained", "ResNet18 · pretrained"),
-        ("phase4_resnet18_unet_scratch", "ResNet18 · scratch"), ("phase4_segformer", "SegFormer-B0"),
-        ("a1_shared_lr", "SegFormer · shared LR"), ("phase4_unet", "U-Net"),
-    ):
-        rows = [r for r in summary if r["run_id"] == pattern]
-        if not rows:
-            rows = sorted((r for r in summary if pattern in r["run_id"]), key=lambda r: r["run_id"][-2:])
-            require([r["run_id"][-2:] for r in rows] == ["42", "43", "44"], f"Bad seeds for {pattern}")
-        require(len(rows) in (1, 3), "Unexpected family size")
-        families.append(dict(name=label, **pack(rows)))
-    for model, label in zip(models, ("Proximity U-Net", "Four-model ensemble"), strict=True):
-        row = dict(ap=model["assessment"]["ap"], **model["strata"]["all"])
-        families.append(dict(name=label, **pack([row])))
-
-    archive = json.loads((DATA / "benchmarks.json").read_text("utf-8"))
-    require(archive["revision"] == transfer["source_commit"], "Wrong transfer revision")
-    logged = transfer["full_validation"]
-    seeds = logged["paired_seeds"]
-    runs = []
-    for arm in ("T0", "T2"):
-        rows = [r for r in archive["transfer"] if r["arm"] == arm]
-        by_seed = {r["seed"]: r for r in rows}
-        require(len(rows) == len(by_seed) == len(seeds) == 6, "Expected six matched seeds")
-        values = pack([by_seed[s] for s in seeds])
-        require(abs(np.mean(values["ap"]) - logged["transfer"]["ap"]["means"][arm]) < 1e-9,
-                "Transfer AP mismatch")
-        runs.append(values)
-    return families, runs, seeds, archive["cost"]
+def ensemble(e, record, data, i, key):
+    m = e["models"][key, "overall"]
+    spatial = e["spatial"]
+    matched = spatial["matched"]
+    hits = matched["models"][key]
+    metrics = dict(record["models"][key]["fit"], ap=m["ap"], selected_f1=m["screened_f1"],
+                   new_ap=e["models"][key, "new_fire"]["ap"],
+                   far_ap=e["models"][key, "distant_new"]["ap"],
+                   matched_center_recall=(hits["center_only"]+hits["both"])/matched["positives"],
+                   matched_outside_recall=(hits["outer_only"]+hits["both"])/matched["positives"],
+                   **{k: m[k] for k in src.ERRORS})
+    strata = regions(spatial, key)
+    for k, group in (("all", "overall"), ("new", "new_fire")):
+        r = e["models"][key, group]
+        strata[k] = dict(tp=r["screened_tp"], fp=r["screened_fp"])
+    bins = e["calibration"]["models"][key]
+    curve = data["curve" + str(i)]
+    require(curve.shape == (1001, 2) and (np.diff(curve, axis=0) <= 0).all(), "Bad curve")
+    require(curve[500].tolist() == [m["fixed_tp"], m["fixed_fp"]], "Wrong default threshold")
+    allocation = json.loads(str(data["budgets" + str(i)]))
+    expected = [(q, r) for q in (.01, .02) for r in RESERVES]
+    require([(a["budget"], a["reserve"]) for a in allocation] == expected, "Bad reserve grid")
+    for a in allocation:
+        require(abs(sum(v for _, v in a["locations"])-a["far"]) < 1e-5, "Map count mismatch")
+    for r in spatial["budgets"][key]:
+        if r["group"] == "new_fire":
+            continue
+        a = allocation[expected.index((r["budget"], r["reserve"]))]
+        require(abs(a["overall" if r["group"] == "overall" else "far"]-r["tp"]) < 1e-5,
+                "Mismatch with published budget table")
+    return dict(assessment=metrics, strata=strata, raw_bins=bins["raw"]["bins"],
+                scaled_bins=bins["scaled"]["bins"], curve=curve.tolist(), allocation=allocation)
 
 
 def datasets():
-    record = read("comparison.json")
-    audit(record)
-    inputs = load_bundle(BUNDLE, record["prediction_sha256"])
-    edges = inputs["edges"].tolist()
-    previous, target = inputs["previous"], inputs["target"]
-    scores = [inputs[k] for k in MODELS]
-    models = [record["models"][k] for k in MODELS]
-    initial, held = partition(len(target))
-    fit, components, _ = separate_pairs(len(target), initial, held, edges)
-    for name, indices in (("fit", fit), ("assessment", held)):
-        digest = hashlib.sha256(indices.astype("<i8").tobytes()).hexdigest()
-        require(digest == record["split"][name], f"Wrong {name} tiles")
+    e, record = paper.evidence(), src.load()
+    results, transfer, seeds, cost = chart_series(e)
+    with np.load(DATA / "context.npz", allow_pickle=False) as data:
+        require(str(data["snapshot"]) == src.SNAPSHOT, "Different official test record")
+        models = [ensemble(e, record, data, i, key) for i, key in enumerate(MODELS)]
+        ids = data["ids"].tolist()
+        require(len(set(ids)) == len(ids) == 12 and min(ids) >= 0 and max(ids) < 1689,
+                "Invalid test examples")
+        joint = agreement(data["paired"], models, data["category"])
+        tiles = [dict(id=k, x=raw(x), y=raw(y, "i1"), q=[raw(q) for q in qs])
+                 for k, x, y, qs in zip(ids, data["layers"], data["targets"],
+                                        data["gallery"].transpose(1, 0, 2, 3), strict=True)]
 
-    with np.load(DATA / "context.npz", allow_pickle=False) as extra:
-        tiles, cut = gallery(extra, previous, target, scores, held)
-        pair = matched_view(extra, previous, target, scores, held, components, edges)
+        def view(window):
+            k, row, col = map(int, window)
+            j = ids.index(k)
+            return [k, row, col, raw(data["layers"][j, 0]), tiles[j]["y"], *tiles[j]["q"]]
 
-    valid, fire = target[held] != -1, target[held] == 1
-    prev = previous[held]
-    distance = np.array([distance_transform_edt(p != 1) if (p == 1).any()
-                         else np.full(p.shape, np.inf) for p in prev])
-    far = (prev == 0) & np.isfinite(distance) & (distance > 5)
-    edge = far & valid
-    edge[:, 16:48, 16:48] = False
-    require((valid.sum(), fire.sum(), (fire & edge).sum()) == (2504914, 36542, 4725),
-            "Different assessment population")
-    category = ((prev == 0).astype("u1") + far.astype("u1"))[fire]
-    joint = agreement([p[held][fire] for p in scores], models, category)
-    for model, values in zip(models, scores, strict=True):
-        q = values[held].astype(float)
-        metrics = model["assessment"]
-        overall = model["strata"]["all"]
-        pred = (q >= metrics["threshold"]) & valid
-        require((pred & fire).sum() == overall["tp"] and (pred & ~fire).sum() == overall["fp"],
-                "Decision counts changed")
-        p = q[valid]
-        corrected = expit(metrics["slope"] * logit(np.clip(p, 1e-6, 1-1e-6)) + metrics["intercept"])
-        for key, vector in (("raw_brier", p), ("scaled_brier", corrected)):
-            require(abs(np.mean((vector - fire[valid]) ** 2) - metrics[key]) < 1e-10,
-                    f"Different {key}")
-        model["curve"] = curve(p, fire[valid])
-        model["allocation"] = budgets(q, valid, fire, edge, model["budgets"])
-
-    families, runs, seeds, cost = chart_series(models, read("phase10.json"))
-    study = dict(models=models, results=families, transfer=runs, seeds=seeds, cost=cost, pair=pair,
-                 diff=record["scaled_brier_trio_minus_v1"], galleryThreshold=cut,
-                 terciles=read("study/protocol.json")["terciles"])
+        a, b = map(view, data["windows"])
+        pair = dict(a=a, b=b, shape=list(data["changed"].shape), mask=raw(data["changed"], "u1"))
+    test = dict(tiles=record["protocol"]["tiles"], known=src.SUPPORT["overall"][0],
+                fires=src.SUPPORT["overall"][1], distant=src.SUPPORT["distant_new"][1],
+                outer=src.SUPPORT["outer_distant_new"][1])
+    ci = e["calibration"]["uncertainty"]["comparisons"]["four_minus_proximity"]
+    study = dict(models=models, results=results, transfer=transfer, seeds=seeds, cost=cost,
+                 pair=pair, test=test, intervals=ci, terciles=e["spatial"]["terciles"])
     return {"study": study, "joint": joint, "tiles": tiles}

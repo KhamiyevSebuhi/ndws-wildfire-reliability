@@ -1,10 +1,10 @@
 'use strict';
-const ns = { layer: 1, metric: 0, family: 10, seed: 0, cost: 6 };
+const ns = { layer: 1, metric: 0, family: 8, seed: 0, cost: 6 };
 const metricKeys = ['ap', 'precision', 'recall', 'f1', 'iou'];
 const metricTitle = ['Average precision', 'Precision', 'Recall', 'F1', 'IoU'];
 const layers = [
-  ['Input', 64, 13, '12 NDWS layers and one derived proximity map enter the network.'],
-  ['Encoder 1', 64, 32, 'Two convolutions extract local patterns from the full tile.'],
+  ['Input', 64, 13, '11 environmental layers, the fire mask and a map of proximity to fire enter one encoder.'],
+  ['Encoder 1', 64, 32, 'Two 3 × 3 convolutions each use batch normalization and ReLU. A direct skip sends these features to decoder 4.'],
   ['Encoder 2', 32, 64, 'Max pooling halves the width and height. The network learns 64 channels.'],
   ['Encoder 3', 16, 128, 'Each feature now combines information from a wider area.'],
   ['Encoder 4', 8, 256, 'The last encoder block sends its features to the first decoder stage.'],
@@ -12,9 +12,9 @@ const layers = [
     'Bottleneck',
     4,
     512,
-    'The smallest grid carries 512 features per cell. A separate linear head learns the log fire count during training.',
+    'During training, a linear head uses the 512 channel means to predict log(1 + new fire pixel count).',
   ],
-  ['Decoder 1', 8, 256, 'A transposed convolution upsamples the grid. The decoder joins it with encoder 4.'],
+  ['Decoder 1', 8, 256, 'A 2 × 2 transposed convolution doubles the grid. We join it with encoder 4 before two 3 × 3 convolutions.'],
   ['Decoder 2', 16, 128, 'The decoder restores spatial detail using the features from encoder 3.'],
   ['Decoder 3', 32, 64, 'Features from encoder 2 help the model localize each prediction.'],
   ['Decoder 4', 64, 32, 'The final skip connection restores full tile resolution.'],
@@ -34,6 +34,35 @@ function params(i) {
       ? a + 1
       : 9 * (i > 5 ? 2 * b : a) * b + 9 * b * b + 4 * b + (i > 5 ? a * b * 4 + b : 0) + (i === 5 ? b + 1 : 0);
 }
+function explainAttention() {
+  dialog('How we tested attention', `<div class="h1gate">
+<p>We tested two encoders in H1. At four resolutions, a gate learned how much weight to give each stream at each location. The final U-Net uses one encoder and direct skip connections.</p>
+<div class="h1streams">
+  <div>Fire encoder<small>Mask + proximity</small><output id="h1Fire" for="h1g">1.00×</output></div>
+  <div>Environment encoder<small>11 input layers</small><output id="h1Env" for="h1g">1.00×</output></div>
+</div>
+<label for="h1g">Try one location <span>g = <output id="h1Value" for="h1g">0.50</output></span></label>
+<input type="range" id="h1g" min="0" max="1" step="0.01" value="0.5">
+<small>Illustration only. H1 multiplies the two feature maps by 2g and 2(1 − g), then joins them for the skip connection.</small>
+<table>
+<caption>Model selection · 1,252 validation tiles</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">New-fire AP</th><th scope="col">Distant new-fire AP</th></tr></thead>
+<tbody><tr><th scope="row">Final U-Net</th><td>0.28552</td><td>0.23016</td></tr>
+<tr><th scope="row">H1 attention</th><td>0.28505</td><td>0.21765</td></tr></tbody>
+</table>
+<p>H1 had to match the original model on new-fire AP. It fell short by 0.00047. H1 led on new-fire AP on the other 625 tiles, but we kept the original selection rule.</p>
+<details><summary>How the gate learns its weights</summary>
+<p>At each scale, H1 joins the two feature maps and applies a 3 × 3 convolution, ReLU, a 1 × 1 convolution and a sigmoid. At the start of training, g equals 0.5, so both streams keep their original values.</p>
+<small>NDWS H1 · revision f3de413 · Model selection, section VI</small></details>
+</div>`);
+  document.getElementById('h1g').oninput = (event) => {
+    const g = Number(event.target.value);
+    document.getElementById('h1Value').textContent = g.toFixed(2);
+    document.getElementById('h1Fire').textContent = (2 * g).toFixed(2) + '×';
+    document.getElementById('h1Env').textContent = (2 * (1 - g)).toFixed(2) + '×';
+  };
+}
+
 function networkPanel(v) {
   const s = ns,
     k = metricKeys[s.metric],
@@ -76,17 +105,18 @@ function networkPanel(v) {
           ['Operation', i === 0 ? 'Stack' : i === 10 ? '1 × 1 conv' : i > 5 ? 'Up + 2 conv' : '2 × 3 × 3 conv'],
           ['Activation', i === 0 ? '—' : i === 10 ? 'Sigmoid' : 'ReLU'],
         ]) +
-        '<p class="footnote">The final model averages three U-Nets trained with seeds 43, 44 and 45. Each has ' +
+        '<button type="button" id="attentionHelp" aria-haspopup="dialog">Attention experiment</button><p class="footnote">We average three single-encoder U-Nets without attention (seeds 43, 44 and 45). Each has ' +
         num(layers.reduce((a, _, j) => a + params(j), 0)) +
         ' parameters.</p>',
       'This diagram shows the architecture of one released U-Net. Click a block to inspect its output. Each double convolution includes batch normalization and ReLU. Counts include the auxiliary count layer at the bottleneck. Moving dots illustrate the forward path. Block thickness is schematic.',
     );
+    $('#attentionHelp', v.panel).onclick = explainAttention;
   } else if (v.tab === 1) {
     const r = STUDY.results[s.family];
     v.setPanel(
-      '625 assessment tiles',
+      '1,689 official test tiles',
       [
-        ['Baselines', dim],
+        ['Baseline', dim],
         ['Networks', blue],
         ['Ensembles', hot],
       ],
@@ -107,10 +137,10 @@ function networkPanel(v) {
             ? metricKeys
                 .filter((m) => m !== k)
                 .map((m) => [metricTitle[metricKeys.indexOf(m)], fixed(r[m][0], 5)])
-            : r[k].map((val, i) => ['Seed ' + (42 + i), fixed(val, 5)]),
+            : r[k].map((val, i) => ['Seed ' + STUDY.seeds[i], fixed(val, 5)]),
         ) +
-        '<p class="footnote">Each blue bar is the mean of three seeds. The grey bars show baselines and the orange bars show final ensembles. Select a bar to see its values.</p>',
-      'We used the same 625 held-out validation tiles and excluded unknown targets. Each run has its own fitted decision threshold. Average precision (AP) uses the score ranking and needs no threshold. LR stands for learning rate.',
+        '<p class="footnote">NDWS only and FireComp first show six-seed means. Orange bars show the two final ensembles. Select a bar to inspect the values.</p>',
+      'All models use the same 1,689 official test tiles. We exclude unknown targets. AP uses the full ranking. Other metrics use validation-fitted cutoffs or binary persistence. The 16 individual checks followed the ensemble evaluation.',
     );
   } else if (v.tab === 2) {
     const a = STUDY.transfer[0][k],
@@ -118,7 +148,7 @@ function networkPanel(v) {
       i = s.seed;
     const delta = mean(b) - mean(a);
     v.setPanel(
-      'FireComp · 1,877 validation tiles',
+      'FireComp · 1,689 test tiles',
       [
         ['NDWS only', blue],
         ['Pretraining', hot],
@@ -133,8 +163,8 @@ function networkPanel(v) {
           ['Mean change', (delta >= 0 ? '+' : '') + fixed(delta, 5)],
           ['Improved runs', b.filter((n, i) => n > a[i]).length + ' / 6'],
         ]) +
-        '<p class="footnote">Average precision rose from <strong>0.29866 to 0.30946</strong> across six seeds. The same treatment did not improve mean F1 on the 625-tile assessment at the fitted thresholds.</p>',
-      'For each seed, both U-Nets had 6,552 optimizer updates. T0 used NDWS alone. T2 used FireComp pretraining followed by NDWS fine-tuning. These are terminal results on all 1,877 validation tiles. Precision, recall, F1 and IoU here use 0.5. Click either endpoint to select a seed.',
+        '<p class="footnote">Mean AP rose from <strong>0.36471 to 0.36982</strong>. The gain was smaller on test (+0.00512) than on validation (+0.01080).</p>',
+      'For each seed, both U-Nets had 6,552 optimizer updates. T0 used NDWS alone. T2 used FireComp pretraining followed by NDWS fine-tuning. These paired runs use all 1,689 test tiles. Precision, recall, F1 and IoU here use 0.5. Click either endpoint to select a seed.',
     );
   } else {
     const r = STUDY.cost[s.cost];
@@ -151,24 +181,23 @@ function networkPanel(v) {
         s.cost,
       ) +
         info(
-          'Speed and ranking',
-          'The highest AP here comes from the slowest ensemble. Each extra model adds work at inference.',
+          'Inference cost',
+          'The four-model ensemble (trio_A1) needs four forward passes for each tile.',
         ) +
         rows([
           ['GPU latency', fixed(r.ms, 2) + ' ms'],
-          ['Average precision', fixed(r.ap, 5)],
           ['Parameters', num(r.params)],
           ['Forward passes', r.passes],
         ]) +
-        '<p class="footnote">Horizontal position shows latency and height shows AP. Depth shows parameter count. All times use one tile per batch on the same hardware.</p>',
-      'The Phase 10 logs record resident GPU inference time at batch size one. Timing excludes loading data and can change on other hardware. AP is measured on all 1,877 validation tiles. In 2D, use the selected point’s details to read the parameter count.',
+        '<p class="footnote">Horizontal position shows latency and height shows parameters. Depth shows forward passes. All times use one tile per batch on the same hardware.</p>',
+      'The Phase 10 logs record resident GPU inference time at batch size one. Timing excludes loading data and can change on other hardware. These are archived hardware measurements. Select a model by name to inspect closely spaced points.',
     );
   }
   v.exportLabel = [
     'U-Net · ' + layers[s.layer][0],
     name + ' · bars ordered by model ID',
     name + ' by training seed',
-    'Full validation AP vs GPU latency in ms · depth = parameters',
+    'GPU latency vs parameters · depth = forward passes',
   ][v.tab];
 }
 function drawNetwork(v, t) {
@@ -266,7 +295,7 @@ function drawNetwork(v, t) {
       return { i, r, n, pt: p(i + 0.5, n, 0) };
     });
     for (const { i, r, n, pt } of bars.sort((a, b) => a.pt[2] - b.pt[2])) {
-      const color = i < 3 ? '#939dac' : i < 9 ? blue : hot,
+      const color = i === 0 ? '#939dac' : i < 7 ? blue : hot,
         sel = i === s.family;
       const x = ((i + 0.5) / data.length) * width - width / 2,
         h = (n / top) * height;
@@ -314,7 +343,7 @@ function drawNetwork(v, t) {
       yAxis: label,
       xLabel: (i) => STUDY.seeds[i],
       xAxis: 'Training seed',
-      yLabel: (y) => fixed(y, 3),
+      yLabel: (y) => fixed(y, 4),
     });
     for (const [arr, z, c] of [
       [a, 0.33, blue],
@@ -344,27 +373,27 @@ function drawNetwork(v, t) {
   } else {
     const { p } = chartFrame(v, {
       xMin: 5,
-      xMax: 25,
-      yMin: 0.32,
-      yMax: 0.336,
-      yAxis: 'AP',
+      xMax: 28,
+      yMin: 14,
+      yMax: 34,
+      yAxis: 'Parameters (M)',
       xAxis: 'GPU latency (ms)',
-      yLabel: (y) => fixed(y, 3),
+      yLabel: (y) => fixed(y, 0),
       depth: 0.58,
     });
     STUDY.cost.forEach((r, i) => {
-      const z = (r.params / 1e6 - 23) / 9,
-        pt = p(r.ms, r.ap, z),
+      const z = (r.passes - 3) * 0.8,
+        pt = p(r.ms, r.params / 1e6, z),
         sel = i === s.cost;
-      v.path([p(r.ms, 0.32, z), pt], sel ? hot : '#8ac7ff90', 1.4, null, [3, 3]);
+      v.path([p(r.ms, 14, z), pt], sel ? hot : '#8ac7ff90', 1.4, null, [3, 3]);
       v.dot(pt, sel ? hot : blue, sel ? 7 : 5, 14);
       if (sel) v.label(pt, r.name, off, 12, 'center', -18);
       v.mark(
         pt,
         '<strong>' +
           r.name +
-          '</strong><br>AP <b>' +
-          fixed(r.ap, 5) +
+          '</strong><br>Forward passes <b>' +
+          r.passes +
           '</b><br>' +
           fixed(r.ms, 2) +
           ' ms · ' +
