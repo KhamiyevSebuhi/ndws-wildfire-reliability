@@ -6,6 +6,24 @@ Team: Səbuhi, Sənan, Yaqub, Fərid.
 **Research question:** how reliable are satellite-based wildfire spread models for real decisions, and under
 which conditions (wind, terrain, vegetation) do they fail?
 
+## Reproduce the paper's main comparison
+
+Use Python 3.11 with NumPy 2.4.6 and SciPy 1.17.1. For this CPU analysis
+alone, install them once with `python -m pip install numpy==2.4.6 scipy==1.17.1`.
+Run one command from the repository root, even in a source ZIP without Git history.
+
+```bash
+python -m analysis.reproduce
+```
+
+The command uses [frozen validation inputs](analysis/README.md#7-compare-the-two-released-ensembles).
+It recomputes the split, fits thresholds and calibration on 789 tiles and scores
+625 separate tiles. Distant recall should be 19.76% and 17.11%. At a 2% alert
+budget, a 10% reserve takes the four-model ensemble from 4 to 243 distant outer
+detections at a cost of 712 correct alerts overall. The command checks the
+complete comparison and exits with an error on disagreement. It runs offline,
+leaves the repository unchanged and never trains a model or opens the test set.
+
 ## Quick start
 
 ```bash
@@ -82,10 +100,13 @@ report/         IEEE report: sections/, figures/, generated/ (numbers written by
 
 ## Validation reliability
 
+[Explore the five interactive views](https://ndws-wildfire.pages.dev/) or
+[build the site offline](website/README.md) from the frozen validation results.
+
 Run `python -m analysis.comparison` to check the recorded validation counts,
 calibration bins and alert budgets for the two frozen ensembles. This check
 uses the committed summaries. The [analysis guide](analysis/README.md)
-describes how to reproduce the pixel-level results from the original predictions.
+covers the offline pixel replay, original input checks and additional experiments.
 
 See the [IEEE report](report/report.pdf) for the 625-tile assessment and
 the [calibration bounds](results/reliability/archived/bounds.png) for the earlier

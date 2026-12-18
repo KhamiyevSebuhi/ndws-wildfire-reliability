@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#100e0d" />
+    <meta name="description" content="Explore next-day wildfire predictions, model agreement and missed fires on NDWS validation maps." />
+    <title>Wildfire • Next-day fire spread | AI Academy</title>
+    <link rel="icon" href="assets/flame.png" />
+    <link rel="preload" as="image" href="assets/poster.jpg" />
+    <link rel="stylesheet" href="assets/fonts.css" />
+    <link rel="stylesheet" href="source/style.css" />
+    <link rel="stylesheet" href="source/layout.css" />
+    <link rel="stylesheet" href="source/agreement.css" />
+  </head>
+  <body>
+    <a class="skip" href="#explorer">Skip to the map</a>
+    <header id="nav">
+      <div class="wrap top">
+        <a href="#overview" class="brand" aria-label="AI Academy, back to overview">
+          <img src="assets/academy.png" alt="AI Academy" />
+        </a>
+        <nav id="chapters" aria-label="Chapters">
+          <a class="current" href="#overview">Overview</a>
+          <a href="#explorer">Explorer</a>
+          <a href="#models">Models</a>
+          <a href="#reliability">Reliability</a>
+          <a href="#budget">Alert budget</a>
+          <a href="#agreement">Agreement</a>
+          <a href="#findings">Findings</a>
+        </nav>
+        <div class="tools">
+          <button
+            class="icon"
+            data-ic="present"
+            id="present"
+            aria-label="Presentation mode"
+            title="Presentation mode (P)"
+          ></button>
+          <a
+            class="github"
+            href="https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/feat/yaqub-reliability"
+            target="_blank"
+            rel="noopener"
+          >
+            <i data-ic="git"></i>
+            GitHub
+            <i data-ic="upRight"></i>
+          </a>
+          <button
+            class="icon"
+            data-ic="menu"
+            id="menu"
+            aria-label="Navigation"
+            aria-expanded="false"
+            aria-controls="chapters"
+          ></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="overview" class="hero">
+        <div class="film" aria-hidden="true">
+          <video
+            id="film"
+            muted
+            playsinline
+            loop
+            preload="auto"
+            poster="assets/poster.jpg"
+          >
+            <source media="(max-width: 760px)" src="assets/fire-mobile.mp4" type="video/mp4" />
+            <source src="assets/fire.mp4" type="video/mp4" />
+          </video>
+          <canvas id="sparks"></canvas>
+        </div>
+        <div class="wrap heroBody">
+          <div class="eyebrow heroTag">
+            <img src="assets/flame.png" alt="" />
+            Deep Learning
+            <b></b>
+            Cohort II
+            <b></b>
+            2026
+          </div>
+          <h1>WILDFIRE</h1>
+          <p class="subtitle">Predicting next-day fire spread</p>
+          <div class="names">
+            <span>Səbuhi Xamiyev</span>
+            <span>Fərid Səmədov</span>
+            <span>Yaqub Xəlilli</span>
+            <span>Sənan Hacıyev</span>
+          </div>
+          <div class="heroActions">
+            <a class="button primary" href="#explorer">
+              Explore the data
+              <i data-ic="down"></i>
+            </a>
+            <a class="button glass" href="assets/paper.pdf" target="_blank" rel="noopener">
+              <i data-ic="doc"></i>
+              Research paper
+              <i data-ic="upRight"></i>
+            </a>
+          </div>
+        </div>
+        <div class="wrap heroFoot">
+          <a href="#explorer" class="scroll">
+            <i data-ic="mouse"></i>
+            Scroll to explore
+          </a>
+          <button class="circle" aria-label="Play video" id="pause" data-ic="play"></button>
+        </div>
+      </section>
+      <section id="explorer" class="chapter">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">
+                <b>01</b>
+                / Field explorer
+              </div>
+              <h2>Where will fire spread?</h2>
+            </div>
+            <p>
+              Inspect a 64 × 64 km landscape. Compare today’s fire, the model’s prediction and tomorrow’s
+              observations at the same location.
+            </p>
+          </div>
+          <div class="stats" id="scale"></div>
+          <div id="terrain" class="lab"></div>
+          <div class="caption" id="imbalance">
+            <div id="dots"></div>
+            <p>
+              <strong>Only about 1.1% of known training pixels contain fire.</strong>
+              Predicting no fire everywhere would score about 98.9% accuracy and miss every fire. We measure how
+              well the models rank and detect fire pixels.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="models" class="chapter">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">
+                <b>02</b>
+                / Model experiments
+              </div>
+              <h2>From maps to predictions</h2>
+            </div>
+            <p>
+              Follow one U-Net through its layers, compare architectures, then see what changed when we added
+              FireComp training data.
+            </p>
+          </div>
+          <div class="lab" id="network"></div>
+        </div>
+      </section>
+      <section id="reliability" class="chapter">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">
+                <b>03</b>
+                / Reliability lab
+              </div>
+              <h2>Can we trust the scores?</h2>
+            </div>
+            <p>
+              We removed 463 overlapping tiles. We used 789 tiles to fit thresholds and calibrate the scores,
+              then checked both models on the same 625 other tiles.
+            </p>
+          </div>
+          <div class="lab" id="analysis"></div>
+        </div>
+      </section>
+      <section id="budget" class="chapter">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">
+                <b>04</b>
+                / Alert budget
+              </div>
+              <h2>Which fires do we miss?</h2>
+            </div>
+            <p>
+              When only a small share of pixels can trigger an alert, should we save some alerts for distant
+              fires near the edges of the map?
+            </p>
+          </div>
+          <div class="lab" id="allocate"></div>
+        </div>
+      </section>
+      <section id="agreement" class="chapter">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">
+                <b>05</b>
+                / Model agreement
+              </div>
+              <h2>Do they flag the same fire pixels?</h2>
+            </div>
+            <p>
+              At the fitted cutoffs, the models’ totals differ by just four detections.
+              Yet they disagree on 3,548 fire pixels. Move the cutoffs to compare.
+            </p>
+          </div>
+          <div class="lab" id="joint"></div>
+        </div>
+      </section>
+      <section id="findings" class="chapter">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">
+                <b>06</b>
+                / Findings
+              </div>
+              <h2>Two models, two strengths</h2>
+            </div>
+            <p>
+              The four-model ensemble ranked fire pixels better. At the thresholds we chose for overall F1,
+              Proximity U-Net detected more distant fire pixels.
+            </p>
+          </div>
+          <div class="findGrid">
+            <div id="scoreTable"></div>
+            <div class="takeaways">
+              <article>
+                <strong>2,086</strong>
+                <p>fewer false alarms with the four-model ensemble, with four fewer true positives overall.</p>
+              </article>
+              <article>
+                <strong>382</strong>
+                <p>more distant fire pixels detected by Proximity U-Net, out of 14,411 distant positives.</p>
+              </article>
+            </div>
+          </div>
+          <div class="scope">
+            <i data-ic="info"></i>
+            <p>
+              These are internal validation results. A pixel may appear in more than one tile. Counts describe
+              pixels, not individual wildfires. A separate study on unseen incidents would be needed to assess
+              field performance.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="team">
+      <div class="wrap">
+        <div class="eyebrow">
+          <img src="assets/flame.png" alt="" />
+          Wildfire / Research team
+        </div>
+        <div id="members">
+          <div>
+            Səbuhi Xamiyev
+            <small>Data and evaluation</small>
+          </div>
+          <div>
+            Fərid Səmədov
+            <small>Models and transfer learning</small>
+          </div>
+          <div>
+            Yaqub Xəlilli
+            <small>Reliability and error analysis</small>
+          </div>
+          <div>
+            Sənan Hacıyev
+            <small>U-Net and fire spread</small>
+          </div>
+        </div>
+        <div class="docs">
+          <a href="assets/paper.pdf" target="_blank">
+            Research paper
+            <i data-ic="upRight"></i>
+          </a>
+          <a href="assets/slides.pdf" target="_blank">
+            Presentation
+            <i data-ic="upRight"></i>
+          </a>
+          <a href="assets/contributions.pdf" target="_blank">
+            Contributions
+            <i data-ic="upRight"></i>
+          </a>
+          <button id="credits">
+            Sources &amp; credits
+            <i data-ic="info"></i>
+          </button>
+        </div>
+        <div class="end">
+          <img src="assets/academy.png" alt="AI Academy" />
+          <span>Deep Learning · Cohort II · 2026</span>
+          <a href="#overview">
+            Back to top
+            <i data-ic="up"></i>
+          </a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="dialog">
+      <div class="dialogHead">
+        <h3></h3>
+        <button aria-label="Close" class="icon" data-ic="close"></button>
+      </div>
+      <div id="message"></div>
+    </dialog>
+    <div id="deck" hidden>
+      <button class="icon" data-ic="left" aria-label="Previous section"></button>
+      <span></span>
+      <button class="icon" data-ic="right" aria-label="Next section"></button>
+      <button class="icon" data-ic="close" aria-label="Exit presentation"></button>
+    </div>
+    <div id="notice" role="status"></div>
+    <script src="source/ui.js"></script>
+    <script src="assets/three.min.js"></script>
+    <script src="assets/study.js"></script>
+    <script src="assets/tiles.js"></script>
+    <script src="source/plots.js"></script>
+    <script src="source/map.js"></script>
+    <script src="source/models.js"></script>
+    <script src="source/labs.js"></script>
+    <script src="assets/joint.js"></script>
+    <script src="source/agreement.js"></script>
+  </body>
+</html>

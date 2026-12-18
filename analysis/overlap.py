@@ -65,10 +65,15 @@ def translated_pairs(x, other=None):
 
 def separate(x, fit, assess):
     """Keep assessment tiles fixed and drop their connected components from fit."""
+    return separate_pairs(len(x), fit, assess, list(translated_pairs(x)))
+
+
+def separate_pairs(n_tiles, fit, assess, edges):
+    """Apply the same component screen to raw or precomputed input matches."""
     fit, assess = np.asarray(fit), np.asarray(assess)
-    if (not len(assess) or not np.array_equal(np.sort(np.r_[fit, assess]), np.arange(len(x)))):
+    if (not len(assess) or not np.array_equal(np.sort(np.r_[fit, assess]), np.arange(n_tiles))):
         raise ValueError("Expected an exhaustive disjoint partition")
-    parent = list(range(len(x)))
+    parent = list(range(n_tiles))
 
     def root(i):
         while parent[i] != i:
@@ -76,10 +81,9 @@ def separate(x, fit, assess):
             i = parent[i]
         return i
 
-    edges = list(translated_pairs(x))
     for i, j, *_ in edges:
         parent[root(j)] = root(i)
-    groups = np.array([root(i) for i in range(len(x))])
+    groups = np.array([root(i) for i in range(n_tiles)])
     held = groups[assess]
     cleaned = fit[~np.isin(groups[fit], held)]
     if not len(cleaned):
@@ -116,14 +120,17 @@ def matched_windows(x, assess, components):
     one-pixel rim in both views to preserve the logistic control's 3x3 context.
     Break ties by the first pair in the deterministic scan.
     """
-    n = x.shape[-1]
+    return windows_from_pairs(x.shape[-1], assess, components, translated_pairs(x))
+
+
+def windows_from_pairs(n, assess, components, edges):
     center = np.zeros((n, n), bool)
     center[n // 4:3 * n // 4, n // 4:3 * n // 4] = True
     interior = np.zeros_like(center)
     interior[1:-1, 1:-1] = True
     held = set(assess)
     cases = {}
-    for i, j, dy, dx, _ in translated_pairs(x):
+    for i, j, dy, dx, _ in edges:
         if i not in held or j not in held:
             continue
         yr, ys = _slices(n, dy)

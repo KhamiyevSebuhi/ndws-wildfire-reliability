@@ -5,6 +5,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import zipfile
 from pathlib import Path
 
@@ -19,6 +20,9 @@ from .reliability import calibration, partition, validate, write_csv
 ARCHIVE = "d81c4241ecd0d6f1c51c7977c309f56f111d678f02cb5ca38647c9cc55f5b231"
 MEMBERS = ("hist42", "density", "direct", "expanded_best")
 ARMS = ("T0", "T2")
+# Phase 10 per_run.csv records only these four. Ensemble and FP32 exports add two.
+RUN_METRICS = ("ap", "new_ap", "recall_0.01", "f1")
+EXPORT_METRICS = (*RUN_METRICS, "precision", "recall")
 
 
 def read_map(z, name, expected):
@@ -40,7 +44,10 @@ def load_package(path, data, dataset):
         for name in ("val_x.npy", "val_y.npy", "stats.json"):
             if digest(data / name) != meta["hashes"][name]:
                 raise ValueError(f"Local file differs: {name}")
-        checks = {r["filename"]: r for r in csv.DictReader(z.read("metrics.csv").decode().splitlines())}
+        rows = list(csv.DictReader(z.read("metrics.csv").decode().splitlines()))
+        checks = {r["filename"]: r for r in rows}
+        if len(checks) != len(rows) or set(checks) != {r["filename"] for r in meta["arrays"]}:
+            raise ValueError("Missing, duplicate or unexpected FP32 metric rows")
         entries = {Path(r["filename"]).stem: r for r in meta["arrays"]}
         expected = [*MEMBERS, "trio_A1", *(f"{a}_seed{s}" for s in SEEDS for a in ARMS)]
         if sorted(entries) != sorted(expected) or len(meta["arrays"]) != len(expected):
@@ -59,8 +66,7 @@ def load_package(path, data, dataset):
                 if (row["seed"] != int(seed) or row["run_id"] != run
                         or row["endpoint"] != "terminal 6552"):
                     raise ValueError("Unmatched transfer endpoint")
-            if any(float(checks[filename][m]) != v for m, v in row["metrics"].items()):
-                raise ValueError(f"Inconsistent archive metrics: {filename}")
+            compare(row.get("metrics"), [checks[filename]], context=filename, atol=0.0)
             maps[k] = p
     if not np.array_equal(np.mean([maps[k] for k in MEMBERS], axis=0), maps["trio_A1"]):
         raise ValueError("Four-model mean differs")
@@ -98,11 +104,29 @@ def full_metrics(p, y, prev):
     return stats
 
 
-def compare(full, references):
-    for source in references:
-        for key in ("ap", "new_ap", "recall_0.01", "f1", "precision", "recall"):
-            if key in source and abs(full[key] - float(source[key])) > 1e-8:
-                raise ValueError(f"Validation mismatch for {key}")
+def _metric(row, key, context):
+    try:
+        raw = row[key]
+        if isinstance(raw, (bool, np.bool_)):
+            raise TypeError
+        value = float(raw)
+    except (KeyError, TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{context}: missing or invalid {key}") from exc
+    if not math.isfinite(value) or not 0 <= value <= 1:
+        raise ValueError(f"{context}: invalid {key} ({value})")
+    return value
+
+
+def compare(full, references, *, fields=EXPORT_METRICS, context="FP32", atol=1e-8):
+    """Check both sides, including empty CSV cells and non-finite JSON values."""
+    if not references:
+        raise ValueError(f"{context}: missing reference metrics")
+    for i, source in enumerate(references, 1):
+        for key in fields:
+            actual = _metric(full, key, f"{context} computed")
+            expected = _metric(source, key, f"{context} reference {i}")
+            if abs(actual - expected) > atol:
+                raise ValueError(f"{context}: validation mismatch for {key}: {actual} vs {expected}")
 
 
 def diagnostics(p, y, prev, fit, held, masks, pairs):
@@ -158,13 +182,13 @@ def run(path, out):
         r = entries.get(name)
         full = full_metrics(p, y, prev)
         if name in ("trio", "trio_A1"):
-            sources = [ensembles[name]]
+            compare(full, [ensembles.get(name)], context=f"{name} ensembles.csv")
         else:
             policy = "selected" if name in ("hist42", "expanded_best") else "terminal"
-            sources = [refs[r["run_id"], policy]]
+            record = refs.get((r["run_id"], policy))
+            compare(full, [record], fields=RUN_METRICS, context=f"{name} per_run.csv")
         if r:
-            sources.append(r["metrics"])
-        compare(full, sources)
+            compare(full, [r["metrics"]], context=f"{name} manifest.json")
         rows.append(dict(model=name, **{"full_" + k: v for k, v in full.items()}))
         print(f"{name}: full validation AP {full['ap']:.6f}", flush=True)
 

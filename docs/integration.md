@@ -9,6 +9,13 @@ distant fires at a chosen decision threshold. Both ensembles use the same
 625 assessment tiles. The threshold and calibration function for each model
 were fitted on 789 separate tiles after screening for spatial overlap.
 
+## Recompute the main comparison
+
+Run `python -m analysis.reproduce` in the [CPU environment](../analysis/README.md#7-compare-the-two-released-ensembles).
+This works with a clean source archive. It verifies the two prediction maps,
+refits calibration and thresholds and checks all 1,368 numbers without a download.
+The Git checks below are separate provenance checks for the full repository.
+
 ## Review the evidence
 
 Use a full Git clone with Python 3.11 or later. Run the following from the
@@ -19,7 +26,9 @@ library and local Git objects. It requires no private prediction archive.
 python -m analysis.verify_integration --study-only
 ```
 
-This checks committed `HEAD`. It compares 58 frozen study files, checks
+This checks committed `HEAD`. It compares the original 58 study files and
+accepts the offline replay revision only as a complete set of pinned files.
+The published results stay identical for both revisions. The verifier checks
 the analysis links in the README, verifies 25 release checksums and
 recomputes 281 printed values across 14 LaTeX tables. It also checks the
 three treatment means for each of five metrics against 18 matched training
@@ -30,15 +39,8 @@ Both editions use the same results and table checks.
 
 ### Check a combined revision
 
-To review the proposed integration for [PR #6](https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/pull/6),
-fetch GitHub's preview. Run the second command only if the fetch succeeds.
-
-```sh
-git fetch --no-tags origin refs/pull/6/merge
-python -m analysis.verify_integration --ref FETCH_HEAD
-```
-
-After integration, check the actual commit on the default branch separately.
+Check the combined revision on the default branch. Run the second command
+only if the fetch succeeds.
 
 ```sh
 git fetch --no-tags origin main

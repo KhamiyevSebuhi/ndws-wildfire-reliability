@@ -1,0 +1,12 @@
+{
+  "name": "ndws-validation-explorer",
+  "private": true,
+  "description": "Browser tests for the static Next Day Wildfire Spread study",
+  "scripts": {
+    "test": "node tests/browser.cjs"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

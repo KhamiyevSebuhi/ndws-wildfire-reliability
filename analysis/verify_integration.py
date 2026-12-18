@@ -26,6 +26,18 @@ SUBMISSION_PAPER = {
     "report/report.tex": "100644 blob 5231b803fc8b29c4ac2c70d450db2dd8e9f9a6a7",
     "report/report.pdf": "100644 blob 36f4dac48850f1a3c1c6e8311e1a64df17ff6cbf",
 }
+# The CPU replay refactors input handling without changing any published result.
+# Accept the original study or this complete revision, never a partial upgrade.
+REPLAY_EDITION = {
+    "analysis/comparison.py": "100644 blob b4700dc82830c69105bc232b056220bbaf17959c",
+    "analysis/fp32.py": "100644 blob 03284a4721e84fcc6f92337a43933cb689b162c1",
+    "analysis/overlap.py": "100644 blob aaf2c0b8a5187509dd834aa8d2cce8cc7dbbb000",
+    "analysis/strata.py": "100644 blob fe49218cb892b2388c68626973e3662c052d8621",
+    "analysis/README.md": "100644 blob 84333c4398384a820fe25541f885e3d4ebebc539",
+    "analysis/reproduce.py": "100644 blob 4177de61114ba514242baa2ce3e92bd5a24d34a5",
+    "analysis/validation.npz": "100644 blob 915ef7e85c1b40a05cedf4e2b63e4250c880bf21",
+    "tests/test_reproduce.py": "100644 blob 3597b03a8fba703a4b422fad4cd9470c67e1b663",
+}
 PACKAGE = "models/NDWS_Sanan_v1/"
 RESULT = "results/reliability/"
 PHASE10 = "results/phase10_final/"
@@ -109,6 +121,11 @@ def snapshot(rev, tree, *, study_only=False):
     delta = rev.git("diff", "--name-only", "--no-renames", "-z", BASE + "..." + STUDY)
     paths = set(delta.decode().split("\0")) - {"", "README.md"}
     require(len(paths) == 58, "Unexpected frozen study inventory")
+    if any(tree.get(p) != supplied.get(p) for p in REPLAY_EDITION):
+        supplied.update(REPLAY_EDITION)
+        paths.update(REPLAY_EDITION)
+        require(b"python -m analysis.reproduce" in rev.read("README.md"),
+                "Missing offline reproduction command")
     inputs = SHARED_FILES | {p for p in base if p.startswith(SHARED_DIRS)}
     # The feature branch predates Phase 10. Never accept a partial or edited archive.
     if study_only and not any(p.startswith(PHASE10) for p in tree):
