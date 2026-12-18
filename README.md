@@ -24,6 +24,12 @@ detections at a cost of 712 correct alerts overall. The command checks the
 complete comparison and exits with an error on disagreement. It runs offline,
 leaves the repository unchanged and never trains a model or opens the test set.
 
+## Official test results
+
+The [frozen ensemble and supplementary model results](results/ferid_official_test/README.md)
+cover the official test split. The evaluation notes explain the sequence of test access
+and the limits of the paired comparisons.
+
 ## Quick start
 
 ```bash
