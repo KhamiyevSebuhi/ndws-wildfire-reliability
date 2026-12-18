@@ -403,6 +403,10 @@ The comparison reads the tracked four-model receipt and FP32 table for
 consistency checks. To regenerate that table from the original 17-map ZIP,
 run `python -m analysis.fp32 handoff/validation.zip` after placing the
 complete package at that path. Its SHA-256 is pinned in the reader.
+The per-run archive requires AP, new-fire AP, recall at 1% and F1. The
+ensemble and FP32 records also require precision and recall. Missing,
+non-finite or out-of-range values fail validation. Manifest and CSV values
+must agree exactly. Recomputed scores use an absolute tolerance of 1e-8.
 The process reads arrays in memory, reconstructs the four-member mean
 exactly, and evaluates a three-member control. The CSV therefore has
 18 rows. Private data and weights stay outside Git.

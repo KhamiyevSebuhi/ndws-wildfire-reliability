@@ -26,6 +26,13 @@ SUBMISSION_PAPER = {
     "report/report.tex": "100644 blob 5231b803fc8b29c4ac2c70d450db2dd8e9f9a6a7",
     "report/report.pdf": "100644 blob 36f4dac48850f1a3c1c6e8311e1a64df17ff6cbf",
 }
+# Accept the complete FP32 review while preserving the original evidence.
+FP32_EDITION = {
+    "analysis/fp32.py": "100644 blob 03284a4721e84fcc6f92337a43933cb689b162c1",
+    "analysis/README.md": "100644 blob 57489ccc9b62f08842859594e6fef2bd7d3c8947",
+    "analysis/comparison.py": "100644 blob 4facf3ea6640b0a08a18b1874d1cdfbf7aed0e46",
+    "tests/test_reproduce.py": "100644 blob b7ab70a9891d02ac63b0a478d8116edd2574e57e",
+}
 PACKAGE = "models/NDWS_Sanan_v1/"
 RESULT = "results/reliability/"
 PHASE10 = "results/phase10_final/"
@@ -109,6 +116,9 @@ def snapshot(rev, tree, *, study_only=False):
     delta = rev.git("diff", "--name-only", "--no-renames", "-z", BASE + "..." + STUDY)
     paths = set(delta.decode().split("\0")) - {"", "README.md"}
     require(len(paths) == 58, "Unexpected frozen study inventory")
+    if any(tree.get(p) != supplied.get(p) for p in FP32_EDITION):
+        supplied.update(FP32_EDITION)
+        paths.update(FP32_EDITION)
     inputs = SHARED_FILES | {p for p in base if p.startswith(SHARED_DIRS)}
     # The feature branch predates Phase 10. Never accept a partial or edited archive.
     if study_only and not any(p.startswith(PHASE10) for p in tree):

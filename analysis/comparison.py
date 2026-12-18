@@ -153,9 +153,13 @@ def evaluate(ensemble):
                              calibration_delta=paired_brier(q, calibrated[name], target, comp[held]))
         print(name, stats["ap"], stats["scaled_brier"], stats["selected_f1"], flush=True)
     with (OUT / "fp32.csv").open(encoding="utf-8") as stream:
-        old = next(r for r in csv.DictReader(stream) if r["model"] == "trio_A1")
+        rows = [r for r in csv.DictReader(stream) if r["model"] == "trio_A1"]
+    if len(rows) != 1:
+        raise ValueError("Expected exactly one trio_A1 row in fp32.csv")
+    old = rows[0]
     for k, v in results["trio_A1"]["assessment"].items():
-        if k in old and not np.isclose(v, float(old[k]), atol=1e-8, rtol=0):
+        # far_ap is computed only here, not in the earlier 17-map export.
+        if k != "far_ap" and (not old.get(k) or not np.isclose(v, float(old[k]), atol=1e-8, rtol=0)):
             raise ValueError("FP32 archive mismatch: " + k)
     return dict(scope="Internal NDWS validation only", release=VERSION,
                 prediction_sha256={"NDWS_v1": VERSION_HASH, "trio_A1": original["sha256"]},
