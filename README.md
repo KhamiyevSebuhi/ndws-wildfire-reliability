@@ -80,6 +80,17 @@ results/        tables (markdown + csv)
 report/         IEEE report: sections/, figures/, generated/ (numbers written by code)
 ```
 
+## Validation reliability
+
+Run `python -m analysis.comparison` to check the recorded validation counts,
+calibration bins and alert budgets for the two frozen ensembles. This check
+uses the committed summaries. The [analysis guide](analysis/README.md)
+describes how to reproduce the pixel-level results from the original predictions.
+
+See the [IEEE report](report/report.pdf) for the 625-tile assessment and
+the [calibration bounds](results/reliability/archived/bounds.png) for the earlier
+runs. Rebuild the bounds with `python -m analysis.archived`.
+
 ## Baselines
 
 * **Persistence:** tomorrow's fire = today's fire.
