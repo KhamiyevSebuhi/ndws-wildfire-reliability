@@ -13,7 +13,7 @@ import numpy as np
 from src.metrics import scores_from_counts
 from .fp32 import ap, diagnostics, full_metrics
 from .inputs import ROOT, digest, load_validation
-from .overlap import matched_windows, separate
+from .overlap import separate_pairs, translated_pairs, windows_from_pairs
 from .refresh import OUT
 from .reliability import calibration, partition, validate
 
@@ -81,12 +81,9 @@ def paired_brier(a, b, y, groups):
                 components=len(den), draws=len(diffs))
 
 
-def evaluate(ensemble):
-    from scipy.special import expit
-    from src.data import fire_distances
-    from .budget import budget_rows
-    from .strata import make_strata
-    from .study import logits, summarize
+def original_inputs(ensemble):
+    """Collect the observations and input geometry needed for the two-model comparison."""
+    from .strata import _medians
 
     prev, y, dataset = load_validation(DATA)
     pred, meta, expected = release()
@@ -101,14 +98,47 @@ def evaluate(ensemble):
         known = dataset["validation_reconstruction_hashes"]["data/processed/" + name]["sha256"]
         if known != meta["validation_sha256"][name]:
             raise ValueError("Different validation data")
-    initial, held = partition(len(y))
+    _, held = partition(len(y))
     if not np.array_equal(held, meta["holdout_tiles"]):
         raise ValueError("Incompatible assessment tiles")
     x = np.load(DATA / "val_x.npy", mmap_mode="r")
-    fit, comp, _ = separate(x, initial, held)
     prior = json.loads((OUT / "study/protocol.json").read_text(encoding="utf-8"))
     if digest(DATA / "train_x.npy") != prior["train_x_sha256"]:
         raise ValueError("Training inputs changed")
+    train = np.load(DATA / "train_x.npy", mmap_mode="r")
+    inputs = dict(maps, previous=prev.astype(np.int8), target=y,
+                  edges=np.asarray(list(translated_pairs(x)), dtype="<i4"),
+                  cuts=np.array([meta["thresholds"]["selection"][k] for k in ("all", "new", "far")]))
+    for prefix, data in (("train", train), ("val", x)):
+        for key, values in _medians(data, np.arange(len(data))).items():
+            inputs[f"{prefix}_{key}"] = values
+    return inputs, expected
+
+
+def evaluate(ensemble):
+    return evaluate_maps(*original_inputs(ensemble))
+
+
+def evaluate_maps(inputs, expected):
+    """Fit and score both models. Expected release metrics are only used for checks."""
+    from scipy.special import expit
+    from src.data import fire_distances
+    from .budget import budget_rows
+    from .strata import FEATURES, strata_from_medians
+    from .study import logits, summarize
+
+    prev, y = inputs["previous"], inputs["target"]
+    maps = {k: inputs[k] for k in ("NDWS_v1", "trio_A1")}
+    for p in maps.values():
+        if validate(p, y, prev).shape != (1877, 64, 64) or p.dtype != np.float32:
+            raise ValueError("Invalid validation inputs")
+    pred = maps["NDWS_v1"]
+    original = json.loads((OUT / "ensemble/validation.json").read_text(encoding="utf-8"))
+    prior = json.loads((OUT / "study/protocol.json").read_text(encoding="utf-8"))
+    initial, held = partition(len(y))
+    edges = inputs["edges"].tolist()
+    fit, comp, _ = separate_pairs(len(y), initial, held, edges)
+    cuts = dict(zip(("all", "new", "far"), inputs["cuts"], strict=True))
     for key, ix in (("fit", fit), ("assessment", held)):
         if hashlib.sha256(ix.astype("<i8").tobytes()).hexdigest() != prior["index_sha256"][key]:
             raise ValueError("Screened split changed")
@@ -121,13 +151,15 @@ def evaluate(ensemble):
         for area, eligible in regions.items():
             mask = eligible[idx]
             reference[part][area] = check_reference(
-                pred[idx][mask], y[idx][mask], meta["thresholds"]["selection"][area],
+                pred[idx][mask], y[idx][mask], cuts[area],
                 expected[part][area])
         print(part, "all three populations verified", flush=True)
 
     target, today = y[held], prev[held]
-    masks, _ = make_strata(DATA, held, today, target)
-    pairs = matched_windows(x, held, comp)
+    train = {k: inputs["train_" + k] for k in FEATURES}
+    sample = {k: inputs["val_" + k][held] for k in FEATURES}
+    masks, _ = strata_from_medians(train, sample, today, target)
+    pairs = windows_from_pairs(y.shape[-1], held, comp, edges)
     results = {}
     calibrated = {}
     for name, p in maps.items():
@@ -151,7 +183,7 @@ def evaluate(ensemble):
         results[name] = dict(full=full_metrics(p, y, prev), assessment=stats, strata=slices,
                              raw_bins=raw_bins, scaled_bins=scaled_bins, budgets=budgets,
                              calibration_delta=paired_brier(q, calibrated[name], target, comp[held]))
-        print(name, stats["ap"], stats["scaled_brier"], stats["selected_f1"], flush=True)
+        print(f"{name} calibration, spatial errors and alert budgets computed", flush=True)
     with (OUT / "fp32.csv").open(encoding="utf-8") as stream:
         rows = [r for r in csv.DictReader(stream) if r["model"] == "trio_A1"]
     if len(rows) != 1:

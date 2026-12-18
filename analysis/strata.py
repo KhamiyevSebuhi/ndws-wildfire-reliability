@@ -81,6 +81,11 @@ def make_strata(data, assess, prev, target):
 
     reference = _medians(train, np.arange(len(train)))
     sample = _medians(val, assess)
+    return strata_from_medians(reference, sample, prev, target)
+
+
+def strata_from_medians(reference, sample, prev, target):
+    """Recompute terciles from the same training medians for either input format."""
     masks, cuts = {}, {}
     for name, (channel, unit) in FEATURES.items():
         values = reference[name]

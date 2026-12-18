@@ -9,6 +9,9 @@ environmental groups. The histogram and pixel-level analyses use different
 bins and tile sets. Section 5 also audits previously published aggregate
 benchmark scores. None of these commands opens test arrays or runs test inference.
 
+To reproduce the main comparison on CPU, start with
+[section 7](#7-compare-the-two-released-ensembles). Sections 1–6 cover supporting experiments.
+
 ## 1. What can we tell from the committed results?
 
 From the repository root, run `python -m analysis.archived` with Python 3.11+,
@@ -346,7 +349,7 @@ the new FP32 maps separately, including the four-model ensemble. All these compa
 
 ### Original FP32 maps
 
-Keep the ordered probabilities outside Git. Confirm the producer's run ID,
+Keep new handoff archives outside Git. Confirm the producer's run ID,
 checkpoint and row order against the NDWS validation arrays. With the data
 from sections 2–4, run for example:
 
@@ -377,12 +380,47 @@ protocol and repeat the comparison for every included model.
 [Calibration figure](../results/reliability/comparison.png) ·
 [FP32 comparisons](../results/reliability/fp32.csv)
 
-For a clean checkout with NumPy, use `python -m analysis.comparison`.
+### Offline pixel replay
+
+From the repository root, use Python 3.11.9, NumPy 2.4.6 and SciPy 1.17.1.
+Install the two libraries once with `python -m pip install numpy==2.4.6 scipy==1.17.1`.
+No network, GPU, Git history, local handoff or raw dataset is needed during replay.
+
+```bash
+python -m analysis.reproduce
+```
+
+The input file `analysis/validation.npz` (49.6 MiB) contains both original
+FP32 probability maps for all 1,877 validation tiles, the previous and next
+fire masks, 1,917 exact matches between translated tiles, three reference
+thresholds from the U-Net release and per-tile wind, elevation and NDVI
+medians for train and validation. The medians and matches are derived from
+the original inputs. The application uses no training labels or test data.
+
+The replay verifies the bundle and both original prediction hashes. It
+rebuilds the connected groups, removes 463 overlapping tiles from the fit
+set, computes the training terciles and selects 88 matched evaluation pairs.
+It refits both thresholds and calibration curves on 789 tiles. The three
+release thresholds apply only to the independent check of earlier metrics.
+It then recomputes the 625-tile comparison, including 1,000 grouped bootstrap
+draws, spatial errors and the two alert budgets. It checks every field in
+`results/reliability/comparison.json` (1,368 numbers). Counts must match
+exactly and floating-point values must agree within 1e-8 absolute error.
+The archive stores inputs only. No report files are rewritten.
+
+The source is [Huot et al., Next Day Wildfire Spread](https://www.kaggle.com/datasets/fantineh/next-day-wildfire-spread)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We extracted
+validation masks and computed matches and tile medians from the supplied
+grids. The project ensembles supplied the predictions. See below for
+the original model release and four-model export.
+
+### Optional checks
+
+For a quick aggregate check with NumPy, use `python -m analysis.comparison`.
 It checks confusion counts, calibration bins, alert totals and paired Brier
 differences and prints the recorded AP and threshold results. To regenerate
 the figure add `--plot results/reliability/comparison.png` with Matplotlib
-installed. This path audits aggregates. Recomputing the rankings from pixels
-requires the original score arrays.
+installed. This path audits aggregates without using the replay bundle.
 
 The comparison pins the [NDWS v1 package](https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/models/NDWS_Sanan_v1)
 and the four-model probability mean from section 6. Ensure the clone contains
@@ -390,10 +428,32 @@ the pinned commits. The narrow fetch for the proximity ensemble is
 `git fetch origin feat/sanan-unet`. The reader checks the package hashes
 and reads only data blobs. It never imports the remote training code.
 
-For a pixel replay, prepare the NDWS data as in section 2 and put the original
-four-model FP32 mean in `handoff/trio_A1.npy` (SHA-256
+To cross-check the bundled inputs against their sources, prepare the NDWS
+data as in section 2. Put the original four-model FP32 mean in `handoff/trio_A1.npy` (SHA-256
 `1f7359cd5681ae0fee4559209fdf18786931940d074e2099fe551ce8bd11610e`).
 From the repository root with the analysis dependencies installed, run
+
+```bash
+python -m analysis.reproduce --check-originals handoff/trio_A1.npy
+```
+
+This also verifies all arrays against the original maps, recomputed tile
+matches and medians before scoring. To rebuild the input archive in a
+separate directory from those same sources, run this in Python. Different
+compression libraries may change the archive hash. Compare decoded arrays
+with the check above and keep the tracked file intact.
+
+```python
+from pathlib import Path
+import numpy as np
+from analysis.comparison import original_inputs
+
+inputs, _ = original_inputs(Path("handoff/trio_A1.npy"))
+with Path("handoff/validation.npz").open("xb") as output:
+    np.savez_compressed(output, **inputs)
+```
+
+To regenerate the original comparison and plot from the source arrays, run
 
 ```bash
 python -m analysis.comparison --ensemble handoff/trio_A1.npy --plot results/reliability/comparison.png
