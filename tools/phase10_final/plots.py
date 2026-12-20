@@ -1,5 +1,5 @@
 ﻿from .inventory import *
-from tools.astra_phase8.figures import plt,navy,teal,orange,gray,blue
+from tools.phase8_multistream.figures import plt,navy,teal,orange,gray,blue
 F=P('report/figures/phase10_final')
 def publish(f,n):
  for ext in ('png','pdf'):atomic(F/f'{n}.{ext}',lambda b:f.savefig(b,format=ext,bbox_inches='tight',pad_inches=.2,dpi=145),True)

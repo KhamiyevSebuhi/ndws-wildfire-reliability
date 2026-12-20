@@ -10,7 +10,7 @@ $env:PYTHONDONTWRITEBYTECODE='1'
 $env:OMP_NUM_THREADS='4'
 $env:OPENBLAS_NUM_THREADS='1'
 & $py -B -m tools.phase9_firecomp.preserve
-& $py -B -m pytest -q -p no:cacheprovider tools/phase9_firecomp/test_fire.py tools/astra_phase8/test_models.py tools/astra_phase7/test_astra.py tools/astra_phase7/test_direct.py tests/test_metrics.py tests/test_resnet_unet.py tests/test_shared_training.py tests/test_phase5f.py tests/test_phase5f_resume.py tests/test_phase5h_hybrid.py tests/test_phase5j_resnet_lr.py tests/test_segformer.py --disable-warnings --tb=short --basetemp "runs/phase9_firecomp/synthetic-$([guid]::NewGuid())"
+& $py -B -m pytest -q -p no:cacheprovider tools/phase9_firecomp/test_fire.py tools/phase8_multistream/test_models.py tools/phase7_feature_ablation/test_feature_ablation.py tools/phase7_feature_ablation/test_direct.py tests/test_metrics.py tests/test_resnet_unet.py tests/test_shared_training.py tests/test_phase5f.py tests/test_phase5f_resume.py tests/test_phase5h_hybrid.py tests/test_phase5j_resnet_lr.py tests/test_segformer.py --disable-warnings --tb=short --basetemp "runs/phase9_firecomp/synthetic-$([guid]::NewGuid())"
 ```
 
 From the original checkout only, run the Phase 7 hash verifier and the preservation inventory with the snapshot argument.

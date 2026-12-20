@@ -10,11 +10,11 @@ assert abs(sum(old['timers'].values())-old['phase9'])<1e-6 and abs(43200-old['to
 assert abs(sum(read(p)['seconds'] for p in R.glob('time_*.json'))-old['phase9'])<1e-6
 items=[P(k) for k in ['run.ps1','mixed_ndws.py','MIXED_NDWS.md','firecomp_ndws_masks.npz','handoff/ferid_segformer_firecomp_results.zip']]
 items+=list(P('configs').glob('segformer_ndws_firecomp_*.yaml'))
-for root in [M,N,P('handoff/phase9_sebuhi'),P(read(R/'F1.json')['path'])]+[P(base)/name for base in ['docs','tools','results','configs','report/figures','runs'] for name in ['astra_phase8','phase9_firecomp']]:
+for root in [M,N,P('handoff/phase9_sebuhi'),P(read(R/'F1.json')['path'])]+[P(base)/name for base in ['docs','tools','results','configs','report/figures','runs'] for name in ['phase8_multistream','phase9_firecomp']]:
  if root==N:items+=[N/k for k in ['train_x.npy','train_y.npy','val_x.npy','val_y.npy','stats.json']]
  else:items+=[p for p in root.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
 files={p.as_posix():sha(p) for p in sorted(items)}
-for k,v in (read(R/'pre_recovery.json')['files']|read(P('results/astra_phase8/artifact_hashes.json'))|read(R/'additional_hashes.json')).items():assert files[k]==v,k
+for k,v in (read(R/'pre_recovery.json')['files']|read(P('results/phase8_multistream/artifact_hashes.json'))|read(R/'additional_hashes.json')).items():assert files[k]==v,k
 for row in read(P('configs/phase9_firecomp/registry.json')):
  for k,h in row['files'].items():
   p=P(row['path'])/k if 'path' in row else U/row['name']/k

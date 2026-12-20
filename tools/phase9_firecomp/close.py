@@ -3,7 +3,7 @@ from .robust import *
 def main():
  m=read(R/'pre_recovery.json')
  assert all(sha(P(k))==h for k,h in m['files'].items())
- a=P('results/astra_phase8')
+ a=P('results/phase8_multistream')
  h=read(a/'artifact_hashes.json')
  assert all(sha(P(k))==v for k,v in h.items())
  checks=rows(a/'checkpoint_verification.csv')

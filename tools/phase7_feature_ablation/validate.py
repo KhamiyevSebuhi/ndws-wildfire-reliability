@@ -84,7 +84,7 @@ def main():
         del net
     table(R/'best_checkpoint_diagnostics.csv',checks)
     table(R/'gradient_mass.csv',impact)
-    save(R/'astra_hashes.json',artifacts)
+    save(R/'artifact_hashes.json',artifacts)
     times=list(map(float,(RUN/'elapsed.txt').read_text().splitlines()))
     assert len(checks)==41 and len(times)==387
     assert historical+sum(times)<12*3600

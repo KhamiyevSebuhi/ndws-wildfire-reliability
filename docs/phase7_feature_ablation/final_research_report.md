@@ -2,7 +2,7 @@
 
 **NO VERIFIED IMPROVEMENT**
 
-[Complete run table](../../results/astra_phase7/all_runs.csv) · [All summaries](../../results/astra_phase7/all_summaries.csv) · [Verification receipt](../../results/astra_phase7/verification_receipt.json) · [Figures](../../report/figures/astra_phase7/)
+[Complete run table](../../results/phase7_feature_ablation/all_runs.csv) · [All summaries](../../results/phase7_feature_ablation/all_summaries.csv) · [Verification receipt](../../results/phase7_feature_ablation/verification_receipt.json) · [Figures](../../report/figures/phase7_feature_ablation/)
 
 December 16, 2026 • Local university research • Training and validation only
 
@@ -33,7 +33,7 @@ All rows use seeds 42, 43 and 44. AP includes sample SD. Recall uses one percent
 
 The same-validation historical three-model ensemble reached .32384 AP and .27482 new AP from restored FP32 probabilities. No new mean surpassed it. Persistence scored .05974 AP and .21746 F1. Neighborhood logistic regression has archived .10333 AP and .04025 F1 at 0.5. Senan's reported .2755 new AP uses a different spread objective, distance input and precision policy. No controlled superiority claim applies to these comparisons.
 
-![Paired differences](../../report/figures/astra_phase7/paired.png)
+![Paired differences](../../report/figures/phase7_feature_ablation/paired.png)
 
 ## What the previous campaign established
 
@@ -90,7 +90,7 @@ Each confirmatory comparison used 6,552 updates, 209,664 presentations and all a
 
 On the RTX 5060 Laptop, B32 throughput was 5,593 tiles/s for U-Net, 5,429 for projection and 5,504 for direct input. CPU B8 throughput was 89.5, 86.7 and 86.3 tiles/s. The projection's GPU B1 latency rose about 4.4% and B32 allocated memory fell about 6.9 MiB. Small allocator differences are not evidence of a durable efficiency gain. The same-feature control was faster and ranked better in P1. At training B32 the seed-42 projection peaked at 3,708 MiB including cached tensors versus 3,702 MiB for U-Net. Throughput was 1,220 versus 1,264 tiles/s. The comparison uses resident eager forwards and the Phase 6C FP32 policy. No speed claim for BF16. Repeated B1 CUDA logits matched exactly. Maximum observed CPU versus GPU absolute logit error was .00905 across ten synthetic B1 checks.
 
-Execution comprised 25 historical artifact replays plus 44 fresh trainings. These include five historical controls, nine screens, four internal recipe comparisons, twelve primary runs, two native-statistics checks, three direct ablations, six exploratory schedule checks and three additional exploratory P2 direct-input runs. All 71 selected tests passed. Training telemetry totals 8,638.56 s (2.40 of 12 hours), including 2,666.22 s for historical training and 5,972.34 s for Astra blocks. This counts validation inside blocks but excludes process startup, data staging, final scoring, separate inference, diagnostics and tests. The 44 new best and last checkpoint pairs were restored. The 481 protected file hashes matched again. No tests on the official split. See [reproduction commands](reproduction_commands.md), [preregistration](preregistration.md), [statistical assumptions](statistical_analysis.md), [limitations](limitations.md) and [results](../../results/astra_phase7/). Checkpoints, histories and prediction arrays remain in runs/astra_phase7. The final verification receipt records the preservation status. No upload, team calibration change or remote write occurred.
+Execution comprised 25 historical artifact replays plus 44 fresh trainings. These include five historical controls, nine screens, four internal recipe comparisons, twelve primary runs, two native-statistics checks, three direct ablations, six exploratory schedule checks and three additional exploratory P2 direct-input runs. All 71 selected tests passed. Training telemetry totals 8,638.56 s (2.40 of 12 hours), including 2,666.22 s for historical training and 5,972.34 s for Astra blocks. This counts validation inside blocks but excludes process startup, data staging, final scoring, separate inference, diagnostics and tests. The 44 new best and last checkpoint pairs were restored. The 481 protected file hashes matched again. No tests on the official split. See [reproduction commands](reproduction_commands.md), [preregistration](preregistration.md), [statistical assumptions](statistical_analysis.md), [limitations](limitations.md) and [results](../../results/phase7_feature_ablation/). Checkpoints, histories and prediction arrays remain in runs/phase7_feature_ablation. The final verification receipt records the preservation status. No upload, team calibration change or remote write occurred.
 
 ## Next scientific decision
 

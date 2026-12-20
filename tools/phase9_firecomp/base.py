@@ -3,7 +3,7 @@ import hashlib,json,sys,time,os,subprocess,shutil,csv,zipfile
 import numpy as np,torch,yaml
 from src import train as tr,data
 from tools.phase4.preflight import digest
-from tools.astra_phase8.common import sha,save,read,table,rows,ROOT,atomic
+from tools.phase8_multistream.common import sha,save,read,table,rows,ROOT,atomic
 R=P('results/phase9_firecomp');U=P('runs/phase9_firecomp');M=P('data/ndws_firecomp_mixed');N=P('data/processed')
 cfg=yaml.safe_load(P('configs/phase5f/a1.yaml').read_text())
 device=torch.device('cuda')

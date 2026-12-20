@@ -7,7 +7,7 @@ def check():
     assert len(r)==69 and len({a['id'] for a in r})==69
     fresh=[t for t in r if t['stage']!='archive']
     assert len(fresh)==44
-    byfile=read(R/'astra_hashes.json')
+    byfile=read(R/'artifact_hashes.json')
     byfile.update(read(R/'direct_p2_hashes.json'))
     def sha(p):
         with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()

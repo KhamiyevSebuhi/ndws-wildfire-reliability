@@ -1,6 +1,6 @@
 ﻿"""Independent replay of all frozen endpoints, archive and sample-order checks."""
-from tools.astra_phase8.common import *
-from tools.astra_phase8.train import torch,build,predict,prepare,load_stats,order,lr
+from tools.phase8_multistream.common import *
+from tools.phase8_multistream.train import torch,build,predict,prepare,load_stats,order,lr
 from src.metrics import compute_metrics
 def run():
     m=read(RESULT/'deduplication_manifest.json')
@@ -45,7 +45,7 @@ def run():
             if c['model']=='binary':
                 inp=q.clone();inp[:,11].clamp_(min=0)
             if not fit and c['policy']=='ema':
-                from tools.astra_phase8.train import refresh
+                from tools.phase8_multistream.train import refresh
                 ids=np.asarray(m['representatives'] if c['protocol']=='P2' else np.arange(n))
                 cal=ids[order(n,907,64).ravel()]
                 buf=torch.empty((len(cal),12,64,64),device='cuda')

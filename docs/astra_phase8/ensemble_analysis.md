@@ -1,3 +1,0 @@
-﻿# Fixed combinations
-
-Three-seed probability averaging gave U-Net .30938 P1 and .31672 P2. EMS reached .30919 and .31319. The P1 six-model combination .31517 took 35.33 ms GPU versus 4.68 ms for one U-Net. Logit variants did not close the gap to the historical .32384. See [all combinations](../../results/astra_phase8/ensemble_results.csv). Equal averaging of FP32 historical focal U-Net, P2 density and P1 direct (each seed 42, latter two terminal) reached .329342 AP, .283692 new AP and .303273 recall. This is a reused-validation ensemble observation. No distillation or additional fitting justified.

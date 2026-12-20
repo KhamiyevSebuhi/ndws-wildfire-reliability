@@ -1,8 +1,8 @@
 ﻿"""Frozen terminal comparisons. Cache normalized training tiles only, single GPU."""
 from .base import *
-from tools.astra_phase8.train import predict,lr
-from tools.astra_phase7.engine import order
-from tools.astra_phase7.score import rank
+from tools.phase8_multistream.train import predict,lr
+from tools.phase7_feature_ablation.engine import order
+from tools.phase7_feature_ablation.score import rank
 from src.models.unet import UNET
 import itertools
 def original(seed):

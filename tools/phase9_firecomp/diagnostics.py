@@ -1,6 +1,6 @@
 ﻿"""Fixed diagnostic slices and ensemble comparisons, no calibration fit."""
 from .score import *
-from tools.astra_phase8.common import OLD,alert
+from tools.phase8_multistream.common import OLD,alert
 from scipy.ndimage import distance_transform_edt
 def getp(name):
  if name.startswith('hist'):path=OLD/'replay'/f'phase4_unet_focal_fp32_seed{name[-2:]}.npy'
@@ -56,10 +56,10 @@ def network(name):
  elif name.startswith('hist'):net=UNET().cuda();path=ROOT/'runs'/f'phase4_unet_focal_fp32_seed{name[-2:]}'/'best.pt'
  elif name in ('density','direct'):
   if name=='density':
-   from tools.astra_phase7.models import build
+   from tools.phase7_feature_ablation.models import build
    net=build(name).cuda()
   else:
-   from tools.astra_phase7.direct import Direct
+   from tools.phase7_feature_ablation.direct import Direct
    net=Direct().cuda()
   path=OLD/('confirm_P2_density_bce3_constant_42' if name=='density' else 'ablate_P1_direct_bce3_constant_42')/'last.pt'
  else:

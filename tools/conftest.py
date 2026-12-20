@@ -9,7 +9,7 @@ SOURCE = Path(os.environ.setdefault("ASTRA_SOURCE", str(ROOT)))
 
 # Only skip the tests that need unpublished inputs when those inputs are absent.
 LOCAL_INPUTS = {
-    "astra_phase8": {
+    "phase8_multistream": {
         "test_unknown_and_alignment": SOURCE / "data/processed/stats.json",
     },
     "phase9_firecomp": {

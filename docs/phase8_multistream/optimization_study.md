@@ -13,4 +13,4 @@ Both longer endpoints ranked highly. The long raw endpoint exceeded standard raw
 
 The selected recipe failed on full P1. Standard raw AP was .30669, .30058, .30473. Long EMA AP was .28699, .29311, .27829 in the same order. Its 314,496 presentations per seed exceed the short run's 209,664. Neither mean reaches the validation-selected historical .31232. The experiment isolates the combined schedule and averaging policy on P1. Full P1 does not isolate each component. Reversing the primary choice after seeing these results would make this validation set another tuning split.
 
-See [curves](../../report/figures/astra_phase8/optimization.pdf), [development endpoints](../../results/astra_phase8/optimization_summary.csv) and [paired effects](../../results/astra_phase8/matched_comparisons.csv).
+See [curves](../../report/figures/phase8_multistream/optimization.pdf), [development endpoints](../../results/phase8_multistream/optimization_summary.csv) and [paired effects](../../results/phase8_multistream/matched_comparisons.csv).

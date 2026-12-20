@@ -47,7 +47,7 @@ def verify():
     n = audit["unique_pairs"] + sum(int(t["n"]) - 1 for t in rows("duplicates.csv"))
     check((n, n - previous, audit["unique_dates"], n - audit["unique_pairs"]) ==
           (17973, 10441, 661, 42) and audit["exact_previous_prefix"], "supplement")
-    p1, p2 = rows("../astra_phase7/protocol_comparison.csv")[:2]
+    p1, p2 = rows("../phase7_feature_ablation/protocol_comparison.csv")[:2]
     check((int(p1["n"]), int(p2["n"]), int(p1["positive"]) - int(p2["positive"])) ==
           (14979, 14555, 73405), "duplication controls")
 

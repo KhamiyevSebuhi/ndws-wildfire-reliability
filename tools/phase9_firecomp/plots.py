@@ -1,5 +1,5 @@
 ﻿from .diagnostics import *
-from tools.astra_phase8.figures import plt,navy,teal,orange,gray,blue
+from tools.phase8_multistream.figures import plt,navy,teal,orange,gray,blue
 F=P('report/figures/phase9_firecomp')
 def publish(f,n):
  for ext in ('png','pdf'):

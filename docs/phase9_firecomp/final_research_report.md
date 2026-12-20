@@ -2,7 +2,7 @@
 
 **PROMISING BUT INCONCLUSIVE.** Keep the team's frozen evaluation unchanged. The requested SegFormer run lowered selected AP. For U-Net, pretraining followed by NDWS fine-tuning improved overall and new-fire AP on all six matched seeds. Only the first three met the registered magnitude criterion. A shorter NDWS-only control narrowed the gain. This is a recipe observation on reused validation, with no demonstrated advantage over the historical selected Standard U-Net.
 
-[Recovery](recovery.md) · [Phase 8 report](../astra_phase8/final_research_report.md) · [package](package_audit.md) · [data audit](mixed_integrity.md) · [registered design](preregistration.md) · [secondary design](secondary_registration.md) · [reproduction](reproduction_commands.md) · [figures](../../report/figures/phase9_firecomp)
+[Recovery](recovery.md) · [Phase 8 report](../phase8_multistream/final_research_report.md) · [package](package_audit.md) · [data audit](mixed_integrity.md) · [registered design](preregistration.md) · [secondary design](secondary_registration.md) · [reproduction](reproduction_commands.md) · [figures](../../report/figures/phase9_firecomp)
 
 ## Requested comparison first
 

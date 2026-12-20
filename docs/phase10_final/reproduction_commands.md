@@ -15,7 +15,7 @@ $env:OMP_NUM_THREADS='4'
 $env:OPENBLAS_NUM_THREADS='1'
 & $py -B -m tools.phase10_final.preserve
 & $py -B -m tools.phase10_final.verify
-& $py -B -m pytest -q -p no:cacheprovider tools/phase10_final/test_final.py tools/phase9_firecomp/test_fire.py tools/astra_phase8/test_models.py tools/astra_phase7/test_astra.py tools/astra_phase7/test_direct.py tests/test_metrics.py tests/test_resnet_unet.py tests/test_shared_training.py tests/test_phase5f.py tests/test_phase5f_resume.py tests/test_phase5h_hybrid.py tests/test_phase5j_resnet_lr.py tests/test_segformer.py --disable-warnings --tb=short --basetemp "runs/phase10_final/synthetic-$([guid]::NewGuid())"
+& $py -B -m pytest -q -p no:cacheprovider tools/phase10_final/test_final.py tools/phase9_firecomp/test_fire.py tools/phase8_multistream/test_models.py tools/phase7_feature_ablation/test_feature_ablation.py tools/phase7_feature_ablation/test_direct.py tests/test_metrics.py tests/test_resnet_unet.py tests/test_shared_training.py tests/test_phase5f.py tests/test_phase5f_resume.py tests/test_phase5h_hybrid.py tests/test_phase5j_resnet_lr.py tests/test_segformer.py --disable-warnings --tb=short --basetemp "runs/phase10_final/synthetic-$([guid]::NewGuid())"
 Push-Location $env:ASTRA_SOURCE
 try {
   & .venv-gpu/Scripts/python.exe -B ../ndws-astra/tools/astra_phase7/verify.py; if($LASTEXITCODE){throw 'original'}; & .venv-gpu/Scripts/python.exe -B ../ndws-astra-phase8/tools/astra_phase8/preserve.py ../ndws-astra-phase8/results/astra_phase8/preservation_manifest.json

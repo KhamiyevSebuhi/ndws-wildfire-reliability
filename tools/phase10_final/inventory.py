@@ -1,8 +1,8 @@
 ﻿"""Keep job identity distinct from endpoint, cohort, partition and ensemble."""
 from .analysis import *
-from tools.astra_phase8.common import OLD
-A8=P('results/astra_phase8')
-A7=P('results/astra_phase7')
+from tools.phase8_multistream.common import OLD
+A8=P('results/phase8_multistream')
+A7=P('results/phase7_feature_ablation')
 KEYS=['ap','new_ap','recall_0.01','f1']
 def fresh():
  x,y=get('val',M);extra=[]

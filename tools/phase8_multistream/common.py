@@ -2,12 +2,12 @@
 from pathlib import Path
 import os,json,csv,hashlib,io
 import numpy as np
-from tools.astra_phase7.common import split,read,rows,digest,ROOT,DATA
-from tools.astra_phase7.score import rank,metrics,strata
-R=Path('results/astra_phase8')
-RUN=Path('runs/astra_phase8')
-D=Path('docs/astra_phase8')
-FIG=Path('report/figures/astra_phase8')
+from tools.phase7_feature_ablation.common import split,read,rows,digest,ROOT,DATA
+from tools.phase7_feature_ablation.score import rank,metrics,strata
+R=Path('results/phase8_multistream')
+RUN=Path('runs/phase8_multistream')
+D=Path('docs/phase8_multistream')
+FIG=Path('report/figures/phase8_multistream')
 A=ROOT.parent/'ndws-astra'
 OLD=A/'runs/astra_phase7'
 RESULT=A/'results/astra_phase7'

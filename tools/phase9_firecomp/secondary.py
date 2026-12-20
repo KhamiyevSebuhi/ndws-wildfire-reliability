@@ -1,5 +1,5 @@
 ﻿from .training import *
-from tools.astra_phase7.score import metrics
+from tools.phase7_feature_ablation.score import metrics
 from src.metrics import scores_from_counts
 def allocation(p,v,f=.01):
  scores=p[v];mass=f*len(scores);k=len(scores)-int(np.ceil(mass))

@@ -1,7 +1,7 @@
 ﻿"""Frozen populations and ensembles. All scores computed on validation."""
 from .experiments import *
 from tools.phase9_firecomp import diagnostics as prior_diag
-from tools.astra_phase8.common import alert
+from tools.phase8_multistream.common import alert
 from tools.phase9_firecomp.score import allocation
 from tools.phase9_firecomp.diagnostics import regions
 from src.metrics import scores_from_counts

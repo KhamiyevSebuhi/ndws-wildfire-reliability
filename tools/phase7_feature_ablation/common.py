@@ -2,10 +2,10 @@
 import os, json, csv, hashlib, numpy as np
 ROOT=Path(os.environ['ASTRA_SOURCE']).resolve()
 DATA=ROOT/'data/processed'
-R=Path('results/astra_phase7')
-D=Path('docs/astra_phase7')
-F=Path('report/figures/astra_phase7')
-RUN=Path('runs/astra_phase7')
+R=Path('results/phase7_feature_ablation')
+D=Path('docs/phase7_feature_ablation')
+F=Path('report/figures/phase7_feature_ablation')
+RUN=Path('runs/phase7_feature_ablation')
 F.mkdir(parents=True,exist_ok=True)
 def read(p):
  return json.loads(p.read_text(encoding='utf-8-sig'))
