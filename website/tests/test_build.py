@@ -75,7 +75,11 @@ class Release(unittest.TestCase):
         for font in re.findall(r"url\(([^)]+)\)", self.files["assets/fonts.css"].decode()):
             self.assertIn("assets/" + font, self.files)
         for name, source in build.PDFS.items():
-            self.assertIn(f'href="{name}"', html)
+            if name == "assets/paper.pdf":
+                url = "https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/main/" + source
+                self.assertEqual(html.count(f'data-paper href="{url}"'), 2)
+            else:
+                self.assertIn(f'href="{name}"', html)
             self.assertEqual(self.files[name], (build.ROOT / source).read_bytes())
         self.assertEqual(len(self.files), 34)
         self.assertTrue(all(k in ("index.html", "_headers") or k.startswith(("assets/", "source/"))

@@ -9,6 +9,9 @@ Explore where the models agree, how their scores compare with observed fire rate
 and what happens when the number of alerts is limited. The maps show historical
 NDWS test examples at 1 km resolution. They do not describe current fire conditions.
 
+The hosted Research paper links open the current [PDF on GitHub](https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/main/report/report.pdf).
+Opening the downloaded index.html from disk uses the bundled PDF instead.
+
 ## Run locally
 
 Use the repository root for the commands below. Use the same Python environment as the project analysis.
