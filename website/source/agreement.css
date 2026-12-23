@@ -17,9 +17,6 @@
   .tools {
     gap: 4px;
   }
-  .brand img {
-    width: 123px;
-  }
 }
 #joint .stage {
   background: radial-gradient(ellipse at 48% 48%, #252436 0%, #12151f 43%, #0c0e14 80%);

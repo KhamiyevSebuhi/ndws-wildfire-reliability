@@ -94,7 +94,7 @@ The build never publishes anything. Generated files and local dependencies are i
 
 The opening footage is an illustrative silent loop adapted from
 [Wildfire on the Mountain](https://www.pexels.com/video/wildfire-on-the-mountain-7543653/)
-by Arnav Kainthola. The academy logo comes from the team presentation.
+by Arnav Kainthola.
 The bundled [Three.js r160](assets/three-LICENSE.txt) uses the MIT license.
 Font licenses are included for [Anton](assets/anton-OFL.txt), [IBM Plex Mono](assets/ibmplexmono-OFL.txt),
 [Inter](assets/inter-OFL.txt) and [Space Grotesk](assets/spacegrotesk-OFL.txt).

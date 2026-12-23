@@ -30,12 +30,12 @@ async function validate({ page: p, sz, snap, scroll, errors }) {
     document.fonts.check('40px Anton'),
     TILES.length,
   ]);
-  assert.deepEqual(q, [795, true, 12]);
+  assert.deepEqual(q, [317, true, 12]);
   assert.equal(
     await get("performance.getEntriesByType('resource').filter(e=>e.name.startsWith('http')).length"),
     0,
   );
-  console.log('Hero video, academy logo, navigation, local fonts and maps passed');
+  console.log('Hero video, brand, navigation, local fonts and maps passed');
   await scroll('terrain');
   const can = where('#terrain canvas');
   const box = await can.boundingBox();

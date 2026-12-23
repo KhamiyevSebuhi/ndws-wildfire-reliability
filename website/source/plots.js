@@ -303,7 +303,7 @@ class Plot {
       x += g.measureText(el.textContent).width + 28;
     }
     g.fillStyle = dim;
-    g.fillText('NDWS  /  Official test study  ·  AI Academy 2026', 16, this.h + 62, this.w - 32);
+    g.fillText('NDWS  /  Official test study  ·  2026', 16, this.h + 62, this.w - 32);
     const a = document.createElement('a');
     a.download = 'Wildfire-' + clean(this.tabs[this.tab]) + '.png';
     a.href = c.toDataURL('image/png');
