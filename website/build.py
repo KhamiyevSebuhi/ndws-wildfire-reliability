@@ -20,7 +20,7 @@ PDFS = {
 # Only these files and the generated charts can enter a release.
 STATIC = """
 _headers
-assets/academy.png assets/flame.png assets/poster.jpg
+assets/flame.png assets/poster.jpg
 assets/fire.mp4 assets/fire-mobile.mp4
 assets/three.min.js assets/three-LICENSE.txt
 assets/fonts.css assets/anton.woff2 assets/anton-OFL.txt
