@@ -81,7 +81,7 @@ class Release(unittest.TestCase):
             else:
                 self.assertIn(f'href="{name}"', html)
             self.assertEqual(self.files[name], (build.ROOT / source).read_bytes())
-        self.assertEqual(len(self.files), 34)
+        self.assertEqual(len(self.files), 33)
         self.assertTrue(all(k in ("index.html", "_headers") or k.startswith(("assets/", "source/"))
                             for k in self.files))
         self.assertFalse(any(k.endswith((".py", ".cjs", ".npz", ".npy", ".env")) for k in self.files))

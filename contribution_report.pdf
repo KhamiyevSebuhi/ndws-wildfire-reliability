@@ -1,507 +1,280 @@
 %PDF-1.5
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%ÂµÂ¶
+% Written by MuPDF 1.28.5
+
 1 0 obj
-<<
-/F1 2 0 R /F2+0 73 0 R /F3+0 77 0 R /F4+0 81 0 R /F5+0 85 0 R /F6+0 89 0 R
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability)>>/Border[0 0 0]/Rect[705.8898 511.8756 797.7003 522.7756]>>
 endobj
+
 2 0 obj
-<<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8)>>/Border[0 0 0]/Rect[41.5 401.3756 86.6377 411.4256]>>
 endobj
+
 3 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability)
->> /Border [ 0 0 0 ] /Rect [ 705.8898 511.8756 797.7003 522.7756 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8/src/prepare_data.py)>>/Border[0 0 0]/Rect[237.5 419.3756 310.4248 429.0856]>>
 endobj
+
 4 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8)
->> /Border [ 0 0 0 ] /Rect [ 41.5 401.3756 86.6377 411.4256 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8/src/data.py)>>/Border[0 0 0]/Rect[237.5 406.6256 272.5982 416.3356]>>
 endobj
+
 5 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8/src/prepare_data.py)
->> /Border [ 0 0 0 ] /Rect [ 237.5 419.3756 310.4248 429.0856 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8/src/metrics.py)>>/Border[0 0 0]/Rect[237.5 393.8756 286.7832 403.5856]>>
 endobj
+
 6 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8/src/data.py)
->> /Border [ 0 0 0 ] /Rect [ 237.5 406.6256 272.5982 416.3356 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8/src/baselines.py)>>/Border[0 0 0]/Rect[237.5 381.1256 296.2398 390.8356]>>
 endobj
+
 7 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8/src/metrics.py)
->> /Border [ 0 0 0 ] /Rect [ 237.5 393.8756 286.7832 403.5856 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8/tools/sebuhi_firecomp/export_masks.py)>>/Border[0 0 0]/Rect[237.5 368.3756 310.4248 378.0856]>>
 endobj
+
 8 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8/src/baselines.py)
->> /Border [ 0 0 0 ] /Rect [ 237.5 381.1256 296.2398 390.8356 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://ndws-wildfire.pages.dev/assets/slides.pdf#page=1)>>/Border[0 0 0]/Rect[584.5 419.3756 602.2023 430.3606]>>
 endobj
+
 9 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8/tools/sebuhi_firecomp/export_masks.py)
->> /Border [ 0 0 0 ] /Rect [ 237.5 368.3756 310.4248 378.0856 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://ndws-wildfire.pages.dev/assets/slides.pdf#page=9)>>/Border[0 0 0]/Rect[605.7258 419.3756 622.3353 430.3606]>>
 endobj
+
 10 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ndws-wildfire.pages.dev/assets/slides.pdf#page=1)
->> /Border [ 0 0 0 ] /Rect [ 584.5 419.3756 602.2023 430.3606 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/be5aeaa6bb5d00242356369a28288e465537c5c8)>>/Border[0 0 0]/Rect[41.5 317.3756 86.6377 327.4256]>>
 endobj
+
 11 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ndws-wildfire.pages.dev/assets/slides.pdf#page=9)
->> /Border [ 0 0 0 ] /Rect [ 605.7258 419.3756 622.3353 430.3606 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/7a685b1decae3af0a8db4a733ae81faa3f280e82/src/models/segformer.py)>>/Border[0 0 0]/Rect[237.5 335.3756 296.2398 345.0856]>>
 endobj
+
 12 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/be5aeaa6bb5d00242356369a28288e465537c5c8)
->> /Border [ 0 0 0 ] /Rect [ 41.5 317.3756 86.6377 327.4256 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/7a685b1decae3af0a8db4a733ae81faa3f280e82/src/models/resnet_unet.py)>>/Border[0 0 0]/Rect[237.5 322.6256 305.6965 332.3356]>>
 endobj
+
 13 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/7a685b1decae3af0a8db4a733ae81faa3f280e82/src/models/segformer.py)
->> /Border [ 0 0 0 ] /Rect [ 237.5 335.3756 296.2398 345.0856 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/7a685b1decae3af0a8db4a733ae81faa3f280e82/src/models/resnet_transfer.py)>>/Border[0 0 0]/Rect[237.5 309.8756 324.6098 319.5856]>>
 endobj
+
 14 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/7a685b1decae3af0a8db4a733ae81faa3f280e82/src/models/resnet_unet.py)
->> /Border [ 0 0 0 ] /Rect [ 237.5 322.6256 305.6965 332.3356 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/7a685b1decae3af0a8db4a733ae81faa3f280e82/src/experiment.py)>>/Border[0 0 0]/Rect[237.5 297.1256 300.9682 306.8356]>>
 endobj
+
 15 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/7a685b1decae3af0a8db4a733ae81faa3f280e82/src/models/resnet_transfer.py)
->> /Border [ 0 0 0 ] /Rect [ 237.5 309.8756 324.6098 319.5856 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/7a685b1decae3af0a8db4a733ae81faa3f280e82/tools/phase10_final/analysis.py)>>/Border[0 0 0]/Rect[237.5 284.3756 291.5115 294.0856]>>
 endobj
+
 16 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/7a685b1decae3af0a8db4a733ae81faa3f280e82/src/experiment.py)
->> /Border [ 0 0 0 ] /Rect [ 237.5 297.1256 300.9682 306.8356 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://ndws-wildfire.pages.dev/assets/slides.pdf#page=7)>>/Border[0 0 0]/Rect[584.5 335.3756 608.0118 346.3606]>>
 endobj
+
 17 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/7a685b1decae3af0a8db4a733ae81faa3f280e82/tools/phase10_final/analysis.py)
->> /Border [ 0 0 0 ] /Rect [ 237.5 284.3756 291.5115 294.0856 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://ndws-wildfire.pages.dev/assets/slides.pdf#page=16)>>/Border[0 0 0]/Rect[611.5353 335.3756 633.9542 346.3606]>>
 endobj
+
 18 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ndws-wildfire.pages.dev/assets/slides.pdf#page=7)
->> /Border [ 0 0 0 ] /Rect [ 584.5 335.3756 608.0118 346.3606 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/9f6ced16a0a8d5c8aac6bf21a72e754c16e5d9fb)>>/Border[0 0 0]/Rect[41.5 233.3756 86.6377 243.4256]>>
 endobj
+
 19 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ndws-wildfire.pages.dev/assets/slides.pdf#page=16)
->> /Border [ 0 0 0 ] /Rect [ 611.5353 335.3756 633.9542 346.3606 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://ndws-wildfire.pages.dev/assets/slides.pdf#page=10)>>/Border[0 0 0]/Rect[584.5 251.3756 622.6213 262.3606]>>
 endobj
+
 20 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/9f6ced16a0a8d5c8aac6bf21a72e754c16e5d9fb)
->> /Border [ 0 0 0 ] /Rect [ 41.5 233.3756 86.6377 243.4256 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/1510740e230ea91e5c61b73d1362f0a1851afff2)>>/Border[0 0 0]/Rect[41.5 149.3756 86.6377 159.4256]>>
 endobj
+
 21 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ndws-wildfire.pages.dev/assets/slides.pdf#page=10)
->> /Border [ 0 0 0 ] /Rect [ 584.5 251.3756 622.6213 262.3606 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/src/models/unet.py)>>/Border[0 0 0]/Rect[237.5 167.3756 305.6965 177.0856]>>
 endobj
+
 22 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/1510740e230ea91e5c61b73d1362f0a1851afff2)
->> /Border [ 0 0 0 ] /Rect [ 41.5 149.3756 86.6377 159.4256 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/src/train.py)>>/Border[0 0 0]/Rect[237.5 154.6256 277.3266 164.3356]>>
 endobj
+
 23 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/src/models/unet.py)
->> /Border [ 0 0 0 ] /Rect [ 237.5 167.3756 305.6965 177.0856 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/src/evaluate_spread.py)>>/Border[0 0 0]/Rect[237.5 141.8756 324.6098 151.5856]>>
 endobj
+
 24 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/src/train.py)
->> /Border [ 0 0 0 ] /Rect [ 237.5 154.6256 277.3266 164.3356 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/src/wsts_ensemble.py)>>/Border[0 0 0]/Rect[237.5 129.1256 315.1531 138.8356]>>
 endobj
+
 25 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/src/evaluate_spread.py)
->> /Border [ 0 0 0 ] /Rect [ 237.5 141.8756 324.6098 151.5856 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/models/NDWS_Sanan_v1/check.py)>>/Border[0 0 0]/Rect[237.5 116.3756 277.3266 126.0856]>>
 endobj
+
 26 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/src/wsts_ensemble.py)
->> /Border [ 0 0 0 ] /Rect [ 237.5 129.1256 315.1531 138.8356 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://ndws-wildfire.pages.dev/assets/slides.pdf#page=5)>>/Border[0 0 0]/Rect[584.5 167.3756 602.2023 178.3606]>>
 endobj
+
 27 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/models/NDWS_Sanan_v1/check.py)
->> /Border [ 0 0 0 ] /Rect [ 237.5 116.3756 277.3266 126.0856 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://ndws-wildfire.pages.dev/assets/slides.pdf#page=10)>>/Border[0 0 0]/Rect[605.7258 167.3756 619.3447 178.3606]>>
 endobj
+
 28 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ndws-wildfire.pages.dev/assets/slides.pdf#page=5)
->> /Border [ 0 0 0 ] /Rect [ 584.5 167.3756 602.2023 178.3606 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://ndws-wildfire.pages.dev/assets/slides.pdf#page=15)>>/Border[0 0 0]/Rect[622.8682 167.3756 645.2871 178.3606]>>
 endobj
+
 29 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ndws-wildfire.pages.dev/assets/slides.pdf#page=10)
->> /Border [ 0 0 0 ] /Rect [ 605.7258 167.3756 619.3447 178.3606 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://ndws-wildfire.pages.dev/assets/paper.pdf)>>/Border[0 0 0]/Rect[136 61.87559 193.0513 72.52059]>>
 endobj
+
 30 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ndws-wildfire.pages.dev/assets/slides.pdf#page=15)
->> /Border [ 0 0 0 ] /Rect [ 622.8682 167.3756 645.2871 178.3606 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://ndws-wildfire.pages.dev/assets/slides.pdf)>>/Border[0 0 0]/Rect[253 61.87559 355.7711 72.52059]>>
 endobj
+
 31 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ndws-wildfire.pages.dev/assets/paper.pdf)
->> /Border [ 0 0 0 ] /Rect [ 136 61.87559 193.0513 72.52059 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://ndws-wildfire.pages.dev/)>>/Border[0 0 0]/Rect[424 61.87559 514.5229 72.52059]>>
 endobj
+
 32 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ndws-wildfire.pages.dev/assets/slides.pdf)
->> /Border [ 0 0 0 ] /Rect [ 253 61.87559 355.7711 72.52059 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/feat/yaqub-reliability/analysis)>>/Border[0 0 0]/Rect[583 61.87559 653.6162 72.52059]>>
 endobj
+
 33 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ndws-wildfire.pages.dev/)
->> /Border [ 0 0 0 ] /Rect [ 424 61.87559 514.5229 72.52059 ] /Subtype /Link /Type /Annot
->>
+<</Type/Page/Annots[1 0 R 2 0 R 3 0 R 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R 30 0 R 31 0 R 32 0 R]/Contents 93 0 R/MediaBox[0 0 841.8898 595.2756]/Parent 92 0 R/Resources<</Font<</F2+0 70 0 R/F3+0 74 0 R/F4+0 78 0 R/F5+0 82 0 R/F6+0 86 0 R>>>>/Rotate 0/Trans<<>>>>
 endobj
+
 34 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/feat/yaqub-reliability/analysis)
->> /Border [ 0 0 0 ] /Rect [ 583 61.87559 653.6162 72.52059 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/f2fedf90366464a6cb6f94b8999c8aafc0992052)>>/Border[0 0 0]/Rect[37 389.8756 81.90678 399.8746]>>
 endobj
+
 35 0 obj
-<<
-/Annots [ 3 0 R 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 
-  13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 
-  23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R 30 0 R 31 0 R 32 0 R 
-  33 0 R 34 0 R ] /Contents 96 0 R /MediaBox [ 0 0 841.8898 595.2756 ] /Parent 95 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/306be66373c052025f068ec78c1035951a7bbb82)>>/Border[0 0 0]/Rect[106 389.8756 150.9068 399.8746]>>
 endobj
+
 36 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability)
->> /Border [ 0 0 0 ] /Rect [ 705.8898 511.8756 797.7003 522.7756 ] /Subtype /Link /Type /Annot
->>
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/84cc04545a19370c035720ad852b7e7095d99928)>>/Border[0 0 0]/Rect[37 376.2756 81.90678 386.2746]>>
 endobj
-37 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/f2fedf90366464a6cb6f94b8999c8aafc0992052)
->> /Border [ 0 0 0 ] /Rect [ 37 389.8756 81.90678 399.8746 ] /Subtype /Link /Type /Annot
->>
-endobj
-38 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/306be66373c052025f068ec78c1035951a7bbb82)
->> /Border [ 0 0 0 ] /Rect [ 106 389.8756 150.9068 399.8746 ] /Subtype /Link /Type /Annot
->>
-endobj
-39 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/84cc04545a19370c035720ad852b7e7095d99928)
->> /Border [ 0 0 0 ] /Rect [ 37 376.2756 81.90678 386.2746 ] /Subtype /Link /Type /Annot
->>
-endobj
-40 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8)
->> /Border [ 0 0 0 ] /Rect [ 106 376.2756 150.9068 386.2746 ] /Subtype /Link /Type /Annot
->>
-endobj
-41 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8/results/baselines_val.csv)
->> /Border [ 0 0 0 ] /Rect [ 670 422.8756 747.066 433.5206 ] /Subtype /Link /Type /Annot
->>
-endobj
-42 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8/docs/sebuhi_firecomp_data.md)
->> /Border [ 0 0 0 ] /Rect [ 670 402.2756 773.0495 412.9206 ] /Subtype /Link /Type /Annot
->>
-endobj
-43 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/be48b797bc2468e12bb41c76e9612a168f599c1a/presentation/outline.md)
->> /Border [ 0 0 0 ] /Rect [ 670 381.6756 769.7719 392.3206 ] /Subtype /Link /Type /Annot
->>
-endobj
-44 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/ecdc46acea030994d4fb549457318c9bfafc6916)
->> /Border [ 0 0 0 ] /Rect [ 37 299.8756 81.90678 309.8746 ] /Subtype /Link /Type /Annot
->>
-endobj
-45 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/64744e1558610691ad8a9b49b7a1de78acca6a40)
->> /Border [ 0 0 0 ] /Rect [ 106 299.8756 150.9068 309.8746 ] /Subtype /Link /Type /Annot
->>
-endobj
-46 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/29a99dde24d69101590af7191352a9dff11a229c)
->> /Border [ 0 0 0 ] /Rect [ 37 286.2756 81.90678 296.2746 ] /Subtype /Link /Type /Annot
->>
-endobj
-47 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/63124dfc97001a152e2edce063463a24b98a65e6)
->> /Border [ 0 0 0 ] /Rect [ 106 286.2756 150.9068 296.2746 ] /Subtype /Link /Type /Annot
->>
-endobj
-48 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/be5aeaa6bb5d00242356369a28288e465537c5c8)
->> /Border [ 0 0 0 ] /Rect [ 37 272.6756 81.90678 282.6746 ] /Subtype /Link /Type /Annot
->>
-endobj
-49 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/7a685b1decae3af0a8db4a733ae81faa3f280e82/docs/phase6a_ferid_contributions.md)
->> /Border [ 0 0 0 ] /Rect [ 670 332.8756 770.5771 343.5206 ] /Subtype /Link /Type /Annot
->>
-endobj
-50 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/be5aeaa6bb5d00242356369a28288e465537c5c8/results/ferid_official_test/paired_seeds.csv)
->> /Border [ 0 0 0 ] /Rect [ 670 312.2756 749.4247 322.9206 ] /Subtype /Link /Type /Annot
->>
-endobj
-51 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/be5aeaa6bb5d00242356369a28288e465537c5c8/results/ferid_official_test/summary.csv)
->> /Border [ 0 0 0 ] /Rect [ 670 291.6756 761.185 302.3206 ] /Subtype /Link /Type /Annot
->>
-endobj
-52 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/b0b45a79a17c73720275836db5410b3fd0e6e68b)
->> /Border [ 0 0 0 ] /Rect [ 37 209.8756 81.90678 219.8746 ] /Subtype /Link /Type /Annot
->>
-endobj
-53 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/21bf83b14170992b724b89688f3cd0803c91f920)
->> /Border [ 0 0 0 ] /Rect [ 106 209.8756 150.9068 219.8746 ] /Subtype /Link /Type /Annot
->>
-endobj
-54 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/d8a473548cbaaebf55a3170eae04f622940532a0)
->> /Border [ 0 0 0 ] /Rect [ 37 196.2756 81.90678 206.2746 ] /Subtype /Link /Type /Annot
->>
-endobj
-55 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/be692a19ee002a4ce792515b532b5d45004f9b1d)
->> /Border [ 0 0 0 ] /Rect [ 106 196.2756 150.9068 206.2746 ] /Subtype /Link /Type /Annot
->>
-endobj
-56 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/27dc9fe24a93501a2f5781060f4817bf417da483)
->> /Border [ 0 0 0 ] /Rect [ 37 182.6756 81.90678 192.6746 ] /Subtype /Link /Type /Annot
->>
-endobj
-57 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/9f6ced16a0a8d5c8aac6bf21a72e754c16e5d9fb)
->> /Border [ 0 0 0 ] /Rect [ 106 182.6756 150.9068 192.6746 ] /Subtype /Link /Type /Annot
->>
-endobj
-58 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/feat/yaqub-reliability/analysis)
->> /Border [ 0 0 0 ] /Rect [ 670 242.8756 740.4162 253.5206 ] /Subtype /Link /Type /Annot
->>
-endobj
-59 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/be692a19ee002a4ce792515b532b5d45004f9b1d/tests/test_reproduce.py)
->> /Border [ 0 0 0 ] /Rect [ 670 224.8756 733.9748 235.5206 ] /Subtype /Link /Type /Annot
->>
-endobj
-60 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/b0b45a79a17c73720275836db5410b3fd0e6e68b)
->> /Border [ 0 0 0 ] /Rect [ 670 206.8756 761.166 217.5206 ] /Subtype /Link /Type /Annot
->>
-endobj
-61 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ndws-wildfire.pages.dev/)
->> /Border [ 0 0 0 ] /Rect [ 670 188.8756 745.3135 199.5206 ] /Subtype /Link /Type /Annot
->>
-endobj
-62 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/a4e6ea12386cd898a9dad110dc3046c3f6f9fcc7)
->> /Border [ 0 0 0 ] /Rect [ 37 119.8756 81.90678 129.8746 ] /Subtype /Link /Type /Annot
->>
-endobj
-63 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/98dc76b1bfe12c0a4e206baa0ed3e488d59c654c)
->> /Border [ 0 0 0 ] /Rect [ 106 119.8756 150.9068 129.8746 ] /Subtype /Link /Type /Annot
->>
-endobj
-64 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/dd5a5231d6b96cb6ecabc78063a98a794ac84c9d)
->> /Border [ 0 0 0 ] /Rect [ 37 106.2756 81.90678 116.2746 ] /Subtype /Link /Type /Annot
->>
-endobj
-65 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/1510740e230ea91e5c61b73d1362f0a1851afff2)
->> /Border [ 0 0 0 ] /Rect [ 106 106.2756 150.9068 116.2746 ] /Subtype /Link /Type /Annot
->>
-endobj
-66 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/docs/sanan_report.md)
->> /Border [ 0 0 0 ] /Rect [ 670 152.8756 750.3293 163.5206 ] /Subtype /Link /Type /Annot
->>
-endobj
-67 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/models/NDWS_Sanan_v1/comparison.json)
->> /Border [ 0 0 0 ] /Rect [ 670 132.2756 750.8313 142.9206 ] /Subtype /Link /Type /Annot
->>
-endobj
-68 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/models/NDWS_Sanan_v1/check.py)
->> /Border [ 0 0 0 ] /Rect [ 670 111.6756 748.7853 122.3206 ] /Subtype /Link /Type /Annot
->>
-endobj
-69 0 obj
-<<
-/Annots [ 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 42 0 R 43 0 R 44 0 R 45 0 R 
-  46 0 R 47 0 R 48 0 R 49 0 R 50 0 R 51 0 R 52 0 R 53 0 R 54 0 R 55 0 R 
-  56 0 R 57 0 R 58 0 R 59 0 R 60 0 R 61 0 R 62 0 R 63 0 R 64 0 R 65 0 R 
-  66 0 R 67 0 R 68 0 R ] /Contents 97 0 R /MediaBox [ 0 0 841.8898 595.2756 ] /Parent 95 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
 
->> /Type /Page
->>
+37 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8)>>/Border[0 0 0]/Rect[106 376.2756 150.9068 386.2746]>>
 endobj
-70 0 obj
-<<
-/Filter [ /FlateDecode ] /Length 674
->>
+
+38 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8/results/baselines_val.csv)>>/Border[0 0 0]/Rect[670 422.8756 747.066 433.5206]>>
+endobj
+
+39 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/b39aa5b662cd8f2c6fc1f603288b11f27bb371c8/docs/sebuhi_firecomp_data.md)>>/Border[0 0 0]/Rect[670 402.2756 773.0495 412.9206]>>
+endobj
+
+40 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/be48b797bc2468e12bb41c76e9612a168f599c1a/presentation/outline.md)>>/Border[0 0 0]/Rect[670 381.6756 769.7719 392.3206]>>
+endobj
+
+41 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/ecdc46acea030994d4fb549457318c9bfafc6916)>>/Border[0 0 0]/Rect[37 299.8756 81.90678 309.8746]>>
+endobj
+
+42 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/64744e1558610691ad8a9b49b7a1de78acca6a40)>>/Border[0 0 0]/Rect[106 299.8756 150.9068 309.8746]>>
+endobj
+
+43 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/29a99dde24d69101590af7191352a9dff11a229c)>>/Border[0 0 0]/Rect[37 286.2756 81.90678 296.2746]>>
+endobj
+
+44 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/63124dfc97001a152e2edce063463a24b98a65e6)>>/Border[0 0 0]/Rect[106 286.2756 150.9068 296.2746]>>
+endobj
+
+45 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/be5aeaa6bb5d00242356369a28288e465537c5c8)>>/Border[0 0 0]/Rect[37 272.6756 81.90678 282.6746]>>
+endobj
+
+46 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/7a685b1decae3af0a8db4a733ae81faa3f280e82/docs/phase6a_ferid_contributions.md)>>/Border[0 0 0]/Rect[670 332.8756 770.5771 343.5206]>>
+endobj
+
+47 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/be5aeaa6bb5d00242356369a28288e465537c5c8/results/ferid_official_test/paired_seeds.csv)>>/Border[0 0 0]/Rect[670 312.2756 749.4247 322.9206]>>
+endobj
+
+48 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/be5aeaa6bb5d00242356369a28288e465537c5c8/results/ferid_official_test/summary.csv)>>/Border[0 0 0]/Rect[670 291.6756 761.185 302.3206]>>
+endobj
+
+49 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/b0b45a79a17c73720275836db5410b3fd0e6e68b)>>/Border[0 0 0]/Rect[37 209.8756 81.90678 219.8746]>>
+endobj
+
+50 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/21bf83b14170992b724b89688f3cd0803c91f920)>>/Border[0 0 0]/Rect[106 209.8756 150.9068 219.8746]>>
+endobj
+
+51 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/d8a473548cbaaebf55a3170eae04f622940532a0)>>/Border[0 0 0]/Rect[37 196.2756 81.90678 206.2746]>>
+endobj
+
+52 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/be692a19ee002a4ce792515b532b5d45004f9b1d)>>/Border[0 0 0]/Rect[106 196.2756 150.9068 206.2746]>>
+endobj
+
+53 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/27dc9fe24a93501a2f5781060f4817bf417da483)>>/Border[0 0 0]/Rect[37 182.6756 81.90678 192.6746]>>
+endobj
+
+54 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/9f6ced16a0a8d5c8aac6bf21a72e754c16e5d9fb)>>/Border[0 0 0]/Rect[106 182.6756 150.9068 192.6746]>>
+endobj
+
+55 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/feat/yaqub-reliability/analysis)>>/Border[0 0 0]/Rect[670 242.8756 740.4162 253.5206]>>
+endobj
+
+56 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/be692a19ee002a4ce792515b532b5d45004f9b1d/tests/test_reproduce.py)>>/Border[0 0 0]/Rect[670 224.8756 733.9748 235.5206]>>
+endobj
+
+57 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/b0b45a79a17c73720275836db5410b3fd0e6e68b)>>/Border[0 0 0]/Rect[670 206.8756 761.166 217.5206]>>
+endobj
+
+58 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://ndws-wildfire.pages.dev/)>>/Border[0 0 0]/Rect[670 188.8756 745.3135 199.5206]>>
+endobj
+
+59 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/a4e6ea12386cd898a9dad110dc3046c3f6f9fcc7)>>/Border[0 0 0]/Rect[37 119.8756 81.90678 129.8746]>>
+endobj
+
+60 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/98dc76b1bfe12c0a4e206baa0ed3e488d59c654c)>>/Border[0 0 0]/Rect[106 119.8756 150.9068 129.8746]>>
+endobj
+
+61 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/dd5a5231d6b96cb6ecabc78063a98a794ac84c9d)>>/Border[0 0 0]/Rect[37 106.2756 81.90678 116.2746]>>
+endobj
+
+62 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/commit/1510740e230ea91e5c61b73d1362f0a1851afff2)>>/Border[0 0 0]/Rect[106 106.2756 150.9068 116.2746]>>
+endobj
+
+63 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/docs/sanan_report.md)>>/Border[0 0 0]/Rect[670 152.8756 750.3293 163.5206]>>
+endobj
+
+64 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/models/NDWS_Sanan_v1/comparison.json)>>/Border[0 0 0]/Rect[670 132.2756 750.8313 142.9206]>>
+endobj
+
+65 0 obj
+<</Type/Annot/Subtype/Link/A<</Type/Action/S/URI/URI(https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/models/NDWS_Sanan_v1/check.py)>>/Border[0 0 0]/Rect[670 111.6756 748.7853 122.3206]>>
+endobj
+
+66 0 obj
+<</Type/Page/Annots[1 0 R 34 0 R 35 0 R 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 42 0 R 43 0 R 44 0 R 45 0 R 46 0 R 47 0 R 48 0 R 49 0 R 50 0 R 51 0 R 52 0 R 53 0 R 54 0 R 55 0 R 56 0 R 57 0 R 58 0 R 59 0 R 60 0 R 61 0 R 62 0 R 63 0 R 64 0 R 65 0 R]/Contents 94 0 R/MediaBox[0 0 841.8898 595.2756]/Parent 92 0 R/Resources<</Font<</F2+0 70 0 R/F3+0 74 0 R/F4+0 78 0 R/F5+0 82 0 R/F6+0 86 0 R>>>>/Rotate 0/Trans<<>>>>
+endobj
+
+67 0 obj
+<</Filter/FlateDecode/Length 674>>
 stream
-xœuÕËjÛP…á¹ŸBÃ–Rìã}KÁri ƒ^hÚpä“ÔÈFvyûîåe’Ciöþ…tÐ7ÛÓË›«›asè¦ßÇm[ÝýfXu¿}ûÚÝÕ‡Í0)ón½é§»ãÿ´ÚM¦yøöe¨O7Ãýv²XtÓùp_ºwçÇëÃm}ØÖ_7/¶ë÷“é·q]ÇÍðð¿ç·Ï»Ýc}ªÃ¡›M–Ën]ïó3_V»¯«§ÚMÿqèí•Ÿ/»ÚÍ÷…Ö~»®ûÝª¯ãjx¨“Ål¶ìq½œÔaý×³2?ã™»ûþ÷j<½;Ëk™]šž7-MkÓÖ´7MŸ5ý©éó¦/š¾lúªéÏM_¿uiü¥ñ—Æ_iü¥ñ—Æ_iü¥ñ—Æ_iü¥ñ—Æ_ÿœþù±éÏ‘MŽlúsdÓŸ#›þÙôçÈ¦?G6ý9²éÏ‘MŽlúsdÓŸ#›þÙôçÈ¦?Çd!ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿ÂoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿Áïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿ÃôüAÀôüAÀôüAÀôüAÀôüAÀôüAÀôüAÀôüAÿiCœ6v¶ÝëêŸÇ1Ôq%VÎf¨¯[s·Ýá~ žjŸàendstream
+xœuÕËjÛP…á¹ŸBÃ–Rìã}KÁri ƒ^hÚpä“ÔÈFvyûîåe’Ciöþ…tÐ7ÛÓË›«›asè¦ßÇm[ÝýfXu¿}ûÚÝÕ‡Í0)ón½é§»ãÿ´ÚM¦yøöe¨O7Ãýv²XtÓùp_ºwçÇëÃm}ØÖ_7/¶ë÷“é·q]ÇÍðð¿ç·Ï»Ýc}ªÃ¡›M–Ën]ïó3_V»¯«§ÚMÿqèí•Ÿ/»ÚÍ÷…Ö~»®ûÝª¯ãjx¨“Ål¶ìq½œÔaý×³2?ã™»ûþ÷j<½;Ëk™]šž7-MkÓÖ´7MŸ5ý©éó¦/š¾lúªéÏM_¿uiü¥ñ—Æ_iü¥ñ—Æ_iü¥ñ—Æ_iü¥ñ—Æ_ÿœþù±éÏ‘MŽlúsdÓŸ#›þÙôçÈ¦?G6ý9²éÏ‘MŽlúsdÓŸ#›þÙôçÈ¦?Çd!ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿ÂoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿Áïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿ÃôüAÀôüAÀôüAÀôüAÀôüAÀôüAÀôüAÀôüAÿiCœ6v¶ÝëêŸÇ1Ôq%VÎf¨¯[s·Ýá~ žjŸà
+endstream
 endobj
-71 0 obj
-<<
-/Filter [ /FlateDecode ] /Length 16226 /Length1 32104
->>
+
+68 0 obj
+<</Filter/FlateDecode/Length 16226/Length1 32104>>
 stream
 xœí½	|TÕÙ0~ÎÝfß×Ìd™Éd!LÈ$²A BÂ!Ì Á$$!a‡€ˆÊb‘ˆ 
 Ô…òRÔÖ´[\Ð¦V©¶ØZw$H­Z?Ln¾çœ{'	‹ýúÿ¿÷ý}ßïÇLî½g»çYÏó<ç¹7	Â!Z‡XT5yj(·þñ=hù+õs6,ÑÜ u!„‹ápÎ¹i¹oõð¶„˜„´Y-Kæ._ýç¹é7@}ÖÜ«ZøÏïÙ‰óC„ò_kmnhÂc
@@ -566,43 +339,27 @@ bÐ¯Ækø  ”È´,§ðbö}µ«¨þ,.-¢–¯áG)•u¯á2­’-Øbå,S%—WÐ5([T‚mLš±yÈÈt%ÿ¸ŽÊžg‘"™þÙc+¤
 -Ó NÊc©”á‘ÿ' ïzÆ+>QÆ´Ú}}^ŽÕx
 1†Ù$¨UÃüã”^ò¿ÆÓùþ~9-WöáY®`:ŠòˆÌLæ,Œ&Òi×*7•ÂEi–±­¤4”C¿LKÅ€@ÎRh•ÇþLWzˆŒ~áÛOÕ(Êƒq›~þ•Òÿ°¡ó“ÿ½PC=Äd¸s¥t*å^™Â3BíDZë§J–T)¥†p•ð`”'Á1¶wÕô,ãR=`¶Ëywíï%Ó7J9—RÎM¦5Y¥´VCeEz3YVS:®„zÕÄ2:j¥xjŸ†”Sí•±i§cò LdxD¶q‰iµï_¬y–Xÿ4EÒWó…p}å	Ákjä›ù¿s*Û@b*é¾s™²Ÿ¿z¿~yZ0ûÙkŒìï+§îêr{9kùôC{'{Œ=Á¾çƒWº¬÷*¥¥Çõ|Ôÿ+ù¨ëÙ“ëÙ“ëÙ“ÿ²'²å¼žAù3ƒ"KïzåzåzåzåJk~=“ry&%ÆëÙ”ëÙ”ëÙ”ÿÛ²)dmÆ²mÿ‡l‡ÜO"Bb}n¢ñÖr°Wßqõ˜±4j¿ÆØXO9:Ög>úî:m×Ê„\>"vg;’s'‹ÿÅìýc¦ÓÒÕ#åöqÔÞVìÚ£.ï¯BriïÓxíê{®5j O¯…÷eý\7’Î•rù\!'r#¸
 ®èê{®9ª‚à‹s æÕ0úû*¨µ^¼½.z±}ÌÀ;]5ª¯g¢·\K“úû”÷ê­$ÿ_øêÏ‹(Äu!Œ&säWÁDîKqšÆPôÁ‡NWüßÓ­·9½·Þ÷ÖÛP¾i%œ.Ó‚Åpš¿Èé¿hí2ÏòvGüÜypjiƒSs«ÝÛÜºq©'®ÝyKiœ¡QzîsâÉ»srÿPòÙÇ]|Ú`)sçéìEÏõç¾zÚ›\T2ÊÀ‘¿}|/÷8g+ç¯(Š_<­3•Ã£¡fÂ£Ð<J40ßÿ“	~ûüæŸ\ðpïñ§ÿ‘¿ó“ðO›³è‹3lðÌçLPüÜæ(úžú¬†cÌ1¼ÕÀÁàÅxÁ¡Þ¤ù/âEã…x> ÄðüCl°âT1^+Žyˆ>º‹>´‹þtÜ½KîÚ¡6<ÌÞÎïßÎ·måƒ[·³Áí;Iæ9¾9ÌØG˜àÎ¦¤w°Áv0€Ü‡¢qGê ¢é;ðÉøß©(¾ß¹¼Eôj4=‡Ûp«8˜~ÙÁÏu°Á»àº¹CvlÐo_‹ƒëÖpÁµp¬^£
-®ÙÀÒ9‡7ºãŠ7ààpl‚ãŽ|pã!¸~ƒ*è-p¸óŽ<‡u¨Ãvèsš‡í`C”åH¥Ç“QOÀÈªðDàî<Aá‹7]øÊx¾Ë8ÿÖ]~¡âÂó~¸Àë.Î¼x×Å.rçÙÞ¤´tã tSšà>‡[ð\Ñf4fMÉcJÀ”˜dô%™ŽàÜˆ—ˆ7êMf‹^£Õé•ZÏr¼aF/°î$[ÂNf?`¹GÑˆñâƒ[å18Ì.ƒ•³B^œY<¸xPqZqJqr±¯8±Ø[ì.v[‹MÅšb¡˜-FÅUáµV ŠšÑQR1ut4¬8Ìúª£¹ÁŠ¨¦jfíAŒï‰@k”¹ó0F5QîÎÃ\¬¥3fÖÆq¤{£÷98ŠVÔo¼;&D›È<Z—‰æ’Â}	TÍõF¯ü´ÓSû­¥•E—5D3ËêÇÐË£çË¢ËÚ¢c¢ÊÚ R½{ƒ&ÀWÁ £ª}y?¼ÀÛåS¬ªí›öåpŽº£%À“«‘n?¨!ü©ª]UWÃQ53ê	@å5¨äCEöâ“+0aendstream
+®ÙÀÒ9‡7ºãŠ7ààpl‚ãŽ|pã!¸~ƒ*è-p¸óŽ<‡u¨Ãvèsš‡í`C”åH¥Ç“QOÀÈªðDàî<Aá‹7]øÊx¾Ë8ÿÖ]~¡âÂó~¸Àë.Î¼x×Å.rçÙÞ¤´tã tSšà>‡[ð\Ñf4fMÉcJÀ”˜dô%™ŽàÜˆ—ˆ7êMf‹^£Õé•ZÏr¼aF/°î$[ÂNf?`¹GÑˆñâƒ[å18Ì.ƒ•³B^œY<¸xPqZqJqr±¯8±Ø[ì.v[‹MÅšb¡˜-FÅUáµV ŠšÑQR1ut4¬8Ìúª£¹ÁŠ¨¦jfíAŒï‰@k”¹ó0F5QîÎÃ\¬¥3fÖÆq¤{£÷98ŠVÔo¼;&D›È<Z—‰æ’Â}	TÍõF¯ü´ÓSû­¥•E—5D3ËêÇÐË£çË¢ËÚ¢c¢ÊÚ R½{ƒ&ÀWÁ £ª}y?¼ÀÛåS¬ªí›öåpŽº£%À“«‘n?¨!ü©ª]UWÃQ53ê	@å5¨äCEöâ“+0a
+endstream
 endobj
-72 0 obj
-<<
-/Ascent 728.0273 /CapHeight 700.1953 /Descent -210.4492 /Flags 262148 /FontBBox [ -572.7539 -430.6641 1999.023 1298.34 ] /FontFile2 71 0 R 
-  /FontName /AAAAAA+SegoeUI-Bold /ItalicAngle 0 /MissingWidth 645.5078 /StemV 165 /Type /FontDescriptor
->>
+
+69 0 obj
+<</Type/FontDescriptor/Ascent 728.0273/CapHeight 700.1953/Descent -210.4492/Flags 262148/FontBBox[-572.7539 -430.6641 1999.023 1298.34]/FontFile2 68 0 R/FontName/AAAAAA+SegoeUI-Bold/ItalicAngle 0/MissingWidth 645.5078/StemV 165>>
 endobj
-73 0 obj
-<<
-/BaseFont /AAAAAA+SegoeUI-Bold /FirstChar 0 /FontDescriptor 72 0 R /LastChar 127 /Name /F2+0 /Subtype /TrueType 
-  /ToUnicode 70 0 R /Type /Font /Widths [ 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 
-  645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 
-  645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 
-  645.5078 645.5078 275.8789 327.1484 493.1641 592.2852 575.1953 867.1875 849.6094 292.9688 
-  369.1406 369.1406 455.0781 707.0312 270.9961 404.2969 270.9961 443.3594 575.1953 575.1953 
-  575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 270.9961 270.9961 
-  707.0312 707.0312 707.0312 437.9883 954.1016 703.125 641.1133 624.0234 737.3047 532.2266 
-  520.0195 710.9375 766.1133 316.8945 445.3125 648.9258 511.2305 957.0312 790.0391 758.3008 
-  614.2578 758.3008 652.832 560.5469 585.9375 723.1445 666.9922 1004.883 655.2734 606.9336 
-  606.9336 369.1406 436.0352 369.1406 707.0312 415.0391 313.9648 538.0859 620.1172 479.9805 
-  619.1406 541.0156 383.3008 619.1406 602.0508 284.1797 284.1797 559.082 284.1797 916.0156 
-  604.9805 611.3281 620.1172 619.1406 397.9492 439.9414 389.1602 604.9805 541.9922 797.3633 
-  552.2461 538.0859 479.0039 369.1406 326.1719 369.1406 707.0312 645.5078 ]
->>
+
+70 0 obj
+<</Type/Font/Subtype/TrueType/BaseFont/AAAAAA+SegoeUI-Bold/FirstChar 0/FontDescriptor 69 0 R/LastChar 127/Name/F2+0/ToUnicode 67 0 R/Widths[645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 275.8789 327.1484 493.1641 592.2852 575.1953 867.1875 849.6094 292.9688 369.1406 369.1406 455.0781 707.0312 270.9961 404.2969 270.9961 443.3594 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 270.9961 270.9961 707.0312 707.0312 707.0312 437.9883 954.1016 703.125 641.1133 624.0234 737.3047 532.2266 520.0195 710.9375 766.1133 316.8945 445.3125 648.9258 511.2305 957.0312 790.0391 758.3008 614.2578 758.3008 652.832 560.5469 585.9375 723.1445 666.9922 1004.883 655.2734 606.9336 606.9336 369.1406 436.0352 369.1406 707.0312 415.0391 313.9648 538.0859 620.1172 479.9805 619.1406 541.0156 383.3008 619.1406 602.0508 284.1797 284.1797 559.082 284.1797 916.0156 604.9805 611.3281 620.1172 619.1406 397.9492 439.9414 389.1602 604.9805 541.9922 797.3633 552.2461 538.0859 479.0039 369.1406 326.1719 369.1406 707.0312 645.5078]>>
 endobj
-74 0 obj
-<<
-/Filter [ /FlateDecode ] /Length 677
->>
+
+71 0 obj
+<</Filter/FlateDecode/Length 677>>
 stream
-xœ}ÕËjÛP…á¹ŸBÃ–Rìã}KÁÒ¤z¡nÀ‘ORC,Åäí»—WH…V`ï_H}³=½Z]¯†Ý©›~ýºžº»Ý°ëãáiìkw[ïwÃ¤Ì»í®?½Üÿûýæ8™æáõóã©îWÃÝa²XtÓïùðñ4>wo.Ï×»u½?ÔŸ«÷ëºßÝ¶o'Ó¯ã¶Ž»áþï¬ŸŽÇ‡º¯Ã©›M–Ën[ïòsŸ7Ç/›}í¦ÿ8øçµÏÇÚÍÏ÷…îþ°­ÇM_ÇÍp_'‹ÙlÙ-âf9©Ãö¯ge~Á3·wý¯Íøòî,¯evizÞ´4­M[ÓÞt4}Ñô‡¦/›þØôUÓ×MjúæO—Æ_iü¥ñ—Æ_iü¥ñ—Æ_iü¥ñ—Æ_iü¥ñÏéŸŸ›þÙôçÈ¦?G6ý9²éÏ‘MŽlúsdÓŸ#›þÙôçÈ¦?G6ý9²éÏ‘MŽlúsLB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üAÀôüAÀôüAÀôüAÀôüAÀôüAÀôüAÀôüAÀô¿lˆ—M€]Í÷º‰ú§qÌ%u^çÅƒ•³êë=Ž8…ßoFG¤êendstream
+xœ}ÕËjÛP…á¹ŸBÃ–Rìã}KÁÒ¤z¡nÀ‘ORC,Åäí»—WH…V`ï_H}³=½Z]¯†Ý©›~ýºžº»Ý°ëãáiìkw[ïwÃ¤Ì»í®?½Üÿûýæ8™æáõóã©îWÃÝa²XtÓïùðñ4>wo.Ï×»u½?ÔŸ«÷ëºßÝ¶o'Ó¯ã¶Ž»áþï¬ŸŽÇ‡º¯Ã©›M–Ën[ïòsŸ7Ç/›}í¦ÿ8øçµÏÇÚÍÏ÷…îþ°­ÇM_ÇÍp_'‹ÙlÙ-âf9©Ãö¯ge~Á3·wý¯Íøòî,¯evizÞ´4­M[ÓÞt4}Ñô‡¦/›þØôUÓ×MjúæO—Æ_iü¥ñ—Æ_iü¥ñ—Æ_iü¥ñ—Æ_iü¥ñÏéŸŸ›þÙôçÈ¦?G6ý9²éÏ‘MŽlúsdÓŸ#›þÙôçÈ¦?G6ý9²éÏ‘MŽlúsLB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üAÀôüAÀôüAÀôüAÀôüAÀôüAÀôüAÀôüAÀô¿lˆ—M€]Í÷º‰ú§qÌ%u^çÅƒ•³êë=Ž8…ßoFG¤ê
+endstream
 endobj
-75 0 obj
-<<
-/Filter [ /FlateDecode ] /Length 14683 /Length1 27424
->>
+
+72 0 obj
+<</Filter/FlateDecode/Length 14683/Length1 27424>>
 stream
 xœí}xTUþè9·Mï™’LÊL†$À&É2È%„ š
 Bˆ¥	(°!E±®®«NPÙˆ«¢"ÄEºŠD%èß.dnÞïœ{'	 û/ï{ï{ïûÌpî=íž_=¿rî$ ŒÒ¡µˆEå“§ú²jl„ž¡ÔÔ/¬mUÍPÛÂùPlõW.uÕ¿Ò˜S	åÈœÖ¹ï,›þ	Bü „ÔÙs›WÌ¹¹tâ
@@ -652,43 +409,27 @@ gçeM+À:ß_õrµÑ¢zKç´ê
 4¥YÂv¥¡Æ%ZŠ)òP™ViáÏty„Èˆà7>}T¦<(¥Øôñ¯ˆþíÅ]ŸüUÆJê!&Ã“c(¥S)÷Šežj'ÐVU’¤Š(5„«„c >ÊØ^ÞUÐ«„KE¿Õ.äÝ:Þ7K¢o´|-¢œ›L[’4Šh«’ÊŠŒ¦Ë²¬ t\uÕÄb:k4¥xj¯†”Pí•°j§cr?L$xD¶ýq‰jµëßìi•èø4YÒ—ò…p}4å	Ákj/äß[ùÿd*Ù@bþoé¨iùã\çÿ—s?Îþ8øãüáÿ…óÉrþqñÿç„$½?Î!þ8‡øãâsˆ‹­ùgžED¹óÇyÄçœGü¿vAö¦ü„z&‘ÿGåÒŸà”OØìñÇÞ†Ë5+mÎkVÆ¾uêW.‡ËÂV¸4/‚Ë‚›sAËšÅqK—ÅXãçÎ‡Ëœ&¸4Î‹q6Î»îŠ¸Ø%¶«‹bÝ+ <Ëñä=Æ¤†Ñ6<-…Â 1hÒ å àB„‘F»¡0='žøAÞÀÓ8ˆGîa½ÁN<roª7pªBéíìÙôV:C¯ñÞàûƒ¦V0ÞŠO¯+¬Ñ¾ƒÊK/3Þà]à…ý<ïø4ÖxçŸ¼÷ëçïs;ïPv¶“ÁAíÙ[à¶[ïV(¤ÃùƒÞØu;ãÝå‘]øÖöI··+½ÛÛ¯D)iéhàŠñ@Åx k<ðv)¾a\ŠÇ"JÂxÏ*…ó%ò÷$tbßžUœ·Ý³%È=q 9%@4í×é‡ß€©¯ÅÇ^•Žc¿:¾ZÍx3ê´Z¡Hõ$îxœñ>äÙÂ#äþlÚ@º†kKbb`SçmÛ ön ×®ÁÞU«9ïj¨wmè^çˆÔmÀÞ l„rýÎ{Ü×ÃýË¿n`š6à´Ø™kuäX­ÙVó0«ÁoEC­I£ã™È…ÁÓðtdEåxp¡Oº‡ã Á<@zœƒs‘ip¥Ê!(ôä@OªÆä[QF<žö°=I£ÝX5ð¼«ày+àùX	«kà:J”g |å<FÔ°’m†Âb!¥¦é¦{õé^C²G?ÀcHLÒ»’èyœ	 3‘
 lœÜ€[ŸÌ |lÐ:`÷ Î`4iUjVP(µ,Çkf´©B|’À:’lû1ËÞ>FŒÁžd÷ÙYCLRŒ/†ÍTûuNœ s(âtV£]gæbt>'NÏœ?0?5@~r¾+?1ß™ïÈ·æ›óùª|!ŸÍGùåþJ6—¡²ÊÂ°Ã}jaØï-ëd]á,oYXU^]ÕñM!è37t‚Â…¹:¸™‹fVWuâX2|óià#
 —Õ\wcÈëM7?í¾6!Î"•[B¨,œ5%ìôz/þY"]á'ÚÑWï˜Z\\N/®C‡–vb¡¸©«‹›jáêÓ‰•R»jž1òx8éÍ+n‚î<2‹¶sh;Ç#­%ƒöâ%K—]‚V±¾&<€.í¾h
-;ÂÀÈ‹G;T„£å…eae”òêpœ¯B#ZO!ú_]t endstream
+;ÂÀÈ‹G;T„£å…eae”òêpœ¯B#ZO!ú_]t 
+endstream
 endobj
-76 0 obj
-<<
-/Ascent 728.0273 /CapHeight 700.1953 /Descent -210.4492 /Flags 262148 /FontBBox [ -572.7539 -426.7578 1999.023 1298.34 ] /FontFile2 75 0 R 
-  /FontName /AAAAAA+SegoeUI-Semibold /ItalicAngle 0 /MissingWidth 645.5078 /StemV 135 /Type /FontDescriptor
->>
+
+73 0 obj
+<</Type/FontDescriptor/Ascent 728.0273/CapHeight 700.1953/Descent -210.4492/Flags 262148/FontBBox[-572.7539 -426.7578 1999.023 1298.34]/FontFile2 72 0 R/FontName/AAAAAA+SegoeUI-Semibold/ItalicAngle 0/MissingWidth 645.5078/StemV 135>>
 endobj
-77 0 obj
-<<
-/BaseFont /AAAAAA+SegoeUI-Semibold /FirstChar 0 /FontDescriptor 76 0 R /LastChar 127 /Name /F3+0 /Subtype /TrueType 
-  /ToUnicode 74 0 R /Type /Font /Widths [ 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 
-  645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 
-  645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 
-  645.5078 645.5078 274.9023 303.7109 437.5 591.3086 555.1758 840.332 715.332 258.3008 
-  332.0312 332.0312 434.082 694.3359 241.2109 401.8555 241.2109 413.5742 555.1758 402.3438 
-  555.1758 555.1758 576.1719 555.1758 558.1055 536.1328 555.1758 558.1055 241.2109 241.2109 
-  694.3359 694.3359 694.3359 443.8477 954.5898 671.3867 604.0039 621.0938 717.2852 517.5781 
-  502.4414 697.2656 735.3516 291.5039 396.4844 610.8398 488.7695 924.3164 767.0898 755.8594 
-  584.4727 755.8594 622.5586 544.4336 551.7578 703.125 641.6016 965.8203 619.1406 577.1484 
-  586.9141 332.0312 404.7852 332.0312 694.3359 415.0391 288.5742 521.9727 602.5391 470.2148 
-  602.5391 531.25 344.7266 602.5391 582.0312 261.2305 261.2305 524.9023 261.2305 885.7422 
-  583.4961 597.168 602.5391 602.5391 370.1172 431.1523 361.3281 583.4961 507.3242 756.3477 
-  500.9766 508.3008 464.3555 332.0312 278.3203 332.0312 694.3359 645.5078 ]
->>
+
+74 0 obj
+<</Type/Font/Subtype/TrueType/BaseFont/AAAAAA+SegoeUI-Semibold/FirstChar 0/FontDescriptor 73 0 R/LastChar 127/Name/F3+0/ToUnicode 71 0 R/Widths[645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 274.9023 303.7109 437.5 591.3086 555.1758 840.332 715.332 258.3008 332.0312 332.0312 434.082 694.3359 241.2109 401.8555 241.2109 413.5742 555.1758 402.3438 555.1758 555.1758 576.1719 555.1758 558.1055 536.1328 555.1758 558.1055 241.2109 241.2109 694.3359 694.3359 694.3359 443.8477 954.5898 671.3867 604.0039 621.0938 717.2852 517.5781 502.4414 697.2656 735.3516 291.5039 396.4844 610.8398 488.7695 924.3164 767.0898 755.8594 584.4727 755.8594 622.5586 544.4336 551.7578 703.125 641.6016 965.8203 619.1406 577.1484 586.9141 332.0312 404.7852 332.0312 694.3359 415.0391 288.5742 521.9727 602.5391 470.2148 602.5391 531.25 344.7266 602.5391 582.0312 261.2305 261.2305 524.9023 261.2305 885.7422 583.4961 597.168 602.5391 602.5391 370.1172 431.1523 361.3281 583.4961 507.3242 756.3477 500.9766 508.3008 464.3555 332.0312 278.3203 332.0312 694.3359 645.5078]>>
 endobj
-78 0 obj
-<<
-/Filter [ /FlateDecode ] /Length 667
->>
+
+75 0 obj
+<</Filter/FlateDecode/Length 667>>
 stream
-xœmÕËnÚP…á9Oáa«ÈaßZ	!¥ISeÐ‹š¾ 1ŠT2d·ï^,”œVµû·Žm}³=½¹¿½¶§nú}Ü÷õÔ­·Ãj¬ÇýÓØ×î±n¶Ã¤ÌºÕ¶?]îÎÿýny˜Lóå‡çã©îî‡õ~2ŸwÓyx<ÏÝ›ëóõîsÝ›íòídúm\Õq;lþsôðt8ü®»:œº«ÉbÑ­ê:?þeyøºÜÕnú÷ó¯§?Ÿµ›ïqý~U‡e_Çå°©“ùÕÕ¢›ÇÝbR‡Õ?geöžï<®û_ËñòìU^‹ìÒô¬iiZ›¶¦½éhú}Óš¾núcÓ7Mß6ý©é»×.¿4þÒøKã/¿4þÒøKã/¿4þÒøKã/¿4þÒøKãŸÑ?;7ý9²éÏ‘MŽlúsdÓŸ#›þÙôçÈ¦?G6ý9²éÏ‘MŽlúsdÓŸ#›þÙôç˜Ì…~_èø…~_èø…~_èø…~_èø…~_èø…~_èø…~_èø…~_èø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?è¿lˆË&À®Àz{Y@ýÓ8æn:ïÀóâÁÊÙõeMö¼…ß?©›]endstream
+xœmÕËnÚP…á9Oáa«ÈaßZ	!¥ISeÐ‹š¾ 1ŠT2d·ï^,”œVµû·Žm}³=½¹¿½¶§nú}Ü÷õÔ­·Ãj¬ÇýÓØ×î±n¶Ã¤ÌºÕ¶?]îÎÿýny˜Lóå‡çã©îî‡õ~2ŸwÓyx<ÏÝ›ëóõîsÝ›íòídúm\Õq;lþsôðt8ü®»:œº«ÉbÑ­ê:?þeyøºÜÕnú÷ó¯§?Ÿµ›ïqý~U‡e_Çå°©“ùÕÕ¢›ÇÝbR‡Õ?geöžï<®û_ËñòìU^‹ìÒô¬iiZ›¶¦½éhú}Óš¾núcÓ7Mß6ý©é»×.¿4þÒøKã/¿4þÒøKã/¿4þÒøKã/¿4þÒøKãŸÑ?;7ý9²éÏ‘MŽlúsdÓŸ#›þÙôçÈ¦?G6ý9²éÏ‘MŽlúsdÓŸ#›þÙôç˜Ì…~_èø…~_èø…~_èø…~_èø…~_èø…~_èø…~_èø…~_èø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?è¿lˆË&À®Àz{Y@ýÓ8æn:ïÀóâÁÊÙõeMö¼…ß?©›]
+endstream
 endobj
-79 0 obj
-<<
-/Filter [ /FlateDecode ] /Length 29248 /Length1 43696
->>
+
+76 0 obj
+<</Filter/FlateDecode/Length 29248/Length1 43696>>
 stream
 xœ¤|	|Å½ðÌîju[«û>W‡%Ù^Y²-Ë—6>;Ž8ŽíÄ‰s_JìW‡ 8„#.w(!¦=ÀB[hZhÒÒRJ)ôøôJÇÃ´åãõQ‚åof$9N¯÷ýÞ³µ»3³³³3ÿûÿŸ™   º»–ñ¥/ÝQJþ#v®“¯T˜€uè0mØ{¥gÇÃÏ@õ@WoÛ²óâþå“ Hn@ñô–Ìµ›ß»P ‡ê–ÙºiÝÆ÷®xÍÀ="j¯j+*ÐtHi”¿åý[w^yÍ“ÿéüÊCíÈŒnX÷öÕ§À}tÿ[;×]3ÆüVÅ¡ü/QÞ³kÝÎMu›n\Àý(«ÔŒî¹rnØÀ£¾?vÅ¦±ë®|î”ÀŽš¾Þ	$@&y@’@5Ì])ØDõ24ÅH(	:hÔ#êXð×¹Üã"ð\dXu¶œ“öÃoz xß£.9Œß† †: y@X¨ ©àû…ÚfP¿Y 2 
  DoPƒ" ÐÐ00°°pp£~yðÀ B „ADA	(e@ 1Pâ *@%¨IPR Ô‚:P@zhM ´€VÐƒ% t€¥ ,] ô€^°ô ¬`U`5kÀZ< V…ÏJ> ˜OPòL9NÓoŒ]0÷.9ÿšœ~œñSŸ Ô™ÿ-eùãþ×ÿû¼Î‚uàt¼Îƒ¯#Rý:‚ã;àgàá`Ñ »ÔzQý«ÁN0‚`û¸ì½ˆœŠPé×Á«âmà¸‹`€6jUþ/£’`Øög zFºQëgÑ[ZÁKà}Ô†FÁp=8ˆ0»a(Wûóà?À_ r”ƒZƒhç-ðø|ÜnGÿ0FwÑ/Ï½D—S›Á5¨µiªŽªG¨7¨:„SÁ© <z³ÏdŸ¸4lúgˆúÐßÜ;Î¿ÈNf7Ï½›=‚žrºã8÷—ý?Ù7þGÐÍÿ1aDó`î·Ù_d!ùà²ßC½ _EP±ã.pAt‚ì[ß/‚$FºÁVùƒ'WCø&ø	*kEu¿…à÷kDÑ ÕØ¦ï@ã¿ÑôVðð+¨Cåï#¸9ÅïA|R?ûÀap7xqÇ>„×Ï(®Gï:~€øªµ=‚8ãVð8â­VÄ1_DØY‚ÚÜ‰ÊŽ¢ÞžGX?‹òãà*ðeÔïÇÄ•7_¹çŠÝc£»vfvlß¶uËæMë‡W¬è[Þµlqkmu²ª²"/	e¥%ÑH¸8øyŸ×ãv9v›Õb6z–Ó©UJ…\&e%HÊAP§-M'­Ò¨Ýëõ–æó¶ËóÓt€ûÐ;t—U²ÿÍCŽ¿É;ÿ&ïšÏ/›†éV¾©7|´þnè§¡aà·@}'zSþ¡–Ûù–mÓÖ¦##è‰fžóL·þIÈw…´}R©hâ›6)JKÀI…%•(…êŽ„­$¨Ö–š“©KK¦uÑi*Ð‚íÓâá”à›QKèŽþÒ3sgo[x Ç
@@ -792,43 +533,27 @@ Q:'¯×énÓi^Èvž[=Eˆ\{ŠpÐü-Î#NÊy«Í4›!¬¹^ÇpP ¡U’"R@“ƒµTÄèP”ŠbãyXM…æœ¼§Hk(
 •@¡(T…J P	*‘Õ‘¥ðzêWL“·i çÔ¯¼O½û+ìî>õ®·ñÔo›O%ï8E7uŸú-údÁµî[µŽŽÉ1ÇB£¡±ñPhóèfô6ºì‡B’À¤£RŒQä…þðt¡Ï¸„°~øs¸
 +îù ›§	G°2ÑÓ÷y‹*päqGR°'|:¤H™Ï{tAþ™ÖC¹]³!l9
 5GmGGãG™Ã·Ã†gÃÇCõ!øå!¨¾~yd_ƒc¤”ø76–n.Yt
-ŒŽ’üÀø(yKçCù§¨†SpÕ†ùNÿ-Cèendstream
+ŒŽ’üÀø(yKçCù§¨†SpÕ†ùNÿ-Cè
+endstream
 endobj
-80 0 obj
-<<
-/Ascent 756.3477 /CapHeight 692.8711 /Descent -216.7969 /Flags 4 /FontBBox [ -173.3398 -303.2227 1166.504 949.707 ] /FontFile2 79 0 R 
-  /FontName /AAAAAA+Georgia /ItalicAngle 0 /MissingWidth 1000 /StemV 87 /Type /FontDescriptor
->>
+
+77 0 obj
+<</Type/FontDescriptor/Ascent 756.3477/CapHeight 692.8711/Descent -216.7969/Flags 4/FontBBox[-173.3398 -303.2227 1166.504 949.707]/FontFile2 76 0 R/FontName/AAAAAA+Georgia/ItalicAngle 0/MissingWidth 1000/StemV 87>>
 endobj
-81 0 obj
-<<
-/BaseFont /AAAAAA+Georgia /FirstChar 0 /FontDescriptor 80 0 R /LastChar 127 /Name /F4+0 /Subtype /TrueType 
-  /ToUnicode 78 0 R /Type /Font /Widths [ 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 
-  1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 
-  1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 
-  1000 1000 241.2109 331.0547 411.6211 643.0664 609.8633 817.3828 710.4492 215.332 
-  375 375 472.168 643.0664 269.5312 374.0234 269.5312 468.75 613.7695 429.6875 
-  558.5938 551.7578 564.9414 528.3203 565.918 502.4414 596.1914 565.918 312.5 312.5 
-  643.0664 643.0664 643.0664 478.5156 928.7109 670.8984 653.8086 642.0898 749.0234 653.3203 
-  599.1211 725.0977 814.9414 389.6484 517.5781 694.3359 603.5156 927.2461 767.0898 744.1406 
-  609.8633 744.1406 701.6602 561.0352 618.6523 756.3477 666.5039 975.5859 710.4492 615.2344 
-  601.5625 375 468.75 375 643.0664 643.0664 500 503.9062 560.0586 454.1016 
-  574.2188 483.3984 325.1953 509.2773 582.0312 292.9688 291.9922 535.6445 286.1328 880.8594 
-  590.8203 539.0625 571.2891 559.5703 409.668 432.1289 345.2148 575.1953 496.582 737.3047 
-  504.8828 492.1875 443.8477 430.1758 375 430.1758 643.0664 1000 ]
->>
+
+78 0 obj
+<</Type/Font/Subtype/TrueType/BaseFont/AAAAAA+Georgia/FirstChar 0/FontDescriptor 77 0 R/LastChar 127/Name/F4+0/ToUnicode 75 0 R/Widths[1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 241.2109 331.0547 411.6211 643.0664 609.8633 817.3828 710.4492 215.332 375 375 472.168 643.0664 269.5312 374.0234 269.5312 468.75 613.7695 429.6875 558.5938 551.7578 564.9414 528.3203 565.918 502.4414 596.1914 565.918 312.5 312.5 643.0664 643.0664 643.0664 478.5156 928.7109 670.8984 653.8086 642.0898 749.0234 653.3203 599.1211 725.0977 814.9414 389.6484 517.5781 694.3359 603.5156 927.2461 767.0898 744.1406 609.8633 744.1406 701.6602 561.0352 618.6523 756.3477 666.5039 975.5859 710.4492 615.2344 601.5625 375 468.75 375 643.0664 643.0664 500 503.9062 560.0586 454.1016 574.2188 483.3984 325.1953 509.2773 582.0312 292.9688 291.9922 535.6445 286.1328 880.8594 590.8203 539.0625 571.2891 559.5703 409.668 432.1289 345.2148 575.1953 496.582 737.3047 504.8828 492.1875 443.8477 430.1758 375 430.1758 643.0664 1000]>>
 endobj
-82 0 obj
-<<
-/Filter [ /FlateDecode ] /Length 679
->>
+
+79 0 obj
+<</Filter/FlateDecode/Length 679>>
 stream
-xœmÕËnÚP…á¹ŸÂÃVÀñ¾%BJ“FbÐ‹Jû Ä(R1ÈAÞ¾g±PrZÕìßØFŸäÁžÜ/ÃîÜN¾‡~™Ïíf7¬Ç|:<}nŸòv74©k×»þ|=»|÷ûÕ±™”‡—/§sÞ/†Í¡™ÍÚÉ÷rñt_Úww—ãÃ2oùçâ}3ù:®ó¸¶ÿ¹´|>ç}Îí´™ÏÛuÞ”?ÿ¼:~Yís;ùûþ·«?^Ž¹í.ç‰¸þ°Î§ãªÏãjØæf6ÎÛY<Î›<¬ÿ¹–º>ó´é­Æë½ÓrÌK§ÒÝ4Ý¢»Ëï–ê­Úªöª£ê›ªo«¾«úcÕ÷U?Tý©êÇ·N•?¥ª»ª+ªü©ò§ÊŸ*ªü©ò§ÊŸ*ªü©ò§ÊŸ*GwiúË(M¥é/£4ýe”¦¿ŒÒô—Qšþï®£¿ŒÒôwx¿ýe”¦¿ŒÒô—Qšþ2JÓ_FiúËhfB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üAÀôüAÀôüAÀôüAÀôüAÀôüAÀôüAÀôüAÀô_7Äu`W`½½. þyËnºìÀËâÁÊÙùuMG<…ÏœŽšýendstream
+xœmÕËnÚP…á¹ŸÂÃVÀñ¾%BJ“FbÐ‹Jû Ä(R1ÈAÞ¾g±PrZÕìßØFŸäÁžÜ/ÃîÜN¾‡~™Ïíf7¬Ç|:<}nŸòv74©k×»þ|=»|÷ûÕ±™”‡—/§sÞ/†Í¡™ÍÚÉ÷rñt_Úww—ãÃ2oùçâ}3ù:®ó¸¶ÿ¹´|>ç}Îí´™ÏÛuÞ”?ÿ¼:~Yís;ùûþ·«?^Ž¹í.ç‰¸þ°Î§ãªÏãjØæf6ÎÛY<Î›<¬ÿ¹–º>ó´é­Æë½ÓrÌK§ÒÝ4Ý¢»Ëï–ê­Úªöª£ê›ªo«¾«úcÕ÷U?Tý©êÇ·N•?¥ª»ª+ªü©ò§ÊŸ*ªü©ò§ÊŸ*ªü©ò§ÊŸ*GwiúË(M¥é/£4ýe”¦¿ŒÒô—Qšþï®£¿ŒÒôwx¿ýe”¦¿ŒÒô—Qšþ2JÓ_FiúËhfB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüB¿À/ôüJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üJ¿Â¯ô+üF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüF¿ÁoôüN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üN¿Ãïô;üAÀôüAÀôüAÀôüAÀôüAÀôüAÀôüAÀôüAÀô_7Äu`W`½½. þyËnºìÀËâÁÊÙùuMG<…ÏœŽšý
+endstream
 endobj
-83 0 obj
-<<
-/Filter [ /FlateDecode ] /Length 18670 /Length1 36820
->>
+
+80 0 obj
+<</Filter/FlateDecode/Length 18670/Length1 36820>>
 stream
 xœí½	xTÕÙ8~ÎÝfß3™I&ËL†Â„LÈe KBØÂCÄH ,a¬²XP$â‚
 õS«”Rµ:,Å€ ÔZê†»UëR±|V)(µ¶åCró{ßsï$´_û=ÿßÿù~Ïã÷ì÷œw;ïûže¡„YOxR3~B¸pÚôÁ[¡äCxg,hj52®$„–Á“<cùRÿø†áê1fÍj½`Ô°÷fb¾òSfÏ_9K{ö%B’ß&däñ93›šieÉ*B¦mƒþŠç@A’ÕùW ßkÎ‚¥7Ü½=ïN;ýß:ÑŒ¦Ø=#~GH”‘šnh•
@@ -891,45 +616,29 @@ z›ÀZÖ²¾ÇBéˆ«´vøF%”\yL`ZPÿ*¢ºî¥ÙDÒ:(÷wax9T£Øˆ	ÈÆB®ú©Õâ_`ÅúCøqüá,=®Îá¤
 b†7%:kÝ±SlÏî--!¡’™ í‡Öp¡KC‡éZ¶ „)µ?³W¦Ïþ5Ð'Í?°‘½sç—T~€G€ÏgeGåç `Dãxªã§ŽÛÑ“¯ ÇŸzÈòÒ,-'ŸŠœYË…
 ¦›ÍRå¾'¹Ð“kU
 ¼es².Žõî=Jo!›)!!zóþ6#{3mKFFts›jÛhÝpÜ´Ž†Ö¬Bk7ªèØMßHC·Â³	ž›áÙ°Q}±ñ¿6r-iïÔWâö»ÝEnç ·-â6ºýÝR›»I¾{hM«‰›ÔÐ1ø‡­èh˜tHJ)+-¦%ÄJL´”‚§ž—á ¤JŠÉdxxb§á=i?ß™94@Ôïë©Þ—¨ÞŸGõÐ»	ÂAðTÃó4<†ç[x$¨1BOFr<<•ä,è(§·µOo[Q±5Rlë²æ…lYAk¯ -#ÓêÏ´‘gi¶?(Ãþ¨1i¼ž¶öý¤/GÊ¨½—Ü«µ×C½›Ýa6MfI§7ó‚h&”3çHi™ïÍ´ñåüxþAòÂÙ<™ž°‡·%e&…“xM·xu©·Ýcq
-I–°æ•õ-ëS–SÖ«,«Ì_–Qæ+ó–¹Ëœe¶2C™TÆ—‘²šH;«Iu]EÜ$­žP„ªÛym¼0T7ÔL®ßGé1(s·¶SRnmç rVNš\ßNS°úfßa $‰W7Þ|{,J7ãˆ^Ÿ‹bâ®ô©Ž^÷+®úEÉÀ'‘ï‘íë“Sï[ÕÏ«jÆ*—¶S©ª¥«Zš k§z5ß©à0­‹v:KK«Z ¸[±|1ËÕ¾z@A—,]vhWÃ©þ°(´äŸ5¼ì¥%¡%KØaŠ•Æ½ñr ôw´Þg@ª×ÔVTÇõµðÔLŽ§!ódŠ!cV°?c¼Ã@Â¿,<¹~¨›!Í´žðÂ†'ž<xÌððððPy|sg³Ò|©ù¯Íi>ßüUó¹æ3Í6ÿ¾ù½æ·šO6¿ÒüRó‹Í/4Ÿh~¾ù¹æãÍÇš6ïk~²yKómÍmÍ››76oh^×¼¶yMóôæšæ‘ÍÖæ•ÝŸØ¿ÿJ(ô sæendstream
+I–°æ•õ-ëS–SÖ«,«Ì_–Qæ+ó–¹Ëœe¶2C™TÆ—‘²šH;«Iu]EÜ$­žP„ªÛym¼0T7ÔL®ßGé1(s·¶SRnmç rVNš\ßNS°úfßa $‰W7Þ|{,J7ãˆ^Ÿ‹bâ®ô©Ž^÷+®úEÉÀ'‘ï‘íë“Sï[ÕÏ«jÆ*—¶S©ª¥«Zš k§z5ß©à0­‹v:KK«Z ¸[±|1ËÕ¾z@A—,]vhWÃ©þ°(´äŸ5¼ì¥%¡%KØaŠ•Æ½ñr ôw´Þg@ª×ÔVTÇõµðÔLŽ§!ódŠ!cV°?c¼Ã@Â¿,<¹~¨›!Í´žðÂ†'ž<xÌððððPy|sg³Ò|©ù¯Íi>ßüUó¹æ3Í6ÿ¾ù½æ·šO6¿ÒüRó‹Í/4Ÿh~¾ù¹æãÍÇš6ïk~²yKómÍmÍ››76oh^×¼¶yMóôæšæ‘ÍÖæ•ÝŸØ¿ÿJ(ô sæ
+endstream
 endobj
-84 0 obj
-<<
-/Ascent 728.0273 /CapHeight 700.1953 /Descent -210.4492 /Flags 4 /FontBBox [ -572.7539 -411.1328 1999.023 1298.34 ] /FontFile2 83 0 R 
-  /FontName /AAAAAA+SegoeUI /ItalicAngle 0 /MissingWidth 645.5078 /StemV 87 /Type /FontDescriptor
->>
+
+81 0 obj
+<</Type/FontDescriptor/Ascent 728.0273/CapHeight 700.1953/Descent -210.4492/Flags 4/FontBBox[-572.7539 -411.1328 1999.023 1298.34]/FontFile2 80 0 R/FontName/AAAAAA+SegoeUI/ItalicAngle 0/MissingWidth 645.5078/StemV 87>>
 endobj
-85 0 obj
-<<
-/BaseFont /AAAAAA+SegoeUI /FirstChar 0 /FontDescriptor 84 0 R /LastChar 127 /Name /F5+0 /Subtype /TrueType 
-  /ToUnicode 82 0 R /Type /Font /Widths [ 645.5078 229.0039 684.082 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 
-  645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 
-  645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 
-  645.5078 645.5078 273.9258 284.1797 392.0898 590.8203 539.0625 818.3594 800.293 229.9805 
-  301.7578 301.7578 416.9922 684.082 216.7969 399.9023 216.7969 389.6484 539.0625 539.0625 
-  539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 216.7969 216.7969 
-  684.082 684.082 684.082 448.2422 955.0781 645.0195 573.2422 619.1406 701.1719 505.8594 
-  488.2812 686.0352 709.9609 266.1133 356.9336 580.0781 470.7031 897.9492 748.0469 753.9062 
-  560.0586 753.9062 598.1445 531.25 523.9258 687.0117 621.0938 934.082 589.8438 552.7344 
-  570.3125 301.7578 378.9062 301.7578 684.082 415.0391 268.0664 508.7891 587.8906 461.9141 
-  588.8672 522.9492 312.9883 588.8672 565.918 242.1875 242.1875 497.0703 242.1875 861.3281 
-  565.918 585.9375 587.8906 588.8672 347.6562 424.3164 338.8672 565.918 479.0039 722.6562 
-  458.9844 483.8867 452.1484 301.7578 239.2578 301.7578 684.082 645.5078 ]
->>
+
+82 0 obj
+<</Type/Font/Subtype/TrueType/BaseFont/AAAAAA+SegoeUI/FirstChar 0/FontDescriptor 81 0 R/LastChar 127/Name/F5+0/ToUnicode 79 0 R/Widths[645.5078 229.0039 684.082 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 273.9258 284.1797 392.0898 590.8203 539.0625 818.3594 800.293 229.9805 301.7578 301.7578 416.9922 684.082 216.7969 399.9023 216.7969 389.6484 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 216.7969 216.7969 684.082 684.082 684.082 448.2422 955.0781 645.0195 573.2422 619.1406 701.1719 505.8594 488.2812 686.0352 709.9609 266.1133 356.9336 580.0781 470.7031 897.9492 748.0469 753.9062 560.0586 753.9062 598.1445 531.25 523.9258 687.0117 621.0938 934.082 589.8438 552.7344 570.3125 301.7578 378.9062 301.7578 684.082 415.0391 268.0664 508.7891 587.8906 461.9141 588.8672 522.9492 312.9883 588.8672 565.918 242.1875 242.1875 497.0703 242.1875 861.3281 565.918 585.9375 587.8906 588.8672 347.6562 424.3164 338.8672 565.918 479.0039 722.6562 458.9844 483.8867 452.1484 301.7578 239.2578 301.7578 684.082 645.5078]>>
 endobj
-86 0 obj
-<<
-/Filter [ /FlateDecode ] /Length 668
->>
+
+83 0 obj
+<</Filter/FlateDecode/Length 668>>
 stream
 xœmÕMkQÆñý|ŠY¶t¡×óÖ‚iÒ@}¡é0ã˜
 qF³È·ïy|$¹„èù×+¿Ý™]ßÝÜ»S;û5ºûþÔnwÃfê‡ç©ëÛ‡þq74eÑnvÝéòvþîöë±™ååû—ã©ßßÛC³\¶³ßyx<M/í‡«óóéú0OëãÇfösÚôÓnxüßÙýó8>õû~8µófµj7ý6ÿþûzü±Þ÷íìÝ…·ã?/cß.Îï…¾î°éãºë§õðØ7Ëù|Õ.ãvÕôÃæÝYY|æ‡m÷w=]~;Ïg•]ª^T-UkÕVµWU®úKÕWU­úºê›ª¿U}ûÖ¥ò—Ê_*©ü¥ò—Ê_*©ü¥ò—Ê_*©ü¥ò—Ê_*©üúç¦?G6ý9²éÏ‘MŽlúsdÓŸ#›þÙôçÈ¦?G6ý9²éÏ‘MŽlúsdÓŸ#›þÍRèø…~_èø…~_èø…~_èø…~_èø…~_èø…~_èø…~_èø…~_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…ßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþË†¸lì
-l¸×Ô=OS.§ó</¬œÝÐ¿nÊñ0â>ÿ Gúœéendstream
+l¸×Ô=OS.§ó</¬œÝÐ¿nÊñ0â>ÿ Gúœé
+endstream
 endobj
-87 0 obj
-<<
-/Filter [ /FlateDecode ] /Length 19639 /Length1 32948
->>
+
+84 0 obj
+<</Filter/FlateDecode/Length 19639/Length1 32948>>
 stream
 xœÌ½	xTEÖ0\uoßÞ·$ÝéNw–N:Ù—&	B:!ìÙˆ	kv¹˜„]Tãˆ""ƒè(f1ˆq\ÐAQÆw†QF…GÒùNUõ÷ÿžïÿ¥“sÏ©ºµžsêœSuo'#„thâQéÔŠÔŒÉ¥[^†œ¿Ô6Ì¯kWmVßÜ°¨Ëñý¤÷—#ÄU"$7·Ï?5¥ì'„Û ‘„¹âÒæ÷W,BÈôG„Š—´4Õ5r•ÿÐ7´—Õªô<¤—@:ºe~×’ðÏíÐÖ¨úÄ¶†ºªº¹ëšYKÒóë–´ël÷"4+ÒŽuó›º‘ŸCº!µ§½­³Ë÷3ÚˆÐÜÉýöŽ¦ö4Û‡¯"ÔbBÈºñ²f¼	H)l\0ƒ†ù“¨™CJ§‘«8NÆs²/| ¡ ˆðM®p8Œyà†p¹ÿ2ž­˜Éqµïøü4Ôþ^°“Þ€c¤4-´HŽÕ”ZEóþïüpÐ²F-G
 ¤D*¤Fh_‡ôÈ€Œ( ¢ dBfŒ,ÈŠBÙQ(
@@ -1002,187 +711,174 @@ Z·`©¿84üii­o…1§üïè Õ€ÔÆ¦æº…bWJ]gûœŠ|WÐ„~±ï@ùî·(™ÛI6ŸÜ.¸ÿ:½îrm‡»¥’+·Ê>
 ÔR þÉ‘3”ôÚF¯FråAÿ‹¡#\Üb÷B®çG´ñù¸üˆÖä–is“›§5%7NkH®ŸV—Q;-µ6¯–›“1{ZÄô×¦síÓ¿˜ÎU%O›–7W&WLË«À¯Wàô·<¹lZiòÔiíSqêT¼£·—à×Kp[	v—àâä±ÓŠ’§$çOs÷r¼*CñNäæy3" =¦^çš¨´Å:Êu’_î®éÙÅpû.ohdq/Ç{Ã£" j`{Ã†Bá†|õ3tƒ¡ëÞÐD@×ú™¡«ý›¡+ýÄÐ^{* 1ôC—ºÄÐ?ºÈÐ†¾gè;†þÁÐ·}ÃÐy†¾fèC_1ô%C÷ÚF :ËÐ}ÎÐß:ÃÐ_úCÿÅÐgý™¡Ó}ÊÐ'bècoÈ(@1t’¡?1ô!C0t‚¡÷z¡wz‡¡?2ô6CÇz‹¡>†Þdè†Ž1ô:C¯1ô*C¯0ô2CGz‰¡#õz­ùäkŠ3tˆ¡ƒ`ÈËPC†ö3´¡?0´—¡zž¡ß3ôCÏ2´‡¡gÚÍÐïÚÅÐoÚÉÐ†¶3ô†¶1ô4C[zŠ¡-=ÉÐf†ž`èq†61ôCÚÀÐz†eè†fè!†º½–q€dhCkz€¡5ÝÏÐ}ÝËÐj†V1´’¡{ZÁÐÝ-ghCKZÂÐb†1´¡.†:ê`è.†ÚjchCóšÇÐµ2ÔÂÐ\†šjb¨‘¡†êªc¨–¡9ÍfhC3šÁÐt†jªöOtCUMc¨’¡
 †Ê*c¨”¡©Mah2C“šÈÐ†Æ3TÂÐ8†ŠËPC…0”Ï›¡<†Æ0”ËÐh†F14’¡†FxÍõ€²Êb(“¡á¹¼æR@¥³Ì4†RJa(Ùk“Ž“JôÅD¿FQ¼7ØäaÅ1ËPCÑ9Šb(’!‡7 PCá…yE€B²3dc(„!+C†‚23db(ˆ¡@†22d`HÏŽ!­×0†!5C*†”)’3$0$cˆgˆc3„Ü€	ø ún \¸ð3ÀU€\ø	àG€ü pàÀ?.\ øà;€ |ðÀy€¯Î|ð%ÀßÎ|ð9Àß Î üà/ ÿðÀŸN|
 ð‰¾<âÀÇ œøÀ‡  œ xà=€wÞø#ÀÛ ÇÞèxà€c î-¯Ãõ5€W^xà(ÀK G z^8pà À /@®>Â°`À ö¼ +xðïžx`À3 »~°à· ;v løÀ6€§z¹uîf]dÄVm[ÄS [ žØðÀã › Ø°`=À£šîˆG 0Úp»m•kYÂ¥Zó¬S­|„%Õ’gáwXö[8·ÅQ¼†…þ«aò•Ç¨2qb¯b |¢GY:Ãƒ×yb*ÈÕ]6Ý#_çAÓ¦Ï¨îÁøÑúŸ¶<äŸ§ÑôšGAa=aÕ^~çÎ°‚š‰žU„v»)=@hEjÈÛVí¦U¦?™¾0ÉVáFÜ;ðúcRZ1`w”1"ª¸Ý€_3àõúúýz~¿þ5=÷šþCýçzÞ­SPœØÙµ°sabbgg§½'v.ìêììB‰ÿÿÿàÿ¯ðÿÌXßé'A$]  ºº&v¼D§ÿÓER]4I
-w&²å–?Àñ°Çà 0 Bx ÀÐpàÀÏÿ«XûjÉ€Â ì÷/üA©iŽ‹ ÁVJeëËÒ2¡­M°=)I¥a©Ø´iÛlX6Ü¶—¶lYyÙ£!ÁÏ¹>7çÀ‡~þò‡ßôñ‹Ÿüà;ßèå+_øÌ'>ÒC7xÏ;Þò†×¼â%/xÎ3ºè¤ƒvÚh¥…fžò„Ç<¢‰‡< ‘ûÜã.whà6õÜâ&7¸Î5®r…:.s‰‹\à<ç¨å,g8Í)Nr‚ª©¢’ã£‚£á0‡(§ŒRRÂöþ{ûØËv³‹ì`;ÛØÊ6SL›(¤ Y8ÏF$áÀÖ³ŽµäÅô\rXÃÀ·‰ÔÈf+Éb™,g¤³”%¤±˜ ‹XÈæ3Tæ2‡Ù¤Ì,f2ƒ$¦3©La2‰$0‰‰ÄG,1L`<ãˆf,cˆ"’ÑDN£žÍªJîþ·ïÖê¡!ÿ ,HÏendstream
+w&²å–?Àñ°Çà 0 Bx ÀÐpàÀÏÿ«XûjÉ€Â ì÷/üA©iŽ‹ ÁVJeëËÒ2¡­M°=)I¥a©Ø´iÛlX6Ü¶—¶lYyÙ£!ÁÏ¹>7çÀ‡~þò‡ßôñ‹Ÿüà;ßèå+_øÌ'>ÒC7xÏ;Þò†×¼â%/xÎ3ºè¤ƒvÚh¥…fžò„Ç<¢‰‡< ‘ûÜã.whà6õÜâ&7¸Î5®r…:.s‰‹\à<ç¨å,g8Í)Nr‚ª©¢’ã£‚£á0‡(§ŒRRÂöþ{ûØËv³‹ì`;ÛØÊ6SL›(¤ Y8ÏF$áÀÖ³ŽµäÅô\rXÃÀ·‰ÔÈf+Éb™,g¤³”%¤±˜ ‹XÈæ3Tæ2‡Ù¤Ì,f2ƒ$¦3©La2‰$0‰‰ÄG,1L`<ãˆf,cˆ"’ÑDN£žÍªJîþ·ïÖê¡!ÿ ,HÏ
+endstream
 endobj
-88 0 obj
-<<
-/Ascent 742.6758 /CapHeight 638.1836 /Descent -257.3242 /Flags 5 /FontBBox [ -432.1289 -302.2461 677.2461 1011.23 ] /FontFile2 87 0 R 
-  /FontName /AAAAAA+Consolas /ItalicAngle 0 /MissingWidth 549.8047 /StemV 87 /Type /FontDescriptor
->>
-endobj
-89 0 obj
-<<
-/BaseFont /AAAAAA+Consolas /FirstChar 0 /FontDescriptor 88 0 R /LastChar 127 /Name /F6+0 /Subtype /TrueType 
-  /ToUnicode 86 0 R /Type /Font /Widths [ 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 
-  549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 
-  549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 
-  549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 
-  549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 
-  549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 
-  549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 
-  549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 
-  549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 
-  549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 
-  549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 
-  549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 
-  549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 ]
->>
-endobj
-90 0 obj
-<<
-/Lang (en) /Outlines 92 0 R /PageMode /UseNone /Pages 95 0 R /Type /Catalog
->>
-endobj
-91 0 obj
-<<
-/Author (Sabuhi Khamiyev \267 Farid Samadov \267 Yagub Khalilli \267 Sanan Hajiyev) /CreationDate (D:20261218213509+04'00') /Creator (NDWS | Applied Research) /Keywords (NDWS, wildfire spread, contributions, official test, validation, calibration, spatial coverage) /ModDate (D:20261218213509+04'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (Reliability of Next-Day Wildfire Predictions under Spatial Overlap and Limited Alert Budgets) /Title (Contribution report | Next Day Wildfire Spread) /Trapped /False
->>
-endobj
-92 0 obj
-<<
-/Count 2 /First 93 0 R /Last 94 0 R /Type /Outlines
->>
-endobj
-93 0 obj
-<<
-/Dest [ 35 0 R /Fit ] /Next 94 0 R /Parent 92 0 R /Title (Contribution report)
->>
-endobj
-94 0 obj
-<<
-/Dest [ 69 0 R /Fit ] /Parent 92 0 R /Prev 93 0 R /Title (Individual statements)
->>
-endobj
-95 0 obj
-<<
-/Count 2 /Kids [ 35 0 R 69 0 R ] /Type /Pages
->>
-endobj
-96 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 4060
->>
-stream
-Gau0HD0+IA&cV3*JWJE`bp*4?0-:j3\Pnu=>YCDWB0,(H8BBeE,#se`j*uOd!gH8[0`eLQ-DgqcqZ+6dh0f8W(qK,P[pP=^6LWOiQOapAK%=.Z4i]qUO(bf4q!WnMdIt&fPBr$>h[)F-6a$kFoE(@JaJ"P\*_$Y5,+"tfnY/:B"766Yd1pXdY!^SOL<nLp)"L'&ErqTA[hN8.R.q7_^A*9SNMPs&.=;Ma&=Ps''#F&>B_2lHS5?T%!oZ3_IZZpW7*('OpkT)+4Ol\0[(FuiHi`fsY8UgLe(V\N5T]h:*Q?)$Gl$eE!b`7>")&3B#[^#9Up'ieJ.O3E&]5CB*qU^ugdD/ki.##l(t4!h1k*;L5l4Y$"OtP@ifF.>]\\9<aPU8`(MO^UKOoVD^%nu1)d<8ueisNu!RfGNj+i:CMT4!>?X^CqL"QT$n6US9?263FWsa]_;2q0bd:"$'_[B5WUG0=lZmS?+3`M.-h;-o-jl-L#034!TpXd1Q8#h:';p`+2I3#P]`SqAU"J"6.mB6fpr$&j[J,8Q]r>I8SV\\8)^H[fVW9aaIBiQLmh$Z<(KeE.*(kjV[XkL.@.O8HX1TCZn+V@fcAjVpG\'+0:l`t3(CiaEuZ9T-hPZ;4p3Ip\;YQr.#s1%!j6>=qh_\VO/k?5I>nuR++jVH\Cn'0BWr/A@#H+M6MNp\BgAr.?rNK-HM/$q@U9bupUdl1UpnH$TtMEYYLXPkUSQh.4CmuQ]XDee;e#Hk70$P#o9eqR`^`[rcj=-\:+UhNh-B2)Ml&+%Dk6%8me)Dm8S'=]ZJ)\FBl=bFdsD5=obFG.K)*-@\sCtu9K$qBQTK__`(?U`i!Zh%DI(K-p"kI7?I,JPO1YEMO%a(8uhL;"'ci&tc34f^rhj4)]n0V^=`&LKSt.2Vg[@);V%(>@:?L$3`u'>EA>EYsQF/VOC<Jh.aiq.INKX<O!(#&^Sqqrl_11gtZ*3D^8`Bm12@C(R0`]ch\iA8(*tQg7d;PiKYV-s,Ht;@g8,Sf?trH_)i^R3$F0b,9ih`\<(#RP<?)C-E"RHSi_!\%[]">Xh\&,``+t8;lpA?=eIi2!-2;A==pI4A34FJ03uMj&<;EQ+<>eHP"s_)2Lt9ThH\+,hLTshAg_WqWBKfB@$LFER9e40'r\IMn!!-/]`Z9EQg=Q3@_rWI"I7)oqZP_i"5m!;e2+l5SP10RiuP%Y:g6?jHjnCq4S<rC%OO"q?M2,DW#YT5\3B+'/qXt>]PY$=KJ%9JP-hf_724F)f$,=:_XYW(6sk*%Y^G?:!BTn`DBd44bqOPeAaa'V@AdQT<!mHgA"#B3ckkX[QpKGQb3V]%m[(P]KHq)WYlWs0XA/8EO,QPPe`iq$3)XK^r&@=^KLZ;N&*0%/6-BHAONet.c-'*I+d*8bN70W"VXOA$B/mhFX_p8D=,pf9m?c05WdNsPne!.fia]g8u5Dp'jd7(6b?;@UXiT(n06glYsCZj.'e+J;-lEf=I,UCe0K<V4$t#_hT6=kU.s>-cj-N)`LLcG@?EuWo;glPaGNJe"&F#T$^>]=*ifFIW$8tHbc;Bn`p",9"`T;Lj9))#/C]h)]e18\g8j_^(7="\*[+hFhuaCQD1Qe_?FHI=((E=M&b`6b5Su@1*g@08X7\s-7QP2"VqU)BS`75c=%aYSZ!QO2(.\R1la<Ka6LlTGNDQq?E,<a2Th93^E4=g93Zculrj'@\M4U`QiO5sO+V4)-Urj/VC.^aoNWn^bKI*]pkS$EY<K7b\J82%fdaV<c[]gYNYWOh\)[E&i;PH\-NmX&.fCm/H6a("lXBg8U/2f.Jj(Gh=7%+'i'D'_N^DYOA*\''[-cjhn\B7^VMYD*o>#Hl.UUR3;B/,HW4).3@4/Q&C0Ipm\l8M)[\6iSW[\Hkj/"NR]n+)37"o.sRo@9s>#b*)>ZA+dbW5,U6(_q^^U>GGJjZK]IieAr@#AQ>)^t8L(>?6)Wc(GB9[L#D,Z)HU*_\'W,^qjQ===Kb8J+ctiMP^Xp5Aa*=J-l0'"3!^!5=;hrc`W"/n:Otk4<3o#;?nji^>J#691WJ'2OP\=;!lE47c8KBnm#BN-3XW,0pNRp?AfJ_qNs2So<\&F&l*\j<'h:E(a`h=E\r_tic3SZ[s"H9@;-Qoh(GN^6IZKKK.^_`@10&CYg*D*"\sWQO1*_cDECE1S"1e$qXj/k#r,mR_%h,Fpf67^ie1J?_1o]2@gLY[,9Qf;"HJ.C(6="8n3l1_e5U:S7h%Hp7*@m:3Po*FljKSN*J(!$r$D^)n&!>\:h7<3X)Na%\,"dXI'<nd&qra4'S!I7'T-./"M3LN-J:\tWO)'W&8+upNqVXV.?0u*Pc[EEB2irD3p<._AX-F%+9e\Uo!/>@eS`DRA_j^J*Q`/@92M1XpYcTSN5NiHLdCsf,%BWprlp:US_=L/(h%NLM#BDa4Dr(\=.\N!B#hgqAT'?/B^7$.`HFq6:k-^-Lki+"fW!a:;<**g;6]nuR+TbZkNPY.0$YcCjXhEE[NpSk7EN+JGm5]BOC+kURCnPg:WA-X4'V$;gMN7,Z5uEY3eLF_dO#6&>Oag$D'>=tAMF:GKN"s'Jb?U:kFE-+F%i3=TOBatbEToh7WQV8\IS/GNajOs0lVs?1&?g\X;%$#>$A2DqJ:ZLeLm[)\7O(W8$E]ggl=+#k.?BU:Xj1oGb<`95mHUt/[rdU4B*^kE/gi]-S8rR,W+k1U1Wcn<*(93mrBpH%?m%\C)Lo9BT90=4S`a<Pr)1c>Kh\lJXc#K4Ini,FUY/`23^VgGSNG`>HW.XaquoTpBk,p<eUZTORMj<X*iS9)4jk40^X>03Po*F*!e@7lCuc6/89_&XF&\S[TnTL@#F8l%P`b)?uLqg*7RF5Pj_9"MHhNTaOQ4.4;V(PRomUh9=-]kH".5_&OJnD`R.[;m_HXQPHS$0<-T<),isfoHr^hDK9T<RM:f7,oYqYH-\OaJ0fc,JXuGg:$AYhRg7R(-fb*qQ8TqIm6F]:q`IHV!!5r]$$Yr:ni9,"9\T[$>1GU:I(_V?.3BHi&+_of90?X&$?dab(Q-Rj75H\mLA&!koJ68I1Mc/']?*@Vk>rP'$Y>`[/AIlV_efO,Da+U;gA_m`V:tl+-C(2s$_=OPV&H<O/7jtVaUg7S?;*;gOT'E2%kc2uI83!-F:Ei]'4Vo#_^lL,0IH,TukcX"RLTj3W_.6H.p[R+`XZ1GaAd]teP"#pVb%&hlQFGSs0&[ODWUR7ccB\Ut(eU>3V-2Wm@S_'gj5pWDTQqER0K%'#FdJH&gcURcL)2$X=jL$aAh1*M3&>EHljdW3<mSi2#V&4O_gP[i=16WAC^Dhj54$Gi'qj#-6QL\;[g[E?gRPQ8E20!@r85LiTR?B!U,RO583@%f$NnK$_<DGk063.j@tk4u&QGb.NcTlel8T>eHkAn00eh/bi[G8:Ph4T``Tn6G`hOH-D"?_l4n6J?SKaZ]^'CjAZEh.pW=uW,H-YH]c)h_9<$]ofT`fCJ&[`@R7b!/j-qi=.,ZH.f8.iYAe5;SbX@D,K=8HL*kUpXgbK:Su,BBDOp^BsO0_JdZJ_[^V:W0VG4OYJ[Fo*B$7oL!2+8[8#7oL!@I+&`P5+7@:ipEf`&`TRb#i?__6@:WA`ClO]ZQFu0E8X)UEJP-Ti9<_&\B+4*D<0(0^Geg2<S"43bF8\3oagh4rr+V]7M+!0rQ[KmjRm;e5)Z1\rO#,fY'`Q347H:hj(*r=m;'!,EEuhEVm?/Vikp>fi\o/@MnQT)rC.7hX*T+qKTWRBdd),g?eUhs#EH!g++IHYGP@a/Z++,8&'L#lQ#Us_)B+2uNZ0AMWW1(J\QCCZH[9(cT5b-qP@9>rG'\][7mschDZ9l`4^m3?iuDL23qe7&m0ib[YL^Smd8At=TCGGGe#,]24d"%.s/tpe;qgZO@r/4Nb+JqXFIXXngp&6N6Dkm3kW%a5$PeMX:,@kb(K`jE;.$(lr223Bbu>!9=>]5$8(al&4^f*EAYGEV^?_p9,bruTFm@i!nZbmd](CQA[r&"kpV"pn#9Dt5He#AKCnOFCnJAZV2C/~>endstream
-endobj
-97 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 4310
->>
-stream
-GatU7>Beg[&q9SY^rr=uFrcmYP'h?kVtFq;HYmnHp7/i^,\46T81dCnnc&A*J/#1Z76nsd,XIr=#(lq1hZ1O7LVML>+)_a;^Ht/7`!@$`g*"U%L/u'_S(5K-0>*+0Vt;KNLi_MYN!k`Yn3Roc4@1+N,[qU9Qpj2)jmtp$64_cVg7if0"'gn]G8NMRhrBOW(@D>SL:7k*MR`Wm,GDm!:W,^D;g8['+Z+s^'#F&@1^\m<0@]@n&Dd_<OFos&EM3t.@]^GQ>=2llEj>H)!q>/eCLI5!g4BW]#QM0([Ocr1@;H4B9n*YG4[^IkY?Rc&(MG,q6M2:7[T:[=Ou.?G<^Ee]?Pad'1a!c4?bmTK5&LT.grT`i8,t8KD.-8^hu0E*c+n:m8*5T=&"fJC7&rQ"l6e_gT]tcr-UL-[7FTl/?_Fm\LY`.cn@&-@r8qLDSh<.Z=uCRG>DI33bR6K'.$tg&pU#(W7iUcs*ZfdB^%m1"Dk:jL*j:&6>.R7cT\ssI`=c`(DJgNBDkQ:]p?i_"It#uK?/P[.s0tD)[p9C3M&7-DC6s?]9T7/:['T8[Z-\8n$_sqE1N$DRW#?!&_4WRI#`2s=TI5tN_G%E\DY#-%9p<97:fY\BD,jnDf"M5t/.;d+\;h[R,$)=8H@BOlI9*:E26("U<P9)L;B_GUBTq#T8l.(FFC!$M/TMQob?%[eGSc#FHA-:#k)2:F<-8KQ.Rsj"pJQpPMu!UV]MdL,eqi9X!J8:&PK#%nX]AHXaElEc$[g>3!_`bQM@5f%\pmFJ4I!gW.]uXJG"%\I7JSh[H*2r%3ss6Z#8-Y2hhQnWY:!$E"HdBPaDfue!JBVu&j-P<.Q@P5CIJIT%%(_[kfN-6_O8b!cnL:FY0AH5a[)pGP0!6?4'+es/6hCDNBYEBoJt0Z9j0%=Zn%D8X9/KE$AM5rntS78je0]\10s?Ci9I6hC\pOl@-uc=8n":gTOO8jWgkY'M]<Z!%e=#%9H7%:HZ$10q.-i[huEs#2Eq4li73TG)XNn$*"4bBPPliXZ-t>2c"ce5k0s3s8#,2BrmRe"eW[Bfio<J-Y4(g[O14S-?esSr=Xt*#1*mHlp]%b6?D3j<hgW)G]=o.2_@-&@`qX@Wkh7S"%7h'ph<]-n<5T'p)#GT1qj/#qo0mQG2t^q#,Cg^!:NhETi"JYI)DrUI/^5Wh0'4if>ZB*aR(`jdreRuM&)&XQa@7JFaDt8r*qMgn<RBV$?IZCe9r>.:+bcIt/9hBO>]9g8#HRF$jUKYE7=M&H==YQ]r.lLo_3#s,6L(_u[I:[2$V,e]JP?;<@+KeVi>@6-e6fa@A9$rlmM_*Oe>O2oH3dcm.3&kMB7S517ps'o4+uW,5H\]G-""9=A+.Hecn2ldLL]671Vfl>,I!j`0c-M`c8Bl1Z3?7(r&-J]bu.5c9c>4+iZ`kPV9Yu?+!4KfP`VN8H!S3An)>.Ok:/RShd=l.Vt$e5YcD&qekJ?CY5k:LAX]OmZXFS_<Mshj2FTXK8J[d+qZT&iIU87CTF(WS>DS&POnoi+qZJJ'k?mf>.o6IR4tA=,;\iSIHhARUpjT7d98b;2>pY=cR%cfmaDRsM8$-i&n3C#:Rm&g"YLaM/_Yd:p""1*BVC5C1^]E\^0J)ct+\5hte3%7;!20r)YlaNEaRq"4]p=NCnjgcAYD_cXD.WC:Jg]@?%]L89YZq!%f*2$@:@sPV2T:bff7r_p+kn,+/qK%Opn6\'ihWD\@'^.dR:SY;_B>5N4ZD,JG,"ngmJC-YoeZBD.aV6#j1WchL4\;*/kgq_qg;'S([3mSi+U+f`$B"pT9ac;Q^,_A**`VFD;<BJQ2$BFB'Eo0-`*J+FGpVVPcpQ)*iossTYs[p*2n_L!"',LFt8pLUX'-ckGTK7?oO5B]MB2Pkt;V5KLHlFn\\ZE"N9n+)oN2lE<1THOl/6-1Vk6%05U@am8:R!pj_\Y#7*hbf?G9dp9foY>F/5@$?-.%GS^Z1K_3Eo7ErELfVQfe,Jg_%VLg$H4r>AZ^qeit7;2OD?tGSK=]s?g`QBSlc,r5m1/6,ZgrcF3iae:Dk%(*A"EsWR*DELXG:3]J,(BWW:iR+(+^J#Srs0k@>oB&[KLAspblpUFDN&Cg*sE#h;qNr2p5^m_bHCRgY^_<o=bBEP7pms.N._S+"GpY'-&H+kP&S^f8E@k53l*Vfk(4g3-UtPcO+LiXP)Ws2%fFrg\o$'2E#`uu%'Z_h#gD"`3ZJ5cfS%"0C_`:/\uq&=&;Qgc+*;bJS\jn>GQuf*E!W?.[O8ND4nF$=(.at<2(olP5/UH$Bp_M^nR(202$A)&b.Ie]\lGRM./NS7Q/35Po%d>bOD_FYS7]'^F"F[ibGq/)F^Y<H]K<GUVLXdZYcSQAjqYYHUUp"i@+)L]dEQ/#1jSJ6koW,p4oFgp.^VMbFP</PF@656&*7j)'q#/k?2DfJrAgueOLXA?%JKGr[B%XaL'H;^AOg=&N!ITT)/Qn?Q!eOYS.T'jJ9SiN='aNF<Vd0lA?)E_PENKU[O`nNT\gIW?/4pf.\`"]_se'T6!n3"q74g+EO.bic!N=oei"n2)EN[^5P2@a#:*K&m7(R*Zg0#>395tq8XD#kL#bE'N3]%sM?jt'h8V#AVr4dE%gC8\RgKYAW"Y_up`uDYJ9X.DUTQi6ecd0X+q4$3giHU6HH``.9DZb\.ZOYX!h0N,_6=T>eJn&c/pfgo!oR$m!B(2$&<mX&XRBTHA4\rc.N$=!!B$,]6<UWs,3CGbCU7KTKUl_[s,kY)[6@d<dO\$sfHm5hC$_V;;RoQ/[!jg3@rh\^>E"b4]RYa=rAEUjE)#!SSB_c687t$#1Vi.),;:K+]?$$9Y;[VI4jb/BZ-UiM]AE,a4D1>\?rOlRQj]J(d/k5PKTZMgomdWE8*I&C8n\)I%+Go+/iWoRU9fdU\5jdtd^?YAn7+]HQ<issd6GK5Xhgld,;9opMo,^?Q39c!D2o<nQ\Ap/VmA@'UpHWM).7O%+]p_"Zcg7+M'&LPLfNFSNkHOH6+?6-(QO-NT)ghb*.il>AV"h6o)5jZHU>pV,YR_^3pkKGNl,)#PImj<0<+6R5q-k6p.%oF$-`4@b*:D2`P91";mj&%[l0X,Ho;2DW;+R&MX2EKBPEW<%p]_B"Opp'2mj,SbOOh;_>>tkG&ObR.fkWDLI0!4g</,K0?BuGn?ceXA./mZJfL+6bZrWhf2R08L8V0'82o<%e("Nj2^C1ZenD`mSlP0OX6(JA#-8aJb9_H_Mf7i\-_JZACl1@mLbBVhcroR/P#f!7lV[-9(WV?JdHPtn\:2s3K3N2#4N3=YYH(o?DcKu7\?J/[V8/;"+J>U8$IHk(VN"dmGm^V;8FS17WSe>H3E64g#u:<eir^UP>de4I,_Sm`_9PfmhNPm99H0gOSHfQe&j-D8-9),QTp$l&k`dI`?WEN9SQRSh<-B\q#QZG]IhuE)DpuYl4J9ju6b,"GVK,$Pho1j?_P^XaS(F[)ENQ:<<E`VQn]9aXEmR5N4"O&Q#J)LkSsIbpn/S[#i!>8MgpsAp!_N*e]$duh<ECk]EcX=/3VlbTl$@7eZdZmYAl$lsW,hbiL"8U,e,gmo6J7O*Si)UT9a)3NRS"rP#2!1""QiZ^=ldUO9]A=Iel2j&luR6kY4o#Kbf_.&?rOlRQr?_u?W'fo\E&=SL8-u:WF5'p;s=G2!1O@V^t`ZS9DjT+4N`''E:i<N(#,nciJ?Z.&::X\i!@Qkde7pfruR#&n'eAOMI!+*.AYat?^nYpeZ:0BL0F[ah!=!s.BTW":'(SufirO-WP7Woc60).Eju3e3l"Lsf^<]a[X9K(.$JSb%m0[CPP9g=e-1Hee#g>fXBW;c`'CM@h8T?fo!FnJj>;d3fX!K7!Yuh9@ph(a?'49W\a9l6WMDk>?6[B_Nu2dJcfRXPoIMTe`U5"2c0;3_mW3%7%;E^O#!;fYCo,>b"!D<uD@bs'^NG>-<tC)Xr(r&7IlqbIn&-NmOa].;HrQAoAc-T0GEg;A3DLb*M?^Pd,EJ9O@=-%_H-o1P/?l,3&<&]U8PDpO0fQ$(:#&M+a:atn@_gt.M?ZSpOVaHEApZ!99DV3K/?l,3&<&Xj1$]#A`"DTX^/:`T.p!IPl-;=LJb"O8$li)&(?fgKh.Cp^bc!_+*XJ>@2AI3_=W]DSI/^J@Y0Fa5rUmC&_]L9Ks0_7Cp&2df2(],e$$\gefRa%K[^:1QHA?U=.t^h/p4PiJ?,G/tk'D[4(1gWr22c+5_NnW1J%F([gbW\hi9k5L3C)f)q),;&p)9;ZP]eRfKq2'.L?gD%pcfJoHHc~>endstream
-endobj
-xref
-0 98
-0000000000 65535 f 
-0000000061 00000 n 
-0000000157 00000 n 
-0000000264 00000 n 
-0000000475 00000 n 
-0000000729 00000 n 
-0000001003 00000 n 
-0000001269 00000 n 
-0000001538 00000 n 
-0000001809 00000 n 
-0000002101 00000 n 
-0000002307 00000 n 
-0000002516 00000 n 
-0000002771 00000 n 
-0000003050 00000 n 
-0000003331 00000 n 
-0000003616 00000 n 
-0000003889 00000 n 
-0000004176 00000 n 
-0000004382 00000 n 
-0000004592 00000 n 
-0000004847 00000 n 
-0000005054 00000 n 
-0000005309 00000 n 
-0000005583 00000 n 
-0000005851 00000 n 
-0000006129 00000 n 
-0000006405 00000 n 
-0000006690 00000 n 
-0000006896 00000 n 
-0000007106 00000 n 
-0000007316 00000 n 
-0000007512 00000 n 
-0000007709 00000 n 
-0000007889 00000 n 
-0000008133 00000 n 
-0000008577 00000 n 
-0000008789 00000 n 
-0000009043 00000 n 
-0000009298 00000 n 
-0000009552 00000 n 
-0000009807 00000 n 
-0000010085 00000 n 
-0000010367 00000 n 
-0000010644 00000 n 
-0000010898 00000 n 
-0000011153 00000 n 
-0000011407 00000 n 
-0000011662 00000 n 
-0000011916 00000 n 
-0000012205 00000 n 
-0000012503 00000 n 
-0000012795 00000 n 
-0000013049 00000 n 
-0000013304 00000 n 
-0000013558 00000 n 
-0000013813 00000 n 
-0000014067 00000 n 
-0000014322 00000 n 
-0000014566 00000 n 
-0000014843 00000 n 
-0000015097 00000 n 
-0000015277 00000 n 
-0000015531 00000 n 
-0000015786 00000 n 
-0000016040 00000 n 
-0000016295 00000 n 
-0000016569 00000 n 
-0000016859 00000 n 
-0000017142 00000 n 
-0000017600 00000 n 
-0000018350 00000 n 
-0000034669 00000 n 
-0000034935 00000 n 
-0000036299 00000 n 
-0000037052 00000 n 
-0000051828 00000 n 
-0000052098 00000 n 
-0000053459 00000 n 
-0000054202 00000 n 
-0000083543 00000 n 
-0000083794 00000 n 
-0000084978 00000 n 
-0000085733 00000 n 
-0000104496 00000 n 
-0000104751 00000 n 
-0000106099 00000 n 
-0000106843 00000 n 
-0000126575 00000 n 
-0000126831 00000 n 
-0000128194 00000 n 
-0000128292 00000 n 
-0000128845 00000 n 
-0000128919 00000 n 
-0000129020 00000 n 
-0000129123 00000 n 
-0000129191 00000 n 
-0000133343 00000 n 
-trailer
-<<
-/ID 
-[<b6b467a87afe97db0e3ebb1a0f99c6ff><b6b467a87afe97db0e3ebb1a0f99c6ff>]
-% ReportLab generated PDF document -- digest (opensource)
 
-/Info 91 0 R
-/Root 90 0 R
-/Size 98
->>
+85 0 obj
+<</Type/FontDescriptor/Ascent 742.6758/CapHeight 638.1836/Descent -257.3242/Flags 5/FontBBox[-432.1289 -302.2461 677.2461 1011.23]/FontFile2 84 0 R/FontName/AAAAAA+Consolas/ItalicAngle 0/MissingWidth 549.8047/StemV 87>>
+endobj
+
+86 0 obj
+<</Type/Font/Subtype/TrueType/BaseFont/AAAAAA+Consolas/FirstChar 0/FontDescriptor 85 0 R/LastChar 127/Name/F6+0/ToUnicode 83 0 R/Widths[549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047 549.8047]>>
+endobj
+
+87 0 obj
+<</Type/Catalog/Lang(en)/Outlines 89 0 R/PageMode/UseNone/Pages 92 0 R>>
+endobj
+
+88 0 obj
+<</Author(Sabuhi Khamiyev \267 Farid Samadov \267 Yagub Khalilli \267 Sanan Hajiyev)/CreationDate(D:20261218213509+04'00')/Creator(NDWS | Applied Research)/Keywords(NDWS, wildfire spread, contributions, official test, validation, calibration, spatial coverage)/ModDate(D:20261218213509+04'00')/Producer(ReportLab PDF Library - \(opensource\))/Subject(Reliability of Next-Day Wildfire Predictions under Spatial Overlap and Limited Alert Budgets)/Title(Contribution report | Next Day Wildfire Spread)/Trapped/False>>
+endobj
+
+89 0 obj
+<</Type/Outlines/Count 2/First 90 0 R/Last 91 0 R>>
+endobj
+
+90 0 obj
+<</Dest[33 0 R/Fit]/Next 91 0 R/Parent 89 0 R/Title(Contribution report)>>
+endobj
+
+91 0 obj
+<</Dest[66 0 R/Fit]/Parent 89 0 R/Prev 90 0 R/Title(Individual statements)>>
+endobj
+
+92 0 obj
+<</Type/Pages/Count 2/Kids[33 0 R 66 0 R]>>
+endobj
+
+93 0 obj
+<</Length 2993/Filter/FlateDecode>>
+stream
+xœ¥ZësœFÿWæã=$Â¼¡êêªlINtç8ŠV±ë>©ÌJ$ì²Ö¶þûëæ9VŠ\^–¦»§§§¿öOò'ñBN|ø‡W.ˆ”ÊÓB*ïˆíËx\²PPâQúŒ$ð€ÊÈŽœ3êqrNážúž$)ÒÓ$†¯œPN$>¢DáäˆkyÊá+\ ž ŒÂ *Bµ ½Vß0JˆQ/á–â¸pm‰ÉÙþƒÐú_mŸ†)íÀ ÐÿQíÒpUµhx¯ >‘¶#Á¸”pü‚FãÐ$Yc5kh‡ý<C¹frrSÞßýðýÓo,¾Ûð§TÌc||wIþöéòËæïw¿“«;â©€qÉ'×Û	÷ì «u+»kn•ßÜfdëÔŽ>º¶Vp°" g€”µº³âÝÍÍÇë«Kr{µ¹zw{ñSgÑÌ¼Ð¢ ,Â€AgPàÃÂa0Ðj«–}#À*ÂüÀ,TGéà›‹|_éÃ±Jó=)Ì!/ªÎ°å©Jt¸Ù(A0(½5Y=¤YZ=“|K>™ïÕùeôL¾¤Y²MCn
+“¤1ŽY’ã>1Ù¢*2òËWSdÑDû„|Lwieò.3EEÞ“GS•­u·!pÀ í«Ö-TfÜùï&®êi•i•Ï+S«}.Áé:¤žö}È+L‡Æõ:T-Y¡C:‡:Ï9¦Úœ0Žê—SµEatEó”lbB(ÔD+&zÚ	1¾=_¶ËÇ:Ñ:_`½ˆ³^›Ca¢äôÀè4SÉa\WûþæÃn¬B)Šžqu@n]šØì r˜ÏÔJ.µ–)K­FË¤vÕúLCû|ÖiÚ:1º‚F\Ñ®¤Ö¼YÂl°`äþ 6E0,éÒo íø¹™Ù§hgFáÞÉP!&ByrÌÉ¿íM2#Åx0–ºÈ“¹1 %¹oë•"ÓäîŒ z,xõý`Štgö“î„d ÇB›,MÌ¿Ò“A~©žLa±³¦Dƒ“êñ&z8>¥ä¿OÑ.}6_Oî:„}>ô=ð0ŠäÃ©%& P 7ú¢Ñ‰5 !…CÙ >éçøÆD›ñÐ+¤
+Ÿ\ÀvÙN»Œªˆ@18DE„!p6YGl¡¬óOTB[Ø›kû¢‡ª(ºË§šÙ¨±jèµm\Û†66šûöÏ‹r`¥ßYy?š×÷˜Ö®5‘ 0ÍÄkBÚæc¾cæÝï¢ò‘\S,¹²ÎŠÑ›èuÝR¯¯¯½eY\²^ÖlÁÎ„@^½° SaôŒì„%H¦{rýÙ»š³­¶½ùîP¯8Œ2-+³Í(b^Ð`[]}ËI–?‚l“Ô·¬\ß1û¦	œ„<äÕù Ý-Z–‡ÕûÑ‹(Ý§ûGRXñNkLm¡¢V´]BÏÅ´ªÕÌÊ(ç3îòŸ‘Yv€L.{¸ŽDn°ï	Æºj¥@ohºq–äê,ç„êpò“KV³ Ìî"€ˆ„]²ÎHŸt“•´y(‡‚…ù2»þŽT`Áüt8VsiÒ6-§™ŠuŠ8õŒ|+òÊ,kqbÄË¸H©rPT÷¤‹ÄE-NìãŒ“¶^ F(¢%´ìºÒ/k±3 ?Vèé>öÃvÕF×B±n³ÕC¨@tJCô‰prÅ*[Ì¥šlzÚ	0x8×ÃÚ|ˆŠ4!›h%ù› §¡ŒŒL½ pægr
+zâß˜hóÑ¿ —½Ë*Sì!b¾Na¥#Ä¬LkŠô:.€¾°êì¾ÜJÎLTŒÂ|ÚJmKó¸Í‹)Öú/˜ØãÈ„½©îð±&F­£‡V¬3vE”…á L™×¤5L.ÚGÙ3ôÍ5Œàxds<²’ÞìKØzds…§er(< žò¤$àQìô­º•÷ô§2%nÏËcV5*>{ï¥ÑC¡]®`È•ænO´Ÿ>ãíQ{¢wõÖqSzäoŠä²{²sÏPlO¨"Ûô»Y6Á™¯‹e^)OèsêÏ¢íùx|åÌƒ
+œ#öl‡®íÉU° Š‹` ô¨‚3hHÜÆ
+èu–sBµ9yøPLÒ—ŸŸq-ºÐ=[†”¥®/[/Ÿ-ÅÂÀBÿËyÙ6aÛÿ?GUüZ¦ßÉ!J‹âNCvÔŽ(ÉÃ3€Y“xäÖÄy‘Ì†l+oÇ|º‡¹Ö>ÎËªN9Òìèu8aÿá†3„"Ý‰aŸ 'à6œåöø §½0imùÿ=ð!K³,}@`\Z@|«b“Ð×ÆÕ 0A§ ¡'Îñ‰„ÖÛ‚ã3ëløŒ”Í©ïb×Gs,LÞ´·U¬À bôÉÚ0®`ÇÊ|»Mc°ì;ÔZÿ}ÊÜÇuŸIË|¿&Ë¬cóâè¡9W¹/«cò¼&Lå ZWž&è[–Ct“ú®íœ/¸7!×Í‰ÂçëóÏk‡
+õvÒ×ûÊ<Â,¡8u?Û]´âXý;ñÏõ¨PºMÊö˜eËâà¦ÐírÏµçÚ#†ú8 «Ãsû»V=Ý6bˆrêƒ%rñdâ?Öz¾=]+&7€Çžò,YÇ.Î¤ÛØ€üÕÑ£y3„p\CýszâÙAÀ(aaŸ¨†ÚgÚcu–sBu8O?î|¡ïFèÇ…O—›<cz¨RŸ×›<ö‘eóº*1»|¹;:ÚD‰²ŒPFªÃóŒ<ÓlúJÅÑbG)&ÏK<qâ?¬·£41‡,n2…/¢·€„_.+q¢Rú´Cê‹É¡çÃ}ÅÑ¦oU{Ú[ UÖfjO~Š~ë»*í@I}-ü×"*ÙP¨dÐçøÆD›ïôƒºi—v\öÛù'S½„Q_“Ú=§«ßR–ö[ÊAøCÂu˜r©Y:66[°N8@}õ§kP Më¡€ùeGè‘÷ÍœÖD9€À7ÀÙ÷]£Z¤Ö&#ÆJ²o\š¯&ËÝôÍ²°ÔCÉi^¼o¶íÄ²4® ]°âü¸¯HxÖ z¨/4Ÿ½wËÀ™d»ÕOÒ²Šp#³5Qu„ž0íŽ
+{ª¡Y^6 ¨ªÌÃnÅ
+{¾˜%žÐÔþ¶äÅ3™=•mØ“þ²¹Û¼¹ï;‘çÊöÅ×ÿúë‡}þ\‚•¡OÕÛõ@l¤]ž€Xšªû£W…ÙÙÐ¤}ÚBã°©³œªÃyúùëDPÀ;Â-¢‰)ÓÇý2b¡‚;ÇÍ[«5ÄB¹õR²Ã•¦(òbù‡³°4QY—Â@cá9ä€f“ªUb'TÈ4©1)ãš{Ú°¬ÅÎ«öµf“—Ý+”m^,k°«?â8ù\‚r5ütdWßöˆ#€qß~Ž·ÎsHû9Þ:Ïf=Ç[ç¹ÄßÏñÖy®”#·£ñ‡{<Ù<ž¦ZA®zLÁ\ýPà™¢UbÚNÚaýgóñúòŠüø|¾æGªéò\;Úþ%$d¾2`Y¢˜’šiÎ|Í¾…•ñµFÍj.	»xßÕóû´–ÐÀÏÔ<ƒº kÞZ—a¾äÀ§j-TÅ®4Ê‚Î-X ày¨À8-à¹ BmëÏÚF°‰¢dý-NàBýÿîâê.U¶KonùÏÕÅùpýñjsZh “î|ê¨»¾ºº"õFú”ß0Ö ’°7S²ÿÙYCÓ¾õ³5äu–sBµ8Uýsº–s4HFw>ýÆç…÷\`ÝÂŸÖ–óz#4Ç.¡ñ8ÔyÎ1Õâ\²\€OÝ•p¶ZwP­ÝÒ|ÇXhÛ-ñ—µHs¬AÎÐ¡ÎrN¨ç’Ý2yü]wŒ??ƒÐö þ™m1äBCsìP"ð|‡:Ë9¡ZœŽÅ¿þwàÑL
+endstream
+endobj
+
+94 0 obj
+<</Length 3281/Filter/FlateDecode>>
+stream
+xœ¥ZkoÜ¸ý+üR`·u´$%QPH§ë¶‰½¶·Aý¢‘8¶6óZIãÄÿ¾çR‰ÔËv6A¢™£Kòè’¼÷ðjþ`0/ñÇ_ºúCåEA¨X¶e^D<L˜ç‡2	óDpÉÊ{{@%Û²7ÒLx>{#ð]p/d!¡±}&|Ò-ÁÝ ‹Ì´>>âŽ½€I ‘n:Ä'Ã-2ê ¾
+×–HÆØú¯L˜¿†_„GÚ‚ zÃ?jF¼"\•a£ïð˜ÅøŸÐ¤	ãJtâÓ"MCh)Ö² öxFø‘GWPyw÷Óù7Þ0¾[3ø3TÒ“||÷žýðéýçÛï~gwÌS±ôCt½ù'Ãp_Á¬£¶í¶ùªxóuÃn1OíèƒkËÂ‹Î 	!bÃ":±x{}ýŸË‹÷ìæâöâíÍùÏ'F3ÏEŒb0¢Ä'B1ÇÄÅIÜc†Õ²o°’	ž´¨;!zß\îòâ±Èé†UuZë­ÞÕÕ‰ÚòÃ†ärŽ©lºâ¸ïö³f•®YýPêêa¿É+–îr¶.êZç,K7ÅªLëb¿cÙ±|ÔÃ§(NØ#îäÍºØèê=èÓÀ)5]íë¦w•Þ®6M3q¦Ðp¿^Y‡¨uU7m½ö)Nó‚%¢W­EÐÓ½.÷¿ë¬f¥>ì«¢Þ—OÏ¸ÀÌNˆé‰áEœcÒÆi&)JT‹IkéD	–§ƒÎ[QÛã¨nâU>W¢§ÂfõŠú h­ž{Áê!ß%Ûi–§¦fgéo5{Ÿ>±ÏÅ&_¥f·‡R§ùËÐ©gú×íý'†?çû]]«£Y4?emM¬Ý…R‚<ãö]ø^gX.ºd’KõÌ®k™)«Ûˆ˜…‘Û-b4cÄËS‘ˆà}„J…?¸rÄsŒnÅ§˜æ„¼ˆ	U¿ú>^||wqcú;¿úøñòîÖzB»¡äÂmy~õéîæòÝ¯w—WŸfÚ¨hÐæúæê_çwìâ¿—ï/>_<‡D»‚p†:ìÉ„hÑÆ4•aOê6]
+öï‡t[<éÇ×¬ŸÞ§‚÷¾OëÔÄœ6v`õXRÆAIÐ¶ô+[¬åZçëäÅ@yWuâ÷îñ’‹š`¶5"‹ÎYŽQÇÒïÀða(a9OãsµÒê´ì¦l²PÔó€YÆ:o9DË²äù(nî×8È2„-×Þ±QÒØØNˆ¡5ÆŽ=¡s–cÔ±ä_t¬Mvå'i®FŽíÉöN°)ôŽí)ÌYQÇÒ"‹ø¤bå®n¢–}±·Þ%Ëö»G]Rz½ûp£³}‰t]ìê=Õ›ì!Ýíôæ”Ž¿èeuÝ'Üê°)ê&½+tQ—i±+v÷FNU]d[ïËAÌvé *-¿+­Ö‘T¹*SI”**Qk¥¥–<H$Wa„‡SZ
+ÿ$ùA«•iÁŽ£…@,ƒÈG…ok•›;±BZ|\ÉÆ´Çhd)1Ž{G oW£)÷Ñ—Í#ƒú‹(0=®f@#ðõ[ÿKû¤[F¥¾‡DªLrKr ¥RLKz¯rjV›u¹ß2Ì|Âc†	‚t)]²4ÏÑöRðù~{`Û´úRÁbÉí~ì{ñ‰Í)éä~þrŠ #CB¯œƒÞBKyiæÛ—gI([µfq¤›4YE#1·È%j—3q9îhÕÝãyª=ûª±>¨F<W
+…ALËãn¤ïZkò½¾ß¥•Þ;<VvÇbnË ®G $Ž^T§¾ ˜8A¾èwÙ)œµ€–†pÂãðAxÐ/•nrÍÌÜ‹\w¡§® ÁÁ‡§èáÃG}¨ÄÚsÐYËj[BEóÞ±ºé¼†×qªhVÂþXÓdtÄ}/‰D‚aç…“_ƒ%Íúlˆã¤ë ó–CÔ±ûG$Ã ])·‡­zöÃ±èé°×‹ß·Væ‡´,rv›nÓ|ÿ}’Ç—–äù¸Ï¨›mRTû]µ x¸%t–gJ_/xø„àá“‚‡OÈ>)x&-Ÿ<öÓ@ƒ£¼Ì'Ÿ<|BÆðIÁ3i¹,xdli™¤I’çCÁ#ã±à‘É”àéÐ9Ë1êX>#x²Ê2È×CÇZd;'8:ÇZæ,‡¨c¹@–…}ÈYé0Õi:rl¤NQ¦w>…cÇžÐ9Ë1j[Òˆß+ÎœqÉpÂÖ;Êí”÷ªdÀVcá@KÙ¹ÍŠçŸ>5"ì®Lw×V—&)SA¤m½ÞË7[Š‹©Xöjì‡S©…áp_Õ£rŒPŠ]ÉtAï0V×ê!{€)÷üjé¤ipK õÚç·Þ^ÿö#ÛSô°h•ø8òãîNe¦q(¾Ÿ‹ú©³J¯Iõ¡b¸
+â¬“KKd0@¯’Ší¡ÄøySfz{§Ç $‡YU|c‡´ ¯ÔéŽî–ûJŸ$›À$Íæ«$–›îAŒ}M+Òt<r‘Ili$UÄ!?sqOð˜“+,áE·„’³ÖNù£¯·¼D,!/G‘éªWK*Á– ,°e
+±©mtÞrˆÚ–þ²dò…%™®1§Ù"Íx
+‚´9D¯—‚Ø&m@È8è¼åµ-Å²^¢€×Mí•SËtTkå	{K.á` [Á.²Á9»!hÛ½R)á,5RJöz¥$kiþ/½?®¨:´)6›â»¤’ô-©tƒAº*pr}2›§©+"BÌK&),‘±â« L£WK&)Æ’IŠ)ÉÔ¡s–cÔ±|F29O#Åjû£R†E¶ÏÂbJ2Yæ,‡¨c¹,™Db©<Nq¤ÕˆD2!™ø¤dâBˆOJ¦IËg$“Cv¥U"Ó‘µÈöNà“’‰O!>)™&-—%“ˆ-É$£<KÖzäØx,™D2%™:tÎrŒÚ–±%™&k“MÖ*ÓùØ±=ÙÎ	…Î±…9Ë!j[ÆBß9ô]¶9’¾ÐGã/”¯¨\b¿1¼G{ù4R€„‹²Â·ªo]}Œ*cþ‰ÈojdÐQy ©N&¹©Æõµ4ª…ù¦æ·÷…Ò¦®FU¶ÿ¯Ú:›TkjE5<¥MÏ9°ŒÚsaÚû¦ú¶U8¿©*	¬¯6ìˆsË­a²Ts£¸ÓmËweh+•&›—Š'ñzÉ¶im«<S‰êJ–fPuÒ£lÔI¿ÇBmf¦UÛé¢Ã¹¥(å_XºÑeÍVÇü^×{ÛÔW×Íž÷3v]î¿[ÊX¿¾ù¤kRóPœR‚<æEU§»Úa[?,O¾H,Méž:	¿ µüv—nžª¢‚„ì*SKÊÑ‡PJ¢“^9ú‰,´õ T*wÐyË!j[ËÊQÊÈªÍ\û’ad_:í%cDØ aUÆ=_é%ó}‹Bµ¡¶¥Œ—ùò¤ç{…SÑ&=˜Eh”#•Âèß%“Ä3PhQ!ÉhƒsvCÐ¶ã‹„Eâüð Æ9.«éôTu—x0[¡ðCË¾ú¤",rç:qÐYËêXJë}út.²ìHçvØëu®× ;œNÿî— "°dn(hITökù)) -=˜"ÎëN¶¼\Ý
+9V·BN©Û³£Žå3êÖyš$Î³HÔ­E¶ÏërJÝZæ,‡¨cùŒºå¶ºÍÃ4”þH„ñ±ºbJÝvèœåu,ŸS·6Y
+øÈ±|¬n
+½cÅX³,‡¨cù'Þ€:»îÉ·Ø´ï5Ëâ¾@"cýÞéªG›ýþ`‚N«#Õ†Ú Ò‡²LožšªþF/@Ñ’ŒœVcBUuëªvi›Ô3Í6éDKÇ§-é5™ºÞ3Ø[zOGhÇ+ƒF¨‰òÑ}³¸ÈDZR©©>Ð •ÞÐ/¤¨{“ûbW›W»¸¥!LÿŒa„MjJ}†iQÒ[Ì¼ÈL]ÉcW;ByK&¹¿ïª´)EBjL•é‡8]•ðíõ©PCwÒ×‰Zá¼ÀqÖÉ®tZfîÏß$^(ÝX¯Ï7˜nŠJtÞrˆÚ–á²Ä¾Ukê}Í¼ök"Âîäñ°µjc‰,p*^Øñ:o9DmK¹6F{¿“¨—»µ.5í‡*+‹CÝ‘†fŠCtf©’ ¢avÅ+ð©‚f¡ó–CÔ±|eu,Ç¿Âë°¦“×ü~LÖÑnÏ¯®/^£ÓM¹Ý¼8A0’ó¬z„€<}:C¤,wpâ(÷_ÍÞÚˆæB§¦ÞD›ˆ”–´s‹ªh_'hÚ‰æ¥FºE K§møËÿô§±k
+endstream
+endobj
+
+xref
+0 95
+0000000000 65535 f 
+0000000042 00000 n 
+0000000232 00000 n 
+0000000465 00000 n 
+0000000718 00000 n 
+0000000963 00000 n 
+0000001211 00000 n 
+0000001461 00000 n 
+0000001732 00000 n 
+0000001916 00000 n 
+0000002103 00000 n 
+0000002337 00000 n 
+0000002595 00000 n 
+0000002855 00000 n 
+0000003119 00000 n 
+0000003371 00000 n 
+0000003637 00000 n 
+0000003822 00000 n 
+0000004011 00000 n 
+0000004245 00000 n 
+0000004431 00000 n 
+0000004665 00000 n 
+0000004918 00000 n 
+0000005165 00000 n 
+0000005422 00000 n 
+0000005677 00000 n 
+0000005941 00000 n 
+0000006126 00000 n 
+0000006315 00000 n 
+0000006504 00000 n 
+0000006679 00000 n 
+0000006855 00000 n 
+0000007014 00000 n 
+0000007237 00000 n 
+0000007656 00000 n 
+0000007889 00000 n 
+0000008123 00000 n 
+0000008356 00000 n 
+0000008590 00000 n 
+0000008847 00000 n 
+0000009108 00000 n 
+0000009364 00000 n 
+0000009597 00000 n 
+0000009831 00000 n 
+0000010064 00000 n 
+0000010298 00000 n 
+0000010531 00000 n 
+0000010799 00000 n 
+0000011076 00000 n 
+0000011347 00000 n 
+0000011580 00000 n 
+0000011814 00000 n 
+0000012047 00000 n 
+0000012281 00000 n 
+0000012514 00000 n 
+0000012748 00000 n 
+0000012971 00000 n 
+0000013227 00000 n 
+0000013460 00000 n 
+0000013619 00000 n 
+0000013852 00000 n 
+0000014086 00000 n 
+0000014319 00000 n 
+0000014553 00000 n 
+0000014806 00000 n 
+0000015075 00000 n 
+0000015337 00000 n 
+0000015771 00000 n 
+0000016515 00000 n 
+0000032827 00000 n 
+0000033074 00000 n 
+0000034383 00000 n 
+0000035130 00000 n 
+0000049899 00000 n 
+0000050150 00000 n 
+0000051456 00000 n 
+0000052193 00000 n 
+0000081527 00000 n 
+0000081759 00000 n 
+0000082888 00000 n 
+0000083637 00000 n 
+0000102393 00000 n 
+0000102629 00000 n 
+0000103922 00000 n 
+0000104660 00000 n 
+0000124385 00000 n 
+0000124622 00000 n 
+0000125930 00000 n 
+0000126020 00000 n 
+0000126552 00000 n 
+0000126621 00000 n 
+0000126713 00000 n 
+0000126807 00000 n 
+0000126868 00000 n 
+0000129932 00000 n 
+
+trailer
+<</Size 95/Info 88 0 R/Root 87 0 R/ID[<B6B467A87AFE97DB0E3EBB1A0F99C6FF><D619BB3412C50C52E76A34EAE05BB233>]>>
 startxref
-137745
+133284
 %%EOF

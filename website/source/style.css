@@ -143,9 +143,16 @@ nav,
 .expanded .top {
   border: none;
 }
-.brand img,
-.end img {
-  width: clamp(138px, 10.7vw, 182px);
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 19px;
+  font-weight: 600;
+  color: white;
+}
+.brand img {
+  width: 26px;
 }
 nav {
   height: 100%;
@@ -1308,9 +1315,6 @@ dialog::backdrop {
   }
   .wrap {
     width: 89.5%;
-  }
-  .brand img {
-    width: 124px;
   }
   .github {
     font-size: 0;
