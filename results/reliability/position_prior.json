@@ -1,0 +1,41 @@
+{
+  "split": "NDWS official test",
+  "center": {
+    "train": {
+      "tiles": 14979,
+      "tiles_with_fire": 13273,
+      "center_fire": 12678
+    },
+    "val": {
+      "tiles": 1877,
+      "tiles_with_fire": 1673,
+      "center_fire": 1599
+    },
+    "test": {
+      "tiles": 1689,
+      "tiles_with_fire": 1487,
+      "center_fire": 1421
+    }
+  },
+  "models": {
+    "all_targets": {
+      "overall": 0.17089439462864964,
+      "new_fire": 0.154911817071784,
+      "distant_new": 0.12112370966404362,
+      "outer_distant_new": 0.0023472580033351495,
+      "recall_1pct": 0.2206715666065284
+    },
+    "new_fire": {
+      "overall": 0.17081330995680427,
+      "new_fire": 0.15488446253991076,
+      "distant_new": 0.12115457251680001,
+      "outer_distant_new": 0.0023081450704730815,
+      "recall_1pct": 0.22064363615091911
+    }
+  },
+  "cross_split_links": {
+    "train-test": 0,
+    "val-test": 0,
+    "train-val": 0
+  }
+}

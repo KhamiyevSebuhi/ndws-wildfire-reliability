@@ -14,7 +14,8 @@
 Sections 1–7 use NDWS validation labels for new measurements. Training inputs define the
 environmental groups. The histogram and pixel-level analyses use different
 bins and tile sets. Section 5 also audits previously published aggregate
-benchmark scores. Only the optional replays in sections 8, 10, 11 and 12 open saved test arrays.
+benchmark scores. The optional replays in sections 8, 10, 11 and 12 open saved test arrays, and the position and
+retraining modules in section 12 score the test tiles again.
 
 For the current paper, start with [section 12](#12-reproduce-the-official-test-paper).
 For the earlier validation comparison, see
@@ -867,7 +868,8 @@ test gap for the four-model ensemble was 5.39 points smaller than for
 proximity U-Net (four-model minus proximity, 95% interval −7.72 to −3.16
 points). We resample 292 whole pairs 10,000 times, keeping both models
 and both views together. The surrounding scene changes with position.
-Neither the source of the gap nor independence across events is guaranteed.
+This comparison alone does not identify the source of the gap. The controls in
+section 12 test it. Independence across events is not guaranteed.
 
 ### Equal alert capacity
 
@@ -893,9 +895,9 @@ reference. The test results do not set an operational alert policy.
 
 From the repository root, run `python -m analysis.paper` for the offline
 calculation. It checks the records in sections 8–11, derives the main
-results, rebuilds all 12 table bodies in memory and compares the rows
+results, rebuilds all 19 table bodies in memory and compares the rows
 to the TeX source. It also checks the two architecture drawings by hash.
-This is an aggregate check with NumPy. The historical integration checker
+This is an aggregate check with NumPy and SciPy. The historical integration checker
 in section 5 belongs to the earlier validation manuscript.
 
 For full verification install the pinned analysis dependencies first.
@@ -912,15 +914,15 @@ rule against their archived results. For the sixteen individual predictors
 only aggregate test evidence is available. The replay does not train a
 model or choose parameters. Use `--handoff PATH` to change the input root.
 For a separate export of table rows and result plots, use
-`python -m analysis.paper --write handoff/paper`. The three plot panels
-are pages 1–3 in the figure PDF. The separate model diagrams use validation
+`python -m analysis.paper --write handoff/paper`. The four plot panels
+are pages 1–4 in the figure PDF. The separate model diagrams use validation
 tile 1370 only to illustrate the network and the averaging operation.
 
 ### Source and interpretation
 
 - Tables I–II use the internal validation assessment. The old 25 runs and
   auxiliary ablation remain validation results.
-- Tables III–V and Figure 3 compare the frozen predictors and matched
+- Tables III–VI compare the frozen predictors and matched
   seeds. The test persistence control is computed directly from the
   official masks. It predicts fire exactly when today's fire mask equals
   one, then drops unknown next-day labels as in the team baseline.
@@ -928,13 +930,76 @@ tile 1370 only to illustrate the network and the averaging operation.
   61,328 and 23,003. For this binary score, AP equals precision times
   recall plus the positive fraction times one minus recall. New-fire AP
   equals the positive fraction because all eligible scores are zero.
-- Tables VI–VIII and Figure 4 use the calibration and cutoff definitions in
+- Tables XVI–XVIII and Figure 6 use the calibration and cutoff definitions in
   section 10. The paired differences keep both models in every draw.
-- Tables IX–XII and Figure 5 use section 11. The paired sample contains
+- Tables VII–IX, Table XIX and Figure 3 use section 11. The paired sample contains
   2,691 positive locations, a subset of 60,758 new positives. The whole-slot
   ranking benchmark and fractional budget experiment have separate rules.
+- Table X comes from `analysis.context_control`, Table XI from `analysis.padding_control`, and
+  Figure 4 from both. Table XII comes from `analysis.shift_training` and Table XIII from
+  `analysis.retraining_checks`. Figure 5 uses the last two records. Table XV comes from
+  `analysis.offcenter`, `analysis.window_average` and `analysis.today_center`. The terrain clusters, the single networks on
+  shifted windows and the AP intervals between the ensembles come from `analysis.dependence`. Its `--moved`, `--away` and
+  `--share` update one part of the record each. Without `--run`, these modules only read the saved records. Table XIV comes from `analysis.segformer_training`, which repeats the three schemes and the checks with
+  SegFormer-B0. `--train --part 0 2` and `--train --part 1 2` share one GPU, then run `--evaluate`. It needs the
+  pinned `nvidia/mit-b0` file at the path and SHA-256 in `src/models/segformer.py`.
+  `python -m analysis.shift_training --train` trains the nine networks on a GPU and
+  `--evaluate` scores them. Weights go to the ignored `handoff/shift_training/`,
+  and the saved record holds their hashes.
+- The position-only row of Table III comes from `analysis.position_prior`, Table IV from
+  `analysis.huot_comparison` and the terrain, cutoff and overlap numbers from `analysis.split_audit`.
+
+### Weights for the position analyses
+
+Without `--run` these modules only read their saved records. A new run needs these files.
+
+| Files | Expected location |
+|---|---|
+| Processed NDWS arrays | `../ndws-wildfire-reliability/data/processed` |
+| Proximity release (commit `f3de413`, `models/NDWS_Sanan_v1`) | `../ndws-wildfire-reliability/models/NDWS_Sanan_v1` |
+| Four-model weights (GitHub release `trio-a1-weights`, unpacked) | `handoff/trio_A1_weights` |
+
+Run the modules in this order. `offcenter` reads the networks of both training modules.
+
+```bash
+python -m analysis.position_prior --run
+python -m analysis.huot_comparison --run
+python -m analysis.split_audit --run
+python -m analysis.context_control --run
+python -m analysis.context_control --run --model trio_A1
+python -m analysis.padding_control --run
+python -m analysis.shift_training --train
+python -m analysis.shift_training --evaluate
+python -m analysis.retraining_checks --run
+python -m analysis.segformer_training --train
+python -m analysis.segformer_training --evaluate
+python -m analysis.offcenter --train unet
+python -m analysis.offcenter --train segformer
+python -m analysis.offcenter --run
+python -m analysis.window_average --run
+python -m analysis.today_center --run
+python -m analysis.dependence --run
+```
+
+One U-Net takes about 5 to 8 minutes and one SegFormer about 5 on a laptop RTX 4050.
+`python -m analysis.context_control --run` covers proximity. Add `--model trio_A1` for the
+four-model ensemble. Every run that uses this ensemble or a SegFormer also needs `transformers==4.57.3`,
+which `analysis/requirements.txt` does not install. The retrained networks
+were trained with Python 3.14 and PyTorch 2.13 on one CUDA GPU. A repeated training run may not match bit for bit.
 
 For the manuscript, run `tectonic report.tex` in `report/` with IEEEtran
 available. The standalone typesetting step uses the saved rows and plots.
 Times New Roman was used for the checked PDF. Font substitutions can
 change the pagination.
+
+## IGARSS version
+
+`report/igarss/hajiyev.tex` is the four-page conference version of the report. `igarss.py` draws its three figures and writes the rows of
+both tables from the saved records. `tests/test_igarss.py` compares the text with the records and the PDF with the paper kit.
+
+```bash
+python -m analysis.igarss --write report/igarss
+cd report/igarss && xelatex hajiyev && bibtex hajiyev && xelatex hajiyev && xelatex hajiyev
+```
+
+`--example` scores the two test tiles of its first figure again. It needs a GPU, the original data and the released weights.

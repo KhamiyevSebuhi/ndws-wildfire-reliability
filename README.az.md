@@ -75,9 +75,11 @@ Qalan 789 xəritədə hər model üçün ümumi F1-i maksimum edən həddi və k
 
 Xəritələri bir-birinə nəzərən sürüşdürdük. Sahənin ən azı yarısında 12 giriş kanalının hamısı tam uyğun gələndə xəritələri cüt hesab etdik. Beləliklə, eyni gündə eyni məkanı iki fərqli mövqedə müqayisə edə bildik.
 
-Ağ dairələr eyni nöqtəni, mavi çərçivə 32 × 32 piksellik mərkəzi göstərir. 292 xəritə cütündə 2 691 yeni yanğın pikselini izlədik. Mərkəzdən kənara keçəndə Proximity U-Net-in aşkarlama payı **44.15%-dən 12.26%-ə**, dörd modelin birgə nəticəsi isə **44.70%-dən 18.21%-ə** düşdü. Xəritə sürüşəndə modelin gördüyü ətraf da dəyişir.
+Ağ dairələr eyni nöqtəni, mavi çərçivə 32 × 32 piksellik mərkəzi göstərir. 292 xəritə cütündə 2 691 yeni yanğın pikselini izlədik. Mərkəzdən kənara keçəndə Proximity U-Net-in aşkarlama payı **44.15%-dən 12.26%-ə**, dörd modelin birgə nəticəsi isə **44.70%-dən 18.21%-ə** düşdü. Yalnız bir xəritədə görünən ətrafı gizlədəndə fərq qalır. Xəritənin kənarını uzaqlaşdıranda və ya sıfırlarla doldurma əvəzinə ən yaxın xananı təkrarlayanda isə fərq demək olar ki, itir. Deməli, modellər xəritənin kənarını ipucu kimi istifadə edir.
 
-Dörd modelin birgə proqnozu 737 pikseli yalnız mərkəzdə, 24 pikseli isə yalnız kənarda aşkarladı. Mərkəzdə yanlış xəbərdarlıqların sayı da artdı. [Məqalə, cədvəl X–XI](https://ndws-wildfire.pages.dev/assets/paper.pdf#page=6)
+Dörd modelin birgə proqnozu 737 pikseli yalnız mərkəzdə, 24 pikseli isə yalnız kənarda aşkarladı. Mərkəzdə yanlış xəbərdarlıqların sayı da artdı. [Məqalə, cədvəl VIII–IX](https://ndws-wildfire.pages.dev/assets/paper.pdf#page=7)
+
+**Bu ipucu olmasa nə baş verir?** NDWS xəritələrinin çoxu sabahkı yanğının ətrafında mərkəzlənib. Proximity U-Net və SegFormer-B0 modellərini təsadüfi 32 × 32 kəsiklərlə yenidən öyrətdik. Fərq bağlandı, amma rəsmi xəritələrdə AP 0.11 və 0.07 azaldı. Təsadüfi sürüşdürülmüş xəritələrdə isə nəticə tərsinə çevrildi: kəsiklərlə öyrədilən U-Net 0.28, tam xəritələrlə öyrədilən 0.14 AP aldı. [Məqalə](report/report.pdf) · [Sınaqları təkrarlamaq](analysis/README.md)
 
 ## Xəbərdarlıqların sayı məhdud olanda
 
@@ -141,12 +143,10 @@ python -m pip install numpy==2.4.6 scipy==1.17.1
 python -m analysis.reproduce
 ```
 
-Yekun məqalədəki 12 cədvəli saxlanmış nəticələrlə tutuşdurmaq üçün `python -m analysis.paper` əmrini işlədin. Bu yoxlama modelləri test xəritələri üzərində yenidən işə salmır.
+Yekun məqalədəki 19 cədvəli saxlanmış nəticələrlə tutuşdurmaq üçün `python -m analysis.paper` əmrini işlədin. Bu yoxlama modelləri test xəritələri üzərində yenidən işə salmır.
 
 Proqram qərar hədlərini və kalibrasiyanı 789 xəritədə hesablayır, sonra 625 xəritədə nəticələri yoxlayır. Bu bölmədə uzaq yanğınların aşkarlama payı müvafiq olaraq 19.76% və 17.11%-dir. Yuxarıdakı test cədvəli fərqli nümunələri əhatə edir.
 
 [Yekun hesabat](report/report.pdf) · [Təlim və məlumatların hazırlanması](README.md#reproduce-the-validation-study) · [Analiz kodu](analysis/README.md) · [Komanda üzvlərinin töhfələri](contribution_report.pdf)
-
-**AI Academy · Deep Learning · Team 07**
 
 Səbuhi Xamiyev · Fərid Səmədov · Yaqub Xəlilli · Sənan Hacıyev

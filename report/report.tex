@@ -3,14 +3,22 @@
 \input{generated/dataset_stats}
 \graphicspath{{figures/}}
 \input{reliability/test_results}
-\title{Reliability of Next-Day Wildfire Predictions\\under Spatial Overlap and Limited Alert Budgets}
+\title{Position Bias from Fire-Centered Tiles\\in Next-Day Wildfire Prediction}
 \usepackage{fontspec}
 \usepackage[hidelinks]{hyperref}
 \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{DejaVu Serif}}
-\author{\IEEEauthorblockN{Sabuhi Khamiyev\qquad Farid Samadov\qquad Yagub Khalilli\qquad Sanan Hajiyev}}
+% One more line per page makes room for the affiliations.
+\addtolength{\textheight}{\baselineskip}\addtolength{\topmargin}{-.5\baselineskip}
+\author{\IEEEauthorblockN{Sanan Hajiyev\IEEEauthorrefmark{1}\qquad Sabuhi Khamiyev\IEEEauthorrefmark{2}\qquad Farid Samadov\IEEEauthorrefmark{2}\qquad Yagub Khalilli\IEEEauthorrefmark{3}}
+\IEEEauthorblockA{\footnotesize \IEEEauthorrefmark{1}Department of Information Technologies in Public Administration, Academy of Public Administration\\
+under the President of the Republic of Azerbaijan, Baku, Azerbaijan (k231.sanan.haciyev@teams.dia.edu.az)\\
+\IEEEauthorrefmark{2}Department of Digital Technologies and Applied Informatics, Azerbaijan State University of Economics,\\
+Baku, Azerbaijan (Khamiyev.Sabuhi.Jamil.2023@unec.edu.az, Samadov.Farid.Ali.2023@unec.edu.az)\\
+\IEEEauthorrefmark{3}Department of Engineering Mathematics and Artificial Intelligence, Azerbaijan Technical University,\\
+Baku, Azerbaijan (yagub.khalilli.rt@student.aztu.edu.az)}}
 \hypersetup{
-  pdfauthor={Sabuhi Khamiyev and Farid Samadov and Yagub Khalilli and Sanan Hajiyev},
-  pdftitle={Reliability of Next-Day Wildfire Predictions under Spatial Overlap and Limited Alert Budgets}
+  pdfauthor={Sanan Hajiyev and Sabuhi Khamiyev and Farid Samadov and Yagub Khalilli},
+  pdftitle={Position Bias from Fire-Centered Tiles in Next-Day Wildfire Prediction}
 }
 \XeTeXgenerateactualtext=0
 \begin{document}
@@ -20,50 +28,60 @@
 
 \par\noindent\normalfont\normalsize
 \textbf{\textit{Abstract}}\textemdash\ignorespaces
-How does next-day fire detection vary with position in a satellite image? We study two fixed ensembles on
-the Next Day Wildfire Spread benchmark. Overlapping images let us compare central and outer views of the same locations.
-We select thresholds and calibrate scores on 789 validation tiles.
-On 1,689 official test tiles, the four-model ensemble reaches
-0.38207 average precision and the proximity U-Net reaches 0.37176.
-Both assign more accurate probabilities after calibration.
-Across 292 matched test pairs, the four-model ensemble detects
-44.70\% of new fire pixels in central views and 18.21\% in outer views.
-We then limit alerts to 2\% of observed pixels. Reserving one tenth
-of this capacity for distant outer locations increases detections
-there from 6 to 587, with about 1,794 fewer detections overall.
-We quantify the cost of extending coverage under a fixed alert budget.
-\href{https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability}{Project repository}
-{\urlstyle{same}\url{https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/v1.0-final}}.
+Next-day wildfire models are usually scored with one average over all pixels,
+which hides whether a prediction depends on position in the image tile. We test this on the Next Day Wildfire Spread
+benchmark, whose tiles are mostly centered on next-day fires. Overlapping test tiles
+show the same pixels at different positions. A four-model
+ensemble detects 44.70\% of new fire pixels
+in the central part of a tile and 18.21\% of the same pixels in the outer part. A U-Net ensemble that also sees the distance to today's
+fire detects 44.15\% and 12.26\%. The gap remains when both views contain identical information. It nearly vanishes when repeated edge values replace zero padding, which also lowers average precision by about 0.10.
+Retraining a U-Net and a SegFormer on random crops closes the gap. Averaging the predictions of a full-tile network over shifted windows also closes it.
+On the original tiles, both remedies cost 0.11 to 0.12 average precision in the U-Net and 0.07 in SegFormer.
+On randomly shifted tiles the order reverses. The U-Net scores 0.28 when trained on crops and 0.14 on full tiles.
+On windows centered on today's fire it is 0.27 against 0.20, but on smaller windows the U-Net gains little or nothing.
+The benchmark thus rewards knowing a center that tomorrow's fire defines.
+Calibration improves the probabilities but not the alerts, and reserving alerts for distant outer pixels costs more detections than it adds.
+We recommend reporting scores by tile position and testing models on shifted windows.
 \par
 
 \vspace{0.6em}
 \begin{IEEEkeywords}
-wildfire spread, semantic segmentation, calibration, spatial dependence,
-average precision
+wildfire spread, semantic segmentation, position bias, calibration,
+spatial dependence
 \end{IEEEkeywords}
 
 \section{Introduction}
-Two satellite windows can show the same burning location, near
+Two satellite windows can show the same location that will burn, near
 the center in one view and near the edge in the other. A score
-averaged across the two views can hide opposing decisions.
+averaged across the two views hides whether a model finds the fire in one
+view and misses it in the other.
 
 The Next Day Wildfire Spread (NDWS) benchmark pairs daily fire masks
 with weather, vegetation and terrain data~\cite{huot2022ndws}.
 Recent work on NDWS has compared model architectures and examined
-the calibration of their predictions~\cite{esparza2026modular}.
-A different question arises when a team can inspect only a small
+the calibration of their predictions~\cite{esparza2026modular,kumar2025stochastic}.
+Its fires are concentrated near the tile center~\cite{huot2022ndws}, and models learn to predict
+fire there~\cite{fitzgerald2023attention}. We found no wildfire study that compares the decisions for the same burning pixel at two positions in the tile.
+A practical question follows when a team can inspect only a small
 fraction of a map. Which locations will receive an alert when the
 same model sees a different window, or when the team changes how
 it spends a fixed alert budget?
 
-We remove overlapping tiles from threshold fitting, then use
-overlaps within the test set to compare two views of the same
-pixel. A local logistic model checks alignment on validation.
-
-We examine three retrospective hypotheses. Recall falls in
-outer views of the same locations. Calibration reduces mean
-squared probability error. Reserving alerts for distant outer
-locations increases their coverage at a cost in total detections.
+We ask four questions. Does recall change when the same location
+moves from the center of a tile to its outer part, and why? What is lost and gained by training without this position cue? Does
+calibration correct the probabilities, and does it affect the gap?
+What does it cost to reserve alerts for distant outer locations?
+The analysis is retrospective and makes four contributions.
+\begin{itemize}
+\item A matched-view test that compares decisions for 2,691 new
+fire pixels at two positions in the tile.
+\item Controlled interventions on both frozen ensembles that hold the visible
+information fixed, move the tile border, paste one crop at nine positions or replace zero padding.
+\item A retraining experiment with two architectures that varies where fires fall in the training tile, and a comparison on moved windows that measures what removing the position cue costs and gains.
+\item An assessment of calibration and of a reserved alert share on the
+official test split, with a baseline that uses tile position alone.
+\end{itemize}
+We also compare both ensembles with published NDWS models. Two side experiments document how the predictors were built and do not bear on the position questions. One adds a loss on the number of new fire pixels, and the other adds training masks from the FireComp dataset.
 
 \begin{figure*}[t]
 \centering
@@ -74,25 +92,41 @@ Block sizes are schematic. The auxiliary head estimates a log count during train
 \end{figure*}
 
 \section{Related work}
-Huot et al.~\cite{huot2022ndws} compared a spatial neural network
-with logistic regression and random forests on NDWS.
+Huot et al.~\cite{huot2022ndws} compared a convolutional autoencoder
+with logistic regression and random forests on NDWS. They noted that
+fires are generally centered in the tiles and trained on random crops
+to counter this. Fitzgerald et al.~\cite{fitzgerald2023attention}
+mapped the same concentration and found that models often guess fire
+in the middle. They also scored new fire pixels separately. Other wildfire studies crop or shift their
+patches at random for the same reason~\cite{kondylatos2023mesogeos,anastasiou2026spread,guillen2026afseq}, but these three report no comparison with and without it.
+We add a paired test on identical pixels and an intervention on the tile border.
 WildfireSpreadTS organizes daily observations around 607 fire
 events~\cite{gerard2023wildfirespreadts}. WSTS+ extends its
-temporal coverage and evaluates longer histories~\cite{lahrichi2026wstsplus}.
-Our analysis asks how a prediction changes across views on
-the same day.
+temporal coverage and compares one-day with multi-day
+inputs~\cite{lahrichi2026wstsplus}. Our analysis stays within one day.
 
 Spatial dependence can distort evaluation~\cite{roberts2017spatial}.
-Convolutional networks can also infer position from image
-boundaries~\cite{kayhan2020position}. We link matching windows
-and measure recall where the same pixel changes position.
-A shifted window changes the wider context as well.
+Convolutional networks can also infer position from zero padding and image
+boundaries~\cite{islam2020position,kayhan2020position,islam2024padding}. Zero padding can carry position in vision transformers too~\cite{chu2023cpvt}. In remote sensing, Huang et al.~\cite{huang2018tiling}
+showed that a predicted label depends on the place of the pixel in the input patch and traced this to zero padding and strides.
+Tiling also changes the output of medical segmentation networks~\cite{reina2020tiling}. Szab\'o and Horv\'ath~\cite{szabo2022centered}
+found that U-Nets trained on centered objects lose accuracy near the border, and that other object positions in training reduce this.
+Closest to our work, Lin et al.~\cite{lin2024shortcut} show that zero padding and centered training images together form a shortcut in medical segmentation.
+Their U-Net loses accuracy away from the center, and random cropping prevents this.
+We therefore claim neither the mechanism nor random cropping as new. We measure the effect on a wildfire benchmark for identical pixels, separate the position of a pixel from its visible
+context and report what removing the cue costs and gains in a U-Net and a SegFormer.
+
+In concurrent work, Tausif and Auntik~\cite{tausif2026transfer} find that a network trained on random NDWS crops reaches almost the same average
+precision on random and on fire-centered WildfireSpreadTS tiles. They attribute this to random crops removing the center bias of NDWS. They do not compare the same pixels at two positions.
+A public course project by Wu~\cite{wu2026advance} documents the burning center pixel of NDWS, scores a position-only map and shifts validation tiles by a few cells. It reports pooled AP and neither compares decisions for the same pixels nor tests the tile border.
 
 Guo et al.~\cite{guo2017calibration} compare classification confidence
 with correctness. We compare the probability assigned to fire
 with its observed frequency, including pixels predicted clear.
+Kumar et al.~\cite{kumar2025stochastic} report calibration error on NDWS
+for several networks. On WildfireSpreadTS, Gopakumar and Pannozzo~\cite{gopakumar2026bench} find that the ranking of models depends on the metric. We show that it also depends on where the tile is cut.
 Where Esparza et al.~\cite{esparza2026modular} change the predictor,
-we hold its scores fixed and change which pixels receive alerts.
+we hold the scores of our own ensembles fixed and change which pixels receive alerts.
 
 \section{Data and design}
 
@@ -102,10 +136,17 @@ because daily fire masks and environmental measurements share a
 grid, so we can evaluate new detections by distance and weather.
 Our processed files contain \NTotal{} map pairs from the contiguous
 United States in the original splits (\NTrain{} train, \NVal{}
-validation, \NTest{} test). We also used
-FireComp~\cite{firecompdata}
-masks, adapted to the NDWS grid for training only. Both datasets
+validation, \NTest{} test). The splits separate weeks, with a one-day
+buffer between them~\cite{huot2022ndws}. They do not separate regions.
+We also used FireComp~\cite{firecompdata} masks, adapted from 375\,m
+to the NDWS grid for training only. Both datasets
 are available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+Tile position carries information about the label. Zero-based cell
+(31,\,31) burns on the target day in 12,678 of 14,979 training tiles
+and in 1,421 of 1,689 test tiles (84\%), against 1.25\% of all
+observed test pixels. The same cell burns today in only 298 test tiles (18\%), so the centering follows the target day, which no forecaster would know, so absolute scores are conditional on it. We therefore include a position-only baseline. It gives every
+tile the same map of training fire frequencies and never reads the inputs.
 
 Each tile has $64\times64$ cells at about 1\,km resolution.
 Inputs include current fire, elevation, wind direction and speed,
@@ -125,7 +166,7 @@ require an observed clear pixel today. A new detection can
 reflect spread, a separate ignition or observation noise.
 
 \subsection{Preprocessing and controls}
-We standardize continuous channels using clipped training statistics.
+We clip continuous channels at the 0.1 and 99.9 training percentiles and standardize them with training statistics.
 When maximum temperature is below 200\,K the affected weather values
 receive the training mean. The model sees a binary current fire mask.
 We retain the original three-state mask for subgroup evaluation.
@@ -135,26 +176,30 @@ logistic regression uses the twelve channels. A second logistic model
 appends a $3\times3$ mean for each channel, producing 24 features.
 Both logistic models use the same two-million-pixel training sample,
 binary cross-entropy and an L2 penalty of $10^{-4}$. The neighborhood
-model provides a local control for the paired-window experiment.
+model provides a local control for the matched-view experiment.
 
 \subsection{Study populations}
 Of 6,727,699 known test targets, 84,331 show fire. The previous
 mask records fire at 23,003 of these locations, clear conditions
 at 60,758 and an unknown state at 570. We measure new-fire
 recall on the 60,758 positives among 6,589,342 previously clear
-candidates.
+candidates. These counts are tile pixels, not distinct locations. Of the positive test pixels,
+51,416 (61\%) repeat an observation from another overlapping tile, so
+pooled scores give more weight to fires covered by several tiles.
 
 The middle $32\times32$ square defines the center. Distant
 candidates lie more than five pixels from the nearest visible
-fire in the tile by Euclidean distance. Tiles with no fire form
-a separate group. Of 6,124,492 distant candidates, 25,328 were
+fire in the tile by Euclidean distance. A tile without visible fire has no
+distance, but no such tile contributes test candidates. Of 6,124,492 distant candidates, 25,328 were
 positive. The 4,748,336 distant candidates outside the square
 included 7,324 positives.
 
 \section{Models and experimental design}
 \subsection{From validation experiments to frozen predictors}
-Across 25 development runs, we varied the loss, learning
-rate and model architecture. We compared convolutional
+An initial set of 25 runs varied the loss, learning rate and model
+architecture. Later phases bring the archived inventory to 157 runs,
+excluding the proximity models, and supply three of the four
+ensemble members. We compared convolutional
 U-Nets~\cite{ronneberger2015unet}, residual encoders~\cite{he2015residual}
 and SegFormer-B0~\cite{xie2021segformer}. The official comparison
 covers 16 individual checkpoints and two frozen ensembles.
@@ -163,38 +208,42 @@ covers 16 individual checkpoints and two frozen ensembles.
 \centering
 \includegraphics[width=.89\textwidth]{four_model_ensemble.pdf}
 \caption{Four-model ensemble on validation tile 1370. At zero-based row 31, column 31, the four raw scores
-average to 0.74172. All five maps use the same scale.}
+average to 0.74172. The standard U-Net is the focal U-Net of Table~\ref{tab:rank}. All five maps use the same scale.}
 \label{fig:fourarch}
 \end{figure*}
 \subsection{Proximity U-Net architecture}
 Figure~\ref{fig:proxarch} shows the proximity model. The extra layer
 is $1/(1+d)$, where $d$ is distance in pixels to today's nearest visible
 fire in the tile. The layer is zero if the tile contains no visible fire.
-Each encoder block has two $3\times3$ convolutions.
+Each encoder block has two $3\times3$ convolutions with batch normalization and ReLU.
 A $2\times2$ max pool halves the grid. The decoder upsamples with
 transposed convolutions and concatenates features from the matching
 encoder level. A $1\times1$ filter and sigmoid produce a score per
 pixel. During training a linear head also estimates a log count
 from the spatial mean of the bottleneck features.
 
-We trained with AdamW, a learning rate of 0.001, weight
-decay of 0.0001 and batches of 16. Focal loss ($\gamma=2$)
-doubled the weight of distant new positives. The loss averages
+We trained in PyTorch~\cite{paszke2019pytorch} for up to 10 epochs with AdamW~\cite{loshchilov2019adamw}, a learning
+rate of 0.001, weight decay of 0.0001, batches of 16 and bfloat16
+autocast. We used focal loss~\cite{lin2017focal} ($\gamma=2$) and doubled the weight of distant new positives. The loss averages
 the global and new-fire terms, using only the global term
 when the new-fire set is empty. A smooth L1 term with weight
 0.002 targets $\log(1+n)$ for $n$ new positive pixels.
-We average the outputs of seeds 43, 44 and 45 from the
+The proximity ensemble, called proximity below, averages the outputs of seeds 43, 44 and 45 from the
 \href{https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/f3de413b80ebcbc4db676b1a05ac6cb8aa04cce5/models/NDWS_Sanan_v1}{proximity release}.
-Average precision on previously clear pixels determined
-epochs 5, 7 and 3, respectively, on the original selection split.
+Average precision on previously clear pixels (AP-new, Section~\ref{sec:metrics}) determined
+epochs 5, 7 and 3, respectively, on the 1,252 selection tiles (Section~\ref{sec:screen}).
 
 \subsection{Four-model ensemble and transfer experiment}
-The second ensemble, \texttt{trio\_A1}, combines a standard
-focal U-Net, a density U-Net, a U-Net with direct fire features
-and a SegFormer-B0 trained with extra FireComp masks
-(Fig.~\ref{fig:fourarch}). Both ensembles compute the arithmetic
+The second ensemble combines a standard focal U-Net, two U-Nets
+that also see local fire density and a SegFormer-B0 with \href{https://huggingface.co/nvidia/mit-b0}{pretrained} ImageNet~\cite{deng2009imagenet} weights, trained with extra FireComp masks
+(Fig.~\ref{fig:fourarch}). The density U-Net adds $3\times3$ and $9\times9$
+density means through a residual projection. The direct U-Net receives the same
+means as extra input channels. Both ensembles compute the arithmetic
 mean $\bar p_i=K^{-1}\sum_{k=1}^K p_{ki}$ of the $K$ probabilities
-at pixel $i$. Inputs and training budgets differ across these systems.
+at pixel $i$. Inputs, losses, batch sizes, precision and training budgets
+differ across these systems. All four members use seed 42, batches of 32, full precision and AdamW with a learning rate of 0.001 and
+weight decay of 0.0001. The focal U-Net and SegFormer-B0 use focal loss for up to 30 epochs and keep the epoch with the best validation average precision (AP, epochs 13 and 10). The density and direct U-Nets use binary cross-entropy with positive weight three and
+keep the weights after 6,552 updates. The density U-Net was trained on the 14,555 tiles that remain without exact duplicates.
 
 Our \href{https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/blob/c6fa044d4660092b56239b1f1305e8533cc1ec9c/docs/phase10_final/transfer_results.md}{transfer comparison}
 pairs six U-Net runs per arm by seed and starting weights.
@@ -204,11 +253,13 @@ updates, the control (T0) uses NDWS while the transfer arm
 (T2) uses 17,973 supplemental FireComp mask pairs.
 These pairs extend the training pool to 32,952 examples.
 We fill their eleven missing environmental channels with
-neutral values. Both arms then use the same NDWS batches
-and learning rates for 4,368 updates. We compare the final
-weights. Validation and test contain only NDWS tiles.
+neutral values. Both arms then use the same NDWS batches for 4,368 updates.
+One cosine schedule~\cite{loshchilov2017sgdr} from 0.001 to 0.0001 covers all 6,552 updates. We compare the final
+weights. Seeds 101, 202 and 303 were added after the first three met a criterion set in advance (a mean validation AP gain of at least 0.010, two positive pairs, an AP-new change of at least $-0.005$ and a higher mean recall at a 1\% alert budget). Two further arms ran on
+validation only, one with a smaller FireComp pool and one that skips the
+first 2,184 updates. Validation and test contain only NDWS tiles.
 
-\subsection{Selection and overlap screening}
+\subsection{Selection and overlap screening}\label{sec:screen}
 A seed-2026 permutation divides the 1,877 validation tiles into
 1,252 for selection and 625 for internal assessment. We link two
 tiles if an integer shift aligns at least half of their area
@@ -216,55 +267,56 @@ and all twelve raw input channels agree exactly throughout the
 intersection. A hash identifies candidates and an array comparison
 checks every aligned value. We remove 463 selection tiles linked
 directly or indirectly to the assessment set. This leaves 789
-tiles for fitting thresholds and calibration curves. The screen
-does not undo earlier checkpoint selection on validation.
+tiles for fitting thresholds and calibration curves. The same search
+finds no linked pair between any two of the official splits. It detects
+copies of the same day only. Matching elevation alone shows that at least 1,420
+of the 1,689 test tiles, with 83\% of the test positives, share half a tile or more
+of terrain with training. For at least 250 test tiles the vegetation index matches too.
+The test therefore covers new days in largely familiar regions. The screen does not undo earlier selection on validation.
+The four-model combination and two of its checkpoints were chosen on
+all 1,877 validation tiles, whereas proximity epochs used only the selection part.
+Among eligible proximity designs, the release prioritized average precision on distant, previously clear pixels.
 
 We choose the highest threshold maximizing overall $F_1$ on
 these 789 tiles for each scored model. We flag raw scores at
 or above this cutoff in every region. Persistence keeps its
-binary rule. We exclude the region-specific rules from the original
-proximity benchmark.
+binary rule. The screen also lowers the fire rate of the fitting tiles, from 1.32\%
+to 0.50\%, against 1.25\% on test. For proximity, all 1,252
+selection tiles would give a cutoff of 0.374 instead of 0.401. Test recall would rise
+from 50.0\% to about 57\% and $F_1$ would fall from 0.420 to 0.409.
 
-\subsection{Metrics and uncertainty}
+\subsection{Metrics and uncertainty}\label{sec:metrics}
 We pool pixel counts before computing precision, recall and
 $F_1=2TP/(2TP+FP+FN)$. Average precision (AP) sums precision
 times the increase in recall over descending scores, keeping
-ties together. AP-new restricts the ranking to the new-fire
-candidate set. For the test ranking benchmark, recall at 1\%
+ties together. AP-new restricts the ranking to the new-fire candidates, the pixels with a known target that were observed clear today. A new-fire alert is any alert on such a candidate, correct or not. For the test ranking benchmark, recall at 1\%
 (R@1) allocates 67,276 alerts across all observed pixels.
 Boundary ties share the remaining slots equally.
 
-For $N$ observed targets we compute the Brier score~\cite{brier1950}
-and positive-class expected calibration error (ECE) using 15
+For $N$ observed targets $y_i\in\{0,1\}$ with predicted probabilities $p_i$ we compute the Brier score~\cite{brier1950}
+and positive-class expected calibration error (ECE)~\cite{naeini2015calibration} using 15
 equal-width bins $B_b$,
 \begin{align*}
   \mathrm{Brier} &= N^{-1}\sum_i (p_i-y_i)^2,\\
   \mathrm{ECE} &= N^{-1}\sum_b\left|\sum_{i\in B_b}(p_i-y_i)\right|.
 \end{align*}
+We apply Platt scaling~\cite{platt2000probabilities} to the logit.
 We fit $q=\sigma(a\,\mathrm{logit}(p)+b)$ with $a>0$ by minimizing
 log loss on the 789 validation tiles. We clip $p$ to
 $[10^{-6},1-10^{-6}]$ before applying the logit.
 
-The overlap search links 1,204 test pairs into 1,090 connected
-groups including 773 singletons. We draw 1,090 groups with
+The overlap search finds 1,204 linked pairs among the 1,689 test tiles. The links form 1,090 connected groups, 773 of which are single tiles. We draw 1,090 groups with
 replacement 10,000 times using seed 2026, keeping both predictors
 and rules together. We recompute pooled statistics within each
 draw and report the 2.5th and 97.5th percentiles. For the
-matched-view experiment we resample complete pairs instead.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[page=1,width=.994\textwidth]{test_diagnostics.pdf}
-\caption{Paired training runs. Panel A compares the AP change from T0 to T2 on full validation and test for each seed.
-Panel B gives the test scores. Differences use full precision before rounding. All seeds share the same test scenes.}
-\label{fig:transfer}
-\end{figure*}
+matched-view experiment we resample complete pairs instead. Intervals for AP changes in Section~\ref{sec:training} and between the ensembles use 2,000 draws. Those between the ensembles and for moved windows also group the scores into at most 3,000 quantile bins.
 
 \subsection{Evaluation order}
-The team tested the four-model ensemble, its four members,
-the twelve transfer checkpoints and then the proximity
-ensemble, in that order. Earlier experiments also used these
-test tiles~\cite{ndwsrecords}. All comparisons are descriptive.
+The team tested the four-model ensemble, then 16 supplementary
+checkpoints (its four members and twelve transfer runs) and then the
+proximity ensemble. The position analyses came last, including the retraining in Section~\ref{sec:training}, and had no part in choosing either ensemble. Earlier experiments also used these
+test tiles, including a seed-42 model with the proximity
+design that scored 0.36233 AP. All comparisons are descriptive.
 We applied the saved validation thresholds and calibration
 curves without fitting any parameter on test labels.
 
@@ -274,7 +326,9 @@ Table~\ref{tab:validation} keeps all controls on the same 625
 assessment tiles. Adding neighborhood averages allows the logistic
 model to detect 7.96\% of new positives, compared with zero for
 the pixelwise model. The standard U-Net detects 22.45\% on average.
-This comparison uses the archived half-precision U-Net maps
+The four-model ensemble was selected on data that include these
+tiles, so its lead here is optimistic. Proximity was selected on tiles that include
+overlapping copies of these, so its score may be optimistic as well. This comparison uses the archived half-precision U-Net maps
 and full-precision logistic and ensemble scores.
 
 \begin{table}[!ht]
@@ -290,7 +344,7 @@ gives new-fire recall in percent. U-Net averages seeds 42, 43 and 44.}
 
 \begin{table}[!ht]
 \centering\footnotesize
-\caption{Distance U-Net with and without the count objective.
+\caption{Proximity U-Net (seeds 42 to 44) without and with the count objective.
 Each run ranks the same 2,443,112 clear-today candidates on the
 625 tiles. Empty-tile alerts fall on tiles with no new positives.}
 \label{tab:count}
@@ -298,34 +352,23 @@ Each run ranks the same 2,443,112 clear-today candidates on the
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule &\multicolumn{2}{c}{AP-new}&\multicolumn{2}{c}{Empty-tile alerts}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Seed & Distance & + Count & Distance & + Count\\
+Seed & No count & + Count & No count & + Count\\
 \midrule\rowsCount\bottomrule
 \end{tabular*}
 \end{table}
 
-We also compare distance U-Nets trained with and without the
-auxiliary count objective~\cite{ndwsrecords}. Each model flags
-24,431 pixels from the new-fire candidate set. The count objective
+We also compare proximity U-Nets trained with and without the auxiliary count objective. Each model flags
+24,431 pixels, 1\% of the new-fire candidates. The count objective
 reduces alerts on tiles with no new positives in all three pairs.
 AP-new rises for two seeds and falls for seed 43
-(Table~\ref{tab:count}). This ablation uses a separate ranking
-budget restricted to previously clear pixels.
+(Table~\ref{tab:count}).
 
-\begin{figure*}[t]
-\centering
-\includegraphics[page=2,width=.994\textwidth]{test_diagnostics.pdf}
-\caption{Official test calibration and decisions. In A and B the vertical axis gives the observed fire rate in each nonempty bin.
-The diagonal marks perfect agreement. Bins are recomputed after scaling. In C, the squares show the fixed 0.5 rule and the
-circles mark the cutoffs selected on validation. The test curves describe sensitivity to the cutoff.}
-\label{fig:cal}
-\end{figure*}
-
-\subsection{Official test ranking}
+\subsection{Official test ranking}\label{sec:ranking}
 \begin{table}[!ht]
 \centering\footnotesize
 \caption{Official test ranking. The middle block contains the four
 members of the equal-weight ensemble. R@1 is overall recall in
-percent. Persistence is a binary control without a ranked budget.}
+percent. Persistence is binary and has no ranked budget.}
 \label{tab:rank}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule Predictor & AP & AP-new & R@1\\
@@ -338,8 +381,46 @@ Persistence copies the current fire mask. On test it detects
 of 0.30933. Its scores on previously clear pixels are identical,
 so AP-new equals the positive fraction in that subset.
 Both ensembles rank fire pixels above this baseline
-(Table~\ref{tab:rank}). The four-model ensemble exceeds each
-of its members on overall AP and AP-new.
+(Table~\ref{tab:rank}). Ranking pixels only by distance to today's fire gives 0.205 AP and 0.105 AP-new. The position-only map reaches 0.17089 AP, 0.15491 AP-new
+and 22.07\% R@1 without reading a single input, well above persistence. A model can therefore gain AP
+on this benchmark by learning where tiles were cut, so its score should be
+read against this baseline.
+The four-model ensemble exceeds each of its members on overall AP and AP-new.
+
+Table~\ref{tab:huot} compares both ensembles with the models of the paper that
+introduced NDWS~\cite{huot2022ndws}. Our persistence precision and recall equal the published values to every printed digit,
+so persistence appears to be scored on the same test pixels. Huot et al. exclude the one-pixel tile
+border for logistic regression and random forest, which makes those two rows approximate.
+The published persistence AUC-PR of 0.115 differs from our step AP of 0.10655, but interpolating~\cite{davis2006pr} between 200 thresholds, the default of
+\href{https://www.tensorflow.org/api_docs/python/tf/keras/metrics/AUC}{tf.keras.metrics.AUC}, gives 0.1155.
+We infer that they used this estimate and apply it to our models. We found no statement of whether the autoencoder was scored on full tiles or on crops, so that comparison is approximate too. Both ensembles exceed the published autoencoder on all three measures.
+Proximity does so without any data beyond NDWS. In the four-model ensemble, only
+SegFormer-B0 used ImageNet weights and FireComp masks, so its small lead over proximity, whose interval includes zero (below), cannot be credited to architecture alone.
+Two differences favor our models. We average several networks, although the single focal U-Net
+already reaches 0.36727 AP (Table~\ref{tab:rank}). We also train on full tiles, whereas the
+autoencoder was trained on random $32\times32$ crops. Such crops weaken the position cue that
+our networks exploit (Section~\ref{sec:position}). When we retrain the proximity U-Net on such crops, its test AP is 0.264, below the published 0.284 (Section~\ref{sec:training}). This is step AP, which differs from the interpolated value by less than 0.0001 for both ensembles. We therefore did not reproduce our lead over the autoencoder without full tiles. Fitzgerald et al.~\cite{fitzgerald2023attention} also
+obtained a higher best $F_1$ when training and testing on full tiles than when training and testing on such crops.
+In an earlier project benchmark, four U-Net variants trained for only 1,020 or 1,360 updates reached a test AP of
+0.295 to 0.318, averaged over three single-network seeds. They exceed the autoencoder in AP and recall (55.1\% to 58.6\%)
+but not in precision (27.1\% to 29.9\%).
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Test scores against the models of Huot et al. Our AUC-PR is interpolated to match their persistence value.
+Precision and recall are percentages at each study's own cutoff.
+Extra means ImageNet weights and FireComp masks in one member.}
+\label{tab:huot}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule Model & Training data & AUC-PR & Precision & Recall\\
+\midrule\rowsHuot\bottomrule
+\end{tabular*}
+\end{table}
+
+Esparza et al.~\cite{esparza2026modular} report 0.3790 AUC-PR for their best
+NDWS ensemble. This lies between the values of our two ensembles,
+but we have not matched the protocols.
 
 \begin{table}[!ht]
 \centering\footnotesize
@@ -356,18 +437,20 @@ Group & P & F & P & F\\
 \end{tabular*}
 \end{table}
 
-The ordering changes with distance. On the 625 validation tiles,
-distant AP-new favored the four-model ensemble (0.22459 versus
-0.20585). On test, proximity ranks distant candidates better and
+On test the four-model ensemble has the higher AP over all new-fire candidates and proximity over the distant ones. Proximity
 detects 5,815 of 25,328 distant positives, compared with 4,393
-for the four-model ensemble (Table~\ref{tab:regions}). Every
-distant hit by either model occurred inside the central square.
+for the four-model ensemble (Table~\ref{tab:regions}). The recall
+difference is 5.61 points with a paired interval of 4.53 to 6.55.
+The 95\% interval of the AP difference, four models minus proximity, is $-0.002$ to 0.024 over all pixels and $-0.006$ to 0.020 over new-fire candidates, so neither ensemble clearly ranks better. For distant candidates it runs from $-0.021$ to about zero, and the sign of its upper end changes with the seed of the resampling, so the distant lead of proximity is uncertain as well. The distant lead does not match validation, where distant AP-new on the 625 tiles favored the four-model ensemble (0.22459 versus 0.20585). Every
+distant hit by either model occurred inside the central square,
+and the position-only map alone reaches 0.12112 distant AP. Among outer distant candidates that map
+reaches only 0.00235, below both ensembles, so the networks do carry some signal there. The proximity loss doubles the weight of distant positives, but this gave it no lead on validation, so we leave the reversal unexplained.
 
 \subsection{FireComp transfer across seeds}
 
 \begin{table}[!ht]
 \centering\footnotesize
-\caption{Six matched seeds. All metrics are fractions, including
+\caption{FireComp transfer in six matched seeds. T0 trains on NDWS only, and T2 starts with FireComp masks. All metrics are fractions, including
 R@1. The change is the mean of paired T2 minus T0 differences.
 Wins count positive differences. Validation uses all 1,877 tiles.}
 \label{tab:transfer}
@@ -380,95 +463,28 @@ Wins count positive differences. Validation uses all 1,877 tiles.}
 
 The mean AP gain falls from 0.01080 on full validation to
 0.00512 on test (Table~\ref{tab:transfer}). Seed 202 reverses
-direction on test (Fig.~\ref{fig:transfer}). The sample standard
+direction on test. The sample standard
 deviation of the six paired test AP changes is 0.00399.
 R@1 increases for every seed, by 0.58 percentage points on
-average. These differences measure sensitivity to initialization
-on the same scenes.
+average. The mean test AP gain is 0.0063 for the first three seeds, which met the criterion for adding more, and 0.0039 for the added three. The spread across seeds reflects initialization and batch
+order on the same scenes. On validation T2 beat the arm that skips the first 2,184 updates in only one of three seeds, so we do not attribute the gain
+to the FireComp content.
 
-\section{Probability quality and alert thresholds}
-
-\subsection{How close are the probabilities to observed rates?}
-\begin{table}[!ht]
-\centering\footnotesize
-\caption{Probability error on all 6,727,699 known test pixels. Both
-metrics are fractions. Lower values indicate smaller errors.}
-\label{tab:errors}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
-\toprule Ensemble & Scores & Brier & ECE\\
-\midrule\rowsErrors\bottomrule
-\end{tabular*}
-\end{table}
-
-Scaling reduces both error measures for each ensemble
-(Table~\ref{tab:errors}). The paired intervals for both Brier
-changes lie below zero. The interval for the difference between
-calibrated models includes zero (Table~\ref{tab:intervals}).
-
-\begin{table}[!ht]
-\centering\footnotesize
-\caption{Paired test differences and 95\% percentile intervals.
-The first two rows use scaled minus raw scores. The gaps use
-four models minus proximity at the specified operating points.}
-\label{tab:intervals}
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule Contrast & Estimate & Lower & Upper\\
-\midrule\rowsIntervals\bottomrule
-\end{tabular*}
-\end{table}
-
-More than 96\% of the scaled scores fall into the first bin
-for each model. This concentration gives the lowest scores
-most of the weight in ECE. Figure~\ref{fig:cal} shows why
-individual score ranges matter. For example, consider the
-148,733 proximity scores in the raw interval $[4/15,5/15)$.
-The mean forecast was 29.74\%, yet only 10,163 pixels
-(6.83\%) showed fire. After calibration the mean forecast for
-those same pixels was 5.34\%. Most of the overprediction
-disappeared, leaving some underprediction.
+\section{Position dependence}
+This section asks how much a prediction depends on the tile frame, by which we mean where the tile borders lie relative to the fire. Two methods recur. The central and outer views show
+the same pixels at two positions. For comparisons at equal alerts, we move the cutoff until a map raises as many new-fire alerts as its reference. This uses no labels.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[page=3,width=.994\textwidth]{test_diagnostics.pdf}
+\includegraphics[page=2,width=.994\textwidth]{test_diagnostics.pdf}
 \caption{Test recall on new fire pixels. A and B pool detections and positives by relative position in the input tile.
-Each cell covers an $8\times8$ block and shows recall as a whole percentage. The white outline marks the central square.
+Each cell covers an $8\times8$ block and shows recall as a whole percentage of 102 to 8,823 positives. The white outline marks the central square.
 C compares the same locations in two views. Its denominator differs from the full maps.}
 \label{fig:spatial}
 \end{figure*}
 
-\subsection{Which pixels trigger an alert?}
-\begin{table}[!ht]
-\centering\footnotesize
-\caption{Overall test decisions on raw scores. TP and FP count
-true and false alerts. Precision and recall are percentages.
-The second row per model uses its validation cutoff.}
-\label{tab:decisions}
-\setlength{\tabcolsep}{1.8pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
-\toprule Model & Cutoff & TP & FP & $P$ & $R$ & $F_1$\\
-\midrule\rowsDecisions\bottomrule
-\end{tabular*}
-\end{table}
 
-The positive slope makes the calibration function increasing
-apart from clipping ties. Mapping both the score and its threshold
-preserved every decision in our replay. The raw thresholds
-0.40120 and 0.41156 map to 0.16792 and 0.18511 respectively.
-All calculations use the unrounded thresholds.
-
-Changing the raw threshold from 0.5 to the validation cut
-has a different effect. Proximity gains 31,744 detections and
-67,642 false alerts. The four-model ensemble gains 12,005
-detections and 36,187 false alerts (Table~\ref{tab:decisions}).
-Both reach roughly 50\% recall. The paired interval for their
-$F_1$ gap includes zero. The change in $F_1$ comes from the
-choice of cutoff, while calibration changes the interpretation
-of the scores.
-
-\section{Spatial coverage and alert budgets}
-
-\subsection{Position, distance and environmental conditions}
+\subsection{Recall by position, distance and environment}
 \begin{table}[!ht]
 \centering\footnotesize
 \caption{New-fire recall (\%) at the fixed validation cutoffs.
@@ -485,7 +501,11 @@ Distance is measured in pixels. Adjacent includes diagonals.}
 The central square covers one quarter of each tile but contains
 43,706 of 60,758 new positives. The two ensembles detect
 about 43\% in the center. Outside, recall falls to 10.62\%
-and 14.67\% (Table~\ref{tab:strata}). Among 7,324 distant
+and 14.67\% (Table~\ref{tab:strata}). The change is not a gradual decline
+toward the edge. The middle $16\times16$ block alone holds 29,310 positives, with
+recall of 56.37\% for proximity and 54.09\% for the four models. In the rest
+of the central square recall is already down to 14.84\% and 19.35\%
+(Fig.~\ref{fig:spatial}A and B). Among 7,324 distant
 outer positives, neither predictor makes a correct detection at
 its validation cut. Proximity issues no alerts in this group
 of candidates. The four-model ensemble issues 67 false alerts.
@@ -500,14 +520,15 @@ NDVI group. Recall does not decrease steadily as wind speed
 increases. The groups overlap across factors, so these comparisons
 cannot isolate the effect of an environmental variable.
 
-\subsection{The same location under two views}
+\subsection{The same location under two views}\label{sec:matched}
 We select one pair per connected group when a translation
 moves a pixel between the central and outer regions. Before
 examining labels we maximize the number of such switches
 and break ties by scan order. We exclude the one-pixel rim of
 each view to preserve the local $3\times3$ neighborhood. We
 check that aligned next-day labels agree, then retain locations
-that were clear today and observed tomorrow.
+that were clear today and observed tomorrow. For each retained pixel, the central view is the tile in which it lies inside the central square, and the outer view is the other tile.
+One tile can play both roles for different pixels.
 
 \begin{table}[!ht]
 \centering\footnotesize
@@ -523,7 +544,9 @@ before rounding. Intervals use 10,000 whole-pair resamples.}
 \end{table}
 
 The 292 selected pairs contain 151,424 eligible positions.
-Of these, 2,691 were positive across 98 pairs. Both models
+Of these, 2,691 were positive across 98 pairs. The larger axis shift has a median of 5 cells
+over pairs and 18 cells over positive pixels. The median distance of a positive pixel from the tile border is 25 cells in the
+central view and 10 in the outer view. Both models
 have higher recall in the central view of the same positions
 (Fig.~\ref{fig:spatial}C and Table~\ref{tab:matched}).
 The gap is 5.39 points smaller for the four-model ensemble
@@ -546,18 +569,352 @@ For the four-model ensemble, 737 positives trigger an alert
 only in the center and 24 only in the outer view
 (Table~\ref{tab:changes}). The central view also produces
 more false alerts, 2,478 versus 1,037 on the same negative
-pixels. In a separate check on 88 internal validation pairs,
+pixels. Its precision is similar in both views (32.7\% and 32.1\%), but it issues 3,681 alerts in the central view and 1,527 in the outer one.
+For proximity, precision is 28.0\% in the central and 31.8\% in the outer view, with 4,248 and 1,038 alerts. Moving the window thus changes the number of alerts far more than their precision. For proximity the gap sits in the middle $16\times16$ block, where recall is 59.6\% in the
+central view and 11.6\% in the outer view of the same pixels. In the rest of the
+central square it is 18.6\% and 13.6\%.
+In a separate check on 88 internal validation pairs,
 the neighborhood logistic control detects 167 of 2,106 positives
-in each view. This check supports the local alignment. The
-wider context changes across windows, so the neural results
-cannot establish that padding alone caused the gap.
+in each view. This control sees only a
+$3\times3$ neighborhood, so equal counts are what correct alignment predicts.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[page=3,width=.994\textwidth]{test_diagnostics.pdf}
+\caption{Position or context on test. A compares recall on the 2,691 matched positives for the original input, for the shared area of both views only,
+for the original input inside a wider neutral canvas and with repeated edges in place of zero padding. The last two rows use the cutoff that keeps the original number of new-fire alerts.
+The gap is in percentage points, with intervals in Tables~\ref{tab:position} and~\ref{tab:padding}. The canvas rows differ from Table~\ref{tab:position}, which keeps the original cutoff, and their intervals are in the text. B shows recall on 43,706 new
+fires when the central crop of each tile is pasted at nine places in a blank tile. Colors in B use their own scale, not that of Fig.~\ref{fig:spatial}.}
+\label{fig:position}
+\end{figure*}
+
+\subsection{Position or context?}\label{sec:position}
+A shifted window changes two things, the position of the pixel and the
+surroundings that the model can see. We separate them by rescoring the
+matched pairs with the frozen networks of both ensembles. First, we set the
+environmental channels outside the shared area of each pair to their training means,
+mark no fire there and recompute the fire features.
+Both views then hold identical information at different positions.
+Second, we surround the $64\times64$ input with 64 cells of zeros
+on every side. Zero is the training mean for the environmental channels and
+means no visible fire in the fire layers. This canvas moves the outer border away
+and keeps the pooling grid of each view. A last input combines both
+changes and places the masked shared area on the canvas. We repeat the test on all validation tiles, including those
+used to fit the cutoff.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Recall (\%) on matched pixels after changing the input, at the fixed validation cutoffs. Shared area masks what only one view sees, and Canvas adds 64 neutral cells on every side.
+P is proximity and F is the four-model ensemble.
+Test has 2,691 positives in 292 pairs and validation 4,160 in 326.
+Rescoring adds two outer proximity hits on test relative to Table~\ref{tab:matched}.}
+\label{tab:position}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule Model & Input & Center & Outer & Gap & 95\% interval\\
+\midrule\rowsPosition\bottomrule
+\end{tabular*}
+\end{table}
+
+Equal information leaves the test gap almost unchanged (Fig.~\ref{fig:position}A and Table~\ref{tab:position}). The change is
+0.48 points for proximity (95\% interval $-0.68$ to 1.39) and $-0.04$ points for the four-model
+ensemble ($-1.53$ to 1.04), so missing context does not
+explain the gap. With the border moved away, the central view loses its advantage in both
+ensembles and on both splits. The gap closes mainly because
+central recall drops. Outer recall on test also rises, by 2.6 points for proximity and 6.7 for the
+four-model ensemble. The outer view then leads slightly, by 1.37 and 2.82 points, and both intervals exclude zero.
+On validation both include zero.
+
+The canvas also weakens the models. Test AP falls from 0.372 to 0.269 for proximity
+and from 0.382 to 0.275 for the four-model ensemble. AP-new falls from 0.287 to 0.145 and from 0.294 to 0.152, slightly
+below the position-only map. A closed gap could also simply mean that few alerts remain. We therefore lowered the
+cutoff until the canvas maps raise as many new-fire alerts as the original
+maps, using no labels. Proximity recall on test is then 28.65\% in the central and 29.43\% in the outer
+view (gap interval $-2.24$ to 0.42 points). Four-model recall is 29.10\% and 31.40\%
+($-5.94$ to 0.65). The central advantage stays absent at the original alert rate, and outer
+recall exceeds that of the original input (12.34\% and 18.21\%).
+The two views still differ in pooling alignment on the canvas, yet the central view has no advantage, so
+we see no sign that alignment alone produces the gap. Because the canvas weakens the ranking this much, we do not rely on it alone. The next two tests need no larger input.
+
+The first of them fixes the content and, for the U-Nets, also the pooling alignment. We paste the central $32\times32$ crop of
+each test tile into a blank tile, with zeros in every other cell, at nine offsets that are multiples of 16. Proximity recall on the 43,706 new fire pixels in these crops is 40.5\% when the crop sits in the middle and 11.4\% to 24.1\%
+at the other eight offsets (Fig.~\ref{fig:position}B). Four-model recall is 41.7\% against 16.3\% to 28.7\%. On validation the values are 33.7\% against 6.5\% to 15.5\% for proximity and 36.2\% against 10.4\% to 21.1\% for the four-model ensemble.
+The offsets preserve the pooling alignment of every U-Net, but not that of the coarsest
+SegFormer stage, which has stride 32.
+These results indicate that both ensembles use the tile frame as a position cue. Their extra central alerts are consistent with the
+concentration of training fires there. 
+
+The second test changes neither the input nor the tile size. Every padded convolution in both ensembles fills the
+border with zeros. We keep the trained weights and instead repeat the nearest cell or mirror the interior. Only the average pools that compute local fire density in two members keep their zeros.
+At the original number of new-fire alerts, repeating the edge shrinks the test gap from 31.81 to 1.08 points for proximity and
+from 26.50 to 2.08 for the four-model ensemble, and mirroring gives 0.63 and 2.27 (Table~\ref{tab:padding}). On validation the
+remaining gaps are 0.24 to 2.12 points. All eight gaps (two ensembles, two paddings, two splits) are positive. Seven of their intervals include zero, but they reach up to 5.66 points, so a small gap may remain. The central advantage of these
+frozen networks thus depends mainly on zero padding. AP again falls about as far as on the canvas, and AP-new lands near the position-only map.
+Section~\ref{sec:training} applies the same change to networks trained without a fixed frame.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Frozen ensembles on test after replacing zero padding. Center and Outer are recall (\%) on the 2,691 matched positives
+at the cutoff that keeps the original number of new-fire alerts. The gap is in points, computed before rounding, with its 95\% interval. P is proximity and F is the four-model ensemble.}
+\label{tab:padding}
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule Model & Padding & AP & AP-new & Center & Outer & Gap & 95\% interval\\
+\midrule\rowsPadding\bottomrule
+\end{tabular*}
+\end{table}
+
+The networks never saw a canvas, a mostly blank tile or another padding during training. These tests therefore show what the
+frozen networks rely on, not what a model trained without the cue would achieve.
+
+\subsection{Training without a fixed frame}\label{sec:training}
+To measure what a model achieves without the cue, we retrained the proximity U-Net from random weights in three ways.
+The control sees full tiles. The shift arm moves every training tile by up to 32 cells along each axis.
+New cells repeat the edge of the environmental channels, show no fire and carry no label, so the network can still see where the filled area starts. The crop arm sees random
+$32\times32$ crops, as in~\cite{huot2022ndws}, which do not show where the original frame was. Neither arm removes the position prior completely.
+Across window positions the training fire rate varies by a factor of 1.8 for shifts and 2.6 for crops, against 1,789 for full tiles.
+All arms share the released loss, optimizer and batch size, seeds 43 to 45 and 15 epochs. We keep
+the epoch with the best AP-new on the 1,252 selection tiles, average the three seeds and choose one cutoff per arm on
+the 789 screened tiles. We set these choices before training, but they were not preregistered. Unless stated otherwise, evaluation uses full tiles. Validation rows cover all 1,877 tiles, including those used for selection.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Proximity U-Net retrained on full tiles, shifted tiles or random crops, three seeds each. Columns follow Table~\ref{tab:padding}, with 2,691 matched positives on test and 4,160 on validation. Recall uses the cutoff at which each arm raises as many new-fire alerts as the full-tile control.}
+\label{tab:training}
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule Split & Training & AP & AP-new & Center & Outer & Gap & 95\% interval\\
+\midrule\rowsTraining\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[page=4,width=.994\textwidth]{test_diagnostics.pdf}
+\caption{Proximity U-Net retrained on full tiles, shifted tiles or random crops, on test. A and B compare the central and outer view of the same pixels.
+A shows recall at the number of new-fire alerts of the full-tile arm, with the gap in points, and B shows AP. C repeats the placement test of Fig.~\ref{fig:position}B at the cutoff of each arm.
+Shifts and crops then raise about twice as many alerts, so C shows evenness across positions, not better recall.}
+\label{fig:training}
+\end{figure*}
+
+\subsubsection{Consistency}
+The control reproduces the gap, with 37.27\% recall in the central view and 5.83\% in the outer view. At their own cutoffs the shift arm reaches 35.30\% and 35.79\%, and the crop arm 36.49\% and 36.42\%. Each of the six single networks of these arms has a test gap below one point in either direction. At equal alerts the largest is 1.26 points, in favor of the outer view. The shift and crop ensembles also raise about 92,000 new-fire alerts, against 43,800 for the control. After
+seeing this, we added the comparison at equal alerts in Table~\ref{tab:training} and Fig.~\ref{fig:training}A.
+There the shift arm detects 20.96\% and 21.63\% and the crop arm 21.22\% and 21.26\%, so the central view
+still has no advantage. The shift arm favors the outer view by less than one point on both splits.
+In the placement test, control recall is 36.0\% with the crop in the middle and 5.3\% to 16.9\% elsewhere.
+It stays between 29.5\% and 30.2\% for shifts and between 29.2\% and 29.9\% for crops (Fig.~\ref{fig:training}C).
+Single decisions agree better as well. Of the matched positives that the control detects in either view at equal alerts, 84.7\% are detected in only one view,
+against 6.7\% for shifts and 7.6\% for crops.
+
+\subsubsection{Cost}
+Consistency has a price. Test AP falls from 0.378 to 0.268 with shifts and 0.264 with crops. AP-new falls from
+0.295 to 0.146 in both arms, slightly below the position-only map at 0.155. The test AP of the single networks
+does not overlap, with 0.360 to 0.367 for the control, 0.258 to 0.264 for shifts and 0.253 to 0.265 for crops. With one tile per overlap group, AP falls from 0.358 to 0.228 and 0.225, so repeated observations do not cause the loss.
+At equal alerts, new-fire recall over the whole test set falls from 27.8\% to 18.1\% and 17.9\% (Table~\ref{tab:checks}), because 72\% of new fires are central.
+Outside the central square it rises from 5.3\% to 18.4\% and 19.0\%.
+On the matched pixels, where every fire counts once in each view, recall averaged over the views is 21.6\% for the control, 21.3\% for shifts and 21.2\% for crops on test,
+but the two arms raise about 25\% more alerts there. On validation this average falls from 15.3\% to 10.7\% and 11.1\%.
+
+The lost ranking quality is in the central view (Fig.~\ref{fig:training}B). On the matched pixels the control reaches 0.316 AP in the central view and 0.176 in
+the outer view. The other two arms score between 0.173 and 0.176 in both views. For shifts the 95\% interval of the change is $-0.191$ to $-0.090$ in the central view
+and $-0.020$ to 0.013 in the outer view, and crops give nearly the same intervals. New-fire AP over the outer region of all test tiles is 0.107 for the control
+and 0.103 for both other arms, for which we computed no interval. On the original tiles the retrained networks are thus more consistent, but in neither view do they clearly rank better.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Checks on the retrained networks on test. $R_\mathrm{new}$ is recall (\%) on all 60,758 new fires at equal alerts. Edge replaces zero padding by repeated edges.
+Map adds the logit of the training fire frequency at each position.}
+\label{tab:checks}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule &&\multicolumn{3}{c}{AP}&\multicolumn{3}{c}{AP-new}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Training & $R_\mathrm{new}$ & Zeros & Edge & Map & Zeros & Edge & Map\\
+\midrule\rowsChecks\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsubsection{Source of the loss}
+We added two checks after seeing these results (Table~\ref{tab:checks}). First, we replaced the zero padding of the retrained networks by
+repeated edges. The AP of the control falls from 0.378 to 0.270, while shifts and crops stay at 0.269 and 0.265. The change therefore
+harms only the network trained with a fixed frame, and brings it to the level of the other two. On the matched pixels its central AP falls from 0.316 to 0.182, while its outer AP stays at 0.18.
+In the U-Net the loss is thus confined to the view that profits from the frame.
+Second, we gave the position map back. We added the logit of the training fire frequency to the logit of each arm, with weights fitted on the 789 validation tiles.
+The control gains almost nothing, so it already holds this information. Both other arms rise to 0.306 AP and about 0.229 AP-new.
+A map that never reads the input thus recovers more than a third of the lost AP and more than half of the lost AP-new.
+It also brings the bias back. Matched AP rises from about 0.175 to 0.252 in the central view and falls from about 0.17 to 0.13 in the outer view.
+
+The arms also differ in supervision, since a crop holds a quarter of the pixels of a tile and on average 56\% of a shifted window lies inside the original tile.
+After seeing the results of both architectures, we therefore trained a control, called fewer labels, that sees full tiles but learns only from the pixels of one random $32\times32$ window per tile.
+Its test AP is 0.370 and its AP-new 0.290, against 0.378 and 0.295 for the full-tile arm, and its gap of 32.59 points is as large. Less supervision thus explains
+little of the loss. Training length is also an unlikely cause. The best epochs came later for shifts and crops (5 to 14, against 3 to 8), but their validation AP-new rose by at most 0.019 after the third epoch.
+What remains beyond the fixed map is unexplained. The network may combine position with its inputs in ways that such a map cannot.
+
+\subsubsection{A second architecture}
+To see whether these results are specific to one U-Net, we repeated the experiment with SegFormer-B0. It starts from the same ImageNet encoder as the ensemble member, whose first convolution repeats the mean RGB filter for all twelve channels. It also uses that member's focal loss, optimizer and batches of 32. Unlike that member, it trains on NDWS alone and in mixed precision. It never sees the distance to visible fire.
+The windows, seeds, number of epochs and selection rules are those of the U-Net arms. We chose them before training and report all nine networks. SegFormer has no positional encoding. Its authors rely on zero padding inside the network to supply location~\cite{xie2021segformer}, so some dependence on the frame is expected.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{SegFormer-B0 retrained in the same three ways, three seeds each. Columns follow Table~\ref{tab:training}. Alerts are matched to the SegFormer control, which raises 84,635 new-fire alerts on test against 43,800 for the U-Net control, so recall is not comparable between the two tables.}
+\label{tab:transformer}
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule Split & Training & AP & AP-new & Center & Outer & Gap & 95\% interval\\
+\midrule\rowsTransformer\bottomrule
+\end{tabular*}
+\end{table}
+
+Full tiles again produce a large gap, with 43.96\% recall in the central view and 19.55\% in the outer view (Table~\ref{tab:transformer}).
+Crops remove the central advantage. On validation, their gap even favors the outer view slightly.
+Shifts reduce the test gap from 24.41 to 5.28 points but do not close it. The remainder is uneven across seeds, from 1.37 to 10.52 points.
+Shifted windows still contain a filled border, but we did not test whether this explains the difference from crops.
+Single crop networks are also less even than in the U-Net, with gaps between $-3.68$ and 2.34 points. Two of these three intervals exclude zero, in opposite directions.
+
+The cost has the same direction. Test AP falls from 0.316 to 0.252 with shifts and 0.247 with crops, and new-fire recall at equal alerts
+falls from 36.4\% to 28.6\% and 28.0\%. Central-view AP on the matched pixels falls from 0.247 to 0.183 and 0.172, and both intervals of the change lie below zero.
+Outer-view AP rises from 0.153 to 0.170 and 0.166, but both intervals include zero.
+We again added the two checks of Table~\ref{tab:checks} after the first evaluation. Repeated edges lower the AP of the control from 0.316 to 0.178 and change the other two arms by at most 0.006.
+The gap of the control shrinks to 4.94 points (1.30 to 9.30). Its AP falls well below that of the crop arm, and its outer AP drops from 0.153 to 0.086, so part of this loss is damage beyond the lost cue. The same may hold for
+the SegFormer in the four-model ensemble. With the position map added back, shifts reach 0.292 AP and crops 0.293,
+while the control rises to 0.326. The fewer-labels control again stays close to full tiles, with 0.315 AP and a gap of 21.92 points.
+In the placement test, recall is 41.3\% with the crop in the middle and 18.0\% to 29.5\% elsewhere for full tiles, 39.9\% against 30.0\% to 35.7\% for shifts and 33.8\% against 31.6\% to 33.1\% for crops.
+The dependence on the frame is therefore not specific to one U-Net. Averaged over three seeds, only random crops removed it in both architectures. For SegFormer the contrast with shifts is uncertain,
+because one seed supplies most of the shift gap. Averaged over the three seed pairs of single networks, the gap is 5.0 points larger for shifts than for crops, with a 95\% $t$ interval of $-3.2$ to 13.1.
+
+\subsubsection{Averaging shifted windows}
+A trained network can also be scored with a weaker dependence on the frame, by averaging its predictions over shifted inputs. Averaging overlapping predictions is common in remote sensing~\cite{huang2018tiling}. We move each input by $-32$, $-16$, 0, 16 and 32 cells on both axes, fill new cells as in the shift arm and give each pixel the mean score of all windows that contain it.
+We added this test after seeing all results above and the first results of the next subsection. On the original test tiles, the averaged full-tile U-Net reaches 0.256 AP with a gap of $-2.82$ points at equal alerts ($-4.77$ to $-0.97$), and the averaged SegFormer
+0.247 AP with a gap of $-0.37$ ($-4.09$ to 3.18). The outer view then leads slightly in the U-Net, and on validation it leads in both, by 2.19 and 4.09 points with intervals that exclude zero. The averaging itself favors this, because the 25 moves do not cover all positions evenly. The matched test positives lie in the central square of a window in 25\% of their windows in the central view and in 35\% in the outer view. Both test APs are close to those of the crop arms, 0.264 and 0.247. Averaging itself costs little, since the crop networks keep 0.258 and 0.247 when averaged in the same way.
+Two routes that weaken the position cue, one in training and one in scoring, thus lead to nearly the same accuracy. This is consistent with the cue contributing most of the difference from the full-tile score, although moved windows also hide part of the tile and contain filled cells. Averaging needs 25 passes per input.
+
+\subsubsection{When the frame moves}
+Almost all AP values so far come from the original tiles, most of which are centered on tomorrow's fire. We now ask which network is better when the frame moves. We designed this test after seeing the retraining results, and added the distance reference and the windows on today's fire last. We freeze all networks and cut
+new inputs from the same tiles. Shifted windows move the tile by up to 32 cells on each axis, twice per tile, and repeat its edge
+as in training. The four $32\times32$ quarters of a tile cover each of its pixels once and contain no filled cells. Two further inputs are placed without tomorrow's mask, using only today's fire inside the original tile. They still inherit the choice of that tile. One moves the tile so that the centroid of today's fire
+lies in its center, and the other is a $32\times32$ window around that centroid. This window is moved back where it would cross the tile border, in 33\% of the test tiles, so it has no filled cells. We also score the 61 original test tiles whose next-day fire lies entirely outside the middle $16\times16$ block. Intervals resample the groups of overlapping tiles.
+As a reference we rank pixels only by their distance to today's nearest visible fire.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Test AP when the frame changes. Dist.\ ranks pixels by distance to today's fire. Full and Crop are the training arms, and Avg.\ is the full-tile arm averaged over 25 windows.
+The interval is for the change from Full to Crop. Shifted moves each tile by up to 32 cells, Quarters are its four $32\times32$ parts, and Fire away holds 61 original tiles. Today, 64 and Today, 32 are windows of 64 or 32 cells around today's fire. A dash means not computed. AP depends on the fire rate, so rows are not comparable with each other.}
+\label{tab:offcenter}
+\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule Model & Input & Dist. & Full & Avg. & Crop & 95\% interval\\
+\midrule\rowsOffcenter\bottomrule
+\end{tabular*}
+\end{table}
+
+On shifted windows the order reverses in both architectures (Table~\ref{tab:offcenter}). U-Nets trained on shifts and crops reach 0.280 and 0.276 AP against 0.137 for full tiles,
+and SegFormers 0.260 and 0.262 against 0.198. Distance alone gives 0.217, more than either full-tile network and less than either crop network. Averaging lifts the full-tile networks to 0.274 and 0.263.
+The single networks do not overlap either, with 0.119 to 0.135 for full tiles and 0.264 to 0.277 for crops in the U-Net, and 0.167 to 0.180 and 0.243 to 0.261 in SegFormer. On quarters the gain is much smaller for the U-Net, 0.241 and 0.237 against 0.220, but similar for SegFormer, 0.224 and 0.231 against 0.168.
+On the 61 tiles crops again beat full tiles, although the averaged SegFormer scores higher there than the crop network (0.211 against 0.190). All test intervals of the changes from full tiles to shifts or crops lie above zero on these three inputs, for AP and AP-new.
+These 61 tiles come from only 12 terrain clusters, one of which holds 58\% of their fire pixels. Resampling the clusters widens the crop intervals to 0.006 to 0.124 for the U-Net and 0.005 to 0.089 for SegFormer.
+Validation gives the same order, but its intervals for SegFormer on the 64 tiles whose fire lies outside the middle block include zero.
+
+Centering on today's fire does not restore the frame. The pixel at that centroid burns tomorrow in 277 of 1,689 test tiles (16\%), against 84\% for the tile center. With 64-cell windows the U-Net trained on crops reaches 0.270 AP against 0.200, a clear gain on both splits. In SegFormer the
+gain is clear on validation, but on test only AP-new improves clearly. With 32-cell windows the two U-Nets do not differ clearly (0.306 and 0.303), while crops help SegFormer on test (0.286 against 0.252) but not clearly on validation. On no new input do networks trained on crops or shifts rank clearly worse, but the size of the gain depends on the window. Resampling all 194 terrain clusters of the test split instead of overlap groups widens some of the test intervals in Table~\ref{tab:offcenter}, but none of them changes its position relative to zero. For the U-Net with 64-cell windows it becomes 0.039 to 0.096.
+
+Part of this gain may come from the format of the input, because the full-tile arm never saw filled cells or small inputs. Format alone does not explain it. The crop arm never saw filled cells and matches the shift arm on shifted windows.
+The shift arm never saw small inputs and still beats the full-tile arm on quarters. In SegFormer, however, the fewer-labels control recovers more than half of the gain on quarters (0.205) but little of it on shifted windows (0.208), so part of the gain on quarters may come from sparser labels. On the 61 tiles this control reaches 0.149, between full tiles (0.117) and crops (0.190), but its interval against full tiles includes zero.
+The 61 tiles need no new format, but the label selects them, so they show
+what the cue costs when it is wrong and not operational skill.
+
+\section{Probabilities, thresholds and alert budgets}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[page=1,width=.994\textwidth]{test_diagnostics.pdf}
+\caption{Official test calibration and decisions. A and B show the observed fire rate in each nonempty bin.
+The diagonal marks perfect agreement. Bins are recomputed after scaling and hold very different numbers of pixels, from millions in the first to 11 in the last raw bin of A. In C, open squares show the fixed 0.5 rule and filled
+circles the cutoffs selected on validation. The test curves describe sensitivity to the cutoff.}
+\label{fig:cal}
+\end{figure*}
+
+
+\subsection{How close are the probabilities to observed rates?}
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Probability error on all 6,727,699 known test pixels. Both
+metrics are fractions. Lower values indicate smaller errors.}
+\label{tab:errors}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule Ensemble & Scores & Brier & ECE\\
+\midrule\rowsErrors\bottomrule
+\end{tabular*}
+\end{table}
+
+Scaling reduces both error measures for each ensemble
+(Table~\ref{tab:errors}). The paired intervals for both Brier
+changes lie below zero. The interval for the difference between
+calibrated models includes zero (Table~\ref{tab:intervals}).
+A constant forecast of the test fire rate would score 0.012378.
+Raw proximity scores are worse than this reference and raw four-model
+scores are about equal to it. After calibration both improve
+on it, by 22.5\% and 23.7\%.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Paired test differences and 95\% percentile intervals.
+The first two rows use calibrated minus raw scores. The gaps use
+four models minus proximity at the specified operating points.}
+\label{tab:intervals}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule Contrast & Estimate & Lower & Upper\\
+\midrule\rowsIntervals\bottomrule
+\end{tabular*}
+\end{table}
+
+More than 96\% of the scaled scores fall into the first bin
+for each model. This concentration gives the lowest scores
+most of the weight in ECE. Figure~\ref{fig:cal} shows why
+individual score ranges matter. For example, consider the
+148,733 proximity scores in the raw interval $[4/15,5/15)$.
+The mean forecast was 29.74\%, yet only 10,163 pixels
+(6.83\%) showed fire. After calibration the mean forecast for
+those same pixels was 5.34\%. Most of the overprediction
+disappeared, leaving some underprediction. The fitting tiles have a fire rate of 0.50\% against 1.25\% on test,
+which favors underprediction after scaling.
+
+The fitted global curve is also not right in either view when two overlapping tiles show the same pixel at different positions (Section~\ref{sec:matched}). On the 151,424 matched test pixels, calibrated scores average 2.03\% in the central and 1.01\% in the outer view for proximity
+and 1.68\% and 0.97\% for the four models, while 1.78\% burn. On the 181,407 matched
+validation pixels, calibrated proximity scores average 1.79\% in the central view and 0.76\% in the outer
+view, while 2.29\% of these pixels burn.
+
+\subsection{Which pixels trigger an alert?}
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Overall test decisions on raw scores. TP and FP count
+true and false alerts. Precision and recall are percentages.
+The second row per model uses its validation cutoff.}
+\label{tab:decisions}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule Model & Cutoff & TP & FP & $P$ & $R$ & $F_1$\\
+\midrule\rowsDecisions\bottomrule
+\end{tabular*}
+\end{table}
+
+The positive slope makes the calibration function increasing
+apart from clipping ties. Mapping both the score and its threshold preserved every decision in our replay, so the recall gap between two views of the same pixels (Section~\ref{sec:matched})
+is the same before and after calibration. The raw threshold maps from 0.40120 to 0.16792 for proximity and from 0.41156 to 0.18511 for the four-model ensemble.
+All calculations use the unrounded thresholds.
+
+Changing the raw threshold from 0.5 to the validation cut
+has a different effect. Proximity gains 31,744 detections and
+67,642 false alerts. The four-model ensemble gains 12,005
+detections and 36,187 false alerts (Table~\ref{tab:decisions}).
+Both reach roughly 50\% recall. The paired interval for their
+$F_1$ gap includes zero. For each ensemble, moving the cutoff changes $F_1$, while calibration changes only the interpretation of the scores.
 
 \subsection{Reallocating a fixed number of alerts}
 For the allocation experiment we rank all observed test pixels
 together and allow exactly 1\% or 2\% of the total as expected
-alert mass. This gives 67,276.99 or 134,553.98 alerts. Unlike
-the whole-slot R@1 benchmark, the allocation rule keeps the
-fractional remainder. We distribute it uniformly across ties.
+alert mass. This gives 67,276.99 or 134,553.98 alerts. R@1 in Table~\ref{tab:rank} rounds the 1\% budget down to 67,276 alerts, whereas this rule keeps the fraction. Tied scores at the boundary share the remaining alert mass equally.
 
 \begin{table}[!ht]
 \centering\footnotesize
@@ -572,51 +929,100 @@ distant outer hits only. Total counts all hits. Counts are rounded.}
 \end{tabular*}
 \end{table}
 
-The alternative rule reserves at least 10\% of the same budget
+The alternative rule, a reserve labeled Floor in Table~\ref{tab:budget}, sets aside at least 10\% of the same budget
 for previously clear, distant outer candidates. It preserves
 the ranking within each region. At 2\% capacity, the four-model
 ensemble gains 581 distant outer detections and loses about
 2,375 detections elsewhere. The net loss is about 1,794.
-Proximity gains 395 distant outer detections and loses about
-1,962 overall. Both models lose overall $F_1$ and new-fire
+Proximity gains 395 distant outer detections, and its net loss is about 1,962. For the four-model ensemble the added outer alerts are correct
+4.4\% of the time, compared with 17.9\% for the alerts they replace.
+Both models lose overall $F_1$ and new-fire
 recall at both budgets (Table~\ref{tab:budget}).
 
 \section{Discussion and limitations}
-A monitoring team can use calibrated probabilities to judge
-risk, but monotone scaling alone cannot move alerts into
-overlooked areas at fixed capacity. A reserve can do so. We
-retain pooled ranking as the reference because the data provide
+The original tiles and shifted windows of the same tiles favor different networks. On tiles centered on tomorrow's fire, networks trained on full tiles score higher. Once the frame moves, networks trained on random crops or shifts
+score higher or show no clear difference. An operational map cannot be centered on tomorrow's fire, so we expect the original tiles to overstate the value of full-tile networks. How much crops would help there depends on how the map is cut, and we did not test one.
+Much of the apparent skill also depends on the frame. On the original tiles the full-tile U-Net exceeds a ranking by distance to today's fire by 0.17 AP, but the crop U-Net exceeds it by only 0.06. On 64-cell windows around today's fire the full-tile U-Net does not exceed it (0.200 against 0.209).
+Choosing models by AP on fire-centered tiles alone would reject the networks that rank better on shifted windows.
+Random crops are an established
+practice~\cite{huot2022ndws,fitzgerald2023attention} and removed the central advantage in both retrained architectures without any change to the networks. Large shifts did so for the U-Net, but the three-seed SegFormer ensemble kept about five points.
+Our shifted windows come from the same tiles, all of which show fire today, so they are no substitute for independently collected maps and say nothing about false alerts where nothing burns. We retrained two architectures with three seeds each. Averaging over shifted windows is an alternative when a model cannot be retrained, at 25 times the computation.
+
+Calibrated probabilities are closer to observed rates on average, but they still depend
+on tile position, and monotone scaling alone cannot move alerts into
+overlooked areas at fixed capacity. A reserve can do so, but here it
+treats a symptom. The outer region is defined by how a tile was cut,
+so cutting the same map differently changes which places receive the reserve.
+We retain pooled ranking as the reference because the data provide
 no cost for missed detections in different regions.
 
-The satellite masks can miss fire in smoke or cloud. Multiple
-pixels can describe one incident. The overlap screen can miss
-shared events, and matched positions need not represent all
-tiles. Intervals condition on fixed models and rules. They
-do not account for retraining or multiple comparisons.
+The satellite masks can miss fire in smoke or
+cloud~\cite{huot2022ndws,gerard2023wildfirespreadts}. NDWS takes its masks from MODIS~\cite{huot2022ndws}, and next-day MODIS detections were highly stochastic in a study of Australian fires~\cite{karlsson2025modisviirs}, so some false alerts may be real fires.
+Several pixels and tiles can describe one incident, and the overlap screen
+can miss shared events. Matched positives come from 98 pairs, ten of which hold 46\% of them and two of which hold 19\%, and need not represent all tiles. Without the ten largest pairs the gap is 31.8 points for proximity and 25.2 for the four-model ensemble, and it is reversed in only two of the 98 pairs for each. It is positive in 55 and 59 pairs and zero in the others.
+Pairs from different days of one fire count as independent. Linking tiles that share an identical $6\times6$ elevation patch with more than 5\,m of relief leaves 32 clusters with positives, one of which holds 30\% of them.
+Resampling these clusters gives gaps of 25.3 to 38.3 points for proximity and 19.1 to 32.8 for the four-model ensemble, close to the intervals over pairs. The allocation experiment ranks the whole test set
+at once and has no intervals, so it is not a deployable rule. Intervals condition on fixed models and rules. They do not account for retraining or multiple comparisons.
 
 The team knew the four-model test score before collecting
-supplementary results. A prospective study should fix costs
+supplementary results, and we designed the position analyses after seeing the
+matched-view gap. A prospective study should fix costs
 in advance and count distinct incidents from new regions
 and dates.
 
 \section{Conclusion}
-The four-model ensemble leads on overall test AP and proximity
-leads on distant AP. Calibration improves both sets of scores.
-Matched views reveal a shared loss of recall near tile edges.
-A fixed reserve recovers some missed pixels at a measurable cost
-in total detections.
+The same new fire pixel is far less likely to trigger an alert when it
+lies outside the center of the tile. Recall falls from 44.70\% to 18.21\% for the
+four-model ensemble and from 44.15\% to 12.26\% for proximity. The central view raises 2.4 and 4.1 times as many alerts on these pixels, at similar precision. The gap persists when both views hold
+identical information and nearly vanishes when zero padding is replaced, at a loss of about 0.10 AP, so both ensembles use the frame itself as a cue.
+Retraining on random crops removes the gap in a U-Net and a SegFormer, and shifted tiles remove it in the U-Net and reduce it in SegFormer.
+On the original tiles crops cost 0.11 AP in the U-Net and 0.07 in SegFormer, and a control with equally few labels shows that supervision is not the main reason. Averaging a network trained on full tiles over shifted windows also removes the central advantage and ends at nearly the same AP. On shifted windows of the same tiles the order reverses, and the retrained
+networks rank better in both architectures. On windows around today's fire the gain depends on the window size and the architecture, and the U-Net shows none on 32-cell windows.
+Both ensembles exceed the baselines published with NDWS by Huot et al., and proximity does so with NDWS data alone, but a proximity
+U-Net trained on crops does not exceed their autoencoder.
+Calibration lowers the average probability error but leaves these decisions unchanged, and
+a reserve costs more detections than it adds.
+
+These results cover one dataset and two ensembles, and earlier project experiments had already used the test tiles.
+Scores on fire-centered benchmarks should be
+reported by tile position, next to a position-only baseline, and
+models should be tested on shifted windows before their maps guide inspections.
+Random crops in training or averaging over shifted windows are simple safeguards, at a cost in AP on fire-centered tiles. The next step is to test these networks on new events whose tiles were cut without knowledge of the fire.
 
 \subsection*{Reproducibility}
+\begingroup\raggedright\setlength{\parindent}{1em}
+The \href{https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability}{project repository}
+holds the code and records. The first complete version of this study is tagged
+\href{https://github.com/KhamiyevSebuhi/ndws-wildfire-reliability/tree/v1.0-final}{v1.0-final}.
 From the repository root, \texttt{python -m analysis.paper}
 checks the tables against the saved results. Add \texttt{--replay}
-with the original maps to verify both ensembles and persistence.
-Only aggregate records are available for the 16 individual
-test checkpoints.
+with the original maps, which are not in the repository, to verify both
+ensembles and persistence. The other analyses are separate modules. With \texttt{--run}, \texttt{analysis.position\_prior} and \texttt{analysis.split\_audit}
+recompute the position baseline and the terrain, cutoff and overlap checks. The modules \texttt{analysis.context\_control},
+\texttt{analysis.padding\_control} and \texttt{analysis.huot\_comparison} also need the released weights.
+The nine networks of Section~\ref{sec:training} come from \texttt{analysis.shift\_training} with \texttt{--train} and then \texttt{--evaluate}, and
+\texttt{analysis.retraining\_checks} adds Table~\ref{tab:checks}. The module \texttt{analysis.segformer\_training} does the same for the nine SegFormer networks. The module \texttt{analysis.offcenter} trains the six controls with fewer labels and scores most of Table~\ref{tab:offcenter}. The modules \texttt{analysis.window\_average} and \texttt{analysis.today\_center} add the distance rule, the averaged networks and the windows on today's fire. The module \texttt{analysis.dependence} gives the terrain clusters, the intervals between the ensembles and the gap of the SegFormer control with repeated edges. The weights of all 24 networks are not in the repository, but the records hold their hashes, and retraining may not repeat them bit for bit.
+Pixel-level test scores are not archived for the 16 individual checkpoints.\par\endgroup
 
-\section*{Tools \& Acknowledgements}
-We used generative AI to help write and debug the analysis code
-and tests, interpret model comparisons, and draft and edit this paper.
-We generated the numerical tables and plots from the same checked records.
+\section*{Acknowledgment}
+\textit{Use of generative AI.} We used generative AI to write and debug code, to check
+the paper against its evidence and to draft and edit text.
+Team members used ChatGPT and Codex (OpenAI, including GPT-6.2 Sol and GPT-6.3 Astra)
+and Claude (Anthropic) for the
+analysis code and tests, for interpreting model
+comparisons and for the first version of this paper.
+In December 2026 we used Claude Opus 5.6 through Claude Code to
+audit that version. It compared the printed numbers with the saved records,
+checked the reference metadata and searched for related work.
+We also used it to design, code and run the additional analyses in
+Sections~\ref{sec:screen}, \ref{sec:ranking}, \ref{sec:position} and~\ref{sec:training}, and to draft
+and revise text throughout the paper.
+
+Generative AI supplied no training data, labels or fire predictions. The reported
+results come from the datasets and trained models described above.
+Scripts generate the numerical tables and result plots from saved records, and
+automated tests compare the tables with those records. The authors
+take full responsibility for the content of this paper.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references,ferid_references,reliability/reliability}

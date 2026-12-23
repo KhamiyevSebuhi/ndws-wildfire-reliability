@@ -1,0 +1,86 @@
+{
+  "fit": {
+    "tiles": {
+      "selection": 1252,
+      "retained": 789,
+      "assessment": 625
+    },
+    "fire_rate": {
+      "selection": 0.013222376828931647,
+      "retained": 0.005047598205141307,
+      "assessment": 0.014588125580359245
+    },
+    "proximity_test": {
+      "retained": {
+        "cutoff": 0.40120038390159607,
+        "curve_cutoff": 0.40120038390159607,
+        "recall": 0.5001600834805706,
+        "f1": 0.4195934284023139
+      },
+      "selection": {
+        "cutoff": 0.374279648065567,
+        "curve_cutoff": 0.375,
+        "recall": 0.5726956872324531,
+        "f1": 0.4090489459553312
+      }
+    }
+  },
+  "terrain": {
+    "test": {
+      "tiles": 1689,
+      "terrain_in_train": 1420,
+      "positives": 84331,
+      "terrain_positives": 69819,
+      "terrain_and_ndvi_in_train": 250,
+      "ndvi_positives": 19749
+    },
+    "val": {
+      "tiles": 1877,
+      "terrain_in_train": 1566,
+      "positives": 102594,
+      "terrain_positives": 77576,
+      "terrain_and_ndvi_in_train": 287,
+      "ndvi_positives": 23185
+    }
+  },
+  "views": {
+    "test": {
+      "positives": 84331,
+      "repeated_positives": 51416,
+      "new_positives": 60758,
+      "repeated_new_positives": 36684,
+      "pairs": 292,
+      "matched_positives": 2691,
+      "top_two": 522,
+      "top_ten": 1225,
+      "median_shift": 5.0,
+      "median_shift_of_positives": 18.0,
+      "median_border_distance": {
+        "center": 25.0,
+        "outer": 10.0
+      }
+    },
+    "val": {
+      "positives": 102594,
+      "repeated_positives": 72294,
+      "new_positives": 83088,
+      "repeated_new_positives": 58742,
+      "pairs": 326,
+      "matched_positives": 4160,
+      "top_two": 712,
+      "top_ten": 1829,
+      "median_shift": 5.0,
+      "median_shift_of_positives": 16.0,
+      "median_border_distance": {
+        "center": 25.0,
+        "outer": 11.0
+      },
+      "proximity_calibrated": {
+        "pixels": 181407,
+        "observed": 0.0229318604022998,
+        "center": 0.01786965945694319,
+        "outer": 0.007591412614289277
+      }
+    }
+  }
+}

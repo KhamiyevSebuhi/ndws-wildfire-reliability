@@ -12,8 +12,16 @@ from statistics import fmean
 import numpy as np
 
 from . import calibration_study as cal
+from . import context_control as context
+from . import huot_comparison as huot
 from . import model_comparison as models
 from . import official_test as src
+from . import padding_control as padding
+from . import position_prior as prior
+from . import offcenter, dependence, today_center, window_average
+from . import retraining_checks as checks
+from . import segformer_training as transformer
+from . import shift_training as training
 from . import spatial_study as spatial
 from .inputs import ROOT, digest
 from .reproduce import check_record
@@ -26,8 +34,8 @@ FAR = "location/outside/over_5px"
 # Independent persistence control. Rows of the confusion matrix are clear and fire.
 PERSISTENCE = (6601972, 41396, 61328, 23003)
 ARCHITECTURE = {
-    "proximity_unet": "9459066b286abb920f3f8a8c8327b10254de08361799fc71827af1e34fcd730b",
-    "four_model_ensemble": "e4817c5588b2da2e32ea54cdcfdfbd1a5febeb80ac2e750d90a39e502105dd9e",
+    "proximity_unet": "9d446445b4c43308b285bf6d03c14324d71fad8e6a3dd3661c80d182f7aa9a8f",
+    "four_model_ensemble": "361d2c3152d63063dba3e10a6a0ed4fa5044e1defc09147eed059c01fa70f5eb",
 }
 
 
@@ -78,6 +86,10 @@ def evidence():
     rows = {(d["run_id"], d["population"]): d for d in csv.DictReader(io.StringIO(runs))}
     return dict(comparison=comparison, val=v["models"], models=src.metrics(src.load()),
                 calibration=cal.load()["areas"]["overall"], spatial=spatial.load(),
+                position=prior.load(), huot=huot.load(), context={m: context.load(m) for m in cal.MODELS},
+                padding=padding.load(), training=training.load()["ensembles"],
+                checks=checks.load(), transformer=transformer.load()["ensembles"],
+                offcenter=offcenter.load(), average=window_average.load(), today=today_center.load(), dependence=dependence.load(),
                 runs=rows, ablation=json.loads(ablation)["paired_validation"],
                 control=json.loads(matched)["matched"]["logreg_nbr"])
 
@@ -126,7 +138,10 @@ def tables(e):
     stats = e["comparison"]
     test = stats["scores"]["test"]
     base = control()
-    rows = [["Persistence", f(base["ap"]), f(base["new_ap"]), "---"]]
+    # One fixed training-frequency map, scored on both populations.
+    fixed = e["position"]["models"]["all_targets"]
+    rows = [["Persistence", f(base["ap"]), f(base["new_ap"]), "---"],
+            ["Position only", f(fixed["overall"]), f(fixed["new_fire"]), pc(fixed["recall_1pct"])]]
     for k, label in (("hist42", "Focal U-Net"), ("density", "Density U-Net"),
                      ("direct", "Direct U-Net"), ("expanded_best", "SegFormer-B0"),
                      (PROX, "Proximity"), (FOUR, "Four models")):
@@ -155,7 +170,7 @@ def tables(e):
             d = m["decisions"][rule]
             rows.append([label, f(d["threshold"]), count(d["tp"]), count(d["fp"]),
                          pc(d["precision"]), pc(d["recall"]), f(d["f1"])])
-        for stage, title in (("raw", "Raw"), ("scaled", "Scaled")):
+        for stage, title in (("raw", "Raw"), ("scaled", "Calibrated")):
             scores.append([label, title, f(m[stage]["brier"], 6), f(m[stage]["ece"], 6)])
     table("Decisions", rows)
     table("Errors", scores)
@@ -163,10 +178,10 @@ def tables(e):
     rows = []
     for key, title, metric, digits in [(PROX, "Proximity Brier", "brier_change", 6),
                                       (FOUR, "Four-model Brier", "brier_change", 6),
-                                      ("four_minus_proximity", "Scaled Brier gap", "scaled_brier", 6),
+                                      ("four_minus_proximity", "Calibrated Brier gap", "scaled_brier", 6),
                                       ("four_minus_proximity", r"Selected $F_1$ gap", "screened_f1", 5)]:
         d = u[key][metric]
-        rows.append([title, *(f"{d[x]:+.{digits}f}" for x in ("estimate", "lo", "hi"))])
+        rows.append([title, *(f"{d[x]:+.{digits}f}".replace("-", "$-$") for x in ("estimate", "lo", "hi"))])
     table("Intervals", rows)
 
     b = e["spatial"]
@@ -176,7 +191,7 @@ def tables(e):
         if rows:
             rows.append(None)
         if keys:
-            names = ("Center", "Outer") if len(keys) == 2 else ("Adjacent", "Beyond adjacent to 5", "Beyond 5")
+            names = ("Center", "Outer") if len(keys) == 2 else ("Adjacent", "Beyond adjacent to 5", "Distant (beyond 5)")
         else:
             keys = [title.lower()+"/"+k for k in ("low", "middle", "high")]
             names = [title + ", " + a for a in ("low", "middle", "high")]
@@ -193,6 +208,77 @@ def tables(e):
         views.append([label, *(count(m[k]) for k in ("both", "center_only", "outer_only", "neither"))])
     table("Matched", rows)
     table("Changes", views)
+    rows = []
+    for split, model, title in (("test", PROX, "P, test"), ("val", PROX, "P, val."),
+                                ("test", FOUR, "F, test"), ("val", FOUR, "F, val.")):
+        d = e["context"][model][split]
+        if rows:
+            rows.append(None)
+        for key, label in (("released", "Original"), ("shared_only", "Shared area"),
+                           ("released_canvas", "Canvas"), ("shared_canvas", "Shared, canvas")):
+            m = d["conditions"][key]
+            center, outer = (m[k]/d["positives"] for k in ("center_tp", "outer_tp"))
+            rows.append([title, label, pc(center), pc(outer), pc(center-outer).replace("-", "$-$"),
+                         limits(m["gap_ci"]).replace("-", "$-$")])
+    table("Position", rows)
+    # Both tables compare rows at the same number of new-fire alerts within a block.
+    rows = []
+    for name, title in ((PROX, "P"), (FOUR, "F")):
+        d = e["padding"][name]["test"]
+        if rows:
+            rows.append(None)
+        for mode, label in (("zeros", "Zeros"), ("replicate", "Repeat edge"), ("reflect", "Mirror")):
+            m, a = d["modes"][mode], d["modes"][mode]["equal_alerts"]
+            rows.append([title, label, f(m["ap"], 3), f(m["new_ap"], 3),
+                         *(pc(a[k]/d["positives"]) for k in ("center_tp", "outer_tp")),
+                         pc((a["center_tp"]-a["outer_tp"])/d["positives"]),
+                         limits(a["gap_ci"]).replace("-", "$-$")])
+    table("Padding", rows)
+    for key, name in (("training", "Training"), ("transformer", "Transformer")):
+        rows = []
+        for split, title in (("test", "Test"), ("val", "Val.")):
+            if rows:
+                rows.append(None)
+            for arm, label in (("tile", "Full tile"), ("shift", "Shift"), ("crop", "Crop")):
+                m = e[key][split][arm]
+                a, n = m["equal_alerts"], m["matched"]["positives"]
+                rows.append([title, label, f(m["ap"], 3), f(m["new_ap"], 3),
+                             *(pc(a[k]/n) for k in ("center_tp", "outer_tp")),
+                             pc((a["center_tp"]-a["outer_tp"])/n).replace("-", "$-$"),
+                             limits(a["gap_ci"]).replace("-", "$-$")])
+        table(name, rows)
+    rows = []
+    for arm, label in (("tile", "Full tile"), ("shift", "Shift"), ("crop", "Crop")):
+        m = e["checks"]["retrained"]["test"][arm]
+        rows.append([label, pc(m["equal"]["hits"]/m["equal"]["positives"]),
+                     *(f(m[k][v], 3) for v in ("ap", "new_ap") for k in ("scores", "repeat", "prior"))])
+    table("Checks", rows)
+    rows = []
+    for kind, title in (("unet", "U-Net"), ("segformer", "SegFormer")):
+        if rows:
+            rows.append(None)
+        for key, label in (("tile", "Original"), ("shift", "Shifted"), ("quarter", "Quarters"), ("away", "Fire away"),
+                           ("today", "Today, 64"), ("today32", "Today, 32")):
+            today = key.startswith("today")
+            m = e["today"]["test"][kind][key] if today else e["offcenter"]["windows"][kind]["test"][key]
+            near = m["distance"] if today else e["average"]["test"]["distance"][key]
+            mean = e["average"]["test"]["average"][kind].get(key)
+            rows.append([title, label, f(near["ap"], 3), f(m["ap"]["tile"], 3), f(mean["tile"]["ap"], 3) if mean else "--",
+                         f(m["ap"]["crop"], 3),
+                         "[" + ", ".join(f(v, 3).replace("-", "$-$") for v in m["ap_change_ci"]["crop"]) + "]"])
+    table("Offcenter", rows)
+    s, rows = e["huot"]["scores"], []
+    for key, label in (("persistence", "Persistence"), ("logistic_regression", "Logistic regression"),
+                       ("random_forest", "Random forest"), ("neural_network", "Autoencoder")):
+        m = huot.PAPER[key]
+        rows.append([label + r"~\cite{huot2022ndws}", "NDWS", f"{m['auc_pr']:.3f}",
+                     f"{100*m['precision']:.1f}", f"{100*m['recall']:.1f}"])
+    m = s["persistence"]
+    rows += [None, ["Persistence, ours", "NDWS", f"{m['auc_pr']:.4f}", pc(m["precision"]), pc(m["recall"])]]
+    for name, label, used in ((PROX, "Proximity", "NDWS"), (FOUR, "Four models", "NDWS, extra")):
+        m = e["models"][name, "overall"]
+        rows.append([label, used, f"{s[name]['auc_pr']:.4f}", pc(m["screened_precision"]), pc(m["screened_recall"])])
+    table("Huot", rows)
     rows = []
     for name, label in labels.items():
         data = {(a["budget"], a["reserve"], a["group"]): a for a in b["budgets"][name]}

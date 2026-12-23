@@ -67,7 +67,7 @@ AP summarizes the ranking across cutoffs. Precision, recall and F1 describe the 
 2. We excluded 463 selection tiles linked to the assessment set through spatial overlap. On the remaining 789 tiles, we fitted a calibration curve and chose the raw cutoff that maximized overall F1 for each model.
 3. We applied those settings unchanged to the official test set. The overlap screen applies to threshold fitting and calibration. Earlier model selection had already used validation data, and earlier benchmarks had used the same test scenes.
 
-To account for overlapping test tiles, we resampled 1,090 groups of linked tiles 10,000 times, keeping the models paired. The 95% interval for the overall F1 difference was **−0.00389 to +0.01446**. It includes zero, so the observed F1 gap gives little evidence of a consistent advantage. This analysis holds the trained models fixed. See [Tables III–VIII](https://ndws-wildfire.pages.dev/assets/paper.pdf#page=4) and the [evaluation history](results/ferid_official_test/README.md).
+To account for overlapping test tiles, we resampled 1,090 groups of linked tiles 10,000 times, keeping the models paired. The 95% interval for the overall F1 difference was **−0.00389 to +0.01446**. It includes zero, so the observed F1 gap gives little evidence of a consistent advantage. This analysis holds the trained models fixed. See [Tables III, V and XVII](https://ndws-wildfire.pages.dev/assets/paper.pdf#page=5) and the [evaluation history](results/ferid_official_test/README.md).
 
 </details>
 
@@ -79,9 +79,11 @@ We looked for pairs of tiles in which all 12 input layers match exactly over at 
 
 The white circles mark the **same location** in two next-day observations. Orange indicates fire, gray indicates missing observations and the outlined square covers the middle 32 × 32 pixels. Coordinates are zero-based (row, column).
 
-Across **292 pairs**, we compared 2,691 new fire pixels seen in both positions. Proximity U-Net recall fell from **44.15% to 12.26%**. The four-model ensemble fell from **44.70% to 18.21%**. Moving the window changes the surrounding context too, so the experiment cannot isolate the effect of padding.
+Across **292 pairs**, we compared 2,691 new fire pixels seen in both positions. Proximity U-Net recall fell from **44.15% to 12.26%**. The four-model ensemble fell from **44.70% to 18.21%**. Hiding everything that only one view can see leaves the gap in place. Moving the border away or replacing the zero padding with the nearest cell nearly closes it, even at the same number of alerts. The models therefore use the tile border itself as a cue.
 
-The difference also shows up in individual decisions. The four-model ensemble detected **737** of those pixels only in the central view and **24** only in the outer view. It also raised more false alarms in the central view. [Matched outcomes, Tables X–XI](https://ndws-wildfire.pages.dev/assets/paper.pdf#page=6)
+The difference also shows up in individual decisions. The four-model ensemble detected **737** of those pixels only in the central view and **24** only in the outer view. It also raised more false alarms in the central view. [Matched outcomes, Tables VIII–IX](https://ndws-wildfire.pages.dev/assets/paper.pdf#page=7)
+
+**What happens without this cue?** NDWS tiles are mostly centered on tomorrow's fire. We retrained a proximity U-Net and a SegFormer-B0 on random 32 × 32 crops. The gap closed, but average precision on the official tiles fell by 0.11 and 0.07. On randomly shifted tiles the order reversed, with 0.28 for the U-Net trained on crops against 0.14 for the one trained on full tiles. [Paper](report/report.pdf) · [How to rerun these tests](analysis/README.md)
 
 ## Which pixels get an alert?
 
@@ -92,7 +94,7 @@ Across the full test set, **both models missed all 7,324 distant new fire pixels
 | Take the highest scores across the whole map | 6 | 45,880 |
 | Reserve 10% of alerts for distant outer locations | 587 | 44,086 |
 
-The reserve recovered **581** distant outer detections but displaced about **2,375** correct alerts elsewhere. That left **1,794 fewer correct alerts overall**. Whether to accept this trade-off depends on the cost of missing a fire in each region. The dataset does not establish those costs. [Try the alert budget](https://ndws-wildfire.pages.dev/#budget) · [Table XII](https://ndws-wildfire.pages.dev/assets/paper.pdf#page=7)
+The reserve recovered **581** distant outer detections but displaced about **2,375** correct alerts elsewhere. That left **1,794 fewer correct alerts overall**. Whether to accept this trade-off depends on the cost of missing a fire in each region. The dataset does not establish those costs. [Try the alert budget](https://ndws-wildfire.pages.dev/#budget) · [Table XIX](https://ndws-wildfire.pages.dev/assets/paper.pdf#page=13)
 
 > These counts describe pixels. A fire can span many pixels and appear in overlapping tiles. This historical study does not provide live wildfire warnings.
 
@@ -107,7 +109,7 @@ The reserve recovered **581** distant outer detections but displaced about **2,3
 
 For one group of 148,733 test pixels, Proximity U-Net gave a mean raw score of **29.74%**. Only **6.83%** showed fire. Calibration brought the mean estimate to **5.34%** for those same pixels. This reduced the error but left some underestimation.
 
-Calibration preserved every decision when we transformed the cutoff alongside the scores. The recall gain came from choosing a different cutoff. [Paper, Tables VI–VIII and XII](https://ndws-wildfire.pages.dev/assets/paper.pdf#page=5) · [Reliability lab](https://ndws-wildfire.pages.dev/#reliability)
+Calibration preserved every decision when we transformed the cutoff alongside the scores. The recall gain came from choosing a different cutoff. [Paper, Tables XVI–XIX](https://ndws-wildfire.pages.dev/assets/paper.pdf#page=12) · [Reliability lab](https://ndws-wildfire.pages.dev/#reliability)
 
 </details>
 
@@ -148,7 +150,7 @@ In a 30-epoch development run with seed 43, training loss kept falling while val
 
 We paired six U-Net runs by seed and starting weights. The control group trained on NDWS for all 6,552 updates. The transfer group spent its first 2,184 updates on 17,973 additional FireComp mask pairs. Both groups then used identical NDWS batches for the final 4,368 updates. We filled the missing FireComp environmental channels with neutral values.
 
-Test AP improved in **five of six pairs**. The average gain was **0.00512** on test, about half the gain of **0.01080** on validation. The seeds measure variation across training runs on the same scenes. Testing on later seasons and unseen incidents would help establish how well the gain transfers. [Paired results, Table V](https://ndws-wildfire.pages.dev/assets/paper.pdf#page=4)
+Test AP improved in **five of six pairs**. The average gain was **0.00512** on test, about half the gain of **0.01080** on validation. The seeds measure variation across training runs on the same scenes. Testing on later seasons and unseen incidents would help establish how well the gain transfers. [Paired results, Table VI](https://ndws-wildfire.pages.dev/assets/paper.pdf#page=6)
 
 [Model guide](docs/models.md) · [Transfer experiments](docs/ferid_research_overview.md) · [FireComp preparation](docs/sebuhi_firecomp_data.md)
 
@@ -161,7 +163,7 @@ python -m pip install numpy==2.4.6 scipy==1.17.1
 python -m analysis.reproduce
 ```
 
-To verify the **official test paper**, run `python -m analysis.paper` in the same environment. It checks all 12 tables against saved records without rerunning inference.
+To verify the **official test paper**, run `python -m analysis.paper` in the same environment. It checks all 19 generated tables against saved records without rerunning inference.
 
 The replay reconstructs the overlap screen, fits thresholds and calibration on **789** tiles, then scores **625** tiles. It checks 1,368 values against [the reference results](results/reliability/comparison.json).
 
@@ -209,7 +211,7 @@ For a baseline U-Net, run `python -m src.train --config configs/unet_bce.yaml`. 
 
 - Run `python -m analysis.comparison` for a summary check or `python -m analysis.archived` to regenerate the [earlier calibration bounds](results/reliability/archived/bounds.png).
 - Run `python -m src.paper_benchmark` to compare saved validation metrics with [Huot et al., Table II](https://arxiv.org/pdf/2112.02447#page=10). Use `--split test` only with existing test metrics. Differences in splits, features, PR integration and thresholds limit direct comparisons.
-- The opening animation comes from [the project film](website/assets/fire.mp4). To rebuild the [charts](docs/media/render_forecast.py), install Pillow and Matplotlib alongside NumPy. After preparing NDWS, run `python docs/media/render_forecast.py --tiles path/to/tiles.js` with a local copy of the [public explorer export](https://ndws-wildfire.pages.dev/assets/tiles.js). The matched-view bars use Table X of the test paper.
+- The opening animation comes from [the project film](website/assets/fire.mp4). To rebuild the [charts](docs/media/render_forecast.py), install Pillow and Matplotlib alongside NumPy. After preparing NDWS, run `python docs/media/render_forecast.py --tiles path/to/tiles.js` with a local copy of the [public explorer export](https://ndws-wildfire.pages.dev/assets/tiles.js). The matched-view bars use Table VIII of the test paper.
 - For pipeline checks without NDWS, generate random tiles with the commands below and point the loader at `data/processed_fake`. Keep simulated results out of benchmarks.
 
 ```bash
@@ -219,9 +221,9 @@ python -m src.prepare_data --raw-dir data/raw_fake --out-dir data/processed_fake
 
 </details>
 
-## Team 07
+## Team
 
-**AI Academy · Deep Learning · Cohort II · 2026**  ·  [Contribution report](contribution_report.pdf)
+[Contribution report](contribution_report.pdf)
 
 | Contributor | Focus |
 |:---|:---|
@@ -230,6 +232,6 @@ python -m src.prepare_data --raw-dir data/raw_fake --out-dir data/processed_fake
 | Yagub Khalilli | Reliability and error analysis |
 | Sanan Hajiyev | U-Net and fire spread prediction |
 
-**Team paper** · [Reliability of Next-Day Wildfire Predictions under Spatial Overlap and Limited Alert Budgets](https://ndws-wildfire.pages.dev/assets/paper.pdf)
+**Team paper** · [Position Bias from Fire-Centered Tiles in Next-Day Wildfire Prediction](https://ndws-wildfire.pages.dev/assets/paper.pdf)
 
 **Dataset citation** · F. Huot et al. (2022), [Next Day Wildfire Spread](https://arxiv.org/abs/2112.02447), *IEEE Transactions on Geoscience and Remote Sensing*. Check the [dataset license](https://www.kaggle.com/datasets/fantineh/next-day-wildfire-spread) before reuse.

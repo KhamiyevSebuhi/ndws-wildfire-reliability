@@ -1,0 +1,324 @@
+{
+  "test": {
+    "equal_alerts": {
+      "cutoff": 0.36453160643577576,
+      "alerts": 62752,
+      "released_canvas": {
+        "center_tp": 771,
+        "outer_tp": 792,
+        "gap_ci": [
+          -0.02238166769428997,
+          0.004163013743085042
+        ]
+      },
+      "shared_canvas": {
+        "center_tp": 765,
+        "outer_tp": 781,
+        "gap_ci": [
+          -0.015823220699515292,
+          0.002084609749237418
+        ]
+      }
+    },
+    "canvas_ap": 0.26922349088973324,
+    "new_ap": 0.2868255302740959,
+    "canvas_new_ap": 0.14511457162363,
+    "canvas_alerts": 24685,
+    "top10_pair_positives": 1225,
+    "blocks": {
+      "middle_16": {
+        "positives": 1678,
+        "center_tp": 1000,
+        "outer_tp": 194
+      },
+      "rest_of_square": {
+        "positives": 1013,
+        "center_tp": 188,
+        "outer_tp": 138
+      }
+    },
+    "placement": {
+      "tiles": 1415,
+      "positives": 43706,
+      "offsets": [
+        {
+          "row": 0,
+          "column": 0,
+          "tp": 7683
+        },
+        {
+          "row": 0,
+          "column": 16,
+          "tp": 6270
+        },
+        {
+          "row": 0,
+          "column": 32,
+          "tp": 5881
+        },
+        {
+          "row": 16,
+          "column": 0,
+          "tp": 10544
+        },
+        {
+          "row": 16,
+          "column": 16,
+          "tp": 17686
+        },
+        {
+          "row": 16,
+          "column": 32,
+          "tp": 6427
+        },
+        {
+          "row": 32,
+          "column": 0,
+          "tp": 5946
+        },
+        {
+          "row": 32,
+          "column": 16,
+          "tp": 4970
+        },
+        {
+          "row": 32,
+          "column": 32,
+          "tp": 5104
+        }
+      ]
+    },
+    "model": "NDWS_v1",
+    "split": "test",
+    "tiles": 1689,
+    "device": "cuda",
+    "threshold": 0.40120038390159607,
+    "draws": 10000,
+    "seed": 2026,
+    "margin": 64,
+    "ap": 0.3717769419626587,
+    "pairs": 292,
+    "positive_pairs": 98,
+    "eligible": 151424,
+    "positives": 2691,
+    "conditions": {
+      "released": {
+        "center_tp": 1188,
+        "outer_tp": 332,
+        "center_fp": 3058,
+        "outer_fp": 708,
+        "gap_ci": [
+          0.2535256365996465,
+          0.3941244658250147
+        ],
+        "change_from_released_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "shared_only": {
+        "center_tp": 1196,
+        "outer_tp": 327,
+        "center_fp": 2996,
+        "outer_fp": 705,
+        "gap_ci": [
+          0.2596536256573646,
+          0.39690001292593435
+        ],
+        "change_from_released_ci": [
+          -0.006824841653791755,
+          0.013859641010801931
+        ]
+      },
+      "released_canvas": {
+        "center_tp": 364,
+        "outer_tp": 401,
+        "center_fp": 749,
+        "outer_fp": 817,
+        "gap_ci": [
+          -0.025723498844600616,
+          -0.002885388261779441
+        ],
+        "change_from_released_ci": [
+          -0.4067223198528312,
+          -0.2664709350181309
+        ]
+      },
+      "shared_canvas": {
+        "center_tp": 363,
+        "outer_tp": 388,
+        "center_fp": 778,
+        "outer_fp": 801,
+        "gap_ci": [
+          -0.017275825074866476,
+          -0.0020945591301542374
+        ],
+        "change_from_released_ci": [
+          -0.40100925130519954,
+          -0.263576553560828
+        ]
+      }
+    }
+  },
+  "val": {
+    "equal_alerts": {
+      "cutoff": 0.3511803150177002,
+      "alerts": 61098,
+      "released_canvas": {
+        "center_tp": 586,
+        "outer_tp": 633,
+        "gap_ci": [
+          -0.022412232910972055,
+          0.001546389218571121
+        ]
+      },
+      "shared_canvas": {
+        "center_tp": 627,
+        "outer_tp": 638,
+        "gap_ci": [
+          -0.010762785387594136,
+          0.007866317026788255
+        ]
+      }
+    },
+    "canvas_ap": 0.2021868572018882,
+    "new_ap": 0.2777963577575231,
+    "canvas_new_ap": 0.13448281381143287,
+    "canvas_alerts": 15203,
+    "top10_pair_positives": 1829,
+    "blocks": {
+      "middle_16": {
+        "positives": 2581,
+        "center_tp": 1375,
+        "outer_tp": 98
+      },
+      "rest_of_square": {
+        "positives": 1579,
+        "center_tp": 92,
+        "outer_tp": 57
+      }
+    },
+    "placement": {
+      "tiles": 1594,
+      "positives": 57965,
+      "offsets": [
+        {
+          "row": 0,
+          "column": 0,
+          "tp": 6302
+        },
+        {
+          "row": 0,
+          "column": 16,
+          "tp": 5217
+        },
+        {
+          "row": 0,
+          "column": 32,
+          "tp": 4429
+        },
+        {
+          "row": 16,
+          "column": 0,
+          "tp": 9000
+        },
+        {
+          "row": 16,
+          "column": 16,
+          "tp": 19545
+        },
+        {
+          "row": 16,
+          "column": 32,
+          "tp": 5065
+        },
+        {
+          "row": 32,
+          "column": 0,
+          "tp": 4519
+        },
+        {
+          "row": 32,
+          "column": 16,
+          "tp": 4070
+        },
+        {
+          "row": 32,
+          "column": 32,
+          "tp": 3776
+        }
+      ]
+    },
+    "model": "NDWS_v1",
+    "split": "val",
+    "tiles": 1877,
+    "device": "cuda",
+    "threshold": 0.40120038390159607,
+    "draws": 10000,
+    "seed": 2026,
+    "margin": 64,
+    "ap": 0.3200036270010433,
+    "pairs": 326,
+    "positive_pairs": 115,
+    "eligible": 181407,
+    "positives": 4160,
+    "conditions": {
+      "released": {
+        "center_tp": 1467,
+        "outer_tp": 155,
+        "center_fp": 2815,
+        "outer_fp": 525,
+        "gap_ci": [
+          0.27082018664959107,
+          0.3706112819924004
+        ],
+        "change_from_released_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "shared_only": {
+        "center_tp": 1432,
+        "outer_tp": 150,
+        "center_fp": 2703,
+        "outer_fp": 523,
+        "gap_ci": [
+          0.26685628797835304,
+          0.357493916698008
+        ],
+        "change_from_released_ci": [
+          -0.01984547962676172,
+          0.002231424245722539
+        ]
+      },
+      "released_canvas": {
+        "center_tp": 149,
+        "outer_tp": 162,
+        "center_fp": 531,
+        "outer_fp": 579,
+        "gap_ci": [
+          -0.0071956922585929015,
+          0.0015838253980118078
+        ],
+        "change_from_released_ci": [
+          -0.3720276054570212,
+          -0.27516448934142906
+        ]
+      },
+      "shared_canvas": {
+        "center_tp": 159,
+        "outer_tp": 161,
+        "center_fp": 542,
+        "outer_fp": 572,
+        "gap_ci": [
+          -0.004419277231777231,
+          0.004293304249812534
+        ],
+        "change_from_released_ci": [
+          -0.3690872460864653,
+          -0.27238206473672716
+        ]
+      }
+    }
+  }
+}
