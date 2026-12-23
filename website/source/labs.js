@@ -182,7 +182,7 @@ function reliabilityPanel(v) {
         range('Slide maps together', 'place', 0, 100, 1, s.place, s.place + '%') +
         info(
           'The same place, seen twice',
-          'The two tiles show the same ground in different positions. The lines connect a sample of matching fire pixels.',
+          'The two tiles show the same ground in different positions. The gap stays when both views hold the same information, so the tile border causes it. The lines connect a sample of matching fire pixels.',
         ) +
         figs([
           ['Centre recall', pct(a.matched_center_recall), 'blue'],

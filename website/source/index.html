@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#100e0d" />
-    <meta name="description" content="Explore next-day wildfire predictions, model agreement and missed fires on official NDWS test maps." />
+    <meta name="description" content="Explore next-day wildfire predictions, position bias and missed fires on official NDWS test maps." />
     <title>Wildfire • Next-day fire spread</title>
     <link rel="icon" href="assets/flame.png" />
     <link rel="preload" as="image" href="assets/poster.jpg" />
@@ -85,10 +85,10 @@
           <h1>WILDFIRE</h1>
           <p class="subtitle">Predicting next-day fire spread</p>
           <div class="names">
+            <span>Sanan Hajiyev</span>
             <span>Sabuhi Khamiyev</span>
             <span>Farid Samadov</span>
             <span>Yagub Khalilli</span>
-            <span>Sanan Hajiyev</span>
           </div>
           <div class="heroActions">
             <a class="button primary" href="#explorer">
@@ -220,7 +220,7 @@
               <h2>Two models, two strengths</h2>
             </div>
             <p>
-              The four-model ensemble ranked fire pixels better overall. At the thresholds we chose for overall F1,
+              The four-model ensemble had the higher overall AP, but the interval of the difference includes zero. At the thresholds we chose for overall F1,
               Proximity U-Net detected more distant fire pixels.
             </p>
           </div>
@@ -236,6 +236,29 @@
                 <p>more distant fire pixels detected by Proximity U-Net, out of 25,328 distant positives.</p>
               </article>
             </div>
+          </div>
+          <div class="positionBias">
+            <div>
+              <h3>The score depends on the center</h3>
+              <p>
+                NDWS tiles are mostly centered on tomorrow’s fire. The same burning pixel is far easier to miss outside
+                the center, even when both views hold the same information. The gap nearly closes when we move the tile
+                border away or replace zero padding.
+              </p>
+              <p>
+                Training on random 32 × 32 crops removes the gap. It lowers average precision on the official tiles and
+                raises it on shifted ones. Around today’s fire, the gain depends on the window size and the network.
+              </p>
+            </div>
+            <table>
+              <thead><tr><th>Average precision</th><th>Full tiles</th><th>Random crops</th></tr></thead>
+              <tbody>
+                <tr><td>U-Net, official tiles</td><td class="best">0.378</td><td>0.264</td></tr>
+                <tr><td>U-Net, shifted tiles</td><td>0.137</td><td class="best">0.276</td></tr>
+                <tr><td>SegFormer, official tiles</td><td class="best">0.316</td><td>0.247</td></tr>
+                <tr><td>SegFormer, shifted tiles</td><td>0.198</td><td class="best">0.262</td></tr>
+              </tbody>
+            </table>
           </div>
           <div class="scope">
             <i data-ic="info"></i>
@@ -256,6 +279,10 @@
         </div>
         <div id="members">
           <div>
+            Sanan Hajiyev
+            <small>U-Net and position tests</small>
+          </div>
+          <div>
             Sabuhi Khamiyev
             <small>Data and evaluation</small>
           </div>
@@ -266,10 +293,6 @@
           <div>
             Yagub Khalilli
             <small>Reliability and error analysis</small>
-          </div>
-          <div>
-            Sanan Hajiyev
-            <small>U-Net and fire spread</small>
           </div>
         </div>
         <div class="docs">

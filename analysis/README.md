@@ -2,7 +2,7 @@
 
 [Integrated IEEE report](../report/report.pdf) ·
 [Official test explorer](https://ndws-wildfire.pages.dev/) ·
-[19-slide presentation](../presentation/presentation.pdf) ·
+[22-slide presentation](../presentation/presentation.pdf) ·
 [Earlier validation results in Azerbaijani](../report/reliability/overview.html) ·
 [Validation study](#4-spatial-overlap-and-reliability) ·
 [Official test](#8-official-test-results) ·

@@ -56,7 +56,7 @@ Validasiyada müşahidə olunan 7 500 385 pikseldən yalnız 102 594-də növbə
 
 Proximity U-Net bugünkü yanğına yaxınlığı 13-cü giriş kanalı kimi istifadə edir. Üç ayrı təlimin nəticəsini ortalayırıq. Digər sistem üç U-Net variantı ilə SegFormer-B0 modelinin skorlarını birləşdirir.
 
-Ümumi AP üzrə dörd modelin ortası öndədir. Hər model üçün validasiyada seçilən həddə Proximity U-Net uzaqda 1 422 əlavə yanğın pikseli tapdı və həmin ərazidə 4 355 əlavə yanlış xəbərdarlıq verdi. Test xəritələri əvvəlki sınaqlarda da istifadə olunub. [Qiymətləndirmə tarixçəsi](results/ferid_official_test/README.md)
+Hər iki sistem dataset məqaləsindəki modellərdən yaxşıdır: həmin məqalənin AUC-PR ölçüsü ilə 0.37 və 0.38 alırlar, oradakı ən yaxşı model isə 0.284 alıb. Ümumi AP üzrə dörd modelin ortası öndədir, amma fərqin 95%-lik intervalı sıfırı da əhatə edir. Hər model üçün validasiyada seçilən həddə Proximity U-Net uzaqda 1 422 əlavə yanğın pikseli tapdı və həmin ərazidə 4 355 əlavə yanlış xəbərdarlıq verdi. Test xəritələri əvvəlki sınaqlarda da istifadə olunub. [Qiymətləndirmə tarixçəsi](results/ferid_official_test/README.md)
 
 <details>
 <summary><strong>Modeli necə seçdik və nəticələrin qeyri-müəyyənliyini necə ölçdük?</strong></summary>
@@ -149,4 +149,4 @@ Proqram qərar hədlərini və kalibrasiyanı 789 xəritədə hesablayır, sonra
 
 [Yekun hesabat](report/report.pdf) · [Təlim və məlumatların hazırlanması](README.md#reproduce-the-validation-study) · [Analiz kodu](analysis/README.md) · [Komanda üzvlərinin töhfələri](contribution_report.pdf)
 
-Səbuhi Xamiyev · Fərid Səmədov · Yaqub Xəlilli · Sənan Hacıyev
+Sənan Hacıyev · Səbuhi Xamiyev · Fərid Səmədov · Yaqub Xəlilli

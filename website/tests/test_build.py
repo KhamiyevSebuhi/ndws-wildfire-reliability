@@ -1,6 +1,7 @@
 """Offline regression tests for the static study. Run with unittest from the repo root."""
 
 import hashlib
+import json
 import re
 import tempfile
 import unittest
@@ -63,6 +64,13 @@ class Release(unittest.TestCase):
                   u["strata"]["distance/over_5px"]["tp"] - f["strata"]["distance/over_5px"]["tp"],
                   sum(payload["joint"]["checks"][0]["counts"][1:3])):
             self.assertIn(f"{n:,}", html)
+        # The position results on the page come from the retraining records.
+        moved = json.loads((build.ROOT / "results/reliability/offcenter.json").read_text())["windows"]
+        for kind in ("unet", "segformer"):
+            for frame in ("tile", "shift"):
+                ap = moved[kind]["test"][frame]["ap"]
+                best = [' class="best"' if ap[a] == max(ap["tile"], ap["crop"]) else "" for a in ("tile", "crop")]
+                self.assertIn(f'<td{best[0]}>{ap["tile"]:.3f}</td><td{best[1]}>{ap["crop"]:.3f}</td>', html)
         for interval in study["intervals"].values():
             self.assertLess(interval["lo"], 0)
             self.assertGreater(interval["hi"], 0)

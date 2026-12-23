@@ -981,6 +981,30 @@ body:has(dialog[open]) {
   gap: 6vw;
   align-items: center;
 }
+.positionBias {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 6vw;
+  align-items: center;
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--line);
+}
+.positionBias h3 {
+  font-size: clamp(22px, 2vw, 32px);
+}
+.positionBias p {
+  color: #c8c7c7;
+  font-size: 16px;
+  line-height: 1.55;
+  margin-top: 14px;
+}
+@media (max-width: 960px) {
+  .positionBias {
+    grid-template-columns: 1fr;
+    gap: 27px;
+  }
+}
 table {
   width: 100%;
   border-collapse: collapse;

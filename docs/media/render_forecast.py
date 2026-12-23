@@ -76,7 +76,7 @@ def explorer(path):
         text(d,(921,top+202),f"{false} false alarms",24,"#bfc9d3")
     image.save(OUT/"explorer.png",optimize=True)
 
-# Aggregate recall values are from Table X of the official test paper.
+# Aggregate recall values are from Table VIII of the official test paper.
 # Same new-fire pixel in two translated windows from the official test set.
 tx = np.load(data/"test_x.npy", mmap_mode="r")
 ty = np.load(data/"test_y.npy", mmap_mode="r")

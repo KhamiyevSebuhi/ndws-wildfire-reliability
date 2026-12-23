@@ -12,7 +12,7 @@
 
 A satellite map tells us where fire is visible today. We use it alongside weather, terrain, vegetation and population data to estimate where fire will be visible **tomorrow**. Each location on a 64 × 64 map receives its own score.
 
-The [Next Day Wildfire Spread (NDWS) dataset](https://arxiv.org/abs/2112.02447) covers the contiguous United States at roughly one kilometre per pixel. Our study asks how the position of a fire within a map affects detection and how a limited number of alerts changes which locations receive attention.
+The [Next Day Wildfire Spread (NDWS) dataset](https://arxiv.org/abs/2112.02447) covers the contiguous United States at roughly one kilometre per pixel. Our study asks how the position of a fire within a map affects detection, why this happens and what a model loses and gains when it is trained without that cue. It also asks how a limited number of alerts changes which locations receive attention.
 
 Two maps showed nearly the same number of active fire pixels the next day. At the same cutoff, Proximity U-Net found more than two thirds on the first map and just one in eight on the second.
 
@@ -37,7 +37,7 @@ Only 102,594 of the 7,500,385 observed validation pixels were active the next da
 
 We compared two ways to combine forecasts. **Proximity U-Net** averages three runs of one architecture that explicitly represents distance to fire. The **four-model ensemble** averages predictions from three U-Net variants and a SegFormer.
 
-The four-model ensemble ranked fire pixels best overall. Proximity U-Net detected **1,422 more distant fire pixels** at the selected cutoffs, with **4,355 more false alarms** in that region.
+Both ensembles beat the models of the dataset paper. On its interpolated AUC-PR they reach 0.37 and 0.38, against 0.284 for the best published there. The four-model ensemble has the higher AP, but the 95% interval of the difference includes zero. Proximity U-Net detected **1,422 more distant fire pixels** at the selected cutoffs, with **4,355 more false alarms** in that region.
 
 | Official NDWS test · 1,689 tiles | Proximity U-Net | Four-model ensemble |
 |:---|---:|---:|
@@ -227,10 +227,10 @@ python -m src.prepare_data --raw-dir data/raw_fake --out-dir data/processed_fake
 
 | Contributor | Focus |
 |:---|:---|
+| Sanan Hajiyev | U-Net, position tests and retraining |
 | Sabuhi Khamiyev | Data preparation and evaluation |
 | Farid Samadov | Model experiments and transfer learning |
 | Yagub Khalilli | Reliability and error analysis |
-| Sanan Hajiyev | U-Net and fire spread prediction |
 
 **Team paper** · [Position Bias from Fire-Centered Tiles in Next-Day Wildfire Prediction](https://ndws-wildfire.pages.dev/assets/paper.pdf)
 
